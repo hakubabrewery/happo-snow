@@ -154,7 +154,7 @@ td.why{text-align:left;white-space:normal;min-width:240px}
 
 <section class="note">
   <p><b>How this page works.</b> Each time it opens, the page fetches nine weather models (through Open-Meteo) and shows the middle of them; thin lines run from the lowest model to the highest, and pale days rest on fewer than five. Wind is the general wind 10 m up, so ridges are windier. The five-week outlook comes from the European and American ensembles; beyond two weeks it is only a hint.</p>
-  <p><b>The avalanche estimate</b> compares three days of new snow with 40 cm (30 cm in wind, less in deep cold or on a weak surface); rain and warming raise it. Four or more days ahead it tends to show big storms a level too low, so treat a 3 after heavy snow as a possible 4.</p>
+  <p><b>The avalanche estimate</b> compares three days of new snow with 40 cm (30 cm in wind, less in deep cold or on a weak surface); rain and warming raise it. Forecasts four or more days ahead play storms down, so from day 4 the estimate counts their snow 1.6 times; a week out it still misses most big storms.</p>
 </section>
 </main>
 
@@ -255,10 +255,14 @@ const deg=v=>v==null?"–":(Math.round(v)===0?"0":(v<0?"−":"")+Math.abs(Math.r
 // surface); drift, rain, warming and spring warmth add to it; danger eases by at most one level a day.
 // A runs over every day from a week back, so snow already fallen counts.
 const AV=[null,["Low","#50b848","#000"],["Moderate","#fff200","#000"],["Considerable","#f7941e","#000"],["High","#ed1c24","#fff"],["Extreme","#231f20","#fff"]];
+// Forecasts four or more days ahead play storms down (checked against past forecasts, 17 Dec 2026), so from
+// day 4 on the estimate counts the forecast snow 1.6 times. The snow shown on the page is not changed.
+const FAR_SNOW=1.6;
+const farFrom=()=>{const d=new Date();d.setDate(d.getDate()+4);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 function avalanche(A){
-  let prev=1,clear=0,weak=0;
+  let prev=1,clear=0,weak=0;const far=farFrom();
   A.forEach((x,i)=>{
-    const hn=k=>{const y=A[i-k];return y&&y.med>0?y.med:0};
+    const hn=k=>{const y=A[i-k];return y&&y.med>0?y.med*(y.d>=far?FAR_SNOW:1):0};
     const sn=hn(0),before=hn(1)+hn(2),three=sn+before;
     const load=sn+0.7*hn(1)+0.4*hn(2);
     const W=x.wind||0,R=x.rain||0,tx=x.tmax,tn=x.tmin,why=[];
@@ -272,7 +276,8 @@ function avalanche(A){
     if(weak>0)C-=5;
     const r=load/C;
     let lv=r<0.3?1:r<1?2:r<2?3:(load>=120&&sn>=40)?5:4;  // Extreme: only the biggest storms, whatever the wind or cold
-    if(three>=3)why.push(`${r0(three)} cm of new snow over three days`);
+    const raw=[0,1,2].reduce((t,k)=>{const y=A[i-k];return t+(y&&y.med>0?y.med:0)},0);
+    if(three>=3)why.push(`${r0(raw)} cm of new snow over three days`+(x.d>=far?` (counted 1.6 times, as forecasts this far ahead play storms down)`:""));
     if(windy)why.push(`wind drifting it into slabs on the ridges (${r0(W)} km/h on this page)`);
     if(cold)why.push("cold, so the new snow is slow to settle");
     if(weak>0&&three>=5)why.push("snow falling on a weak surface left by clear, cold days");
