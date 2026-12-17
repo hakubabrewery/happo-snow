@@ -64,20 +64,22 @@ summary{cursor:pointer;color:var(--ink-2);font-size:14px;padding:6px 0}
 .note p{margin:0 0 8px}
 .err{color:var(--s2);font-weight:600}
 @media (prefers-reduced-motion:no-preference){.plot rect{transition:height .2s,y .2s}}
-.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px}
-.dc{flex:0 0 104px;scroll-snap-align:start;border:1px solid var(--border);border-radius:10px;padding:10px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;font-variant-numeric:tabular-nums}
+.days{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px}
+.dc{flex:0 0 84px;scroll-snap-align:start;border:1px solid var(--border);border-radius:8px;padding:8px 3px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1px;font-variant-numeric:tabular-nums}
 .dc.thin{opacity:.6}
-.dc .dd{font-size:13px;font-weight:600}
-.dc svg{width:44px;height:44px;margin:2px 0}
-.dc .wl{font-size:12.5px;color:var(--ink-2);line-height:1.25;min-height:2.5em}
-.dc .sn{font-size:18px;font-weight:650}
-.dc .t{font-size:14px}
+.dc .dd{font-size:12.5px;font-weight:600}
+.dc svg.ic{width:30px;height:30px;margin:1px 0}
+.dc .wl{font-size:11px;color:var(--ink-2);line-height:1.2;min-height:2.4em}
+.dc .sn{font-size:15px;font-weight:650}
+.dc .t{font-size:12.5px;white-space:nowrap}
 .dc .t .lo{color:var(--ink-2)}
-.dc .w{font-size:12.5px;color:var(--ink-2)}
+.dc .w{font-size:11.5px;color:var(--ink-2);white-space:nowrap;display:flex;align-items:center;gap:2px}
+.dc .w svg{width:12px;height:12px}
 .dc .w.strong{color:var(--ink);font-weight:600}
 .navs{display:flex;gap:8px;justify-content:flex-end;margin:-4px 0 6px}
 .navs button{font:inherit;font-size:18px;width:44px;height:40px;border-radius:8px;border:1px solid var(--axis);background:var(--surface);color:var(--ink);cursor:pointer}
 .navs button:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+@media(min-width:900px){.days{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));overflow:visible;padding:0}.navs{display:none}}
 </style>
 </head>
 <body>
@@ -98,7 +100,7 @@ summary{cursor:pointer;color:var(--ink-2);font-size:14px;padding:6px 0}
 <section class="tiles" id="tiles" aria-label="Snow totals"></section>
 
 <section class="card" id="weather">
-  <h2>Weather each day</h2>
+  <h2 id="wtitle">Daily weather</h2>
   <div class="navs"><button id="dprev" aria-label="Earlier days">‹</button><button id="dnext" aria-label="Later days">›</button></div>
   <div class="days" id="days" tabindex="0" aria-label="Daily weather, scroll sideways"></div>
 </section>
@@ -223,19 +225,22 @@ const ICON={
   heavy:CLOUD(-7)+FLAKE(10,26)+FLAKE(17,28)+FLAKE(24,26),
   sleet:CLOUD(-6)+FLAKE(12,27)+DROP(19,28)+FLAKE(25,27)
 };
+const WIND='<svg viewBox="0 0 12 12" aria-label="wind"><path d="M1 4h6.5a1.6 1.6 0 1 0-1.6-1.6M1 7h9a1.6 1.6 0 1 1-1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>';
 const deg=v=>v==null?"–":(Math.round(v)===0?"0":(v<0?"−":"")+Math.abs(Math.round(v)))+"°";
 
 function drawDays(D){
   const box=document.getElementById("days");
+  box.style.setProperty("--n",D.daily.length);
+  document.getElementById("wtitle").textContent=`Daily weather at ${el.toLocaleString()} m`;
   box.innerHTML=D.daily.map(x=>{
     const[k,label]=wx(x);
     const strong=x.wind!=null&&x.wind>=40;
     return `<div class="dc${x.n<5?" thin":""}"><div class="dd">${dlab(x.d)}</div>`+
-      `<svg viewBox="0 0 32 32" role="img" aria-label="${label}"><title>${label}</title>${ICON[k]}</svg>`+
+      `<svg class="ic" viewBox="0 0 32 32" role="img" aria-label="${label}"><title>${label}</title>${ICON[k]}</svg>`+
       `<div class="wl">${label}</div>`+
       `<div class="sn">${x.med>=1?r0(x.med)+" cm":"–"}</div>`+
       `<div class="t">${deg(x.tmax)} <span class="lo">/ ${deg(x.tmin)}</span></div>`+
-      `<div class="w${strong?" strong":""}">wind ${x.wind==null?"–":Math.round(x.wind)} km/h</div></div>`;
+      `<div class="w${strong?" strong":""}" title="Strongest wind">${WIND}${x.wind==null?"–":Math.round(x.wind)} km/h</div></div>`;
   }).join("");
 }
 
