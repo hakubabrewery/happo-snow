@@ -1,0 +1,26 @@
+name: Hakuba avalanche rating
+# Reads the Japan Avalanche Network's latest Hakuba rating into jan.json for the snow page.
+# Four times each morning, 05:30 to 08:30 Japan time (bulletins come out about 05:00 to 07:30).
+# One page request per run; jan.json is committed only when the rating changes.
+on:
+  schedule:
+    - cron: "30 20,21,22,23 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python fetch_jan.py
+      - name: Save if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add jan.json
+          git diff --cached --quiet || (git commit -m "Hakuba avalanche rating $(date -u +%F)" && git push)
