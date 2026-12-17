@@ -44,7 +44,7 @@ header p{margin:0;color:var(--ink-2)}
 .plot{position:relative}
 .plot svg{display:block;width:100%;overflow:visible}
 .plot text{font-family:var(--font);font-size:12px;fill:var(--ink-2);font-variant-numeric:tabular-nums}
-.plot text.val{fill:var(--ink);font-weight:600}
+.plot text.val{fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
 .plot text.day{fill:var(--ink);font-size:12.5px}
 .tip{position:absolute;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.4;box-shadow:0 4px 14px rgba(0,0,0,.14);white-space:nowrap;display:none;z-index:2}
 .tip b{font-weight:650}
@@ -419,12 +419,11 @@ function drawDaily(D){
   const y=v=>m.t+ih-(v/top)*ih;
   let s="";
   for(let v=0;v<=top;v+=step)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(${v?"--grid":"--axis"})"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
-  const peak=Math.max(...data.map(x=>x.med));
   data.forEach((x,i)=>{
     const cx=m.l+bw*i+bw/2, h=Math.max(0,y(0)-y(x.med));
     if(h>0.5){const r=Math.min(4,h/2);s+=`<path d="M${cx-bar/2},${y(0)} V${y(x.med)+r} q0,-${r} ${r},-${r} H${cx+bar/2-r} q${r},0 ${r},${r} V${y(0)} Z" fill="var(--s1)"${x.n<5?' fill-opacity=".45"':""}/>`}
     if(x.max-x.min>=1)s+=`<line x1="${cx}" x2="${cx}" y1="${y(x.min)}" y2="${y(x.max)}" stroke="var(--ink-2)" stroke-width="1.5"/><line x1="${cx-4}" x2="${cx+4}" y1="${y(x.max)}" y2="${y(x.max)}" stroke="var(--ink-2)" stroke-width="1.5"/>`;
-    if(x.med>=10||(x.med>=3&&x.med===peak))s+=`<text class="val" x="${cx}" y="${Math.min(y(x.med),y(x.max))-6}" text-anchor="middle">${r0(x.med)}</text>`;
+    if(x.med>=1&&(bw>=20||x.med>=10))s+=`<text class="val" x="${cx}" y="${y(x.med)-5}" text-anchor="middle">${r0(x.med)}</text>`;
     const lab=bw>=46?dlab(x.d):(bw<24&&i%2)?"":String(dparts(x.d).getDate());
     if(lab)s+=`<text class="day" x="${cx}" y="${H-m.b+17}" text-anchor="middle">${lab}</text>`;
     if(x.rain>=2)s+=bw>=36?`<text x="${cx}" y="${H-m.b+33}" text-anchor="middle" style="fill:var(--s2)">rain</text>`:`<circle cx="${cx}" cy="${H-m.b+29}" r="3.5" fill="var(--s2)"><title>rain</title></circle>`;
