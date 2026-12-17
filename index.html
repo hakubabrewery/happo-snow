@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Happo One snow forecast</title>
-<meta name="claude:search" content="A live snow forecast for Happo One ski resort in Hakuba, pulled fresh from seven weather models each time the page opens. Shows the next ten days of new snow at the base, middle and top of the mountain, where the models agree and disagree, rain risk, and a five-week outlook from two ensemble forecasts.">
+<meta name="claude:search" content="A live snow forecast for Happo One ski resort in Hakuba, pulled fresh from seven weather models each time the page opens. Shows daily weather cards with a symbol, new snow, high and low temperature and wind, and new snow day by day at the base, middle and top of the mountain, where the models agree and disagree, rain risk, and a five-week outlook from two ensemble forecasts.">
 <style>
 :root{
   color-scheme:light;
@@ -64,6 +64,20 @@ summary{cursor:pointer;color:var(--ink-2);font-size:14px;padding:6px 0}
 .note p{margin:0 0 8px}
 .err{color:var(--s2);font-weight:600}
 @media (prefers-reduced-motion:no-preference){.plot rect{transition:height .2s,y .2s}}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px}
+.dc{flex:0 0 104px;scroll-snap-align:start;border:1px solid var(--border);border-radius:10px;padding:10px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;font-variant-numeric:tabular-nums}
+.dc.thin{opacity:.6}
+.dc .dd{font-size:13px;font-weight:600}
+.dc svg{width:44px;height:44px;margin:2px 0}
+.dc .wl{font-size:12.5px;color:var(--ink-2);line-height:1.25;min-height:2.5em}
+.dc .sn{font-size:18px;font-weight:650}
+.dc .t{font-size:14px}
+.dc .t .lo{color:var(--ink-2)}
+.dc .w{font-size:12.5px;color:var(--ink-2)}
+.dc .w.strong{color:var(--ink);font-weight:600}
+.navs{display:flex;gap:8px;justify-content:flex-end;margin:-4px 0 6px}
+.navs button{font:inherit;font-size:18px;width:44px;height:40px;border-radius:8px;border:1px solid var(--axis);background:var(--surface);color:var(--ink);cursor:pointer}
+.navs button:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -82,6 +96,13 @@ summary{cursor:pointer;color:var(--ink-2);font-size:14px;padding:6px 0}
 </div>
 
 <section class="tiles" id="tiles" aria-label="Snow totals"></section>
+
+<section class="card" id="weather">
+  <h2>Weather each day</h2>
+  <p class="sub">The middle of the weather models for the chosen height: the day's weather, new snow, highest and lowest temperature, and the strongest wind. Paler days rest on fewer than five models. Wind is the models' wind 10 m above the ground for the area; on exposed ridges it is often stronger, and the top lifts can stop in strong wind.</p>
+  <div class="navs"><button id="dprev" aria-label="Earlier days">‹</button><button id="dnext" aria-label="Later days">›</button></div>
+  <div class="days" id="days" tabindex="0" aria-label="Daily weather, scroll sideways"></div>
+</section>
 
 <section class="card" id="daily">
   <h2>Day by day, as far as the models reach</h2>
@@ -168,6 +189,60 @@ function yrDaily(ts){
   return sumDaily(times,P,T);
 }
 
+// Day high and low, strongest hourly wind, and daytime (9:00-16:00) cloud for one model
+function extras(times,T,W,C){
+  const o={};
+  for(let i=0;i<times.length;i++){
+    const d=times[i].slice(0,10),hr=+times[i].slice(11,13);
+    const x=o[d]||(o[d]={tmax:null,tmin:null,wind:null,cs:0,cn:0,n:0});
+    const t=T[i];if(t!=null){x.tmax=x.tmax==null?t:Math.max(x.tmax,t);x.tmin=x.tmin==null?t:Math.min(x.tmin,t);x.n++}
+    const w=W&&W[i];if(w!=null)x.wind=x.wind==null?w:Math.max(x.wind,w);
+    const c=C&&C[i];if(c!=null&&hr>=9&&hr<=16){x.cs+=c;x.cn++}
+  }
+  const out={};for(const d in o){const x=o[d];if(x.n>=20)out[d]={tmax:x.tmax,tmin:x.tmin,wind:x.wind,cloud:x.cn?x.cs/x.cn:null}}
+  return out;
+}
+
+// The day's weather from the same figures as the snow chart, so the symbol agrees with it
+function wx(x){
+  if(x.med>=10)return["heavy","Heavy snow"];
+  if(x.med>=1&&x.rain>=2)return["sleet","Snow and rain"];
+  if(x.med>=1)return["snow","Snow"];
+  if(x.rain>=2)return["rain","Rain"];
+  if(x.cloud==null)return["cloud","Cloudy"];
+  if(x.cloud<30)return["sun","Sunny"];
+  if(x.cloud<70)return["part","Sunny spells"];
+  return["cloud","Cloudy"];
+}
+const SUN='<circle cx="16" cy="16" r="6" fill="#f2a900"/><g stroke="#f2a900" stroke-width="2.2" stroke-linecap="round"><path d="M16 4v3M16 25v3M4 16h3M25 16h3M7.5 7.5l2.1 2.1M22.4 22.4l2.1 2.1M7.5 24.5l2.1-2.1M22.4 9.6l2.1-2.1"/></g>';
+const CLOUD=(y=0)=>`<path transform="translate(0 ${y})" d="M10 26h15a6 6 0 0 0 .6-12 8 8 0 0 0-15.3 2.2A5 5 0 0 0 10 26z" fill="var(--axis)" stroke="var(--ink-2)" stroke-width="1.3"/>`;
+const FLAKE=(x,y)=>`<g stroke="var(--s1)" stroke-width="1.8" stroke-linecap="round"><path d="M${x} ${y-3.2}v6.4M${x-2.8} ${y-1.6}l5.6 3.2M${x-2.8} ${y+1.6}l5.6-3.2"/></g>`;
+const DROP=(x,y)=>`<path d="M${x} ${y-3.5}l2.2 4a2.4 2.4 0 1 1-4.4 0z" fill="var(--s1)"/>`;
+const ICON={
+  sun:SUN,
+  part:`<g transform="translate(-4 -5) scale(.8)">${SUN}</g>`+CLOUD(2),
+  cloud:CLOUD(-2),
+  rain:CLOUD(-6)+DROP(12,27)+DROP(18,29)+DROP(24,27),
+  snow:CLOUD(-6)+FLAKE(13,27)+FLAKE(21,27),
+  heavy:CLOUD(-7)+FLAKE(10,26)+FLAKE(17,28)+FLAKE(24,26),
+  sleet:CLOUD(-6)+FLAKE(12,27)+DROP(19,28)+FLAKE(25,27)
+};
+const deg=v=>v==null?"–":(Math.round(v)===0?"0":(v<0?"−":"")+Math.abs(Math.round(v)))+"°";
+
+function drawDays(D){
+  const box=document.getElementById("days");
+  box.innerHTML=D.daily.map(x=>{
+    const[k,label]=wx(x);
+    const strong=x.wind!=null&&x.wind>=40;
+    return `<div class="dc${x.n<5?" thin":""}"><div class="dd">${dlab(x.d)}</div>`+
+      `<svg viewBox="0 0 32 32" role="img" aria-label="${label}"><title>${label}</title>${ICON[k]}</svg>`+
+      `<div class="wl">${label}</div>`+
+      `<div class="sn">${x.med>=1?r0(x.med)+" cm":"–"}</div>`+
+      `<div class="t">${deg(x.tmax)} <span class="lo">/ ${deg(x.tmin)}</span></div>`+
+      `<div class="w${strong?" strong":""}">wind ${x.wind==null?"–":Math.round(x.wind)} km/h</div></div>`;
+  }).join("");
+}
+
 async function getJSON(url){const r=await fetch(url);if(!r.ok)throw new Error("HTTP "+r.status);const j=await r.json();if(j.error)throw new Error(j.reason||"error");return j}
 
 async function load(e){
@@ -176,19 +251,19 @@ async function load(e){
   // opened from the laptop there is no such file, so the page fetches and works it out live.
   if(bundle===undefined)bundle=await fetch("forecast.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
   const B=bundle&&bundle.heights&&bundle.heights[String(e)];
-  let per={},weeks=[];
+  let per={},weeks=[],ext={};
   if(B){
     for(const m in B.per){per[m]={};for(const d in B.per[m])per[m][d]={snow:B.per[m][d][0],rain:B.per[m][d][1]}}
     weeks=B.weeks||[];
   }else{
     const base=`latitude=${LAT}&longitude=${LON}&elevation=${e}&hourly=precipitation,temperature_2m&timezone=Asia%2FTokyo`;
     const [det,ens,yr]=await Promise.all([
-      getJSON(`https://api.open-meteo.com/v1/forecast?${base}&models=${OM.map(m=>m[0]).join(",")}&forecast_days=16`),
+      getJSON(`https://api.open-meteo.com/v1/forecast?${base.replace("temperature_2m&","temperature_2m,wind_speed_10m,cloud_cover&")}&models=${OM.map(m=>m[0]).join(",")}&forecast_days=16`),
       getJSON(`https://ensemble-api.open-meteo.com/v1/ensemble?${base}&models=${ENS.map(m=>m[0]).join(",")}&forecast_days=35`).catch(()=>null),
       getJSON(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${LAT}&lon=${LON}&altitude=${e}`).catch(()=>null)
     ]);
     const h=det.hourly;
-    for(const[m]of OM){const P=h["precipitation_"+m],T=h["temperature_2m_"+m];if(P&&T)per[m]=sumDaily(h.time,P,T)}
+    for(const[m]of OM){const P=h["precipitation_"+m],T=h["temperature_2m_"+m];if(P&&T){per[m]=sumDaily(h.time,P,T);ext[m]=extras(h.time,T,h["wind_speed_10m_"+m],h["cloud_cover_"+m])}}
     if(yr&&yr.properties)per.metno=yrDaily(yr.properties.timeseries);
     if(ens){
       const eh=ens.hourly, edays=[...new Set(eh.time.map(t=>t.slice(0,10)))];
@@ -207,7 +282,9 @@ async function load(e){
   const daily=days.map(d=>{
     const vals=MODELS.filter(([m])=>per[m]&&per[m][d]).map(([m,name,c])=>({m,name,c:c!==false,snow:per[m][d].snow,rain:per[m][d].rain}));
     const cv=vals.filter(v=>v.c);
-    return {d,vals,n:cv.length,med:cv.length>=3?median(cv.map(v=>v.snow)):null,min:cv.length?Math.min(...cv.map(v=>v.snow)):null,max:cv.length?Math.max(...cv.map(v=>v.snow)):null,rain:cv.length>=3?median(cv.map(v=>v.rain)):null};
+    const xs=MODELS.filter(mm=>counted(mm)&&ext[mm[0]]&&ext[mm[0]][d]).map(mm=>ext[mm[0]][d]);
+    const mx=k=>{const a=xs.map(o=>o[k]).filter(v=>v!=null);return a.length>=2?median(a):null};
+    return {d,vals,n:cv.length,tmax:mx("tmax"),tmin:mx("tmin"),wind:mx("wind"),cloud:mx("cloud"),med:cv.length>=3?median(cv.map(v=>v.snow)):null,min:cv.length?Math.min(...cv.map(v=>v.snow)):null,max:cv.length?Math.max(...cv.map(v=>v.snow)):null,rain:cv.length>=3?median(cv.map(v=>v.rain)):null};
   }).filter(x=>x.med!=null&&x.d>=todayStr());
   // model totals over windows, median across models
   const totals=k=>{const ds=daily.slice(0,k).map(x=>x.d);const t=MODELS.filter(mm=>counted(mm)&&per[mm[0]]&&ds.every(d=>per[mm[0]][d])).map(([m])=>ds.reduce((s,d)=>s+per[m][d].snow,0));return t.length>=3?{med:median(t),lo:Math.min(...t),hi:Math.max(...t),n:t.length}:null};
@@ -324,7 +401,7 @@ let current=null;
 function render(){
   if(!current)return;
   document.getElementById("tiles").innerHTML=tile("Next 3 days",current.t3)+tile("Next 7 days",current.t7)+tile("Next 14 days",current.t14);
-  drawDaily(current);drawWeeks(current);tables(current);headline(current);
+  drawDays(current);drawDaily(current);drawWeeks(current);tables(current);headline(current);
 }
 
 async function show(e){
@@ -343,6 +420,10 @@ async function show(e){
 }
 
 document.querySelectorAll(".toggle").forEach(b=>b.addEventListener("click",()=>show(+b.dataset.el)));
+const days=document.getElementById("days"),stepBy=dir=>days.scrollBy({left:dir*Math.max(112,days.clientWidth-112),behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+document.getElementById("dprev").addEventListener("click",()=>stepBy(-1));
+document.getElementById("dnext").addEventListener("click",()=>stepBy(1));
+days.addEventListener("keydown",ev=>{if(ev.key==="ArrowRight"){stepBy(1);ev.preventDefault()}if(ev.key==="ArrowLeft"){stepBy(-1);ev.preventDefault()}});
 const ro=new ResizeObserver(()=>render());ro.observe(document.querySelector("main"));
 show(1400);
 }
