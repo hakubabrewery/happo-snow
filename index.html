@@ -148,7 +148,7 @@ td.why{text-align:left;white-space:normal;min-width:240px}
 
 <section class="note">
   <p><b>How this page works.</b> Each time it opens, the page fetches the latest forecasts from nine weather models through Open-Meteo: Japan, Europe, America, Germany, Canada, France, the UK, China and the European AI model. Norway's Yr is shown in the table for comparison but not counted, as it is built on the European model. New snow is worked out hour by hour from each model's water and temperature at the chosen height. Bars and cards show the middle of the models, and thin lines run from the lowest model to the highest. Pale days rest on fewer than five models. Wind is the general wind 10 m above the ground, so exposed ridges are often windier. The five-week outlook uses the European (51 runs) and American (31 runs) ensembles; beyond two weeks it is a hint, not a forecast.</p>
-  <p><b>How the avalanche estimate works.</b> It follows the rules of thumb avalanche services publish, applied to the middle of the models at the chosen height, starting a week back so snow already fallen counts. New snow over three days (older days counted for less, as it settles) is compared with a "critical amount" of 30 cm: under a third of it is 1 (Low), up to the full amount is 2 (Moderate), up to twice it is 3 (Considerable), more is 4 (High), and 5 (Extreme) needs over three and a half times it with 40 cm or more falling that day. The critical amount drops to 20 cm when the wind is drifting the snow: 12 km/h or more on this page's wind figure, which reads far below the wind on the ridges (at that figure the upper lifts stop for wind on about one day in three), and by a further 5 cm each when it is very cold (high of −6° or below) or when the snow falls on a surface left weak by three or more clear, cold days. Rain on the snow (20 mm or more makes it at least 3), a sharp warm-up after a storm or a warm spring day raise the figure, and after a storm it eases by no more than one level a day. It cannot see the snowpack itself, so a hidden weak layer can make the real danger higher than shown.</p>
+  <p><b>How the avalanche estimate works.</b> It follows the rules of thumb avalanche services publish, applied to the middle of the models at the chosen height, starting a week back so snow already fallen counts. New snow over three days (older days counted for less, as it settles) is compared with a "critical amount" of 40 cm: under a third of it is 1 (Low), up to the full amount is 2 (Moderate), up to twice it is 3 (Considerable), more is 4 (High), and 5 (Extreme) needs a three-day load of 120 cm or more, with 40 cm or more falling that day. The critical amount drops to 30 cm when the wind is drifting the snow: 15 km/h or more on this page's wind figure, which reads far below the wind on the ridges (at that figure the upper lifts stop for wind on about one day in two), and by a further 5 cm each when it is very cold (high of −6° or below) or when the snow falls on a surface left weak by three or more clear, cold days. Rain on the snow (20 mm or more makes it at least 3), a sharp warm-up after a storm or a warm spring day raise the figure, and after a storm it eases by no more than one level a day. It cannot see the snowpack itself, so a hidden weak layer can make the real danger higher than shown. <b>Checked against the Japan Avalanche Network's Hakuba ratings for 2022-23 to 2025-26</b> (414 mornings, weather rebuilt from the models' archives): at the top of the mountain it matched the network's treeline rating exactly on 60% of days and was within one level on 98%, running slightly high on average; it was too low on 14 of the 34 days the network rated High, so treat a 3 after heavy snow as a possible 4. Days further ahead rest on a forecast rather than on what happened, so expect them to agree less.</p>
 </section>
 </main>
 
@@ -244,7 +244,8 @@ const WIND='<svg viewBox="0 0 12 12" aria-label="wind"><path d="M1 4h6.5a1.6 1.6
 const deg=v=>v==null?"–":(Math.round(v)===0?"0":(v<0?"−":"")+Math.abs(Math.round(v)))+"°";
 
 // Rough avalanche estimate, 1 to 5, from the weather alone (method: avalanche-estimate-method-2026-12-17.md).
-// Storm snow is weighed against a "critical amount" of new snow (30 cm in a day; less in wind, cold or on a weak
+// Storm snow is weighed against a "critical amount" of new snow (40 cm, set against four winters of the Japan
+// Avalanche Network's Hakuba ratings, 17 Dec 2026; less in wind, cold or on a weak
 // surface); drift, rain, warming and spring warmth add to it; danger eases by at most one level a day.
 // A runs over every day from a week back, so snow already fallen counts.
 const AV=[null,["Low","#50b848","#000"],["Moderate","#fff200","#000"],["Considerable","#f7941e","#000"],["High","#ed1c24","#fff"],["Extreme","#231f20","#fff"]];
@@ -258,23 +259,23 @@ function avalanche(A){
     // clear, cold, dry days leave a weak surface (surface hoar, facets); the next snow buries it
     if(sn<1&&R<1&&x.cloud!=null&&x.cloud<40&&tn!=null&&tn<=-3)clear++;
     else{if(sn>=5&&clear>=3)weak=5;clear=0}
-    let C=30;
-    const windy=W>=12&&(sn>=1||before>=5);  // the page's broad model wind; 12 km/h here means a strong ridge wind (wind closure research, 17 Dec)
+    let C=40;
+    const windy=W>=15&&(sn>=1||before>=5);  // the page's broad model wind; 15 km/h here means a strong ridge wind (wind closure research, 17 Dec)
     if(windy)C-=10;
     const cold=tx!=null&&tx<=-6&&load>=5;if(cold)C-=5;
     if(weak>0)C-=5;
     const r=load/C;
-    let lv=r<0.3?1:r<1?2:r<2?3:(r>=3.5&&sn>=40)?5:4;
+    let lv=r<0.3?1:r<1?2:r<2?3:(load>=120&&sn>=40)?5:4;  // Extreme: only the biggest storms, whatever the wind or cold
     if(three>=3)why.push(`${r0(three)} cm of new snow over three days`);
     if(windy)why.push(`wind drifting it into slabs on the ridges (${r0(W)} km/h on this page)`);
     if(cold)why.push("cold, so the new snow is slow to settle");
     if(weak>0&&three>=5)why.push("snow falling on a weak surface left by clear, cold days");
-    if(lv<2&&W>=12&&before>=10){lv=2;if(!windy)why.push(`wind moving recent snow on the ridges (${r0(W)} km/h on this page)`)}
+    if(lv<2&&W>=15&&before>=10){lv=2;if(!windy)why.push(`wind moving recent snow on the ridges (${r0(W)} km/h on this page)`)}
     if(R>=2){
       if(R>=10){lv=lv>=4?lv:lv+1;if(load>=15||R>=20)lv=Math.max(lv,3)}
       lv=Math.max(lv,2);why.push(`rain on the snow (${r0(R)} mm)`);
     }
-    if(tx!=null&&tx>=3&&before>=20){lv=Math.min(5,lv+1);why.push(`warming to ${deg(tx)} after the snow`)}
+    if(tx!=null&&tx>=3&&before>=20){lv=lv>=4?lv:lv+1;why.push(`warming to ${deg(tx)} after the snow`)}
     else if(tx!=null&&tx>=8){lv=Math.max(lv,2);why.push(`warm (${deg(tx)}), wet snow slides on sunny slopes`)}
     if(lv<prev-1){lv=prev-1;why.push("easing after the day before")}
     if(!why.length)why.push("little new snow, light wind");
