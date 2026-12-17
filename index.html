@@ -99,14 +99,12 @@ summary{cursor:pointer;color:var(--ink-2);font-size:14px;padding:6px 0}
 
 <section class="card" id="weather">
   <h2>Weather each day</h2>
-  <p class="sub">The middle of the weather models for the chosen height: the day's weather, new snow, highest and lowest temperature, and the strongest wind. Paler days rest on fewer than five models. Wind is the models' wind 10 m above the ground for the area; on exposed ridges it is often stronger, and the top lifts can stop in strong wind.</p>
   <div class="navs"><button id="dprev" aria-label="Earlier days">‹</button><button id="dnext" aria-label="Later days">›</button></div>
   <div class="days" id="days" tabindex="0" aria-label="Daily weather, scroll sideways"></div>
 </section>
 
 <section class="card" id="daily">
   <h2>Day by day, as far as the models reach</h2>
-  <p class="sub">Each bar is the middle of up to nine weather models; the thin line runs from the lowest model to the highest. A short line means they agree. Only three models reach past about day 10, so those days are paler and less certain. "Rain" marks days when most of the water falls as rain at this height. Past day 16, see the outlook below.</p>
   <ul class="legend">
     <li><span class="sw" style="--c:var(--s1)"></span>New snow, middle of the models (cm)</li>
     <li><span class="sw" style="--c:var(--s1);opacity:.45"></span>Fewer than five models</li>
@@ -121,7 +119,6 @@ summary{cursor:pointer;color:var(--ink-2);font-size:14px;padding:6px 0}
 
 <section class="card" id="outlook">
   <h2>Five-week outlook</h2>
-  <p class="sub">Two ensemble forecasts, each run many times with small changes. The bar is the middle run; the thin line covers the middle 80% of runs. The European one stops after about two weeks. Beyond two weeks, treat it as a hint, not a forecast.</p>
   <ul class="legend">
     <li><span class="sw" style="--c:var(--s1)"></span>European ensemble (ECMWF, 51 runs)</li>
     <li><span class="sw" style="--c:var(--s2)"></span>American ensemble (GFS, 31 runs)</li>
@@ -134,8 +131,7 @@ summary{cursor:pointer;color:var(--ink-2);font-size:14px;padding:6px 0}
 </section>
 
 <section class="note">
-  <p><b>How the numbers are made.</b> Forecast rain and snow water and temperature come from Open-Meteo for each model, corrected to the chosen height. New snow is worked out hour by hour: no snow above +1 °C, half above 0 °C, about 1 cm per mm of water down to −3 °C, and fluffier snow below that. Nine models count towards the middle figure: Japan (JMA), Europe (ECMWF), America (GFS), Germany (ICON), Canada (GEM), France (Météo-France), the UK (UKMO), China (CMA) and the European AI model (AIFS), which learns the weather from past records rather than working out the physics. The American AI model is left out because its figures for Hakuba were impossible (790 cm in 10 days). The table also shows Norway's Yr (MET Norway), a separate service, but it is built on the European model, so it is not counted twice. Some models only run 5 to 7 days ahead, so later days rest on fewer of them. Korea's model is not offered for this spot.</p>
-  <p>The European ensemble's nearest point sits in the high mountains west of Happo, so its totals run high. The Japanese model is usually the most cautious. Data: open-meteo.com and api.met.no.</p>
+  <p><b>How this page works.</b> Each time it opens, the page fetches the latest forecasts from nine weather models through Open-Meteo: Japan, Europe, America, Germany, Canada, France, the UK, China and the European AI model. Norway's Yr is shown in the table for comparison but not counted, as it is built on the European model. New snow is worked out hour by hour from each model's water and temperature at the chosen height. Bars and cards show the middle of the models, and thin lines run from the lowest model to the highest. Pale days rest on fewer than five models. Wind is the general wind 10 m above the ground, so exposed ridges are often windier. The five-week outlook uses the European (51 runs) and American (31 runs) ensembles; beyond two weeks it is a hint, not a forecast.</p>
 </section>
 </main>
 
@@ -411,7 +407,7 @@ async function show(e){
     current=await load(e);
     let when;
     if(bundle&&bundle.fetched_at){const f=bundle.fetched_at;when=`forecast fetched ${dlong(f.slice(0,10))} at ${f.slice(11,16)} Japan time`}
-    else{const now=new Date();when=`fetched ${dlong(todayStr())} at ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}. Reload the page for the newest runs`}
+    else{const now=new Date();when=`fetched ${dlong(todayStr())} at ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`}
     document.getElementById("stamp").textContent=`New snow at ${NAMES[e]} (${e.toLocaleString()} m), ${when}.`;
     render();
   }catch(err){
