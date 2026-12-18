@@ -263,7 +263,7 @@ summary::marker{color:#647592}
 
 <section class="note">
   <p><b>Cards.</b> The middle of nine weather models. Small bars: new snow in cm for the morning (4:00 to 12:00), afternoon (12:00 to 20:00) and night (20:00 to 4:00); orange is rain in mm. Pale cards rest on fewer than five models. Dashed cards come from the American ensemble alone and are only a hint.</p>
-  <p><b>The Day.</b> Powder rating out of 10. A 10 needs 30 cm of fresh snow, cold and sun; a cloudy day stops at 9. Heavy snow in the day adds a point at the base and middle and takes one off at the top. Rain, an avalanche estimate of 4 or more and lift-stopping wind pull it down. An orange dot by the date marks a weekend or holiday.</p>
+  <p><b>The Day.</b> Powder rating out of 10. A 10 needs 30 cm of fresh snow, cold and sun; a cloudy day stops at 9. With no fresh snow a sunny, cold day scores 4 and a cloudy one 2. Heavy snow in the day adds a point at the base and middle and takes one off at the top. Rain, an avalanche estimate of 4 or more and lift-stopping wind pull it down. An orange dot by the date marks a weekend or holiday.</p>
   <p><b>Avalanche strip.</b> A rough estimate (1 to 5) from the weather alone; it cannot see the snowpack. Before going off-piste, read the bulletin at <a href="https://nadare.jp/" target="_blank" rel="noopener">nadare.jp</a>.</p>
   <p><b>Charts.</b> Thin lines run from the lowest model to the highest. White line: freezing level; above the dashed line means rain at the height chosen. Orange days, and anything beyond two weeks, are only a hint.</p>
 </section>
@@ -442,7 +442,7 @@ function avalanche(A){
 // strong wind pulls it down; and his answers to the weighting questions the same day (in brackets below).
 // Fresh snow, against 30 cm ("30 cm"), is this morning's snow (the morning's share of the day's figure), the new
 // snow of the two days before, and half of the day before those if every day since has had a high of 0 or below
-// and no rain ("keep as now"). It scales everything, so no snow means 0. Of a full-snow day, 7 points are the
+// and no rain ("keep as now"). With none, a day scores a base of 2 to 4 (see below); snow lifts it from there. Of a full-snow day, 7 points are the
 // snow itself, 2 are cold (a high of -2 or below is full, +1 or above none) and 1 is sun ("snow dominates";
 // daytime cloud 30% or less is full, 80% or more none), so a cold, cloudy day can reach 9 and only a sunny one 10.
 // A day of heavy snow (10 cm or more that day) gains a point at the base and middle, never past 9, and loses one
@@ -481,7 +481,11 @@ function theDay(A,e){
     const kept=c&&[a,b].every(y=>y.tmax!=null&&y.tmax<=0&&!(y.rain>=2))&&!(c.rain>=2)?0.5*Math.max(0,c.med):0;
     const fresh=am+Math.max(0,a.med)+Math.max(0,b.med)+kept;
     const sun=x.cloud==null?0.5:cl((80-x.cloud)/50),cold=cl((1-x.tmax)/3);
-    let v=10*cl(fresh/30)*(0.7+0.2*cold+0.1*sun);
+    // with no fresh snow a day still earns a base for being a good day on the hill (CEO, 19 Dec 2026: "yes" to
+    // "a sunny, cold day with no new snow could score 3 or 4, and a cloudy one 2"): 2, plus 1 for sun, plus 1 more
+    // if it is sunny and cold. Fresh snow then lifts the score from that base towards the full-snow figure.
+    const base=2+sun*(1+cold),full=10*(0.7+0.2*cold+0.1*sun);
+    let v=base+(full-base)*cl(fresh/30);
     const why=[`${r0(fresh)} cm of fresh snow counted (${r0(am)} this morning, ${r0(Math.max(0,a.med)+Math.max(0,b.med))} over the two days before`+(kept>=0.5?`, ${r0(kept)} older and kept cold`:"")+`)`,x.cloud==null?"cloud not known":x.cloud<30?"sunny":x.cloud<70?"sunny spells":"cloudy",`high ${deg(x.tmax)}`];
     if(x.med>=10){
       if(e>=1800){v=Math.max(0,v-1);why.push("heavy snow in the day, poor visibility up high")}
@@ -490,7 +494,7 @@ function theDay(A,e){
     // rain: a real soaking (5 mm or more, or more rain in mm than a fifth of that day's snow in cm) holds the day to 2;
     // a little rain mixed into a big snowfall (a high near 0) only takes a point off (CEO, 19 Dec 2026: 2 for a 30 cm day was too low)
     const wet=y=>y.rain>=5||(y.rain>=2&&y.rain>Math.max(0,y.med)/5);
-    if(wet(x)||wet(a)){v=Math.min(v,2);why.push("rain on the snow")}
+    if(wet(x)||wet(a)){v=Math.min(v,wet(x)&&x.med<1?1:2);why.push(wet(x)&&x.med<1?"rain":"rain on the snow")}
     else if(x.rain>=2||a.rain>=2){v=Math.max(0,v-1);why.push("a little rain mixed in")}
     if(x.av&&x.av.lv>=4){v=x.av.lv>=5?Math.min(v,6):Math.max(0,v-1);why.push(`avalanche estimate ${x.av.lv}`)}
     const w=x.wind;
