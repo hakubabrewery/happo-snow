@@ -61,6 +61,7 @@ summary{cursor:pointer;color:var(--ink-2);font-size:13.5px;padding:10px 0 4px}
 .note{font-size:12.5px;line-height:1.55;color:var(--ink-2);max-width:80ch;padding:4px 2px 0}
 .note p{margin:0 0 10px}
 .note b{color:var(--ink)}
+.note a{color:var(--link,var(--s1))}
 .err{color:var(--s2);font-weight:600}
 @media (prefers-reduced-motion:no-preference){.plot rect{transition:height .2s,y .2s}}
 .days{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;scrollbar-width:none}
@@ -214,37 +215,34 @@ summary::marker{color:#647592}
 
 <section class="card" id="weather">
   <h2 id="wtitle">Daily weather</h2>
-  <p class="sub"><b>The Day</b> rates each day out of 10 for deep powder riding (how it is worked out is at the foot of the page). The three small bars split each day's new snow (cm) into morning (4:00 to 12:00), afternoon (12:00 to 20:00) and night (20:00 to 4:00 the next morning). Orange is rain, in mm. The last seven days, with dashed edges, lie beyond the models: they come from the American ensemble alone and are only a hint, so they carry no rating.</p>
   <div class="navs"><button id="dprev" aria-label="Earlier days">‹</button><button id="dnext" aria-label="Later days">›</button></div>
   <p class="jan" id="jan" hidden></p>
   <div class="days" id="days" tabindex="0" aria-label="Daily weather, scroll sideways"></div>
   <ul class="avkey" id="avkey" aria-label="Avalanche estimate key"></ul>
   <details>
-    <summary>Avalanche estimate and The Day rating, day by day, and what drives them</summary>
+    <summary>Avalanche and The Day, day by day</summary>
     <div class="scroll"><table id="avtable"></table></div>
   </details>
-  <p class="avnote"><b>The coloured strip is a rough avalanche estimate (1 to 5) from the weather alone; it cannot see the snowpack.</b> Up to three days ahead it matched the Japan Avalanche Network's treeline rating on 6 mornings in 10, and was within one level on 98 in 100. The network's own rating, once issued today, shows above the cards. Before going off-piste, read its bulletin (<a href="https://nadare.jp/" target="_blank" rel="noopener">nadare.jp</a>).</p>
 </section>
 
 <section class="card" id="hourly" hidden>
   <h2 id="htitle">Hour by hour</h2>
-  <p class="sub">Each hour: temperature, new snow in cm (rain in mm, in orange) and wind in km/h, from the middle of the models. Shaded hours are night.</p>
   <div class="navs"><button id="hprev" aria-label="Earlier hours">‹</button><button id="hnext" aria-label="Later hours">›</button></div>
   <div class="hours" id="hours" tabindex="0" aria-label="Hourly weather, scroll sideways"></div>
 </section>
 
 <section class="card" id="daily">
-  <h2>Day by day, as far as the models reach, and a week beyond</h2>
+  <h2>Day by day</h2>
   <ul class="legend">
-    <li><span class="sw" style="--c:var(--s1)"></span>New snow, middle of the models (cm)</li>
+    <li><span class="sw" style="--c:var(--s1)"></span>New snow (cm)</li>
     <li><span class="sw" style="--c:var(--s1);opacity:.45"></span>Fewer than five models</li>
-    <li><span class="wh"></span>Range, lowest to highest model</li>
-    <li><span class="fl"></span>Freezing level (m, right-hand scale; dashed line: the height chosen)</li>
-    <li><span class="sw" style="--c:var(--s2)"></span>The week beyond the models: American ensemble, middle of its runs (line: most runs)</li>
+    <li><span class="wh"></span>Model range</li>
+    <li><span class="fl"></span>Freezing level (m, right)</li>
+    <li><span class="sw" style="--c:var(--s2)"></span>American ensemble only</li>
   </ul>
   <div class="plot" id="dplot"><svg id="dsvg" aria-label="Daily new snow chart"></svg><div class="tip" id="dtip"></div></div>
   <details>
-    <summary>Each model, day by day (cm of new snow)</summary>
+    <summary>Each model, day by day</summary>
     <div class="scroll"><table id="dtable"></table></div>
   </details>
 </section>
@@ -252,20 +250,21 @@ summary::marker{color:#647592}
 <section class="card" id="outlook">
   <h2>Five-week outlook</h2>
   <ul class="legend">
-    <li><span class="sw" style="--c:var(--s1)"></span>European ensemble (ECMWF, 51 runs)</li>
-    <li><span class="sw" style="--c:var(--s2)"></span>American ensemble (GFS, 31 runs)</li>
+    <li><span class="sw" style="--c:var(--s1)"></span>European ensemble</li>
+    <li><span class="sw" style="--c:var(--s2)"></span>American ensemble</li>
   </ul>
   <div class="plot" id="wplot"><svg id="wsvg" aria-label="Weekly outlook chart"></svg><div class="tip" id="wtip"></div></div>
   <details>
-    <summary>Outlook as a table (cm of new snow)</summary>
+    <summary>Outlook as a table</summary>
     <div class="scroll"><table id="wtable"></table></div>
   </details>
 </section>
 
 <section class="note">
-  <p><b>How this page works.</b> Each time it opens, the page fetches nine weather models (through Open-Meteo) and shows the middle of them; thin lines run from the lowest model to the highest, and pale days rest on fewer than five. Wind is the general wind 10 m up, so ridges are windier. The hour-by-hour figures take the middle of the models for each hour, so when the models disagree on timing the hours add up to less than the day's figure. The same goes for the three parts of the day on each card, and the night part runs on to 4:00 the next morning, so the three need not add up to the day's figure. The last week of the daily cards (dashed edges) and of the day-by-day chart (orange) lies beyond the models: it is the middle of the American ensemble's runs for each day, and only a hint. The white line on that chart is the freezing level, the height at which the air is at 0°, as each day's average: from the American and German models (the only two that give it), then the American ensemble for the last week. When it sits above the dashed line, the height chosen, expect rain or wet snow there. The five-week outlook comes from the European and American ensembles; beyond two weeks it is only a hint.</p>
-  <p><b>The Day</b> rates each day out of 10 for deep powder riding. A 10 is sunny and cold, with 40 cm or more of fresh snow and an avalanche estimate of 3 or below. Fresh snow is that morning's, the two days before, and half of the day before those if it has stayed at or below 0° since. Less snow scales the whole rating down. Of the 10 points, 5 are the snow, 3 are cold (a high of −2° or below) and 2 are sun, so a cold, cloudy or snowy day can reach 8 and only a sunny one 10. Rain holds it to 2, and an avalanche estimate of 4 holds it to 6. Wind that has stopped lifts in past winters takes points off: 1 from 12 km/h on this page's wind figure (lifts stopped on about 1 such day in 3), 2 from 15 km/h (1 in 2) and 4 from 20 km/h (2 in 3, often all day). Forecasts four or more days ahead play storms down, so far-off days tend to score low. It cannot see lift closures for other causes, or how tracked out the snow is.</p>
-  <p><b>The avalanche estimate</b> compares three days of new snow with 40 cm (30 cm in wind, less in deep cold or on a weak surface); rain and warming raise it. Forecasts four or more days ahead play storms down, so from day 4 the estimate counts their snow 1.6 times; a week out it still misses most big storms.</p>
+  <p><b>Cards.</b> The middle of nine weather models. Small bars: new snow in cm for the morning (4:00 to 12:00), afternoon (12:00 to 20:00) and night (20:00 to 4:00); orange is rain in mm. Pale cards rest on fewer than five models. Dashed cards come from the American ensemble alone and are only a hint.</p>
+  <p><b>The Day.</b> Powder rating out of 10. A 10 needs 40 cm of fresh snow, cold and sun; a cloudy day stops at 8. Rain, an avalanche estimate of 4 or more and lift-stopping wind pull it down.</p>
+  <p><b>Avalanche strip.</b> A rough estimate (1 to 5) from the weather alone; it cannot see the snowpack. Before going off-piste, read the bulletin at <a href="https://nadare.jp/" target="_blank" rel="noopener">nadare.jp</a>.</p>
+  <p><b>Charts.</b> Thin lines run from the lowest model to the highest. White line: freezing level; above the dashed line means rain at the height chosen. Orange days, and anything beyond two weeks, are only a hint.</p>
 </section>
 </main>
 
