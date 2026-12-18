@@ -194,7 +194,7 @@ summary::marker{color:#647592}
 @media(max-width:560px){.tile .v{font-size:clamp(20px,6.3vw,26px)}}
 .legend .fl{width:16px;height:2px;background:var(--ink);flex:none}
 .dc .dd .bz{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--s2);margin-left:4px;vertical-align:middle}
-.dc .wn{margin-top:4px;width:calc(100% - 8px);border:1px solid #f5b83d;color:#f5b83d;border-radius:4px;font-size:10.5px;font-weight:650;line-height:16px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dc .wn{margin-top:4px;width:calc(100% - 8px);border:1px solid #f5b83d;color:#f5b83d;border-radius:4px;font-size:10.5px;font-weight:650;line-height:14px;letter-spacing:.02em;white-space:normal;padding:1px 2px}
 </style>
 </head>
 <body>
@@ -273,7 +273,7 @@ summary::marker{color:#647592}
 <section class="note">
   <p><b>Cards.</b> The middle of nine weather models. Small bars: new snow in cm for the morning (4:00 to 12:00), afternoon (12:00 to 20:00) and night (20:00 to 4:00); orange is rain in mm. Pale cards rest on fewer than five models. Dashed cards come from the American ensemble alone, scaled up to match the models on the days both cover, and are only a hint.</p>
   <p><b>The Day.</b> Powder rating out of 10. A 10 needs 30 cm of untracked fresh snow, cold and sun (overnight snow counts in full, yesterday's daytime snow about half, older snow a fifth); a cloudy day stops at 9. With no fresh snow a sunny, cold day scores up to 7 while the last snow has stayed cold, fading to 4 over about a week; a cloudy one 2 to 3. Heavy snow in the day adds a point at the base and middle and takes one off at the top. Rain, an avalanche estimate of 4 or more and lift-stopping wind pull it down. The Piste button rates groomed runs instead: a 10 is sun, light wind and between 0° and −10°; old snow is fine if it stayed cold; storms, wind and rain score low; after rain or a thaw then a freeze it stays at 5 (6 if it softens above zero) until 10 cm of new snow. An orange dot by the date marks a weekend or holiday.</p>
-  <p><b>Warnings.</b> Blizzard: heavy snow with medium to strong wind. Ice: rain or a thaw the day before, then a freeze, with little new snow on top. Wind: strong enough that lifts more likely stop than not. Wind figures are the models' wind times 4, to read like ridge wind. Warming: a quick rise above freezing in the day.</p>
+  <p><b>Warnings.</b> Blizzard: heavy snow with medium to strong wind. Icy pistes: rain or a thaw the day before, then a freeze, with little new snow on top. Strong wind (Gale when stronger): strong enough that lifts more likely stop than not. Wind figures are the models' wind times 4, to read like ridge wind. Warming: a quick rise above freezing in the day.</p>
   <p><b>Avalanche strip.</b> A rough estimate (1 to 5) from the weather alone; it cannot see the snowpack. Before going off-piste, read the bulletin at <a href="https://nadare.jp/" target="_blank" rel="noopener">nadare.jp</a>.</p>
   <p><b>Charts.</b> Thin lines run from the lowest model to the highest. White line: freezing level; above the dashed line means rain at the height chosen. Orange days, and anything beyond two weeks, are only a hint.</p>
 </section>
@@ -285,6 +285,12 @@ const LAT=36.697, LON=137.815;
 const MODELS=[["jma_seamless","Japan (JMA)"],["ecmwf_ifs025","Europe (ECMWF)"],["gfs_seamless","America (GFS)"],["icon_seamless","Germany (ICON)"],["gem_seamless","Canada (GEM)"],["meteofrance_seamless","France"],["ukmo_seamless","UK (UKMO)"],["cma_grapes_global","China (CMA)"],["ecmwf_aifs025_single","Europe AI (AIFS)"],["metno","Norway (Yr), not counted",false]];
 const OM=MODELS.filter(m=>m[0]!=="metno");
 const counted=m=>m[2]!==false;
+// The Japanese model is left out of the middle from three days ahead (CEO, 19 Dec 2026: "ok" to "leave the Japanese
+// model out of the middle from day 3 and keep the American one in"). From day 3 it switches to a coarse version that
+// gave about a fifth as much snow against the resort's own figures (forecast-models-vs-resort-snow-2026-12-19.md),
+// and on 19 Dec the live page showed the same. Days left with fewer than three models pass to the ensemble cards.
+const dayPlus=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const jmaOut=(m,d)=>m==="jma_seamless"&&d>=dayPlus(3);
 const ENS=[["ecmwf_ifs025_ensemble","European (ECMWF)","--s1"],["ncep_gefs05","American (GFS)","--s2"]];
 const ELS=[800,1400,1830];
 const NAMES={800:"the base",1400:"mid-mountain",1830:"the top"};
@@ -608,16 +614,16 @@ function warnings(A){
     // not a little rain mixed into a big snowfall; a thaw counts when under 5 cm of snow fell that day
     const soaked=a&&(a.rain>=5||(a.rain>=2&&a.rain>Math.max(0,a.med)/5)),thawed=a&&a.tmax!=null&&a.tmax>=3&&!(a.med>=5);
     if((soaked||thawed)&&x.tmin!=null&&x.tmin<=-1&&am<5)
-      w.push(["Ice",(soaked?"rain":"a thaw ("+deg(a.tmax)+")")+" the day before, then a freeze ("+deg(x.tmin)+"), with little new snow on top"]);
+      w.push(["Icy pistes",(soaked?"rain":"a thaw ("+deg(a.tmax)+")")+" the day before, then a freeze ("+deg(x.tmin)+"), with little new snow on top"]);
     // Blizzard (CEO, 19 Dec 2026: "Heavy snow plus medium to strong wind gets a blizzard warning"): 10 cm or more
     // that day (the page's "Heavy snow") with a wind figure of 9 km/h or more (9 to 12 is the middle band of the
     // wind closure research; 12 and over is strong). It takes the place of the Wind or Gale tag.
     if(x.med>=10&&x.wind!=null&&x.wind>=9)
       w.push(["Blizzard",`${r0(x.med)} cm of snow with wind ${wkm(x.wind)} km/h: poor visibility and drifting`+(x.wind>=12?`; lifts stopped on about ${x.wind>=20?"2 days in 3":x.wind>=15?"1 day in 2":"1 day in 3"} at this wind`:"")]);
     else if(x.wind!=null&&x.wind>=18)
-      w.push([x.wind>=20?"Gale":"Wind",`wind ${wkm(x.wind)} km/h; lifts stopped on about ${x.wind>=20?"2 days in 3":"6 days in 10"} at this level`]);
+      w.push([x.wind>=20?"Gale":"Strong wind",`wind ${wkm(x.wind)} km/h; lifts stopped on about ${x.wind>=20?"2 days in 3":"6 days in 10"} at this level`]);
     if(x.tmax>=2&&((x.tmin!=null&&x.tmax-x.tmin>=8)||(a&&a.tmax!=null&&x.tmax-a.tmax>=5)))
-      w.push(["Warming",`rising to ${deg(x.tmax)}`+(x.tmin!=null&&x.tmax-x.tmin>=8?` from ${deg(x.tmin)}`:` (${deg(a.tmax)} the day before)`)+`; snow turns heavy and wet slides are more likely`]);
+      w.push(["Rapid warming",`rising to ${deg(x.tmax)}`+(x.tmin!=null&&x.tmax-x.tmin>=8?` from ${deg(x.tmin)}`:` (${deg(a.tmax)} the day before)`)+`; snow turns heavy and wet slides are more likely`]);
   });
 }
 
@@ -762,7 +768,7 @@ async function load(e){
     for(const[m]of OM){const P=h["precipitation_"+m],T=h["temperature_2m_"+m];if(P&&T){per[m]=sumDaily(h.time,P,T);ext[m]=extras(h.time,T,h["wind_speed_10m_"+m],h["cloud_cover_"+m]);prt[m]=sumParts(h.time,P,T)}}
     // each part of the day: the middle of the models that cover at least 7 of its 8 hours
     for(const d of new Set(Object.values(prt).flatMap(o=>Object.keys(o))))parts[d]=[0,1,2].map(k=>{
-      const v=OM.filter(([m])=>prt[m]&&prt[m][d]&&prt[m][d][k][2]>=7).map(([m])=>prt[m][d][k]);
+      const v=OM.filter(([m])=>!jmaOut(m,d)&&prt[m]&&prt[m][d]&&prt[m][d][k][2]>=7).map(([m])=>prt[m][d][k]);
       return v.length>=3?{snow:median(v.map(a=>a[0])),rain:median(v.map(a=>a[1]))}:null});
     hours=hourly(h);
     // only the American and German models give a freezing level; each day takes the mean of those that do
@@ -792,7 +798,7 @@ async function load(e){
   }
   const days=[...new Set(Object.values(per).flatMap(o=>Object.keys(o)))].sort();
   const all=days.map(d=>{
-    const vals=MODELS.filter(([m])=>per[m]&&per[m][d]).map(([m,name,c])=>({m,name,c:c!==false,snow:per[m][d].snow,rain:per[m][d].rain}));
+    const vals=MODELS.filter(([m])=>per[m]&&per[m][d]).map(([m,name,c])=>({m,name,c:c!==false&&!jmaOut(m,d),snow:per[m][d].snow,rain:per[m][d].rain}));
     const cv=vals.filter(v=>v.c);
     const xs=MODELS.filter(mm=>counted(mm)&&ext[mm[0]]&&ext[mm[0]][d]).map(mm=>ext[mm[0]][d]);
     const mx=k=>{const a=xs.map(o=>o[k]).filter(v=>v!=null);return a.length>=2?median(a):null};
@@ -837,7 +843,7 @@ async function load(e){
     }
   }
   // model totals over windows, median across models
-  const totals=k=>{const ds=daily.slice(0,k).map(x=>x.d);const t=MODELS.filter(mm=>counted(mm)&&per[mm[0]]&&ds.every(d=>per[mm[0]][d])).map(([m])=>ds.reduce((s,d)=>s+per[m][d].snow,0));return t.length>=3?{med:median(t),lo:Math.min(...t),hi:Math.max(...t),n:t.length}:null};
+  const totals=k=>{const ds=daily.slice(0,k).map(x=>x.d);const t=MODELS.filter(mm=>counted(mm)&&!(k>3&&mm[0]==="jma_seamless")&&per[mm[0]]&&ds.every(d=>per[mm[0]][d])).map(([m])=>ds.reduce((s,d)=>s+per[m][d].snow,0));return t.length>=3?{med:median(t),lo:Math.min(...t),hi:Math.max(...t),n:t.length}:null};
   return cache[e]={ensK,daily,far,hours,per,days,t3:totals(3),t7:totals(7),t14:totals(14),weeks};
 }
 
