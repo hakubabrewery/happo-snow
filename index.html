@@ -204,7 +204,7 @@ td.why{text-align:left;white-space:normal;min-width:240px}
 
 <section class="note">
   <p><b>How this page works.</b> Each time it opens, the page fetches nine weather models (through Open-Meteo) and shows the middle of them; thin lines run from the lowest model to the highest, and pale days rest on fewer than five. Wind is the general wind 10 m up, so ridges are windier. The hour-by-hour figures take the middle of the models for each hour, so when the models disagree on timing the hours add up to less than the day's figure. The same goes for the three parts of the day on each card, and the night part runs on to 4:00 the next morning, so the three need not add up to the day's figure. The last week of the daily cards (dashed edges) and of the day-by-day chart (orange) lies beyond the models: it is the middle of the American ensemble's runs for each day, and only a hint. The five-week outlook comes from the European and American ensembles; beyond two weeks it is only a hint.</p>
-  <p><b>The Day</b> rates each day out of 10 for deep powder riding. A 10 is sunny and cold, with 40 cm or more of new snow over the two days before and an avalanche estimate of 3 or below. Less snow scales the whole rating down; cloud and a high above −3° take up to 3 points each; rain holds it to 2, and an avalanche estimate of 4 holds it to 6. It does not count wind or lift closures, and forecasts four or more days ahead play storms down, so far-off days tend to score low.</p>
+  <p><b>The Day</b> rates each day out of 10 for deep powder riding. A 10 is sunny and cold, with 40 cm or more of new snow over the two days before and an avalanche estimate of 3 or below. Less snow scales the whole rating down; cloud and a high above −3° take up to 3 points each; rain holds it to 2, and an avalanche estimate of 4 holds it to 6. Wind that has stopped lifts in past winters takes points off: 1 from 12 km/h on this page's wind figure (lifts stopped on about 1 such day in 3), 2 from 15 km/h (1 in 2) and 4 from 20 km/h (2 in 3, often all day). Forecasts four or more days ahead play storms down, so far-off days tend to score low. It cannot see lift closures for other causes.</p>
   <p><b>The avalanche estimate</b> compares three days of new snow with 40 cm (30 cm in wind, less in deep cold or on a weak surface); rain and warming raise it. Forecasts four or more days ahead play storms down, so from day 4 the estimate counts their snow 1.6 times; a week out it still misses most big storms.</p>
 </section>
 </main>
@@ -369,7 +369,11 @@ function avalanche(A){
 // Fresh snow is the new snow of the two days before, against 40 cm; it scales everything, so no snow means 0.
 // Of a full-snow day, 4 points are the snow itself, 3 are sun (daytime cloud 30% or less is full, 80% or more none)
 // and 3 are cold (a high of -3 or below is full, +2 or above none). Rain that day or the day before holds it to 2;
-// an avalanche estimate of 4 holds it to 6, and of 5 to 3. Runs over the same days as avalanche(), after it.
+// an avalanche estimate of 4 holds it to 6, and of 5 to 3. Strong wind then takes points off (CEO, 19 Dec 2026),
+// at the levels of this page's own wind figure where lifts stopped over four winters
+// (happo-one-wind-closures-2026-12-17.md): 12 km/h and over, about 1 day in 3 had a closure, 1 point off;
+// 15 and over, about 1 in 2, 2 off; 20 and over, 2 in 3 and often all day, 4 off.
+// Runs over the same days as avalanche(), after it.
 function theDay(A){
   const cl=v=>Math.max(0,Math.min(1,v));
   A.forEach((x,i)=>{
@@ -382,6 +386,11 @@ function theDay(A){
     const why=[`${r0(fresh)} cm of new snow over the two days before`,x.cloud==null?"cloud not known":x.cloud<30?"sunny":x.cloud<70?"sunny spells":"cloudy",`high ${deg(x.tmax)}`];
     if(x.rain>=2||a.rain>=2){v=Math.min(v,2);why.push("rain on the snow")}
     if(x.av&&x.av.lv>=4){v=Math.min(v,x.av.lv>=5?3:6);why.push(`avalanche estimate ${x.av.lv}`)}
+    const w=x.wind;
+    if(w!=null&&w>=12){
+      v=Math.max(0,v-(w>=20?4:w>=15?2:1));
+      why.push(`wind ${r0(w)} km/h on this page, a level at which lifts stopped on about ${w>=20?"2 days in 3":w>=15?"1 day in 2":"1 day in 3"}`);
+    }
     x.day={v:Math.round(v),why};
   });
 }
