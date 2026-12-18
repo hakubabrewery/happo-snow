@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Happo One snow forecast</title>
-<meta name="claude:search" content="A live snow forecast for Happo One ski resort in Hakuba, pulled fresh from seven weather models each time the page opens. Shows daily weather cards with a symbol, new snow, high and low temperature, wind and a rough avalanche danger estimate (1 to 5), and new snow day by day at the base, middle and top of the mountain, where the models agree and disagree, rain risk, and a five-week outlook from two ensemble forecasts.">
+<meta name="claude:search" content="A live snow forecast for Happo One ski resort in Hakuba, pulled fresh from seven weather models each time the page opens. Shows daily weather cards with a symbol, new snow, high and low temperature, wind and a rough avalanche danger estimate (1 to 5), an hour-by-hour forecast for the next 72 hours, and new snow day by day at the base, middle and top of the mountain, where the models agree and disagree, rain risk, and a five-week outlook from two ensemble forecasts.">
 <style>
 :root{
   color-scheme:light;
@@ -92,6 +92,22 @@ summary{cursor:pointer;color:var(--ink-2);font-size:14px;padding:6px 0}
 .avnote{font-size:13px;color:var(--ink-2);margin:8px 0 0;max-width:80ch}
 .avnote a{color:var(--s1)}
 td.why{text-align:left;white-space:normal;min-width:240px}
+.hours{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 8px}
+.hc{flex:0 0 46px;scroll-snap-align:start;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1px;padding:2px 0 6px;font-variant-numeric:tabular-nums;border-left:1px solid transparent;white-space:nowrap}
+.hc.nd{border-left-color:var(--axis)}
+.hc.night{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.hc .hd{font-size:11px;font-weight:650;height:17px}
+.hc .hd.rs{visibility:hidden}
+.hc .hh{font-size:11.5px;color:var(--ink-2)}
+.hc svg.ic{width:22px;height:22px;margin:1px 0}
+.hc .ht{font-size:12.5px;font-weight:600}
+.hc .hs{font-size:11px;font-weight:650;color:var(--s1)}
+.hc .hs.rn{color:var(--s2)}
+.hc .hs.no{color:var(--ink-2);font-weight:400}
+.hc .hw{font-size:11px;color:var(--ink-2);display:flex;align-items:center;gap:2px}
+.hc .hw svg{width:11px;height:11px}
+.hc .hw.strong{color:var(--ink);font-weight:650}
+@media(min-width:900px){.hours{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));row-gap:12px;overflow:visible;padding:0}.hc .hd.rs{visibility:visible}}
 @media(min-width:900px){.days{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));overflow:visible;padding:0}.navs{display:none}}
 </style>
 </head>
@@ -125,6 +141,13 @@ td.why{text-align:left;white-space:normal;min-width:240px}
   <p class="avnote"><b>The coloured strip is a rough avalanche estimate (1 to 5) from the weather alone; it cannot see the snowpack.</b> Up to three days ahead it matched the Japan Avalanche Network's treeline rating on 6 mornings in 10, and was within one level on 98 in 100. The network's own rating, once issued today, shows above the cards. Before going off-piste, read its bulletin (<a href="https://nadare.jp/" target="_blank" rel="noopener">nadare.jp</a>).</p>
 </section>
 
+<section class="card" id="hourly" hidden>
+  <h2 id="htitle">Hour by hour</h2>
+  <p class="sub">Each hour: temperature, new snow in cm (rain in mm, in orange) and wind in km/h, from the middle of the models. Shaded hours are night.</p>
+  <div class="navs"><button id="hprev" aria-label="Earlier hours">‹</button><button id="hnext" aria-label="Later hours">›</button></div>
+  <div class="hours" id="hours" tabindex="0" aria-label="Hourly weather, scroll sideways"></div>
+</section>
+
 <section class="card" id="daily">
   <h2>Day by day, as far as the models reach</h2>
   <ul class="legend">
@@ -153,7 +176,7 @@ td.why{text-align:left;white-space:normal;min-width:240px}
 </section>
 
 <section class="note">
-  <p><b>How this page works.</b> Each time it opens, the page fetches nine weather models (through Open-Meteo) and shows the middle of them; thin lines run from the lowest model to the highest, and pale days rest on fewer than five. Wind is the general wind 10 m up, so ridges are windier. The five-week outlook comes from the European and American ensembles; beyond two weeks it is only a hint.</p>
+  <p><b>How this page works.</b> Each time it opens, the page fetches nine weather models (through Open-Meteo) and shows the middle of them; thin lines run from the lowest model to the highest, and pale days rest on fewer than five. Wind is the general wind 10 m up, so ridges are windier. The hour-by-hour figures take the middle of the models for each hour, so when the models disagree on timing the hours add up to less than the day's figure. The five-week outlook comes from the European and American ensembles; beyond two weeks it is only a hint.</p>
   <p><b>The avalanche estimate</b> compares three days of new snow with 40 cm (30 cm in wind, less in deep cold or on a weak surface); rain and warming raise it. Forecasts four or more days ahead play storms down, so from day 4 the estimate counts their snow 1.6 times; a week out it still misses most big storms.</p>
 </section>
 </main>
@@ -237,7 +260,10 @@ const SUN='<circle cx="16" cy="16" r="6" fill="#f2a900"/><g stroke="#f2a900" str
 const CLOUD=(y=0)=>`<path transform="translate(0 ${y})" d="M10 26h15a6 6 0 0 0 .6-12 8 8 0 0 0-15.3 2.2A5 5 0 0 0 10 26z" fill="var(--axis)" stroke="var(--ink-2)" stroke-width="1.3"/>`;
 const FLAKE=(x,y)=>`<g stroke="var(--s1)" stroke-width="1.8" stroke-linecap="round"><path d="M${x} ${y-3.2}v6.4M${x-2.8} ${y-1.6}l5.6 3.2M${x-2.8} ${y+1.6}l5.6-3.2"/></g>`;
 const DROP=(x,y)=>`<path d="M${x} ${y-3.5}l2.2 4a2.4 2.4 0 1 1-4.4 0z" fill="var(--s1)"/>`;
+const MOON='<path d="M20 5a11 11 0 1 0 8.5 16.5A9.5 9.5 0 0 1 20 5z" fill="#9aa7bd"/>';
 const ICON={
+  moon:MOON,
+  partn:`<g transform="translate(-3 -5) scale(.8)">${MOON}</g>`+CLOUD(2),
   sun:SUN,
   part:`<g transform="translate(-4 -5) scale(.8)">${SUN}</g>`+CLOUD(2),
   cloud:CLOUD(-2),
@@ -292,6 +318,54 @@ function avalanche(A){
     if(!why.length)why.push("little new snow, light wind");
     x.av={lv,why};prev=lv;if(weak>0)weak--;
   });
+}
+
+// Hour by hour for the next 72 hours: the middle of the counted models for each hour (snow and rain worked out
+// per model with the same temperature rule as the daily figures, then the middle taken).
+function hourly(h){
+  const nowH=new Date(Date.now()+9*3600e3).toISOString().slice(0,13)+":00";  // this hour, Japan time
+  let i0=h.time.findIndex(t=>t>=nowH);if(i0<0)return [];
+  const out=[];
+  for(let i=i0;i<h.time.length&&out.length<72;i++){
+    const sn=[],rn=[],tt=[],ww=[],cc=[];let day=null;
+    for(const[m]of OM){
+      const at=k=>{const a=h[k+"_"+m];return a?a[i]:null};
+      const p=at("precipitation"),t=at("temperature_2m"),w=at("wind_speed_10m"),c=at("cloud_cover"),dn=at("is_day");
+      if(p!=null&&t!=null){sn.push(p*ratio(t));rn.push(p*rainPart(t));tt.push(t)}
+      if(w!=null)ww.push(w);if(c!=null)cc.push(c);if(day==null&&dn!=null)day=dn>0;
+    }
+    if(tt.length<3)continue;
+    const hr=+h.time[i].slice(11,13);
+    out.push({t:h.time[i],hr,n:tt.length,snow:median(sn),rain:median(rn),temp:median(tt),wind:ww.length>=2?median(ww):null,cloud:cc.length>=2?median(cc):null,day:day==null?(hr>=7&&hr<17):day});
+  }
+  return out;
+}
+function hwx(x){
+  if(x.snow>=2)return["heavy","Heavy snow"];
+  if(x.snow>=0.2&&x.rain>=0.2)return["sleet","Snow and rain"];
+  if(x.snow>=0.2)return["snow","Snow"];
+  if(x.rain>=0.2)return["rain","Rain"];
+  if(x.cloud==null||x.cloud>=70)return["cloud","Cloudy"];
+  if(x.cloud<30)return x.day?["sun","Sunny"]:["moon","Clear"];
+  return x.day?["part","Sunny spells"]:["partn","Clear spells"];
+}
+const f1=v=>v>=9.95?String(Math.round(v)):v.toFixed(1);
+function drawHours(D){
+  const sec=document.getElementById("hourly"),H=D.hours||[];
+  sec.hidden=!H.length;if(!H.length)return;
+  document.getElementById("htitle").textContent=`Hour by hour at ${el.toLocaleString()} m, next ${H.length} hours`;
+  document.getElementById("hours").innerHTML=H.map((x,i)=>{
+    const[k,label]=hwx(x),d=x.t.slice(0,10),strong=x.wind!=null&&x.wind>=40;
+    const newDay=x.hr===0&&i>0,showDay=i===0||x.hr===0,rowStart=!showDay&&i%24===0;
+    const fall=x.snow>=0.15?`<div class="hs">${f1(x.snow)} cm</div>`:x.rain>=0.15?`<div class="hs rn">${f1(x.rain)} mm</div>`:`<div class="hs no">–</div>`;
+    return `<div class="hc${newDay?" nd":""}${x.day?"":" night"}" title="${dlong(d)} ${x.t.slice(11,16)}: ${label}">`+
+      `<div class="hd${rowStart?" rs":""}">${showDay||rowStart?dlab(d):""}</div>`+
+      `<div class="hh">${x.t.slice(11,16)}</div>`+
+      `<svg class="ic" viewBox="0 0 32 32" role="img" aria-label="${label}">${ICON[k]}</svg>`+
+      `<div class="ht">${deg(x.temp)}</div>`+fall+
+      `<div class="hw${strong?" strong":""}">${WIND}${x.wind==null?"–":Math.round(x.wind)}</div>`+
+      `</div>`;
+  }).join("");
 }
 
 function drawDays(D){
@@ -352,19 +426,20 @@ async function load(e){
   // opened from the laptop there is no such file, so the page fetches and works it out live.
   if(bundle===undefined)bundle=await fetch("forecast.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
   const B=bundle&&bundle.heights&&bundle.heights[String(e)];
-  let per={},weeks=[],ext={};
+  let per={},weeks=[],ext={},hours=[];
   if(B){
     for(const m in B.per){per[m]={};for(const d in B.per[m])per[m][d]={snow:B.per[m][d][0],rain:B.per[m][d][1]}}
     weeks=B.weeks||[];
   }else{
     const base=`latitude=${LAT}&longitude=${LON}&elevation=${e}&hourly=precipitation,temperature_2m&timezone=Asia%2FTokyo`;
     const [det,ens,yr]=await Promise.all([
-      getJSON(`https://api.open-meteo.com/v1/forecast?${base.replace("temperature_2m&","temperature_2m,wind_speed_10m,cloud_cover&")}&models=${OM.map(m=>m[0]).join(",")}&forecast_days=16&past_days=7`),
+      getJSON(`https://api.open-meteo.com/v1/forecast?${base.replace("temperature_2m&","temperature_2m,wind_speed_10m,cloud_cover,is_day&")}&models=${OM.map(m=>m[0]).join(",")}&forecast_days=16&past_days=7`),
       getJSON(`https://ensemble-api.open-meteo.com/v1/ensemble?${base}&models=${ENS.map(m=>m[0]).join(",")}&forecast_days=35`).catch(()=>null),
       getJSON(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${LAT}&lon=${LON}&altitude=${e}`).catch(()=>null)
     ]);
     const h=det.hourly;
     for(const[m]of OM){const P=h["precipitation_"+m],T=h["temperature_2m_"+m];if(P&&T){per[m]=sumDaily(h.time,P,T);ext[m]=extras(h.time,T,h["wind_speed_10m_"+m],h["cloud_cover_"+m])}}
+    hours=hourly(h);
     if(yr&&yr.properties)per.metno=yrDaily(yr.properties.timeseries);
     if(ens){
       const eh=ens.hourly, edays=[...new Set(eh.time.map(t=>t.slice(0,10)))];
@@ -391,7 +466,7 @@ async function load(e){
   const daily=all.filter(x=>x.d>=todayStr());
   // model totals over windows, median across models
   const totals=k=>{const ds=daily.slice(0,k).map(x=>x.d);const t=MODELS.filter(mm=>counted(mm)&&per[mm[0]]&&ds.every(d=>per[mm[0]][d])).map(([m])=>ds.reduce((s,d)=>s+per[m][d].snow,0));return t.length>=3?{med:median(t),lo:Math.min(...t),hi:Math.max(...t),n:t.length}:null};
-  return cache[e]={daily,per,days,t3:totals(3),t7:totals(7),t14:totals(14),weeks};
+  return cache[e]={daily,hours,per,days,t3:totals(3),t7:totals(7),t14:totals(14),weeks};
 }
 
 function tile(k,t,days){
@@ -505,7 +580,7 @@ let current=null;
 function render(){
   if(!current)return;
   document.getElementById("tiles").innerHTML=tile("Next 3 days",current.t3)+tile("Next 7 days",current.t7)+tile("Next 14 days",current.t14);
-  drawJan();drawDays(current);drawDaily(current);drawWeeks(current);tables(current);headline(current);
+  drawJan();drawDays(current);drawHours(current);drawDaily(current);drawWeeks(current);tables(current);headline(current);
 }
 
 async function show(e){
@@ -524,10 +599,12 @@ async function show(e){
 }
 
 document.querySelectorAll(".toggle").forEach(b=>b.addEventListener("click",()=>show(+b.dataset.el)));
-const days=document.getElementById("days"),stepBy=dir=>days.scrollBy({left:dir*Math.max(112,days.clientWidth-112),behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
-document.getElementById("dprev").addEventListener("click",()=>stepBy(-1));
-document.getElementById("dnext").addEventListener("click",()=>stepBy(1));
-days.addEventListener("keydown",ev=>{if(ev.key==="ArrowRight"){stepBy(1);ev.preventDefault()}if(ev.key==="ArrowLeft"){stepBy(-1);ev.preventDefault()}});
+for(const[id,prev,next]of[["days","dprev","dnext"],["hours","hprev","hnext"]]){
+  const box=document.getElementById(id),stepBy=dir=>box.scrollBy({left:dir*Math.max(112,box.clientWidth-112),behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+  document.getElementById(prev).addEventListener("click",()=>stepBy(-1));
+  document.getElementById(next).addEventListener("click",()=>stepBy(1));
+  box.addEventListener("keydown",ev=>{if(ev.key==="ArrowRight"){stepBy(1);ev.preventDefault()}if(ev.key==="ArrowLeft"){stepBy(-1);ev.preventDefault()}});
+}
 const ro=new ResizeObserver(()=>render());ro.observe(document.querySelector("main"));
 show(1400);
 }
