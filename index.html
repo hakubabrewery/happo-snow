@@ -697,7 +697,7 @@ function drawDays(D){
       (R(x)?`<div class="td${R(x).v>=8?" hot":""}" title="The Day for ${mode}, ${R(x).v} out of 10: ${esc(R(x).why.join("; "))}" aria-label="The Day rating for ${mode}, ${R(x).v} out of 10"><span class="tk">The Day</span><span class="tv"><b>${R(x).v}</b>/10</span></div>`:"")+
       (x.av?`<div class="av" style="background:${AV[x.av.lv][1]};color:${AV[x.av.lv][2]}" title="Avalanche estimate ${x.av.lv}, ${AV[x.av.lv][0]}: ${esc(x.av.why.join("; "))}" aria-label="Avalanche estimate ${x.av.lv}, ${AV[x.av.lv][0]}">${AVIC}${x.av.lv}</div>`:"")+
       janStrip(x.d)+
-      (x.warn||[]).map(w=>`<div class="wn" title="${esc(w[0]+": "+w[1])}">! ${w[0]}</div>`).join("")+
+      (x.warn||[]).map(w=>`<div class="wn" title="${esc(w[0]+": "+w[1])}">${w[0]}</div>`).join("")+
       `</div>`;
   }).join("");
   document.getElementById("avkey").innerHTML=`<li>Avalanche estimate:</li>`+AV.slice(1).map((a,i)=>`<li><span class="n" style="background:${a[1]};color:${a[2]}">${i+1}</span>${a[0]}</li>`).join("");
