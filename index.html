@@ -193,6 +193,7 @@ header p{color:#e3ebf8;font-size:16px;font-weight:500;line-height:1.4}
 summary::marker{color:#647592}
 @media(max-width:560px){.tile .v{font-size:clamp(20px,6.3vw,26px)}}
 .legend .fl{width:16px;height:2px;background:var(--ink);flex:none}
+.dc .dd .bz{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--s2);margin-left:4px;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -262,7 +263,7 @@ summary::marker{color:#647592}
 
 <section class="note">
   <p><b>Cards.</b> The middle of nine weather models. Small bars: new snow in cm for the morning (4:00 to 12:00), afternoon (12:00 to 20:00) and night (20:00 to 4:00); orange is rain in mm. Pale cards rest on fewer than five models. Dashed cards come from the American ensemble alone and are only a hint.</p>
-  <p><b>The Day.</b> Powder rating out of 10. A 10 needs 40 cm of fresh snow, cold and sun; a cloudy day stops at 8. Rain, an avalanche estimate of 4 or more and lift-stopping wind pull it down.</p>
+  <p><b>The Day.</b> Powder rating out of 10. A 10 needs 30 cm of fresh snow, cold and sun; a cloudy day stops at 9. Heavy snow in the day adds a point at the base and middle and takes one off at the top. Rain, an avalanche estimate of 4 or more and lift-stopping wind pull it down. An orange dot by the date marks a weekend or holiday.</p>
   <p><b>Avalanche strip.</b> A rough estimate (1 to 5) from the weather alone; it cannot see the snowpack. Before going off-piste, read the bulletin at <a href="https://nadare.jp/" target="_blank" rel="noopener">nadare.jp</a>.</p>
   <p><b>Charts.</b> Thin lines run from the lowest model to the highest. White line: freezing level; above the dashed line means rain at the height chosen. Orange days, and anything beyond two weeks, are only a hint.</p>
 </section>
@@ -435,20 +436,41 @@ function avalanche(A){
   });
 }
 
-// "The Day": how close a day comes to deep, perfect powder riding, out of 10 (CEO, 19 Dec 2026: "The best day
-// will be sunny, cold, with at least 40cm of fresh snow over the previous 48 hours and 3 or below avalanche danger";
-// and the same day: "cloudy/snowy days with cold fresh snow can score really well, but only a sunny day can get a 10").
-// Fresh snow, against 40 cm, is this morning's snow (the morning's share of the day's figure), the new snow of the
-// two days before, and half of the day before those if every day since has had a high of 0 or below and no rain
-// (cold keeps it). It scales everything, so no snow means 0. Of a full-snow day, 5 points are the snow itself,
-// 3 are cold (a high of -2 or below is full, +1 or above none) and 2 are sun (daytime cloud 30% or less is full,
-// 80% or more none), so a cold, cloudy day can reach 8 and only a sunny one 10. Rain that day or the day before
-// holds it to 2; an avalanche estimate of 4 holds it to 6, and of 5 to 3. Strong wind then takes points off
-// (CEO, 19 Dec 2026), at the levels of this page's own wind figure where lifts stopped over four winters
-// (happo-one-wind-closures-2026-12-17.md): 12 km/h and over, about 1 day in 3 had a closure, 1 point off;
-// 15 and over, about 1 in 2, 2 off; 20 and over, 2 in 3 and often all day, 4 off.
+// "The Day": how close a day comes to deep, perfect powder riding, out of 10. The CEO's rules, 19 Dec 2026:
+// "The best day will be sunny, cold, with ... fresh snow over the previous 48 hours and 3 or below avalanche
+// danger"; "cloudy/snowy days with cold fresh snow can score really well, but only a sunny day can get a 10";
+// strong wind pulls it down; and his answers to the weighting questions the same day (in brackets below).
+// Fresh snow, against 30 cm ("30 cm"), is this morning's snow (the morning's share of the day's figure), the new
+// snow of the two days before, and half of the day before those if every day since has had a high of 0 or below
+// and no rain ("keep as now"). It scales everything, so no snow means 0. Of a full-snow day, 7 points are the
+// snow itself, 2 are cold (a high of -2 or below is full, +1 or above none) and 1 is sun ("snow dominates";
+// daytime cloud 30% or less is full, 80% or more none), so a cold, cloudy day can reach 9 and only a sunny one 10.
+// A day of heavy snow (10 cm or more that day) gains a point at the base and middle, never past 9, and loses one
+// at the top ("depends on height": refills in the trees, whiteout up high). Rain that day or the day before holds
+// it to 2. An avalanche estimate of 4 takes 1 point off and a 5 holds it to 6 ("looser": on-piste powder is still
+// good). Strong wind then takes points off, at the levels of this page's own wind figure where lifts stopped over
+// four winters (happo-one-wind-closures-2026-12-17.md): 12 km/h and over, about 1 day in 3 had a closure, 1 point
+// off; 15 and over, about 1 in 2, 2 off; 20 and over, 2 in 3 and often all day, 4 off ("keep 1 / 2 / 4").
+// Busy days (weekends, 29 Dec to 3 Jan, public holidays) are flagged on the card but not scored ("flag, don't score").
 // Runs over the same days as avalanche(), after it.
-function theDay(A){
+// Japan's public holidays for a year, as "MM-DD" (fixed days, Monday holidays, the two equinoxes, and the day in
+// lieu when one falls on a Sunday).
+function jpHolidays(y){
+  const pad=n=>String(n).padStart(2,"0"),nthMon=(mo,n)=>{const f=new Date(y,mo-1,1).getDay();return 1+((8-f)%7)+7*(n-1)};
+  const ve=Math.floor(20.8431+0.242194*(y-1980)-Math.floor((y-1980)/4)),ae=Math.floor(23.2488+0.242194*(y-1980)-Math.floor((y-1980)/4));
+  const h=new Set(["01-01","02-11","02-23","04-29","05-03","05-04","05-05","08-11","11-03","11-23",
+    "01-"+pad(nthMon(1,2)),"07-"+pad(nthMon(7,3)),"09-"+pad(nthMon(9,3)),"10-"+pad(nthMon(10,2)),"03-"+pad(ve),"09-"+pad(ae)]);
+  for(const k of [...h]){const d=new Date(y,+k.slice(0,2)-1,+k.slice(3));if(d.getDay()===0){do{d.setDate(d.getDate()+1)}while(h.has(pad(d.getMonth()+1)+"-"+pad(d.getDate())));h.add(pad(d.getMonth()+1)+"-"+pad(d.getDate()))}}
+  return h;
+}
+const HOL={};
+function busy(s){
+  const d=dparts(s),y=d.getFullYear(),md=s.slice(5);
+  if(d.getDay()===0||d.getDay()===6)return "weekend";
+  if(md>="12-29"||md<="01-03")return "New Year holiday";
+  return (HOL[y]||(HOL[y]=jpHolidays(y))).has(md)?"public holiday":null;
+}
+function theDay(A,e){
   const cl=v=>Math.max(0,Math.min(1,v));
   A.forEach((x,i)=>{
     x.day=null;
@@ -459,10 +481,14 @@ function theDay(A){
     const kept=c&&[a,b].every(y=>y.tmax!=null&&y.tmax<=0&&!(y.rain>=2))&&!(c.rain>=2)?0.5*Math.max(0,c.med):0;
     const fresh=am+Math.max(0,a.med)+Math.max(0,b.med)+kept;
     const sun=x.cloud==null?0.5:cl((80-x.cloud)/50),cold=cl((1-x.tmax)/3);
-    let v=10*cl(fresh/40)*(0.5+0.3*cold+0.2*sun);
+    let v=10*cl(fresh/30)*(0.7+0.2*cold+0.1*sun);
     const why=[`${r0(fresh)} cm of fresh snow counted (${r0(am)} this morning, ${r0(Math.max(0,a.med)+Math.max(0,b.med))} over the two days before`+(kept>=0.5?`, ${r0(kept)} older and kept cold`:"")+`)`,x.cloud==null?"cloud not known":x.cloud<30?"sunny":x.cloud<70?"sunny spells":"cloudy",`high ${deg(x.tmax)}`];
+    if(x.med>=10){
+      if(e>=1800){v=Math.max(0,v-1);why.push("heavy snow in the day, poor visibility up high")}
+      else{v=Math.max(v,Math.min(9,v+1));why.push("heavy snow in the day, tracks refill")}
+    }
     if(x.rain>=2||a.rain>=2){v=Math.min(v,2);why.push("rain on the snow")}
-    if(x.av&&x.av.lv>=4){v=Math.min(v,x.av.lv>=5?3:6);why.push(`avalanche estimate ${x.av.lv}`)}
+    if(x.av&&x.av.lv>=4){v=x.av.lv>=5?Math.min(v,6):Math.max(0,v-1);why.push(`avalanche estimate ${x.av.lv}`)}
     const w=x.wind;
     if(w!=null&&w>=12){
       v=Math.max(0,v-(w>=20?4:w>=15?2:1));
@@ -541,7 +567,7 @@ function drawDays(D){
   box.innerHTML=cards.map(x=>{
     const[k,label]=wx(x);
     const strong=x.wind!=null&&x.wind>=40;
-    return `<div class="dc${x.ens?" thin ens":x.n<5?" thin":""}"${x.ens?` title="Beyond the models: the middle of the American ensemble's ${x.n} runs, only a hint"`:""}><div class="dd">${dlab(x.d)}</div>`+
+    return `<div class="dc${x.ens?" thin ens":x.n<5?" thin":""}"${x.ens?` title="Beyond the models: the middle of the American ensemble's ${x.n} runs, only a hint"`:""}><div class="dd"${busy(x.d)?` title="Busy: ${busy(x.d)}"`:""}>${dlab(x.d)}${busy(x.d)?`<span class="bz" aria-label="busy day, ${busy(x.d)}"></span>`:""}</div>`+
       `<svg class="ic" viewBox="0 0 32 32" role="img" aria-label="${label}"><title>${label}</title>${ICON[k]}</svg>`+
       `<div class="wl">${label}</div>`+
       `<div class="sn">${x.med>=1?r0(x.med)+" cm":"–"}</div>`+partBars(x,ptop)+
@@ -649,7 +675,7 @@ async function load(e){
     return {d,vals,parts:parts[d]||null,fz:fd.length?{mean:fd.reduce((t,o)=>t+o.mean,0)/fd.length,lo:Math.min(...fd.map(o=>o.lo)),hi:Math.max(...fd.map(o=>o.hi))}:null,n:cv.length,tmax:mx("tmax"),tmin:mx("tmin"),wind:mx("wind"),cloud:mx("cloud"),med:cv.length>=3?median(cv.map(v=>v.snow)):null,min:cv.length?Math.min(...cv.map(v=>v.snow)):null,max:cv.length?Math.max(...cv.map(v=>v.snow)):null,rain:cv.length>=3?median(cv.map(v=>v.rain)):null};
   }).filter(x=>x.med!=null);
   avalanche(all);  // runs from the past week, so snow already fallen counts
-  theDay(all);
+  theDay(all,e);
   const daily=all.filter(x=>x.d>=todayStr());
   // The week beyond the models' reach, from the American ensemble alone (the only one that runs this far):
   // each day the middle of its runs, with the range most runs fall in (10th to 90th in 100).
