@@ -27,7 +27,6 @@ body{background:var(--page);color:var(--ink);font-family:var(--font);font-size:1
 main{max-width:1040px;margin:0 auto;padding:28px 16px 48px;display:flex;flex-direction:column;gap:20px}
 header h1{font-size:28px;line-height:1.15;margin:0 0 6px;font-weight:650;text-wrap:balance}
 header p{margin:0;color:var(--ink-2)}
-.headline{font-size:19px;color:var(--ink);margin:6px 0 0;max-width:70ch}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px 18px 12px}
 .card h2{font-size:18px;margin:0 0 2px;font-weight:650}
 .card .sub{margin:0 0 12px;color:var(--ink-2);font-size:14px;max-width:72ch}
@@ -141,7 +140,6 @@ td.why{text-align:left;white-space:normal;min-width:240px}
 <header>
   <h1>Happo One snow forecast</h1>
   <p id="stamp">Fetching the latest model runs…</p>
-  <p class="headline" id="headline"></p>
 </header>
 
 <div class="toggles" role="group" aria-label="Height on the mountain">
@@ -688,25 +686,11 @@ function tables(D){
   document.getElementById("wtable").innerHTML=w+"</tbody>";
 }
 
-function headline(D){
-  const big=D.daily.reduce((a,b)=>b.med>a.med?b:a,D.daily[0]);
-  const rainy=D.daily.filter(x=>x.rain>=2).map(x=>dlab(x.d));
-  let h=big&&big.med>=5?`Biggest day ahead at ${NAMES[el]}: ${dlong(big.d)}, about ${r0(big.med)} cm.`:`No significant snow at ${NAMES[el]} in the next two weeks.`;
-  if(rainy.length)h+=` Rain at this height on ${rainy.join(", ")}.`;
-  const best=D.daily.filter(x=>x.day).reduce((a,b)=>!a||b.day.v>a.day.v?b:a,null);
-  if(best&&best.day.v>=6)h+=` Best powder day: ${dlong(best.d)}, The Day rating ${best.day.v} out of 10.`;
-  const ava=D.daily.filter(x=>x.av).reduce((a,b)=>!a||b.av.lv>a.av.lv?b:a,null);
-  if(ava&&ava.av.lv>=3)h+=` Avalanche estimate reaches ${ava.av.lv} (${AV[ava.av.lv][0]}) on ${dlong(ava.d)}.`;
-  const nxt=D.weeks.slice(1).find(w=>w.ens[0]&&w.ens[0].med>=40);
-  if(nxt)h+=` The European ensemble shows a big week from ${dlong(nxt.from)} (about ${r0(nxt.ens[0].med)} cm, probably on the high side).`;
-  document.getElementById("headline").textContent=h;
-}
-
 let current=null;
 function render(){
   if(!current)return;
   document.getElementById("tiles").innerHTML=tile("Next 3 days",current.t3)+tile("Next 7 days",current.t7)+tile("Next 14 days",current.t14);
-  drawJan();drawDays(current);drawHours(current);drawDaily(current);drawWeeks(current);tables(current);headline(current);
+  drawJan();drawDays(current);drawHours(current);drawDaily(current);drawWeeks(current);tables(current);
 }
 
 async function show(e){
