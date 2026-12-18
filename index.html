@@ -492,15 +492,18 @@ function theDay(A,e){
     // Snow that has stayed cold since it fell keeps the base up (CEO, 19 Dec 2026: "A cold sunny day with no fresh
     // snow but it hasn't warmed up much since the last fresh snow can still score up to a 7, but as duration since
     // last snow increases the score goes down"). The last snow day is the latest earlier day with 5 cm or more;
-    // "not warmed" means every day since, today included, has a high of +1 or below and no rain of 2 mm or more.
-    // Up to two days after the snow it adds 3 points to a sunny, cold day (so 7), then half a point less each day,
-    // nothing after eight days; half as much under cloud, and in proportion to how cold today is.
+    // "not warmed much" means every day since, today included, has averaged 0 or below (the middle of its high and
+    // low), with a high of +4 or below and no rain of 2 mm or more. Judged on the day's average, not its high
+    // (CEO, 19 Dec 2026: 3 out of 10 was too low for a sunny day of -7 rising to +3, three days after snow): a cold
+    // night keeps the snow even when the afternoon goes above freezing.
+    // Up to two days after the snow it adds 3 points to a sunny day (so up to 7), then half a point less each day,
+    // nothing after eight days; half as much under cloud, and less as today's average nears 0 (full at -2 or below).
     let since=0,keep=0;
     for(let k=1;k<=i;k++){
-      const y=A[i-k+1];if(y.tmax==null||y.tmax>1||y.rain>=2)break;  // the days after the snow, back from today
+      const y=A[i-k+1];if(y.tmax==null||y.tmin==null||y.tmax>4||(y.tmax+y.tmin)/2>0||y.rain>=2)break;  // the days after the snow, back from today
       if(A[i-k].med>=5){since=k;break}
     }
-    if(since)keep=Math.max(0,3-0.5*Math.max(0,since-2))*(0.5+0.5*sun)*cold;
+    if(since)keep=Math.max(0,3-0.5*Math.max(0,since-2))*(0.5+0.5*sun)*cl(-(x.tmax+x.tmin)/4);
     const base=2+sun*(1+cold)+keep,full=Math.max(base,10*(0.7+0.2*cold+0.1*sun));
     let v=base+(full-base)*cl(fresh/30);
     const why=[`${r0(fresh)} cm of untracked snow counted (${r0(am+night)} overnight and this morning, ${r0(yday+older)} left from the days before)`,x.cloud==null?"cloud not known":x.cloud<30?"sunny":x.cloud<70?"sunny spells":"cloudy",`high ${deg(x.tmax)}`];
