@@ -41,6 +41,15 @@ header p{margin:0;color:var(--ink-2)}
 .tile .k{font-size:13px;color:var(--ink-2)}
 .tile .v{font-size:30px;font-weight:650;line-height:1.15;font-variant-numeric:tabular-nums}
 .tile .r{font-size:13px;color:var(--ink-2)}
+@media(max-width:560px){
+  .toggles{flex-wrap:nowrap;gap:6px}
+  .toggles .lab{display:none}
+  .toggle{flex:1 1 auto;padding:8px 6px;font-size:13px;white-space:nowrap}
+  .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .tile{padding:8px 9px}
+  .tile .k,.tile .r{font-size:12px;line-height:1.3}
+  .tile .v{font-size:22px}
+}
 .plot{position:relative}
 .plot svg{display:block;width:100%;overflow:visible}
 .plot text{font-family:var(--font);font-size:12px;fill:var(--ink-2);font-variant-numeric:tabular-nums}
