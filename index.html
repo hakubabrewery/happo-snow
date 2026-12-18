@@ -265,7 +265,7 @@ summary::marker{color:#647592}
 <section class="note">
   <p><b>Cards.</b> The middle of nine weather models. Small bars: new snow in cm for the morning (4:00 to 12:00), afternoon (12:00 to 20:00) and night (20:00 to 4:00); orange is rain in mm. Pale cards rest on fewer than five models. Dashed cards come from the American ensemble alone, scaled up to match the models on the days both cover, and are only a hint.</p>
   <p><b>The Day.</b> Powder rating out of 10. A 10 needs 30 cm of untracked fresh snow, cold and sun (overnight snow counts in full, yesterday's daytime snow about half, older snow a fifth); a cloudy day stops at 9. With no fresh snow a sunny, cold day scores up to 7 while the last snow has stayed cold, fading to 4 over about a week; a cloudy one 2 to 3. Heavy snow in the day adds a point at the base and middle and takes one off at the top. Rain, an avalanche estimate of 4 or more and lift-stopping wind pull it down. An orange dot by the date marks a weekend or holiday.</p>
-  <p><b>Warnings.</b> Blizzard: heavy snow with medium to strong wind. Ice: rain or a thaw the day before, then a freeze, with little new snow on top. Wind: strong enough that lifts may stop (Gale: likely). Warming: a quick rise above freezing in the day.</p>
+  <p><b>Warnings.</b> Blizzard: heavy snow with medium to strong wind. Ice: rain or a thaw the day before, then a freeze, with little new snow on top. Wind: strong enough that lifts more likely stop than not. Warming: a quick rise above freezing in the day.</p>
   <p><b>Avalanche strip.</b> A rough estimate (1 to 5) from the weather alone; it cannot see the snowpack. Before going off-piste, read the bulletin at <a href="https://nadare.jp/" target="_blank" rel="noopener">nadare.jp</a>.</p>
   <p><b>Charts.</b> Thin lines run from the lowest model to the highest. White line: freezing level; above the dashed line means rain at the height chosen. Orange days, and anything beyond two weeks, are only a hint.</p>
 </section>
@@ -532,8 +532,9 @@ function theDay(A,e){
 // winds, rapid daytime warming"). Each is [short label, what it means]. Runs over the same days as avalanche().
 //  Ice: the day before had real rain or a thaw (a high of +3 or above, with under 5 cm of snow), today's low is
 //       -1 or below, and under 5 cm of new snow has fallen by this morning to cover it.
-//  Wind: this page's wind figure is 12 km/h or more, the level from which lifts stopped on about 1 day in 3
-//       (15 and over: 1 in 2; 20 and over: 2 in 3; happo-one-wind-closures-2026-12-17.md).
+//  Wind: this page's wind figure is 18 km/h or more (CEO, 19 Dec 2026: "Let's go to 18 (Wind)"; it was 12), the
+//       level from which a lift closure was more likely than not: 10 of the 16 such days in four winters, 62%
+//       (worked out 19 Dec from happo-one-model-wind-vs-closures-2022-23-to-2025-26.csv). Gale from 20 (6 of 9 days).
 //  Warming: the high reaches +2 or above after rising 8 degrees or more from the day's low, or 5 or more above
 //       the day before's high.
 function warnings(A){
@@ -552,8 +553,8 @@ function warnings(A){
     // wind closure research; 12 and over is strong). It takes the place of the Wind or Gale tag.
     if(x.med>=10&&x.wind!=null&&x.wind>=9)
       w.push(["Blizzard",`${r0(x.med)} cm of snow with wind ${r0(x.wind)} km/h on this page: poor visibility and drifting`+(x.wind>=12?`; lifts stopped on about ${x.wind>=20?"2 days in 3":x.wind>=15?"1 day in 2":"1 day in 3"} at this wind`:"")]);
-    else if(x.wind!=null&&x.wind>=12)
-      w.push([x.wind>=20?"Gale":"Wind",`wind ${r0(x.wind)} km/h on this page; lifts stopped on about ${x.wind>=20?"2 days in 3":x.wind>=15?"1 day in 2":"1 day in 3"} at this level`]);
+    else if(x.wind!=null&&x.wind>=18)
+      w.push([x.wind>=20?"Gale":"Wind",`wind ${r0(x.wind)} km/h on this page; lifts stopped on about ${x.wind>=20?"2 days in 3":"6 days in 10"} at this level`]);
     if(x.tmax>=2&&((x.tmin!=null&&x.tmax-x.tmin>=8)||(a&&a.tmax!=null&&x.tmax-a.tmax>=5)))
       w.push(["Warming",`rising to ${deg(x.tmax)}`+(x.tmin!=null&&x.tmax-x.tmin>=8?` from ${deg(x.tmin)}`:` (${deg(a.tmax)} the day before)`)+`; snow turns heavy and wet slides are more likely`]);
   });
