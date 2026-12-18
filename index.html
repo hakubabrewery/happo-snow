@@ -191,6 +191,7 @@ header p{color:#e3ebf8;font-size:16px;font-weight:500;line-height:1.4}
 .note b{color:#dfe8f7}
 summary::marker{color:#647592}
 @media(max-width:560px){.tile .v{font-size:clamp(20px,6.3vw,26px)}}
+.legend .fl{width:16px;height:2px;background:var(--ink);flex:none}
 </style>
 </head>
 <body>
@@ -238,6 +239,7 @@ summary::marker{color:#647592}
     <li><span class="sw" style="--c:var(--s1)"></span>New snow, middle of the models (cm)</li>
     <li><span class="sw" style="--c:var(--s1);opacity:.45"></span>Fewer than five models</li>
     <li><span class="wh"></span>Range, lowest to highest model</li>
+    <li><span class="fl"></span>Freezing level (m, right-hand scale; dashed line: the height chosen)</li>
     <li><span class="sw" style="--c:var(--s2)"></span>The week beyond the models: American ensemble, middle of its runs (line: most runs)</li>
   </ul>
   <div class="plot" id="dplot"><svg id="dsvg" aria-label="Daily new snow chart"></svg><div class="tip" id="dtip"></div></div>
@@ -261,7 +263,7 @@ summary::marker{color:#647592}
 </section>
 
 <section class="note">
-  <p><b>How this page works.</b> Each time it opens, the page fetches nine weather models (through Open-Meteo) and shows the middle of them; thin lines run from the lowest model to the highest, and pale days rest on fewer than five. Wind is the general wind 10 m up, so ridges are windier. The hour-by-hour figures take the middle of the models for each hour, so when the models disagree on timing the hours add up to less than the day's figure. The same goes for the three parts of the day on each card, and the night part runs on to 4:00 the next morning, so the three need not add up to the day's figure. The last week of the daily cards (dashed edges) and of the day-by-day chart (orange) lies beyond the models: it is the middle of the American ensemble's runs for each day, and only a hint. The five-week outlook comes from the European and American ensembles; beyond two weeks it is only a hint.</p>
+  <p><b>How this page works.</b> Each time it opens, the page fetches nine weather models (through Open-Meteo) and shows the middle of them; thin lines run from the lowest model to the highest, and pale days rest on fewer than five. Wind is the general wind 10 m up, so ridges are windier. The hour-by-hour figures take the middle of the models for each hour, so when the models disagree on timing the hours add up to less than the day's figure. The same goes for the three parts of the day on each card, and the night part runs on to 4:00 the next morning, so the three need not add up to the day's figure. The last week of the daily cards (dashed edges) and of the day-by-day chart (orange) lies beyond the models: it is the middle of the American ensemble's runs for each day, and only a hint. The white line on that chart is the freezing level, the height at which the air is at 0°, as each day's average: from the American and German models (the only two that give it), then the American ensemble for the last week. When it sits above the dashed line, the height chosen, expect rain or wet snow there. The five-week outlook comes from the European and American ensembles; beyond two weeks it is only a hint.</p>
   <p><b>The Day</b> rates each day out of 10 for deep powder riding. A 10 is sunny and cold, with 40 cm or more of fresh snow and an avalanche estimate of 3 or below. Fresh snow is that morning's, the two days before, and half of the day before those if it has stayed at or below 0° since. Less snow scales the whole rating down. Of the 10 points, 5 are the snow, 3 are cold (a high of −2° or below) and 2 are sun, so a cold, cloudy or snowy day can reach 8 and only a sunny one 10. Rain holds it to 2, and an avalanche estimate of 4 holds it to 6. Wind that has stopped lifts in past winters takes points off: 1 from 12 km/h on this page's wind figure (lifts stopped on about 1 such day in 3), 2 from 15 km/h (1 in 2) and 4 from 20 km/h (2 in 3, often all day). Forecasts four or more days ahead play storms down, so far-off days tend to score low. It cannot see lift closures for other causes, or how tracked out the snow is.</p>
   <p><b>The avalanche estimate</b> compares three days of new snow with 40 cm (30 cm in wind, less in deep cold or on a weak surface); rain and warming raise it. Forecasts four or more days ahead play storms down, so from day 4 the estimate counts their snow 1.6 times; a week out it still misses most big storms.</p>
 </section>
@@ -318,6 +320,18 @@ function sumParts(times,P,T){
     a[0]+=p*ratio(t);a[1]+=p*rainPart(t);a[2]++;
   }
   return o;
+}
+
+// Freezing level (the height at which the air is at 0 degrees) by day, for one model or ensemble run: mean, lowest, highest
+function fzDaily(times,F){
+  const o={};
+  for(let i=0;i<times.length;i++){
+    const v=F[i];if(v==null)continue;
+    const x=o[times[i].slice(0,10)]||(o[times[i].slice(0,10)]={s:0,n:0,lo:v,hi:v});
+    x.s+=v;x.n++;x.lo=Math.min(x.lo,v);x.hi=Math.max(x.hi,v);
+  }
+  const out={};for(const d in o)if(o[d].n>=20)out[d]={mean:o[d].s/o[d].n,lo:o[d].lo,hi:o[d].hi};
+  return out;
 }
 
 // Yr (MET Norway): UTC times, hourly steps for about 2 days then 6-hour steps; spread each step over its hours, in Japan time
@@ -580,7 +594,7 @@ async function load(e){
   // opened from the laptop there is no such file, so the page fetches and works it out live.
   if(bundle===undefined)bundle=await fetch("forecast.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
   const B=bundle&&bundle.heights&&bundle.heights[String(e)];
-  let per={},weeks=[],ext={},hours=[],prt={},parts={},gefs=null,gx=null;
+  let per={},weeks=[],ext={},hours=[],prt={},parts={},gefs=null,gx=null,fz=[],fzEns=[];
   if(B){
     for(const m in B.per){per[m]={};for(const d in B.per[m])per[m][d]={snow:B.per[m][d][0],rain:B.per[m][d][1]}}
     weeks=B.weeks||[];
@@ -588,11 +602,11 @@ async function load(e){
   }else{
     const base=`latitude=${LAT}&longitude=${LON}&elevation=${e}&hourly=precipitation,temperature_2m&timezone=Asia%2FTokyo`;
     const [det,ens,yr,ensw]=await Promise.all([
-      getJSON(`https://api.open-meteo.com/v1/forecast?${base.replace("temperature_2m&","temperature_2m,wind_speed_10m,cloud_cover,is_day&")}&models=${OM.map(m=>m[0]).join(",")}&forecast_days=16&past_days=7`),
+      getJSON(`https://api.open-meteo.com/v1/forecast?${base.replace("temperature_2m&","temperature_2m,wind_speed_10m,cloud_cover,is_day,freezing_level_height&")}&models=${OM.map(m=>m[0]).join(",")}&forecast_days=16&past_days=7`),
       getJSON(`https://ensemble-api.open-meteo.com/v1/ensemble?${base}&models=${ENS.map(m=>m[0]).join(",")}&forecast_days=35`).catch(()=>null),
       getJSON(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${LAT}&lon=${LON}&altitude=${e}`).catch(()=>null),
       // wind and cloud from the American ensemble, for the cards of the week beyond the models
-      getJSON(`https://ensemble-api.open-meteo.com/v1/ensemble?latitude=${LAT}&longitude=${LON}&elevation=${e}&hourly=wind_speed_10m,cloud_cover&timezone=Asia%2FTokyo&models=ncep_gefs05&forecast_days=35`).catch(()=>null)
+      getJSON(`https://ensemble-api.open-meteo.com/v1/ensemble?latitude=${LAT}&longitude=${LON}&elevation=${e}&hourly=wind_speed_10m,cloud_cover,freezing_level_height&timezone=Asia%2FTokyo&models=ncep_gefs05&forecast_days=35`).catch(()=>null)
     ]);
     const h=det.hourly;
     for(const[m]of OM){const P=h["precipitation_"+m],T=h["temperature_2m_"+m];if(P&&T){per[m]=sumDaily(h.time,P,T);ext[m]=extras(h.time,T,h["wind_speed_10m_"+m],h["cloud_cover_"+m]);prt[m]=sumParts(h.time,P,T)}}
@@ -601,6 +615,9 @@ async function load(e){
       const v=OM.filter(([m])=>prt[m]&&prt[m][d]&&prt[m][d][k][2]>=7).map(([m])=>prt[m][d][k]);
       return v.length>=3?{snow:median(v.map(a=>a[0])),rain:median(v.map(a=>a[1]))}:null});
     hours=hourly(h);
+    // only the American and German models give a freezing level; each day takes the mean of those that do
+    fz=OM.map(([m])=>h["freezing_level_height_"+m]).filter(F=>F&&F.some(v=>v!=null)).map(F=>fzDaily(h.time,F));
+    if(ensw&&ensw.hourly)fzEns=Object.keys(ensw.hourly).filter(k=>k.startsWith("freezing_level_height")).map(k=>fzDaily(ensw.hourly.time,ensw.hourly[k]));
     if(yr&&yr.properties)per.metno=yrDaily(yr.properties.timeseries);
     if(ens){
       const eh=ens.hourly, edays=[...new Set(eh.time.map(t=>t.slice(0,10)))];
@@ -629,7 +646,8 @@ async function load(e){
     const cv=vals.filter(v=>v.c);
     const xs=MODELS.filter(mm=>counted(mm)&&ext[mm[0]]&&ext[mm[0]][d]).map(mm=>ext[mm[0]][d]);
     const mx=k=>{const a=xs.map(o=>o[k]).filter(v=>v!=null);return a.length>=2?median(a):null};
-    return {d,vals,parts:parts[d]||null,n:cv.length,tmax:mx("tmax"),tmin:mx("tmin"),wind:mx("wind"),cloud:mx("cloud"),med:cv.length>=3?median(cv.map(v=>v.snow)):null,min:cv.length?Math.min(...cv.map(v=>v.snow)):null,max:cv.length?Math.max(...cv.map(v=>v.snow)):null,rain:cv.length>=3?median(cv.map(v=>v.rain)):null};
+    const fd=fz.map(o=>o[d]).filter(Boolean);
+    return {d,vals,parts:parts[d]||null,fz:fd.length?{mean:fd.reduce((t,o)=>t+o.mean,0)/fd.length,lo:Math.min(...fd.map(o=>o.lo)),hi:Math.max(...fd.map(o=>o.hi))}:null,n:cv.length,tmax:mx("tmax"),tmin:mx("tmin"),wind:mx("wind"),cloud:mx("cloud"),med:cv.length>=3?median(cv.map(v=>v.snow)):null,min:cv.length?Math.min(...cv.map(v=>v.snow)):null,max:cv.length?Math.max(...cv.map(v=>v.snow)):null,rain:cv.length>=3?median(cv.map(v=>v.rain)):null};
   }).filter(x=>x.med!=null);
   avalanche(all);  // runs from the past week, so snow already fallen counts
   theDay(all);
@@ -646,7 +664,8 @@ async function load(e){
       const sn=v.map(o=>o.snow);
       const mid=(arr,k)=>{const a=arr.map(o=>o[d]&&o[d][k]).filter(z=>z!=null);return a.length>=5?median(a):null};
       const pp=[0,1,2].map(k=>{const a=gx.parts.filter(o=>o[d]&&o[d][k][2]>=7).map(o=>o[d][k]);return a.length>=5?{snow:median(a.map(z=>z[0])),rain:median(a.map(z=>z[1]))}:null});
-      far.push({d,med:median(sn),min:q(sn,.1),max:q(sn,.9),rain:median(v.map(o=>o.rain)),n:v.length,ens:true,
+      const fe=fzEns.map(o=>o[d]).filter(Boolean).map(o=>o.mean);
+      far.push({d,fz:fe.length>=5?{mean:median(fe),lo:q(fe,.1),hi:q(fe,.9)}:null,med:median(sn),min:q(sn,.1),max:q(sn,.9),rain:median(v.map(o=>o.rain)),n:v.length,ens:true,
         tmax:mid(gx.temp,"tmax"),tmin:mid(gx.temp,"tmin"),wind:mid(gx.sky,"wind"),cloud:mid(gx.sky,"cloud"),parts:pp});
     }
   }
@@ -672,14 +691,25 @@ function setupTip(plot,tip){
 
 function drawDaily(D){
   const svg=document.getElementById("dsvg"),plot=document.getElementById("dplot"),tipF=setupTip(plot,document.getElementById("dtip"));
-  const W=svg.clientWidth||plot.clientWidth,H=260,m={t:18,r:8,b:44,l:34};
   const data=D.daily.concat(D.far||[]), n=data.length;
+  const hasF=data.some(x=>x.fz);
+  const W=svg.clientWidth||plot.clientWidth,H=260,m={t:18,r:hasF?38:8,b:44,l:34};
   const ymax=Math.max(10,...data.map(x=>x.max||0));
   const step=niceStep(ymax), top=Math.ceil(ymax/step)*step;
   const iw=W-m.l-m.r, ih=H-m.t-m.b, bw=iw/n, bar=Math.min(34,bw*0.55);
   const y=v=>m.t+ih-(v/top)*ih;
-  let s="";
+  let s="",hits="";
   for(let v=0;v<=top;v+=step)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(${v?"--grid":"--axis"})"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  // freezing level: a line on its own scale (metres, right-hand side), with the chosen height as a dashed line
+  let fline="";
+  if(hasF){
+    const ftop=Math.max(2000,Math.ceil(Math.max(el,...data.map(x=>x.fz?x.fz.mean:0))/500)*500),fs=ftop>2500?1000:500;
+    const yF=v=>m.t+ih-(Math.max(0,v)/ftop)*ih;
+    for(let v=0;v<=ftop;v+=fs)s+=`<text x="${W-m.r+6}" y="${yF(v)+4}">${v?v.toLocaleString():"0 m"}</text>`;
+    fline+=`<line x1="${m.l}" x2="${W-m.r}" y1="${yF(el)}" y2="${yF(el)}" stroke="var(--ink-2)" stroke-dasharray="5 4"/>`;
+    const pts=data.map((x,i)=>x.fz?[m.l+bw*i+bw/2,yF(x.fz.mean)]:null).filter(Boolean);
+    fline+=`<path d="M${pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" L")}" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>`+pts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.2" fill="var(--ink)"/>`).join("");
+  }
   data.forEach((x,i)=>{
     const cx=m.l+bw*i+bw/2, h=Math.max(0,y(0)-y(x.med));
     if(x.ens&&i&&!data[i-1].ens)s+=`<line x1="${m.l+bw*i}" x2="${m.l+bw*i}" y1="${m.t}" y2="${y(0)}" stroke="var(--axis)" stroke-dasharray="3 3"/>`;
@@ -689,15 +719,17 @@ function drawDaily(D){
     const lab=bw>=46?dlab(x.d):(bw<24&&i%2)?"":String(dparts(x.d).getDate());
     if(lab)s+=`<text class="day" x="${cx}" y="${H-m.b+17}" text-anchor="middle">${lab}</text>`;
     if(x.rain>=2)s+=bw>=36?`<text x="${cx}" y="${H-m.b+33}" text-anchor="middle" style="fill:var(--s2)">rain</text>`:`<circle cx="${cx}" cy="${H-m.b+29}" r="3.5" fill="var(--s2)"><title>rain</title></circle>`;
-    s+=`<rect class="hit" data-i="${i}" x="${m.l+bw*i}" y="${m.t}" width="${bw}" height="${ih+m.b}" fill="transparent"/>`;
+    hits+=`<rect class="hit" data-i="${i}" x="${m.l+bw*i}" y="${m.t}" width="${bw}" height="${ih+m.b}" fill="transparent"/>`;
   });
-  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("height",H);svg.innerHTML=s;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("height",H);svg.innerHTML=s+fline+hits;
+  const r50=v=>(Math.round(Math.max(0,v)/50)*50).toLocaleString();
   svg.onpointermove=ev=>{
     const r=ev.target.closest(".hit");if(!r){tipF(null);return}
     const x=data[+r.dataset.i],pr=plot.getBoundingClientRect();
-    if(x.ens){tipF(`<div><b>${dlong(x.d)}</b> · beyond the models</div><div>American ensemble: middle <b>${r0(x.med)} cm</b> of ${x.n} runs</div><div class="m">most runs ${r0(x.min)}–${r0(x.max)} cm; only a hint this far ahead</div>`,ev.clientX-pr.left,ev.clientY-pr.top);return}
+    const fzr=x.fz?`<div class="m">Freezing level about ${r50(x.fz.mean)} m (${r50(x.fz.lo)} to ${r50(x.fz.hi)} m)</div>`:"";
+    if(x.ens){tipF(`<div><b>${dlong(x.d)}</b> · beyond the models</div><div>American ensemble: middle <b>${r0(x.med)} cm</b> of ${x.n} runs</div><div class="m">most runs ${r0(x.min)}–${r0(x.max)} cm; only a hint this far ahead</div>${fzr}`,ev.clientX-pr.left,ev.clientY-pr.top);return}
     const rows=x.vals.map(v=>`<div>${esc(v.name)}: <b>${r0(v.snow)} cm</b>${v.rain>=1?` <span class="m">(${r0(v.rain)} mm rain)</span>`:""}</div>`).join("");
-    tipF(`<div><b>${dlong(x.d)}</b> · middle ${r0(x.med)} cm of ${x.n} models</div>${rows}`,ev.clientX-pr.left,ev.clientY-pr.top);
+    tipF(`<div><b>${dlong(x.d)}</b> · middle ${r0(x.med)} cm of ${x.n} models</div>${rows}${fzr}`,ev.clientX-pr.left,ev.clientY-pr.top);
   };
   svg.onpointerleave=()=>tipF(null);
 }
