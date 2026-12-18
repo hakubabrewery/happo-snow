@@ -263,7 +263,7 @@ summary::marker{color:#647592}
 
 <section class="note">
   <p><b>Cards.</b> The middle of nine weather models. Small bars: new snow in cm for the morning (4:00 to 12:00), afternoon (12:00 to 20:00) and night (20:00 to 4:00); orange is rain in mm. Pale cards rest on fewer than five models. Dashed cards come from the American ensemble alone and are only a hint.</p>
-  <p><b>The Day.</b> Powder rating out of 10. A 10 needs 30 cm of fresh snow, cold and sun; a cloudy day stops at 9. With no fresh snow a sunny, cold day scores 4 and a cloudy one 2. Heavy snow in the day adds a point at the base and middle and takes one off at the top. Rain, an avalanche estimate of 4 or more and lift-stopping wind pull it down. An orange dot by the date marks a weekend or holiday.</p>
+  <p><b>The Day.</b> Powder rating out of 10. A 10 needs 30 cm of fresh snow, cold and sun; a cloudy day stops at 9. With no fresh snow a sunny, cold day scores up to 7 while the last snow has stayed cold, fading to 4 over about a week; a cloudy one 2 to 3. Heavy snow in the day adds a point at the base and middle and takes one off at the top. Rain, an avalanche estimate of 4 or more and lift-stopping wind pull it down. An orange dot by the date marks a weekend or holiday.</p>
   <p><b>Avalanche strip.</b> A rough estimate (1 to 5) from the weather alone; it cannot see the snowpack. Before going off-piste, read the bulletin at <a href="https://nadare.jp/" target="_blank" rel="noopener">nadare.jp</a>.</p>
   <p><b>Charts.</b> Thin lines run from the lowest model to the highest. White line: freezing level; above the dashed line means rain at the height chosen. Orange days, and anything beyond two weeks, are only a hint.</p>
 </section>
@@ -484,9 +484,22 @@ function theDay(A,e){
     // with no fresh snow a day still earns a base for being a good day on the hill (CEO, 19 Dec 2026: "yes" to
     // "a sunny, cold day with no new snow could score 3 or 4, and a cloudy one 2"): 2, plus 1 for sun, plus 1 more
     // if it is sunny and cold. Fresh snow then lifts the score from that base towards the full-snow figure.
-    const base=2+sun*(1+cold),full=10*(0.7+0.2*cold+0.1*sun);
+    // Snow that has stayed cold since it fell keeps the base up (CEO, 19 Dec 2026: "A cold sunny day with no fresh
+    // snow but it hasn't warmed up much since the last fresh snow can still score up to a 7, but as duration since
+    // last snow increases the score goes down"). The last snow day is the latest earlier day with 5 cm or more;
+    // "not warmed" means every day since, today included, has a high of +1 or below and no rain of 2 mm or more.
+    // Up to two days after the snow it adds 3 points to a sunny, cold day (so 7), then half a point less each day,
+    // nothing after eight days; half as much under cloud, and in proportion to how cold today is.
+    let since=0,keep=0;
+    for(let k=1;k<=i;k++){
+      const y=A[i-k+1];if(y.tmax==null||y.tmax>1||y.rain>=2)break;  // the days after the snow, back from today
+      if(A[i-k].med>=5){since=k;break}
+    }
+    if(since)keep=Math.max(0,3-0.5*Math.max(0,since-2))*(0.5+0.5*sun)*cold;
+    const base=2+sun*(1+cold)+keep,full=Math.max(base,10*(0.7+0.2*cold+0.1*sun));
     let v=base+(full-base)*cl(fresh/30);
     const why=[`${r0(fresh)} cm of fresh snow counted (${r0(am)} this morning, ${r0(Math.max(0,a.med)+Math.max(0,b.med))} over the two days before`+(kept>=0.5?`, ${r0(kept)} older and kept cold`:"")+`)`,x.cloud==null?"cloud not known":x.cloud<30?"sunny":x.cloud<70?"sunny spells":"cloudy",`high ${deg(x.tmax)}`];
+    if(keep>=0.5)why.push(`last snow ${since} day${since>1?"s":""} ago and kept cold`);
     if(x.med>=10){
       if(e>=1800){v=Math.max(0,v-1);why.push("heavy snow in the day, poor visibility up high")}
       else{v=Math.max(v,Math.min(9,v+1));why.push("heavy snow in the day, tracks refill")}
