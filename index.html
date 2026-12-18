@@ -76,6 +76,7 @@ summary{cursor:pointer;color:var(--ink-2);font-size:14px;padding:6px 0}
 .days{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px}
 .dc{flex:0 0 84px;scroll-snap-align:start;border:1px solid var(--border);border-radius:8px;padding:8px 3px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1px;font-variant-numeric:tabular-nums}
 .dc.thin{opacity:.6}
+.dc.ens{border-style:dashed}
 .dc .dd{font-size:12.5px;font-weight:600}
 .dc svg.ic{width:30px;height:30px;margin:1px 0}
 .dc .wl{font-size:11px;color:var(--ink-2);line-height:1.2;min-height:2.4em}
@@ -132,7 +133,7 @@ td.why{text-align:left;white-space:normal;min-width:240px}
 .hc .hw svg{width:11px;height:11px}
 .hc .hw.strong{color:var(--ink);font-weight:650}
 @media(min-width:900px){.hours{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));row-gap:12px;overflow:visible;padding:0}.hc .hd.rs{visibility:visible}}
-@media(min-width:900px){.days{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));overflow:visible;padding:0}.navs{display:none}}
+@media(min-width:900px){.days{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));overflow:visible;padding:0;row-gap:8px}.navs{display:none}}
 </style>
 </head>
 <body>
@@ -154,7 +155,7 @@ td.why{text-align:left;white-space:normal;min-width:240px}
 
 <section class="card" id="weather">
   <h2 id="wtitle">Daily weather</h2>
-  <p class="sub"><b>The Day</b> rates each day out of 10 for deep powder riding (how it is worked out is at the foot of the page). The three small bars split each day's new snow (cm) into morning (4:00 to 12:00), afternoon (12:00 to 20:00) and night (20:00 to 4:00 the next morning). Orange is rain, in mm.</p>
+  <p class="sub"><b>The Day</b> rates each day out of 10 for deep powder riding (how it is worked out is at the foot of the page). The three small bars split each day's new snow (cm) into morning (4:00 to 12:00), afternoon (12:00 to 20:00) and night (20:00 to 4:00 the next morning). Orange is rain, in mm. The last seven days, with dashed edges, lie beyond the models: they come from the American ensemble alone and are only a hint, so they carry no rating.</p>
   <div class="navs"><button id="dprev" aria-label="Earlier days">‹</button><button id="dnext" aria-label="Later days">›</button></div>
   <p class="jan" id="jan" hidden></p>
   <div class="days" id="days" tabindex="0" aria-label="Daily weather, scroll sideways"></div>
@@ -202,7 +203,7 @@ td.why{text-align:left;white-space:normal;min-width:240px}
 </section>
 
 <section class="note">
-  <p><b>How this page works.</b> Each time it opens, the page fetches nine weather models (through Open-Meteo) and shows the middle of them; thin lines run from the lowest model to the highest, and pale days rest on fewer than five. Wind is the general wind 10 m up, so ridges are windier. The hour-by-hour figures take the middle of the models for each hour, so when the models disagree on timing the hours add up to less than the day's figure. The same goes for the three parts of the day on each card, and the night part runs on to 4:00 the next morning, so the three need not add up to the day's figure. The last week of the day-by-day chart, in orange, lies beyond the models: it is the middle of the American ensemble's runs for each day, and only a hint. The five-week outlook comes from the European and American ensembles; beyond two weeks it is only a hint.</p>
+  <p><b>How this page works.</b> Each time it opens, the page fetches nine weather models (through Open-Meteo) and shows the middle of them; thin lines run from the lowest model to the highest, and pale days rest on fewer than five. Wind is the general wind 10 m up, so ridges are windier. The hour-by-hour figures take the middle of the models for each hour, so when the models disagree on timing the hours add up to less than the day's figure. The same goes for the three parts of the day on each card, and the night part runs on to 4:00 the next morning, so the three need not add up to the day's figure. The last week of the daily cards (dashed edges) and of the day-by-day chart (orange) lies beyond the models: it is the middle of the American ensemble's runs for each day, and only a hint. The five-week outlook comes from the European and American ensembles; beyond two weeks it is only a hint.</p>
   <p><b>The Day</b> rates each day out of 10 for deep powder riding. A 10 is sunny and cold, with 40 cm or more of new snow over the two days before and an avalanche estimate of 3 or below. Less snow scales the whole rating down; cloud and a high above −3° take up to 3 points each; rain holds it to 2, and an avalanche estimate of 4 holds it to 6. It does not count wind or lift closures, and forecasts four or more days ahead play storms down, so far-off days tend to score low.</p>
   <p><b>The avalanche estimate</b> compares three days of new snow with 40 cm (30 cm in wind, less in deep cold or on a weak surface); rain and warming raise it. Forecasts four or more days ahead play storms down, so from day 4 the estimate counts their snow 1.6 times; a week out it still misses most big storms.</p>
 </section>
@@ -446,14 +447,15 @@ function partBars(x,top){
   }).join("")+`</div>`;
 }
 function drawDays(D){
-  const ptop=Math.max(10,...D.daily.flatMap(x=>(x.parts||[]).map(p=>p?Math.max(p.snow,p.rain>=1&&p.snow<0.5?p.rain:0):0)));
+  const cards=D.daily.concat(D.far||[]);
+  const ptop=Math.max(10,...cards.flatMap(x=>(x.parts||[]).map(p=>p?Math.max(p.snow,p.rain>=1&&p.snow<0.5?p.rain:0):0)));
   const box=document.getElementById("days");
-  box.style.setProperty("--n",D.daily.length);
+  box.style.setProperty("--n",cards.length>16?Math.ceil(cards.length/2):cards.length);  // wide screens: two rows once the ensemble week is added
   document.getElementById("wtitle").textContent=`Daily weather at ${el.toLocaleString()} m`;
-  box.innerHTML=D.daily.map(x=>{
+  box.innerHTML=cards.map(x=>{
     const[k,label]=wx(x);
     const strong=x.wind!=null&&x.wind>=40;
-    return `<div class="dc${x.n<5?" thin":""}"><div class="dd">${dlab(x.d)}</div>`+
+    return `<div class="dc${x.ens?" thin ens":x.n<5?" thin":""}"${x.ens?` title="Beyond the models: the middle of the American ensemble's ${x.n} runs, only a hint"`:""}><div class="dd">${dlab(x.d)}</div>`+
       `<svg class="ic" viewBox="0 0 32 32" role="img" aria-label="${label}"><title>${label}</title>${ICON[k]}</svg>`+
       `<div class="wl">${label}</div>`+
       `<div class="sn">${x.med>=1?r0(x.med)+" cm":"–"}</div>`+partBars(x,ptop)+
@@ -505,17 +507,19 @@ async function load(e){
   // opened from the laptop there is no such file, so the page fetches and works it out live.
   if(bundle===undefined)bundle=await fetch("forecast.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
   const B=bundle&&bundle.heights&&bundle.heights[String(e)];
-  let per={},weeks=[],ext={},hours=[],prt={},parts={},gefs=null;
+  let per={},weeks=[],ext={},hours=[],prt={},parts={},gefs=null,gx=null;
   if(B){
     for(const m in B.per){per[m]={};for(const d in B.per[m])per[m][d]={snow:B.per[m][d][0],rain:B.per[m][d][1]}}
     weeks=B.weeks||[];
     for(const d in B.parts||{})parts[d]=B.parts[d].map(a=>a?{snow:a[0],rain:a[1]}:null);
   }else{
     const base=`latitude=${LAT}&longitude=${LON}&elevation=${e}&hourly=precipitation,temperature_2m&timezone=Asia%2FTokyo`;
-    const [det,ens,yr]=await Promise.all([
+    const [det,ens,yr,ensw]=await Promise.all([
       getJSON(`https://api.open-meteo.com/v1/forecast?${base.replace("temperature_2m&","temperature_2m,wind_speed_10m,cloud_cover,is_day&")}&models=${OM.map(m=>m[0]).join(",")}&forecast_days=16&past_days=7`),
       getJSON(`https://ensemble-api.open-meteo.com/v1/ensemble?${base}&models=${ENS.map(m=>m[0]).join(",")}&forecast_days=35`).catch(()=>null),
-      getJSON(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${LAT}&lon=${LON}&altitude=${e}`).catch(()=>null)
+      getJSON(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${LAT}&lon=${LON}&altitude=${e}`).catch(()=>null),
+      // wind and cloud from the American ensemble, for the cards of the week beyond the models
+      getJSON(`https://ensemble-api.open-meteo.com/v1/ensemble?latitude=${LAT}&longitude=${LON}&elevation=${e}&hourly=wind_speed_10m,cloud_cover&timezone=Asia%2FTokyo&models=ncep_gefs05&forecast_days=35`).catch(()=>null)
     ]);
     const h=det.hourly;
     for(const[m]of OM){const P=h["precipitation_"+m],T=h["temperature_2m_"+m];if(P&&T){per[m]=sumDaily(h.time,P,T);ext[m]=extras(h.time,T,h["wind_speed_10m_"+m],h["cloud_cover_"+m]);prt[m]=sumParts(h.time,P,T)}}
@@ -533,7 +537,14 @@ async function load(e){
       for(const[m]of ENS){
         const keys=Object.keys(eh).filter(k=>k.startsWith("precipitation")&&k.endsWith("_"+m));
         const members=keys.map(k=>sumDaily(eh.time,eh[k],eh[k.replace("precipitation","temperature_2m")]||[]));
-        if(m==="ncep_gefs05")gefs=members;
+        if(m==="ncep_gefs05"){
+          gefs=members;
+          const wh=ensw&&ensw.hourly;
+          gx={parts:keys.map(k=>sumParts(eh.time,eh[k],eh[k.replace("precipitation","temperature_2m")]||[])),
+              temp:keys.map(k=>{const T=eh[k.replace("precipitation","temperature_2m")]||[];return extras(eh.time,T,null,null)}),
+              // one model asked for alone, so its runs carry no model name; wind stands in for temperature to count the hours
+              sky:wh?Object.keys(wh).filter(k=>k.startsWith("wind_speed_10m")).map(k=>extras(wh.time,wh[k],wh[k],wh[k.replace("wind_speed_10m","cloud_cover")])):[]};
+        }
         res[m]=wk.map(ds=>{const t=members.filter(mm=>ds.filter(d=>mm[d]).length>=5).map(mm=>ds.reduce((s,d)=>s+(mm[d]?mm[d].snow:0),0)*7/ds.filter(d=>mm[d]).length);return t.length>=5?{med:median(t),p10:q(t,.1),p90:q(t,.9),n:t.length}:null});
       }
       weeks=wk.map((ds,i)=>({from:ds[0],to:ds[ds.length-1],ens:ENS.map(([m])=>res[m][i])}));
@@ -560,7 +571,10 @@ async function load(e){
       const x=dparts(lastD);x.setDate(x.getDate()+k);
       const d=ymd(x),v=gefs.map(mm=>mm[d]).filter(Boolean);if(v.length<5)break;
       const sn=v.map(o=>o.snow);
-      far.push({d,med:median(sn),min:q(sn,.1),max:q(sn,.9),rain:median(v.map(o=>o.rain)),n:v.length,ens:true});
+      const mid=(arr,k)=>{const a=arr.map(o=>o[d]&&o[d][k]).filter(z=>z!=null);return a.length>=5?median(a):null};
+      const pp=[0,1,2].map(k=>{const a=gx.parts.filter(o=>o[d]&&o[d][k][2]>=7).map(o=>o[d][k]);return a.length>=5?{snow:median(a.map(z=>z[0])),rain:median(a.map(z=>z[1]))}:null});
+      far.push({d,med:median(sn),min:q(sn,.1),max:q(sn,.9),rain:median(v.map(o=>o.rain)),n:v.length,ens:true,
+        tmax:mid(gx.temp,"tmax"),tmin:mid(gx.temp,"tmin"),wind:mid(gx.sky,"wind"),cloud:mid(gx.sky,"cloud"),parts:pp});
     }
   }
   // model totals over windows, median across models
