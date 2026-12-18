@@ -194,6 +194,7 @@ summary::marker{color:#647592}
 @media(max-width:560px){.tile .v{font-size:clamp(20px,6.3vw,26px)}}
 .legend .fl{width:16px;height:2px;background:var(--ink);flex:none}
 .dc .dd .bz{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--s2);margin-left:4px;vertical-align:middle}
+.dc .wn{margin-top:4px;width:calc(100% - 8px);border:1px solid #f5b83d;color:#f5b83d;border-radius:4px;font-size:10.5px;font-weight:650;line-height:16px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -264,6 +265,7 @@ summary::marker{color:#647592}
 <section class="note">
   <p><b>Cards.</b> The middle of nine weather models. Small bars: new snow in cm for the morning (4:00 to 12:00), afternoon (12:00 to 20:00) and night (20:00 to 4:00); orange is rain in mm. Pale cards rest on fewer than five models. Dashed cards come from the American ensemble alone and are only a hint.</p>
   <p><b>The Day.</b> Powder rating out of 10. A 10 needs 30 cm of fresh snow, cold and sun; a cloudy day stops at 9. With no fresh snow a sunny, cold day scores up to 7 while the last snow has stayed cold, fading to 4 over about a week; a cloudy one 2 to 3. Heavy snow in the day adds a point at the base and middle and takes one off at the top. Rain, an avalanche estimate of 4 or more and lift-stopping wind pull it down. An orange dot by the date marks a weekend or holiday.</p>
+  <p><b>Warnings.</b> Ice: rain or a thaw the day before, then a freeze, with little new snow on top. Wind: strong enough that lifts may stop (Gale: likely). Warming: a quick rise above freezing in the day.</p>
   <p><b>Avalanche strip.</b> A rough estimate (1 to 5) from the weather alone; it cannot see the snowpack. Before going off-piste, read the bulletin at <a href="https://nadare.jp/" target="_blank" rel="noopener">nadare.jp</a>.</p>
   <p><b>Charts.</b> Thin lines run from the lowest model to the highest. White line: freezing level; above the dashed line means rain at the height chosen. Orange days, and anything beyond two weeks, are only a hint.</p>
 </section>
@@ -519,6 +521,32 @@ function theDay(A,e){
   });
 }
 
+// Warnings on the daily cards (CEO, 19 Dec 2026: "ice (melted or rained the previous day then got cold), strong
+// winds, rapid daytime warming"). Each is [short label, what it means]. Runs over the same days as avalanche().
+//  Ice: the day before had real rain or a thaw (a high of +3 or above, with under 5 cm of snow), today's low is
+//       -1 or below, and under 5 cm of new snow has fallen by this morning to cover it.
+//  Wind: this page's wind figure is 12 km/h or more, the level from which lifts stopped on about 1 day in 3
+//       (15 and over: 1 in 2; 20 and over: 2 in 3; happo-one-wind-closures-2026-12-17.md).
+//  Warming: the high reaches +2 or above after rising 8 degrees or more from the day's low, or 5 or more above
+//       the day before's high.
+function warnings(A){
+  A.forEach((x,i)=>{
+    const a=A[i-1],w=[];x.warn=w;
+    if(x.tmax==null)return;
+    const ps=(x.parts||[]).filter(Boolean),pt=ps.reduce((t,p)=>t+p.snow,0);
+    const am=Math.max(0,x.med)*(x.parts&&x.parts[0]&&pt>=0.5?x.parts[0].snow/pt:1/3);
+    // rain counts when it was a real soaking (5 mm or more, or more mm of rain than a fifth of that day's cm of snow),
+    // not a little rain mixed into a big snowfall; a thaw counts when under 5 cm of snow fell that day
+    const soaked=a&&(a.rain>=5||(a.rain>=2&&a.rain>Math.max(0,a.med)/5)),thawed=a&&a.tmax!=null&&a.tmax>=3&&!(a.med>=5);
+    if((soaked||thawed)&&x.tmin!=null&&x.tmin<=-1&&am<5)
+      w.push(["Ice",(soaked?"rain":"a thaw ("+deg(a.tmax)+")")+" the day before, then a freeze ("+deg(x.tmin)+"), with little new snow on top"]);
+    if(x.wind!=null&&x.wind>=12)
+      w.push([x.wind>=20?"Gale":"Wind",`wind ${r0(x.wind)} km/h on this page; lifts stopped on about ${x.wind>=20?"2 days in 3":x.wind>=15?"1 day in 2":"1 day in 3"} at this level`]);
+    if(x.tmax>=2&&((x.tmin!=null&&x.tmax-x.tmin>=8)||(a&&a.tmax!=null&&x.tmax-a.tmax>=5)))
+      w.push(["Warming",`rising to ${deg(x.tmax)}`+(x.tmin!=null&&x.tmax-x.tmin>=8?` from ${deg(x.tmin)}`:` (${deg(a.tmax)} the day before)`)+`; snow turns heavy and wet slides are more likely`]);
+  });
+}
+
 // Hour by hour for the next 72 hours: the middle of the counted models for each hour (snow and rain worked out
 // per model with the same temperature rule as the daily figures, then the middle taken).
 function hourly(h){
@@ -597,11 +625,12 @@ function drawDays(D){
       (x.day?`<div class="td${x.day.v>=8?" hot":""}" title="The Day, ${x.day.v} out of 10: ${esc(x.day.why.join("; "))}" aria-label="The Day rating ${x.day.v} out of 10"><span class="tk">The Day</span><span class="tv"><b>${x.day.v}</b>/10</span></div>`:"")+
       (x.av?`<div class="av" style="background:${AV[x.av.lv][1]};color:${AV[x.av.lv][2]}" title="Avalanche estimate ${x.av.lv}, ${AV[x.av.lv][0]}: ${esc(x.av.why.join("; "))}" aria-label="Avalanche estimate ${x.av.lv}, ${AV[x.av.lv][0]}">${AVIC}${x.av.lv}</div>`:"")+
       janStrip(x.d)+
+      (x.warn||[]).map(w=>`<div class="wn" title="${esc(w[0]+": "+w[1])}">! ${w[0]}</div>`).join("")+
       `</div>`;
   }).join("");
   document.getElementById("avkey").innerHTML=`<li>Avalanche estimate:</li>`+AV.slice(1).map((a,i)=>`<li><span class="n" style="background:${a[1]};color:${a[2]}">${i+1}</span>${a[0]}</li>`).join("");
   document.getElementById("avtable").innerHTML=`<thead><tr><th>Day</th><th>Estimate</th><th style="text-align:left">What drives it</th><th>The Day</th><th style="text-align:left">What drives it</th></tr></thead><tbody>`+
-    D.daily.map(x=>x.av?`<tr><td>${dlong(x.d)}</td><td>${x.av.lv} ${AV[x.av.lv][0]}</td><td class="why">${esc(x.av.why.join("; "))}</td><td>${x.day?x.day.v+"/10":"–"}</td><td class="why">${x.day?esc(x.day.why.join("; ")):""}</td></tr>`:"").join("")+`</tbody>`;
+    D.daily.map(x=>x.av?`<tr><td>${dlong(x.d)}</td><td>${x.av.lv} ${AV[x.av.lv][0]}</td><td class="why">${esc(x.av.why.join("; "))}</td><td>${x.day?x.day.v+"/10":"–"}</td><td class="why">${x.day?esc(x.day.why.join("; ")):""}${(x.warn||[]).map(w=>`<br><b>${w[0]}:</b> ${esc(w[1])}`).join("")}</td></tr>`:"").join("")+`</tbody>`;
 }
 // Today's rating from the Japan Avalanche Network, read each morning into jan.json beside the public page
 // (fetch_jan.py and a GitHub Action in the happo-snow repository). Absolute address, so the laptop copy shows it too.
@@ -697,6 +726,7 @@ async function load(e){
   }).filter(x=>x.med!=null);
   avalanche(all);  // runs from the past week, so snow already fallen counts
   theDay(all,e);
+  warnings(all);
   const daily=all.filter(x=>x.d>=todayStr());
   // The week beyond the models' reach, from the American ensemble alone (the only one that runs this far):
   // each day the middle of its runs, with the range most runs fall in (10th to 90th in 100).
