@@ -265,7 +265,7 @@ summary::marker{color:#647592}
 <section class="note">
   <p><b>Cards.</b> The middle of nine weather models. Small bars: new snow in cm for the morning (4:00 to 12:00), afternoon (12:00 to 20:00) and night (20:00 to 4:00); orange is rain in mm. Pale cards rest on fewer than five models. Dashed cards come from the American ensemble alone and are only a hint.</p>
   <p><b>The Day.</b> Powder rating out of 10. A 10 needs 30 cm of fresh snow, cold and sun; a cloudy day stops at 9. With no fresh snow a sunny, cold day scores up to 7 while the last snow has stayed cold, fading to 4 over about a week; a cloudy one 2 to 3. Heavy snow in the day adds a point at the base and middle and takes one off at the top. Rain, an avalanche estimate of 4 or more and lift-stopping wind pull it down. An orange dot by the date marks a weekend or holiday.</p>
-  <p><b>Warnings.</b> Ice: rain or a thaw the day before, then a freeze, with little new snow on top. Wind: strong enough that lifts may stop (Gale: likely). Warming: a quick rise above freezing in the day.</p>
+  <p><b>Warnings.</b> Blizzard: heavy snow with medium to strong wind. Ice: rain or a thaw the day before, then a freeze, with little new snow on top. Wind: strong enough that lifts may stop (Gale: likely). Warming: a quick rise above freezing in the day.</p>
   <p><b>Avalanche strip.</b> A rough estimate (1 to 5) from the weather alone; it cannot see the snowpack. Before going off-piste, read the bulletin at <a href="https://nadare.jp/" target="_blank" rel="noopener">nadare.jp</a>.</p>
   <p><b>Charts.</b> Thin lines run from the lowest model to the highest. White line: freezing level; above the dashed line means rain at the height chosen. Orange days, and anything beyond two weeks, are only a hint.</p>
 </section>
@@ -540,7 +540,12 @@ function warnings(A){
     const soaked=a&&(a.rain>=5||(a.rain>=2&&a.rain>Math.max(0,a.med)/5)),thawed=a&&a.tmax!=null&&a.tmax>=3&&!(a.med>=5);
     if((soaked||thawed)&&x.tmin!=null&&x.tmin<=-1&&am<5)
       w.push(["Ice",(soaked?"rain":"a thaw ("+deg(a.tmax)+")")+" the day before, then a freeze ("+deg(x.tmin)+"), with little new snow on top"]);
-    if(x.wind!=null&&x.wind>=12)
+    // Blizzard (CEO, 19 Dec 2026: "Heavy snow plus medium to strong wind gets a blizzard warning"): 10 cm or more
+    // that day (the page's "Heavy snow") with a wind figure of 9 km/h or more (9 to 12 is the middle band of the
+    // wind closure research; 12 and over is strong). It takes the place of the Wind or Gale tag.
+    if(x.med>=10&&x.wind!=null&&x.wind>=9)
+      w.push(["Blizzard",`${r0(x.med)} cm of snow with wind ${r0(x.wind)} km/h on this page: poor visibility and drifting`+(x.wind>=12?`; lifts stopped on about ${x.wind>=20?"2 days in 3":x.wind>=15?"1 day in 2":"1 day in 3"} at this wind`:"")]);
+    else if(x.wind!=null&&x.wind>=12)
       w.push([x.wind>=20?"Gale":"Wind",`wind ${r0(x.wind)} km/h on this page; lifts stopped on about ${x.wind>=20?"2 days in 3":x.wind>=15?"1 day in 2":"1 day in 3"} at this level`]);
     if(x.tmax>=2&&((x.tmin!=null&&x.tmax-x.tmin>=8)||(a&&a.tmax!=null&&x.tmax-a.tmax>=5)))
       w.push(["Warming",`rising to ${deg(x.tmax)}`+(x.tmin!=null&&x.tmax-x.tmin>=8?` from ${deg(x.tmin)}`:` (${deg(a.tmax)} the day before)`)+`; snow turns heavy and wet slides are more likely`]);
