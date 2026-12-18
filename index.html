@@ -76,6 +76,15 @@ summary{cursor:pointer;color:var(--ink-2);font-size:14px;padding:6px 0}
 .dc .w{font-size:11.5px;color:var(--ink-2);white-space:nowrap;display:flex;align-items:center;gap:2px}
 .dc .w svg{width:12px;height:12px}
 .dc .w.strong{color:var(--ink);font-weight:600}
+.dc .sl{display:flex;gap:1px;width:100%;padding:0 3px;margin:3px 0 2px}
+.dc .sc{flex:1;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.dc .sc .sv{font-size:11px;font-weight:650;line-height:14px;color:var(--s1)}
+.dc .sc .sv.no{color:var(--ink-2);font-weight:400}
+.dc .sc i{display:block;width:70%;max-width:14px;background:var(--s1);border-radius:2px 2px 0 0;flex:none}
+.dc .sc.rn i{background:var(--s2)}
+.dc .sc.rn .sv{color:var(--s2)}
+.dc .sc .sk{width:100%;border-top:1px solid var(--axis);font-size:9.5px;line-height:13px;height:13px;color:var(--ink-2);display:flex;align-items:center;justify-content:center}
+.dc .sc .sk svg{width:9px;height:9px}
 .navs{display:flex;gap:8px;justify-content:flex-end;margin:-4px 0 6px}
 .navs button{font:inherit;font-size:18px;width:44px;height:40px;border-radius:8px;border:1px solid var(--axis);background:var(--surface);color:var(--ink);cursor:pointer}
 .navs button:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
@@ -130,6 +139,7 @@ td.why{text-align:left;white-space:normal;min-width:240px}
 
 <section class="card" id="weather">
   <h2 id="wtitle">Daily weather</h2>
+  <p class="sub">The three small bars split each day's new snow (cm) into morning (4:00 to 12:00), afternoon (12:00 to 20:00) and night (20:00 to 4:00 the next morning). Orange is rain, in mm.</p>
   <div class="navs"><button id="dprev" aria-label="Earlier days">‹</button><button id="dnext" aria-label="Later days">›</button></div>
   <p class="jan" id="jan" hidden></p>
   <div class="days" id="days" tabindex="0" aria-label="Daily weather, scroll sideways"></div>
@@ -176,7 +186,7 @@ td.why{text-align:left;white-space:normal;min-width:240px}
 </section>
 
 <section class="note">
-  <p><b>How this page works.</b> Each time it opens, the page fetches nine weather models (through Open-Meteo) and shows the middle of them; thin lines run from the lowest model to the highest, and pale days rest on fewer than five. Wind is the general wind 10 m up, so ridges are windier. The hour-by-hour figures take the middle of the models for each hour, so when the models disagree on timing the hours add up to less than the day's figure. The five-week outlook comes from the European and American ensembles; beyond two weeks it is only a hint.</p>
+  <p><b>How this page works.</b> Each time it opens, the page fetches nine weather models (through Open-Meteo) and shows the middle of them; thin lines run from the lowest model to the highest, and pale days rest on fewer than five. Wind is the general wind 10 m up, so ridges are windier. The hour-by-hour figures take the middle of the models for each hour, so when the models disagree on timing the hours add up to less than the day's figure. The same goes for the three parts of the day on each card, and the night part runs on to 4:00 the next morning, so the three need not add up to the day's figure. The five-week outlook comes from the European and American ensembles; beyond two weeks it is only a hint.</p>
   <p><b>The avalanche estimate</b> compares three days of new snow with 40 cm (30 cm in wind, less in deep cold or on a weak surface); rain and warming raise it. Forecasts four or more days ahead play storms down, so from day 4 the estimate counts their snow 1.6 times; a week out it still misses most big storms.</p>
 </section>
 </main>
@@ -216,6 +226,22 @@ function sumDaily(times,P,T){
   }
   const out={};for(const d in n)if(n[d]>=20)out[d]={snow:snow[d],rain:rain[d]};
   return out;
+}
+
+// New snow and rain in three 8-hour parts of the day, for one model: morning 4:00-12:00, afternoon 12:00-20:00,
+// night 20:00-4:00 (the hours after midnight belong to the night of the day before). Each part: [snow, rain, hours].
+const PARTS=[["am","morning, 4:00 to 12:00"],["pm","afternoon, 12:00 to 20:00"],["night","night, 20:00 to 4:00"]];
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function sumParts(times,P,T){
+  const o={};
+  for(let i=0;i<times.length;i++){
+    const p=P[i],t=T[i];if(p==null||t==null)continue;
+    const hr=+times[i].slice(11,13);let d=times[i].slice(0,10),k=hr<12?0:hr<20?1:2;
+    if(hr<4){const x=dparts(d);x.setDate(x.getDate()-1);d=ymd(x);k=2}
+    const a=(o[d]||(o[d]=[[0,0,0],[0,0,0],[0,0,0]]))[k];
+    a[0]+=p*ratio(t);a[1]+=p*rainPart(t);a[2]++;
+  }
+  return o;
 }
 
 // Yr (MET Norway): UTC times, hourly steps for about 2 days then 6-hour steps; spread each step over its hours, in Japan time
@@ -368,7 +394,20 @@ function drawHours(D){
   }).join("");
 }
 
+function partBars(x,top){
+  if(!x.parts)return "";
+  return `<div class="sl">`+x.parts.map((p,k)=>{
+    const key=k===2?`<svg viewBox="0 0 32 32" aria-hidden="true">${MOON}</svg>`:PARTS[k][0];
+    const snow=p&&p.snow>=0.5,rain=p&&!snow&&p.rain>=1,v=snow?p.snow:rain?p.rain:0;
+    const say=!p?"no forecast":snow?r0(v)+" cm of new snow":rain?r0(v)+" mm of rain":"no snow";
+    return `<div class="sc${rain?" rn":""}" title="${dlong(x.d)}, ${PARTS[k][1]}: ${say}">`+
+      `<span class="sv${v?"":" no"}">${v?r0(v):"–"}</span>`+
+      (v?`<i style="height:${Math.max(2,Math.round(Math.min(1,v/top)*30))}px"></i>`:"")+
+      `<span class="sk">${key}</span></div>`;
+  }).join("")+`</div>`;
+}
 function drawDays(D){
+  const ptop=Math.max(10,...D.daily.flatMap(x=>(x.parts||[]).map(p=>p?Math.max(p.snow,p.rain>=1&&p.snow<0.5?p.rain:0):0)));
   const box=document.getElementById("days");
   box.style.setProperty("--n",D.daily.length);
   document.getElementById("wtitle").textContent=`Daily weather at ${el.toLocaleString()} m`;
@@ -378,7 +417,7 @@ function drawDays(D){
     return `<div class="dc${x.n<5?" thin":""}"><div class="dd">${dlab(x.d)}</div>`+
       `<svg class="ic" viewBox="0 0 32 32" role="img" aria-label="${label}"><title>${label}</title>${ICON[k]}</svg>`+
       `<div class="wl">${label}</div>`+
-      `<div class="sn">${x.med>=1?r0(x.med)+" cm":"–"}</div>`+
+      `<div class="sn">${x.med>=1?r0(x.med)+" cm":"–"}</div>`+partBars(x,ptop)+
       `<div class="t">${deg(x.tmax)} <span class="lo">/ ${deg(x.tmin)}</span></div>`+
       `<div class="w${strong?" strong":""}" title="Strongest wind">${WIND}${x.wind==null?"–":Math.round(x.wind)} km/h</div>`+
       (x.av?`<div class="av" style="background:${AV[x.av.lv][1]};color:${AV[x.av.lv][2]}" title="Avalanche estimate ${x.av.lv}, ${AV[x.av.lv][0]}: ${esc(x.av.why.join("; "))}" aria-label="Avalanche estimate ${x.av.lv}, ${AV[x.av.lv][0]}">${AVIC}${x.av.lv}</div>`:"")+
@@ -426,10 +465,11 @@ async function load(e){
   // opened from the laptop there is no such file, so the page fetches and works it out live.
   if(bundle===undefined)bundle=await fetch("forecast.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
   const B=bundle&&bundle.heights&&bundle.heights[String(e)];
-  let per={},weeks=[],ext={},hours=[];
+  let per={},weeks=[],ext={},hours=[],prt={},parts={};
   if(B){
     for(const m in B.per){per[m]={};for(const d in B.per[m])per[m][d]={snow:B.per[m][d][0],rain:B.per[m][d][1]}}
     weeks=B.weeks||[];
+    for(const d in B.parts||{})parts[d]=B.parts[d].map(a=>a?{snow:a[0],rain:a[1]}:null);
   }else{
     const base=`latitude=${LAT}&longitude=${LON}&elevation=${e}&hourly=precipitation,temperature_2m&timezone=Asia%2FTokyo`;
     const [det,ens,yr]=await Promise.all([
@@ -438,7 +478,11 @@ async function load(e){
       getJSON(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${LAT}&lon=${LON}&altitude=${e}`).catch(()=>null)
     ]);
     const h=det.hourly;
-    for(const[m]of OM){const P=h["precipitation_"+m],T=h["temperature_2m_"+m];if(P&&T){per[m]=sumDaily(h.time,P,T);ext[m]=extras(h.time,T,h["wind_speed_10m_"+m],h["cloud_cover_"+m])}}
+    for(const[m]of OM){const P=h["precipitation_"+m],T=h["temperature_2m_"+m];if(P&&T){per[m]=sumDaily(h.time,P,T);ext[m]=extras(h.time,T,h["wind_speed_10m_"+m],h["cloud_cover_"+m]);prt[m]=sumParts(h.time,P,T)}}
+    // each part of the day: the middle of the models that cover at least 7 of its 8 hours
+    for(const d of new Set(Object.values(prt).flatMap(o=>Object.keys(o))))parts[d]=[0,1,2].map(k=>{
+      const v=OM.filter(([m])=>prt[m]&&prt[m][d]&&prt[m][d][k][2]>=7).map(([m])=>prt[m][d][k]);
+      return v.length>=3?{snow:median(v.map(a=>a[0])),rain:median(v.map(a=>a[1]))}:null});
     hours=hourly(h);
     if(yr&&yr.properties)per.metno=yrDaily(yr.properties.timeseries);
     if(ens){
@@ -460,7 +504,7 @@ async function load(e){
     const cv=vals.filter(v=>v.c);
     const xs=MODELS.filter(mm=>counted(mm)&&ext[mm[0]]&&ext[mm[0]][d]).map(mm=>ext[mm[0]][d]);
     const mx=k=>{const a=xs.map(o=>o[k]).filter(v=>v!=null);return a.length>=2?median(a):null};
-    return {d,vals,n:cv.length,tmax:mx("tmax"),tmin:mx("tmin"),wind:mx("wind"),cloud:mx("cloud"),med:cv.length>=3?median(cv.map(v=>v.snow)):null,min:cv.length?Math.min(...cv.map(v=>v.snow)):null,max:cv.length?Math.max(...cv.map(v=>v.snow)):null,rain:cv.length>=3?median(cv.map(v=>v.rain)):null};
+    return {d,vals,parts:parts[d]||null,n:cv.length,tmax:mx("tmax"),tmin:mx("tmin"),wind:mx("wind"),cloud:mx("cloud"),med:cv.length>=3?median(cv.map(v=>v.snow)):null,min:cv.length?Math.min(...cv.map(v=>v.snow)):null,max:cv.length?Math.max(...cv.map(v=>v.snow)):null,rain:cv.length>=3?median(cv.map(v=>v.rain)):null};
   }).filter(x=>x.med!=null);
   avalanche(all);  // runs from the past week, so snow already fallen counts
   const daily=all.filter(x=>x.d>=todayStr());
