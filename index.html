@@ -168,11 +168,12 @@ td.why{text-align:left;white-space:normal;min-width:240px}
 </section>
 
 <section class="card" id="daily">
-  <h2>Day by day, as far as the models reach</h2>
+  <h2>Day by day, as far as the models reach, and a week beyond</h2>
   <ul class="legend">
     <li><span class="sw" style="--c:var(--s1)"></span>New snow, middle of the models (cm)</li>
     <li><span class="sw" style="--c:var(--s1);opacity:.45"></span>Fewer than five models</li>
     <li><span class="wh"></span>Range, lowest to highest model</li>
+    <li><span class="sw" style="--c:var(--s2)"></span>The week beyond the models: American ensemble, middle of its runs (line: most runs)</li>
   </ul>
   <div class="plot" id="dplot"><svg id="dsvg" aria-label="Daily new snow chart"></svg><div class="tip" id="dtip"></div></div>
   <details>
@@ -195,7 +196,7 @@ td.why{text-align:left;white-space:normal;min-width:240px}
 </section>
 
 <section class="note">
-  <p><b>How this page works.</b> Each time it opens, the page fetches nine weather models (through Open-Meteo) and shows the middle of them; thin lines run from the lowest model to the highest, and pale days rest on fewer than five. Wind is the general wind 10 m up, so ridges are windier. The hour-by-hour figures take the middle of the models for each hour, so when the models disagree on timing the hours add up to less than the day's figure. The same goes for the three parts of the day on each card, and the night part runs on to 4:00 the next morning, so the three need not add up to the day's figure. The five-week outlook comes from the European and American ensembles; beyond two weeks it is only a hint.</p>
+  <p><b>How this page works.</b> Each time it opens, the page fetches nine weather models (through Open-Meteo) and shows the middle of them; thin lines run from the lowest model to the highest, and pale days rest on fewer than five. Wind is the general wind 10 m up, so ridges are windier. The hour-by-hour figures take the middle of the models for each hour, so when the models disagree on timing the hours add up to less than the day's figure. The same goes for the three parts of the day on each card, and the night part runs on to 4:00 the next morning, so the three need not add up to the day's figure. The last week of the day-by-day chart, in orange, lies beyond the models: it is the middle of the American ensemble's runs for each day, and only a hint. The five-week outlook comes from the European and American ensembles; beyond two weeks it is only a hint.</p>
   <p><b>The avalanche estimate</b> compares three days of new snow with 40 cm (30 cm in wind, less in deep cold or on a weak surface); rain and warming raise it. Forecasts four or more days ahead play storms down, so from day 4 the estimate counts their snow 1.6 times; a week out it still misses most big storms.</p>
 </section>
 </main>
@@ -474,7 +475,7 @@ async function load(e){
   // opened from the laptop there is no such file, so the page fetches and works it out live.
   if(bundle===undefined)bundle=await fetch("forecast.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
   const B=bundle&&bundle.heights&&bundle.heights[String(e)];
-  let per={},weeks=[],ext={},hours=[],prt={},parts={};
+  let per={},weeks=[],ext={},hours=[],prt={},parts={},gefs=null;
   if(B){
     for(const m in B.per){per[m]={};for(const d in B.per[m])per[m][d]={snow:B.per[m][d][0],rain:B.per[m][d][1]}}
     weeks=B.weeks||[];
@@ -502,6 +503,7 @@ async function load(e){
       for(const[m]of ENS){
         const keys=Object.keys(eh).filter(k=>k.startsWith("precipitation")&&k.endsWith("_"+m));
         const members=keys.map(k=>sumDaily(eh.time,eh[k],eh[k.replace("precipitation","temperature_2m")]||[]));
+        if(m==="ncep_gefs05")gefs=members;
         res[m]=wk.map(ds=>{const t=members.filter(mm=>ds.filter(d=>mm[d]).length>=5).map(mm=>ds.reduce((s,d)=>s+(mm[d]?mm[d].snow:0),0)*7/ds.filter(d=>mm[d]).length);return t.length>=5?{med:median(t),p10:q(t,.1),p90:q(t,.9),n:t.length}:null});
       }
       weeks=wk.map((ds,i)=>({from:ds[0],to:ds[ds.length-1],ens:ENS.map(([m])=>res[m][i])}));
@@ -517,9 +519,22 @@ async function load(e){
   }).filter(x=>x.med!=null);
   avalanche(all);  // runs from the past week, so snow already fallen counts
   const daily=all.filter(x=>x.d>=todayStr());
+  // The week beyond the models' reach, from the American ensemble alone (the only one that runs this far):
+  // each day the middle of its runs, with the range most runs fall in (10th to 90th in 100).
+  let far=[];
+  if(daily.length){
+    const lastD=daily[daily.length-1].d;
+    if(B)far=(B.far||[]).filter(a=>a[0]>lastD).map(a=>({d:a[0],med:a[1],min:a[2],max:a[3],rain:a[4],n:a[5],ens:true}));
+    else if(gefs)for(let k=1;k<=7;k++){
+      const x=dparts(lastD);x.setDate(x.getDate()+k);
+      const d=ymd(x),v=gefs.map(mm=>mm[d]).filter(Boolean);if(v.length<5)break;
+      const sn=v.map(o=>o.snow);
+      far.push({d,med:median(sn),min:q(sn,.1),max:q(sn,.9),rain:median(v.map(o=>o.rain)),n:v.length,ens:true});
+    }
+  }
   // model totals over windows, median across models
   const totals=k=>{const ds=daily.slice(0,k).map(x=>x.d);const t=MODELS.filter(mm=>counted(mm)&&per[mm[0]]&&ds.every(d=>per[mm[0]][d])).map(([m])=>ds.reduce((s,d)=>s+per[m][d].snow,0));return t.length>=3?{med:median(t),lo:Math.min(...t),hi:Math.max(...t),n:t.length}:null};
-  return cache[e]={daily,hours,per,days,t3:totals(3),t7:totals(7),t14:totals(14),weeks};
+  return cache[e]={daily,far,hours,per,days,t3:totals(3),t7:totals(7),t14:totals(14),weeks};
 }
 
 function tile(k,t,days){
@@ -540,7 +555,7 @@ function setupTip(plot,tip){
 function drawDaily(D){
   const svg=document.getElementById("dsvg"),plot=document.getElementById("dplot"),tipF=setupTip(plot,document.getElementById("dtip"));
   const W=svg.clientWidth||plot.clientWidth,H=260,m={t:18,r:8,b:44,l:34};
-  const data=D.daily, n=data.length;
+  const data=D.daily.concat(D.far||[]), n=data.length;
   const ymax=Math.max(10,...data.map(x=>x.max||0));
   const step=niceStep(ymax), top=Math.ceil(ymax/step)*step;
   const iw=W-m.l-m.r, ih=H-m.t-m.b, bw=iw/n, bar=Math.min(34,bw*0.55);
@@ -549,7 +564,8 @@ function drawDaily(D){
   for(let v=0;v<=top;v+=step)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(${v?"--grid":"--axis"})"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
   data.forEach((x,i)=>{
     const cx=m.l+bw*i+bw/2, h=Math.max(0,y(0)-y(x.med));
-    if(h>0.5){const r=Math.min(4,h/2);s+=`<path d="M${cx-bar/2},${y(0)} V${y(x.med)+r} q0,-${r} ${r},-${r} H${cx+bar/2-r} q${r},0 ${r},${r} V${y(0)} Z" fill="var(--s1)"${x.n<5?' fill-opacity=".45"':""}/>`}
+    if(x.ens&&i&&!data[i-1].ens)s+=`<line x1="${m.l+bw*i}" x2="${m.l+bw*i}" y1="${m.t}" y2="${y(0)}" stroke="var(--axis)" stroke-dasharray="3 3"/>`;
+    if(h>0.5){const r=Math.min(4,h/2);s+=`<path d="M${cx-bar/2},${y(0)} V${y(x.med)+r} q0,-${r} ${r},-${r} H${cx+bar/2-r} q${r},0 ${r},${r} V${y(0)} Z" fill="var(${x.ens?"--s2":"--s1"})"${!x.ens&&x.n<5?' fill-opacity=".45"':""}/>`}
     if(x.max-x.min>=1)s+=`<line x1="${cx}" x2="${cx}" y1="${y(x.min)}" y2="${y(x.max)}" stroke="var(--ink-2)" stroke-width="1.5"/><line x1="${cx-4}" x2="${cx+4}" y1="${y(x.max)}" y2="${y(x.max)}" stroke="var(--ink-2)" stroke-width="1.5"/>`;
     if(x.med>=1&&(bw>=20||x.med>=10))s+=`<text class="val" x="${cx}" y="${y(x.med)-5}" text-anchor="middle">${r0(x.med)}</text>`;
     const lab=bw>=46?dlab(x.d):(bw<24&&i%2)?"":String(dparts(x.d).getDate());
@@ -561,6 +577,7 @@ function drawDaily(D){
   svg.onpointermove=ev=>{
     const r=ev.target.closest(".hit");if(!r){tipF(null);return}
     const x=data[+r.dataset.i],pr=plot.getBoundingClientRect();
+    if(x.ens){tipF(`<div><b>${dlong(x.d)}</b> · beyond the models</div><div>American ensemble: middle <b>${r0(x.med)} cm</b> of ${x.n} runs</div><div class="m">most runs ${r0(x.min)}–${r0(x.max)} cm; only a hint this far ahead</div>`,ev.clientX-pr.left,ev.clientY-pr.top);return}
     const rows=x.vals.map(v=>`<div>${esc(v.name)}: <b>${r0(v.snow)} cm</b>${v.rain>=1?` <span class="m">(${r0(v.rain)} mm rain)</span>`:""}</div>`).join("");
     tipF(`<div><b>${dlong(x.d)}</b> · middle ${r0(x.med)} cm of ${x.n} models</div>${rows}`,ev.clientX-pr.left,ev.clientY-pr.top);
   };
