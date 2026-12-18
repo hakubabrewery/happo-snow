@@ -253,7 +253,7 @@ summary::marker{color:#647592}
   <h2>Five-week outlook</h2>
   <ul class="legend">
     <li><span class="sw" style="--c:var(--s1)"></span>European ensemble</li>
-    <li><span class="sw" style="--c:var(--s2)"></span>American ensemble</li>
+    <li><span class="sw" style="--c:var(--s2)"></span><span id="usens">American ensemble</span></li>
   </ul>
   <div class="plot" id="wplot"><svg id="wsvg" aria-label="Weekly outlook chart"></svg><div class="tip" id="wtip"></div></div>
   <details>
@@ -742,7 +742,7 @@ async function load(e){
   const daily=all.filter(x=>x.d>=todayStr());
   // The week beyond the models' reach, from the American ensemble alone (the only one that runs this far):
   // each day the middle of its runs, with the range most runs fall in (10th to 90th in 100).
-  let far=[];
+  let far=[],ensK=1;
   if(daily.length){
     const lastD=daily[daily.length-1].d;
     if(B)far=(B.far||[]).filter(a=>a[0]>lastD).map(a=>({d:a[0],med:a[1],min:a[2],max:a[3],rain:a[4],n:a[5],ens:true}));
@@ -756,6 +756,11 @@ async function load(e){
      const ov=daily.map(x=>{const v=gefs.map(mm=>mm[x.d]).filter(Boolean);return v.length>=5?[Math.max(0,x.med),avg(v.map(o=>o.snow))]:null}).filter(Boolean);
      const sm=ov.reduce((t,o)=>t+o[0],0),sg=ov.reduce((t,o)=>t+o[1],0);
      const fk=ov.length>=7&&sg>=5?Math.max(1,Math.min(3,sm/sg)):1;
+     // the same scaling goes on the American bars of the five-week outlook, so the outlook agrees with the cards
+     // (CEO, 19 Dec 2026, of the outlook: "The difference between the two models here is so big!")
+     ensK=fk;
+     const gi=ENS.findIndex(e=>e[0]==="ncep_gefs05");
+     weeks=weeks.map(w=>({...w,ens:w.ens.map((e,j)=>e&&j===gi?{...e,med:e.med*fk,p10:e.p10*fk,p90:e.p90*fk}:e)}));
      for(let k=1;k<=7;k++){
       const x=dparts(lastD);x.setDate(x.getDate()+k);
       const d=ymd(x),v=gefs.map(mm=>mm[d]).filter(Boolean);if(v.length<5)break;
@@ -770,7 +775,7 @@ async function load(e){
   }
   // model totals over windows, median across models
   const totals=k=>{const ds=daily.slice(0,k).map(x=>x.d);const t=MODELS.filter(mm=>counted(mm)&&per[mm[0]]&&ds.every(d=>per[mm[0]][d])).map(([m])=>ds.reduce((s,d)=>s+per[m][d].snow,0));return t.length>=3?{med:median(t),lo:Math.min(...t),hi:Math.max(...t),n:t.length}:null};
-  return cache[e]={daily,far,hours,per,days,t3:totals(3),t7:totals(7),t14:totals(14),weeks};
+  return cache[e]={ensK,daily,far,hours,per,days,t3:totals(3),t7:totals(7),t14:totals(14),weeks};
 }
 
 function tile(k,t,days){
@@ -836,6 +841,7 @@ function drawDaily(D){
 function niceStep(max){const raw=max/4,p=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/p;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p}
 
 function drawWeeks(D){
+  document.getElementById("usens").textContent="American ensemble"+(D.ensK>1.05?` (scaled ×${D.ensK.toFixed(1)})`:"");
   const svg=document.getElementById("wsvg"),plot=document.getElementById("wplot"),tipF=setupTip(plot,document.getElementById("wtip"));
   const data=D.weeks;
   if(!data.length){svg.innerHTML="";svg.setAttribute("height",30);svg.innerHTML=`<text x="0" y="20">Ensemble forecast not available right now.</text>`;return}
