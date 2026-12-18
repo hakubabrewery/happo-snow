@@ -94,6 +94,12 @@ summary{cursor:pointer;color:var(--ink-2);font-size:14px;padding:6px 0}
 .dc .sc.rn .sv{color:var(--s2)}
 .dc .sc .sk{width:100%;border-top:1px solid var(--axis);font-size:9.5px;line-height:13px;height:13px;color:var(--ink-2);display:flex;align-items:center;justify-content:center}
 .dc .sc .sk svg{width:9px;height:9px}
+.dc .td{margin-top:3px;width:calc(100% - 8px);border:1px solid var(--axis);border-radius:4px;padding:2px 0 3px;line-height:1.15;display:flex;flex-direction:column;align-items:center}
+.dc .td .tk{font-size:9.5px;color:var(--ink-2);letter-spacing:.02em}
+.dc .td .tv{font-size:12px;color:var(--ink-2)}
+.dc .td .tv b{font-size:15px;font-weight:700;color:var(--ink)}
+.dc .td.hot{background:var(--s1);border-color:var(--s1)}
+.dc .td.hot .tk,.dc .td.hot .tv,.dc .td.hot .tv b{color:#fff}
 .navs{display:flex;gap:8px;justify-content:flex-end;margin:-4px 0 6px}
 .navs button{font:inherit;font-size:18px;width:44px;height:40px;border-radius:8px;border:1px solid var(--axis);background:var(--surface);color:var(--ink);cursor:pointer}
 .navs button:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
@@ -148,13 +154,13 @@ td.why{text-align:left;white-space:normal;min-width:240px}
 
 <section class="card" id="weather">
   <h2 id="wtitle">Daily weather</h2>
-  <p class="sub">The three small bars split each day's new snow (cm) into morning (4:00 to 12:00), afternoon (12:00 to 20:00) and night (20:00 to 4:00 the next morning). Orange is rain, in mm.</p>
+  <p class="sub"><b>The Day</b> rates each day out of 10 for deep powder riding (how it is worked out is at the foot of the page). The three small bars split each day's new snow (cm) into morning (4:00 to 12:00), afternoon (12:00 to 20:00) and night (20:00 to 4:00 the next morning). Orange is rain, in mm.</p>
   <div class="navs"><button id="dprev" aria-label="Earlier days">‹</button><button id="dnext" aria-label="Later days">›</button></div>
   <p class="jan" id="jan" hidden></p>
   <div class="days" id="days" tabindex="0" aria-label="Daily weather, scroll sideways"></div>
   <ul class="avkey" id="avkey" aria-label="Avalanche estimate key"></ul>
   <details>
-    <summary>Avalanche estimate, day by day, and what drives it</summary>
+    <summary>Avalanche estimate and The Day rating, day by day, and what drives them</summary>
     <div class="scroll"><table id="avtable"></table></div>
   </details>
   <p class="avnote"><b>The coloured strip is a rough avalanche estimate (1 to 5) from the weather alone; it cannot see the snowpack.</b> Up to three days ahead it matched the Japan Avalanche Network's treeline rating on 6 mornings in 10, and was within one level on 98 in 100. The network's own rating, once issued today, shows above the cards. Before going off-piste, read its bulletin (<a href="https://nadare.jp/" target="_blank" rel="noopener">nadare.jp</a>).</p>
@@ -197,6 +203,7 @@ td.why{text-align:left;white-space:normal;min-width:240px}
 
 <section class="note">
   <p><b>How this page works.</b> Each time it opens, the page fetches nine weather models (through Open-Meteo) and shows the middle of them; thin lines run from the lowest model to the highest, and pale days rest on fewer than five. Wind is the general wind 10 m up, so ridges are windier. The hour-by-hour figures take the middle of the models for each hour, so when the models disagree on timing the hours add up to less than the day's figure. The same goes for the three parts of the day on each card, and the night part runs on to 4:00 the next morning, so the three need not add up to the day's figure. The last week of the day-by-day chart, in orange, lies beyond the models: it is the middle of the American ensemble's runs for each day, and only a hint. The five-week outlook comes from the European and American ensembles; beyond two weeks it is only a hint.</p>
+  <p><b>The Day</b> rates each day out of 10 for deep powder riding. A 10 is sunny and cold, with 40 cm or more of new snow over the two days before and an avalanche estimate of 3 or below. Less snow scales the whole rating down; cloud and a high above −3° take up to 3 points each; rain holds it to 2, and an avalanche estimate of 4 holds it to 6. It does not count wind or lift closures, and forecasts four or more days ahead play storms down, so far-off days tend to score low.</p>
   <p><b>The avalanche estimate</b> compares three days of new snow with 40 cm (30 cm in wind, less in deep cold or on a weak surface); rain and warming raise it. Forecasts four or more days ahead play storms down, so from day 4 the estimate counts their snow 1.6 times; a week out it still misses most big storms.</p>
 </section>
 </main>
@@ -356,6 +363,28 @@ function avalanche(A){
   });
 }
 
+// "The Day": how close a day comes to deep, perfect powder riding, out of 10 (CEO, 19 Dec 2026: "The best day
+// will be sunny, cold, with at least 40cm of fresh snow over the previous 48 hours and 3 or below avalanche danger").
+// Fresh snow is the new snow of the two days before, against 40 cm; it scales everything, so no snow means 0.
+// Of a full-snow day, 4 points are the snow itself, 3 are sun (daytime cloud 30% or less is full, 80% or more none)
+// and 3 are cold (a high of -3 or below is full, +2 or above none). Rain that day or the day before holds it to 2;
+// an avalanche estimate of 4 holds it to 6, and of 5 to 3. Runs over the same days as avalanche(), after it.
+function theDay(A){
+  const cl=v=>Math.max(0,Math.min(1,v));
+  A.forEach((x,i)=>{
+    x.day=null;
+    const a=A[i-1],b=A[i-2];
+    if(!a||!b||x.tmax==null)return;
+    const fresh=Math.max(0,a.med)+Math.max(0,b.med);
+    const sun=x.cloud==null?0.5:cl((80-x.cloud)/50),cold=cl((2-x.tmax)/5);
+    let v=10*cl(fresh/40)*(0.4+0.3*sun+0.3*cold);
+    const why=[`${r0(fresh)} cm of new snow over the two days before`,x.cloud==null?"cloud not known":x.cloud<30?"sunny":x.cloud<70?"sunny spells":"cloudy",`high ${deg(x.tmax)}`];
+    if(x.rain>=2||a.rain>=2){v=Math.min(v,2);why.push("rain on the snow")}
+    if(x.av&&x.av.lv>=4){v=Math.min(v,x.av.lv>=5?3:6);why.push(`avalanche estimate ${x.av.lv}`)}
+    x.day={v:Math.round(v),why};
+  });
+}
+
 // Hour by hour for the next 72 hours: the middle of the counted models for each hour (snow and rain worked out
 // per model with the same temperature rule as the daily figures, then the middle taken).
 function hourly(h){
@@ -430,13 +459,14 @@ function drawDays(D){
       `<div class="sn">${x.med>=1?r0(x.med)+" cm":"–"}</div>`+partBars(x,ptop)+
       `<div class="t">${deg(x.tmax)} <span class="lo">/ ${deg(x.tmin)}</span></div>`+
       `<div class="w${strong?" strong":""}" title="Strongest wind">${WIND}${x.wind==null?"–":Math.round(x.wind)} km/h</div>`+
+      (x.day?`<div class="td${x.day.v>=8?" hot":""}" title="The Day, ${x.day.v} out of 10: ${esc(x.day.why.join("; "))}" aria-label="The Day rating ${x.day.v} out of 10"><span class="tk">The Day</span><span class="tv"><b>${x.day.v}</b>/10</span></div>`:"")+
       (x.av?`<div class="av" style="background:${AV[x.av.lv][1]};color:${AV[x.av.lv][2]}" title="Avalanche estimate ${x.av.lv}, ${AV[x.av.lv][0]}: ${esc(x.av.why.join("; "))}" aria-label="Avalanche estimate ${x.av.lv}, ${AV[x.av.lv][0]}">${AVIC}${x.av.lv}</div>`:"")+
       janStrip(x.d)+
       `</div>`;
   }).join("");
   document.getElementById("avkey").innerHTML=`<li>Avalanche estimate:</li>`+AV.slice(1).map((a,i)=>`<li><span class="n" style="background:${a[1]};color:${a[2]}">${i+1}</span>${a[0]}</li>`).join("");
-  document.getElementById("avtable").innerHTML=`<thead><tr><th>Day</th><th>Estimate</th><th style="text-align:left">What drives it</th></tr></thead><tbody>`+
-    D.daily.map(x=>x.av?`<tr><td>${dlong(x.d)}</td><td>${x.av.lv} ${AV[x.av.lv][0]}</td><td class="why">${esc(x.av.why.join("; "))}</td></tr>`:"").join("")+`</tbody>`;
+  document.getElementById("avtable").innerHTML=`<thead><tr><th>Day</th><th>Estimate</th><th style="text-align:left">What drives it</th><th>The Day</th><th style="text-align:left">What drives it</th></tr></thead><tbody>`+
+    D.daily.map(x=>x.av?`<tr><td>${dlong(x.d)}</td><td>${x.av.lv} ${AV[x.av.lv][0]}</td><td class="why">${esc(x.av.why.join("; "))}</td><td>${x.day?x.day.v+"/10":"–"}</td><td class="why">${x.day?esc(x.day.why.join("; ")):""}</td></tr>`:"").join("")+`</tbody>`;
 }
 // Today's rating from the Japan Avalanche Network, read each morning into jan.json beside the public page
 // (fetch_jan.py and a GitHub Action in the happo-snow repository). Absolute address, so the laptop copy shows it too.
@@ -518,6 +548,7 @@ async function load(e){
     return {d,vals,parts:parts[d]||null,n:cv.length,tmax:mx("tmax"),tmin:mx("tmin"),wind:mx("wind"),cloud:mx("cloud"),med:cv.length>=3?median(cv.map(v=>v.snow)):null,min:cv.length?Math.min(...cv.map(v=>v.snow)):null,max:cv.length?Math.max(...cv.map(v=>v.snow)):null,rain:cv.length>=3?median(cv.map(v=>v.rain)):null};
   }).filter(x=>x.med!=null);
   avalanche(all);  // runs from the past week, so snow already fallen counts
+  theDay(all);
   const daily=all.filter(x=>x.d>=todayStr());
   // The week beyond the models' reach, from the American ensemble alone (the only one that runs this far):
   // each day the middle of its runs, with the range most runs fall in (10th to 90th in 100).
@@ -639,6 +670,8 @@ function headline(D){
   const rainy=D.daily.filter(x=>x.rain>=2).map(x=>dlab(x.d));
   let h=big&&big.med>=5?`Biggest day ahead at ${NAMES[el]}: ${dlong(big.d)}, about ${r0(big.med)} cm.`:`No significant snow at ${NAMES[el]} in the next two weeks.`;
   if(rainy.length)h+=` Rain at this height on ${rainy.join(", ")}.`;
+  const best=D.daily.filter(x=>x.day).reduce((a,b)=>!a||b.day.v>a.day.v?b:a,null);
+  if(best&&best.day.v>=6)h+=` Best powder day: ${dlong(best.d)}, The Day rating ${best.day.v} out of 10.`;
   const ava=D.daily.filter(x=>x.av).reduce((a,b)=>!a||b.av.lv>a.av.lv?b:a,null);
   if(ava&&ava.av.lv>=3)h+=` Avalanche estimate reaches ${ava.av.lv} (${AV[ava.av.lv][0]}) on ${dlong(ava.d)}.`;
   const nxt=D.weeks.slice(1).find(w=>w.ens[0]&&w.ens[0].med>=40);
