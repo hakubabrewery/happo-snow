@@ -195,6 +195,16 @@ summary::marker{color:#647592}
 .legend .fl{width:16px;height:2px;background:var(--ink);flex:none}
 .dc .dd .bz{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--s2);margin-left:4px;vertical-align:middle}
 .dc .wn{margin-top:4px;width:calc(100% - 8px);border:1px solid #f5b83d;color:#f5b83d;border-radius:4px;font-size:10.5px;font-weight:650;line-height:14px;letter-spacing:.02em;white-space:normal;padding:1px 2px}
+.sharerow{display:flex;margin:10px 0 4px}
+.sharebtn,.shbtn{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:rgba(255,255,255,.07);border:0;border-radius:12px;min-height:40px;padding:8px 16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.sharebtn:hover,.shbtn:hover{background:rgba(255,255,255,.12)}
+.sharebtn:focus-visible,.shbtn:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+.sharebtn svg{width:16px;height:16px}
+#shov{position:fixed;inset:0;z-index:10;background:rgba(3,7,14,.95);display:flex;flex-direction:column}
+.shbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:12px 14px;font-size:13.5px;color:var(--ink)}
+.shbar span{flex:1 1 200px}
+.shpic{flex:1;overflow:auto;padding:0 12px 16px;text-align:center}
+.shpic img{max-width:min(100%,512px);height:auto;border-radius:14px}
 </style>
 </head>
 <body>
@@ -229,6 +239,7 @@ summary::marker{color:#647592}
   <p class="jan" id="jan" hidden></p>
   <div class="days" id="days" tabindex="0" aria-label="Daily weather, scroll sideways"></div>
   <ul class="avkey" id="avkey" aria-label="Avalanche estimate key"></ul>
+  <div class="sharerow"><button class="sharebtn" id="sharebtn" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10V2M5 4.5L8 1.5l3 3M3 8v5.5h10V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Share as image</span></button></div>
   <details>
     <summary>Avalanche and The Day, day by day</summary>
     <div class="scroll"><table id="avtable"></table></div>
@@ -961,7 +972,7 @@ function tables(D){
   document.getElementById("wtable").innerHTML=w+"</tbody>";
 }
 
-let current=null;
+let current=null,fetchedWhen="";
 function render(){
   if(!current)return;
   document.getElementById("tiles").innerHTML=tile("Next 3 days",current.t3)+tile("Next 7 days",current.t7)+tile("Next 14 days",current.t14);
@@ -977,11 +988,155 @@ async function show(e){
     if(bundle&&bundle.fetched_at){const f=bundle.fetched_at;when=`forecast fetched ${dlong(f.slice(0,10))} at ${f.slice(11,16)} Japan time`}
     else{const now=new Date();when=`fetched ${dlong(todayStr())} at ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`}
     document.getElementById("stamp").textContent=`New snow at ${NAMES[e]} (${e.toLocaleString()} m), ${when}.`;
+    fetchedWhen=when;
     render();
   }catch(err){
     const s=document.getElementById("stamp");s.className="err";s.textContent="Could not reach the forecast service ("+err.message+"). Check the internet connection and reload.";
   }
 }
+
+// Share as image (CEO, 20 Dec 2026: "how can i share a phone screen shot or image that shows the daily weather for
+// the full duration?", then "Yes please" to a Share image button). On a phone the cards scroll sideways, so a
+// screenshot only catches a few days. This draws every card onto one picture, five or six to a row (six once the
+// ensemble days are there, which makes the picture about the shape of a phone screen), at the height and
+// rating chosen, and hands it to the phone's share sheet; where there is none the picture opens on the page to save.
+// The cards are drawn by hand because a browser cannot reliably turn a piece of a page into a picture; a change to
+// what a card shows in drawDays() has to be made here as well.
+const SH={W:92,G:6,P:16,S:3};
+const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const svgImg=(inner,vb,col)=>new Promise((res,rej)=>{
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vb} ${vb}" width="${vb*6}" height="${vb*6}" color="${col||"#fff"}">${inner.replace(/var\((--[a-z0-9-]+)\)/g,(m,n)=>cssv(n))}</svg>`;
+  const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error("icon"));i.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+});
+let shIcons=null;
+const shareIcons=()=>shIcons||(shIcons=(async()=>{
+  const o={},put=async(k,...a)=>{o[k]=await svgImg(...a)};
+  await Promise.all([...Object.keys(ICON).map(k=>put(k,ICON[k],32)),put("wind",WIND,12,cssv("--ink-2")),put("windOn",WIND,12,cssv("--ink")),put("avB",AVIC,10,"#000"),put("avW",AVIC,10,"#fff")]);
+  return o;
+})().catch(e=>{shIcons=null;throw e}));
+async function shareCanvas(D){
+  const im=await shareIcons();
+  const{W,G,P,S}=SH;
+  const cards=D.daily.concat(D.far||[]),COLS=cards.length>15?6:5;
+  const ptop=Math.max(10,...cards.flatMap(x=>(x.parts||[]).map(p=>p?Math.max(p.snow,p.rain>=1&&p.snow<0.5?p.rain:0):0)));
+  const ink=cssv("--ink"),ink2=cssv("--ink-2"),ink3=cssv("--ink-3")||ink2,s2=cssv("--s2"),axis=cssv("--axis"),font=cssv("--font");
+  const janLv=d=>(!janRated()||janIssuedDay()!==todayStr()||d!==todayStr())?0:(JLV[jan[janBand()]]||0);
+  const rows=Math.ceil(cards.length/COLS),rowH=[],rowY=[];  // each row is as tall as its tallest card
+  cards.forEach((x,i)=>{const r=Math.floor(i/COLS);rowH[r]=Math.max(rowH[r]||0,192+(R(x)?41:0)+(x.av?23:0)+(janLv(x.d)?23:0)+(x.warn||[]).length*20+5)});
+  const cw=COLS*W+(COLS-1)*G,width=cw+2*P;
+  const c=document.createElement("canvas"),g=c.getContext("2d");
+  const setF=(size,weight)=>{g.font=`${weight||400} ${size}px ${font}`};
+  const mw=(s,size,weight)=>{setF(size,weight);return g.measureText(s).width};
+  const wrap=(str,size,max)=>{const out=[];let line="";for(const w of str.split(" ")){const t=line?line+" "+w:w;if(line&&mw(t,size)>max){out.push(line);line=w}else line=t}if(line)out.push(line);return out};
+  const note=wrap("Small bars: new snow in cm for the morning, afternoon and night; orange is rain in mm. Pale days rest on fewer models and dashed days are only a hint. An orange dot marks a weekend or holiday. The avalanche figure is a rough estimate from the weather alone: before going off-piste, read the bulletin at nadare.jp.",11,cw);
+  const headH=66,top=P+headH;
+  rowH.reduce((y,h,r)=>(rowY[r]=y)+h+G,top);
+  const foot=rowY[rows-1]+rowH[rows-1]+14,height=foot+26+note.length*15+P;
+  c.width=width*S;c.height=height*S;g.scale(S,S);
+  const T=(s,x,y,size,weight,col,align)=>{setF(size,weight);g.fillStyle=col;g.textAlign=align||"center";g.textBaseline="middle";g.fillText(s,x,y)};
+  const rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
+  const grad=(y0,y1,a,b)=>{const q=g.createLinearGradient(0,y0,0,y1);q.addColorStop(0,a);q.addColorStop(1,b);return q};
+  g.fillStyle=grad(0,height,"#172640","#0d1626");g.fillRect(0,0,width,height);
+  T("HAPPO ONE SNOW FORECAST",P,P+7,12,700,"#7fd4ff","left");
+  T(`Daily weather at ${el.toLocaleString()} m`,P,P+29,20,800,ink,"left");
+  T(`The Day: ${mode}${fetchedWhen?", "+fetchedWhen:""}`,P,P+50,12,400,ink2,"left");
+  cards.forEach((x,i)=>{
+    const X=P+(i%COLS)*(W+G),row=Math.floor(i/COLS),Y=rowY[row],cardH=rowH[row],cx=X+W/2;
+    g.save();
+    if(x.ens||x.n<5)g.globalAlpha=.62;
+    g.lineWidth=1;rr(X+.5,Y+.5,W-1,cardH-1,18);
+    if(x.ens){g.setLineDash([4,3]);g.strokeStyle="#3a4c6c";g.stroke();g.setLineDash([])}
+    else{g.fillStyle="rgba(255,255,255,.045)";g.fill();g.strokeStyle="rgba(255,255,255,.05)";g.stroke()}
+    const lab=dlab(x.d).toUpperCase();
+    T(lab,cx,Y+17,11,700,"#c3d0e6");
+    if(busy(x.d)){g.fillStyle=s2;g.beginPath();g.arc(cx+mw(lab,11,700)/2+6,Y+17,2.5,0,7);g.fill()}
+    const[k,label]=wx(x);
+    g.drawImage(im[k],cx-15,Y+26,30,30);
+    T(label,cx,Y+65,10.5,400,ink2);
+    T(x.med>=1?r0(x.med)+" cm":"–",cx,Y+84,20,800,"#fff");
+    if(x.parts){
+      const bw=(W-8)/3,yb=Y+140;
+      x.parts.forEach((p,j)=>{
+        const pc=X+4+bw*(j+.5),snow=p&&p.snow>=0.5,rain=p&&!snow&&p.rain>=1,v=snow?p.snow:rain?p.rain:0;
+        const h=v?Math.max(2,Math.round(Math.min(1,v/ptop)*30)):0,w=Math.min(13,bw*.62);
+        if(h){g.fillStyle=rain?s2:grad(yb,yb-h,"#2f7dff","#79dcff");rr(pc-w/2,yb-h,w,h,Math.min(3,h/2));g.fill()}
+        T(v?r0(v):"–",pc,yb-h-7,11,v?700:400,v?(rain?s2:"#8fdcff"):ink3);
+        g.strokeStyle=axis;g.beginPath();g.moveTo(pc-bw/2+.5,yb+.5);g.lineTo(pc+bw/2-.5,yb+.5);g.stroke();
+        if(j===2)g.drawImage(im.moon,pc-4.5,yb+3,9,9);else T(PARTS[j][0],pc,yb+8,9.5,400,ink2);
+      });
+    }
+    const hi=deg(x.tmax)+" ",lo="/ "+deg(x.tmin),w1=mw(hi,12.5,600),w2=mw(lo,12.5,400);
+    T(hi,cx-(w1+w2)/2,Y+166,12.5,600,ink,"left");T(lo,cx-(w1+w2)/2+w1,Y+166,12.5,400,ink2,"left");
+    const strong=x.wind!=null&&x.wind>=18,wt=(x.wind==null?"–":wkm(x.wind))+" km/h",ww=mw(wt,11,strong?600:400)+14;
+    g.drawImage(strong?im.windOn:im.wind,cx-ww/2,Y+176.5,11,11);T(wt,cx-ww/2+14,Y+182,11,strong?600:400,strong?ink:ink2,"left");
+    let y=Y+192;
+    const r=R(x);
+    if(r){
+      const hot=r.v>=8,a=String(r.v),wa=mw(a,16,700),wb=mw("/10",11.5,400);
+      rr(X+5.5,y+.5,W-11,35,9);
+      if(hot){g.fillStyle=grad(y,y+36,"#8fe3ff","#4fb4ff");g.fill()}
+      else{g.fillStyle="rgba(0,0,0,.25)";g.fill();g.strokeStyle="rgba(255,255,255,.08)";g.stroke()}
+      T("THE DAY",cx,y+10,9,600,hot?"#041226":ink2);
+      T(a,cx-(wa+wb)/2,y+24,16,700,hot?"#041226":ink,"left");T("/10",cx-(wa+wb)/2+wa,y+25,11.5,400,hot?"#041226":ink2,"left");
+      y+=41;
+    }
+    const pill=(lv,txt,icon)=>{
+      const size=icon?12:10.5,tw=mw(txt,size,700)+(icon?13:0);
+      rr(X+5.5,y+.5,W-11,17,8.5);g.fillStyle=AV[lv][1];g.fill();
+      if(lv===5){g.strokeStyle="rgba(255,255,255,.55)";g.stroke()}
+      if(icon)g.drawImage(AV[lv][2]==="#fff"?im.avW:im.avB,cx-tw/2,y+4,10,10);
+      T(txt,cx-tw/2+(icon?13:0),y+9.5,size,700,AV[lv][2],"left");
+      y+=23;
+    };
+    if(x.av)pill(x.av.lv,String(x.av.lv),true);
+    if(janLv(x.d))pill(janLv(x.d),"JAN "+janLv(x.d),false);
+    for(const w of x.warn||[]){rr(X+4.5,y+.5,W-9,15,4);g.strokeStyle="#f5b83d";g.stroke();T(w[0],cx,y+8.5,10.5,600,"#f5b83d");y+=20}
+    g.restore();
+  });
+  let fx=P;
+  T("Avalanche:",fx,foot+9.5,11,400,ink2,"left");fx+=mw("Avalanche:",11,400)+10;
+  AV.slice(1).forEach((a,i)=>{
+    rr(fx+.5,foot+.5,17,17,5);g.fillStyle=a[1];g.fill();
+    if(i===4){g.lineWidth=1;g.strokeStyle="rgba(255,255,255,.55)";g.stroke()}
+    T(String(i+1),fx+9,foot+9.5,12,700,a[2]);T(a[0],fx+23,foot+9.5,11,400,ink2,"left");
+    fx+=23+mw(a[0],11,400)+10;
+  });
+  note.forEach((l,i)=>T(l,P,foot+33+i*15,11,400,ink2,"left"));
+  return c;
+}
+function shareOverlay(src,href,name){
+  let o=document.getElementById("shov");
+  if(!o){
+    o=document.createElement("div");o.id="shov";
+    o.innerHTML=`<div class="shbar"><span>Press and hold the picture to save or share it.</span><a id="shdl" class="shbtn">Download</a><button id="shx" class="shbtn" type="button">Close</button></div><div class="shpic"><img id="shimg" alt="Daily weather, every day in one picture"></div>`;
+    document.body.appendChild(o);
+    o.querySelector("#shx").addEventListener("click",()=>{o.hidden=true});
+  }
+  o.querySelector("#shimg").src=src;
+  const a=o.querySelector("#shdl");a.href=href;a.download=name;
+  o.hidden=false;
+}
+let shareUrl=null;
+document.getElementById("sharebtn").addEventListener("click",async ev=>{
+  if(!current)return;
+  const lab=ev.currentTarget.querySelector("span");
+  try{
+    const c=await shareCanvas(current);
+    const blob=await new Promise(r=>c.toBlob(r,"image/png"));
+    if(!blob)throw new Error("no picture");
+    const name=`happo-one-weather-${el}m-${todayStr()}.png`,file=new File([blob],name,{type:"image/png"});
+    // the share sheet on a phone or tablet; on a computer the picture opens on the page with a Download button
+    if(matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file],title:"Happo One daily weather"});return}
+      catch(e){if(e&&e.name==="AbortError")return}  // closed without sharing; anything else falls through to the picture
+    }
+    if(shareUrl)URL.revokeObjectURL(shareUrl);
+    shareUrl=URL.createObjectURL(blob);
+    shareOverlay(c.toDataURL("image/png"),shareUrl,name);
+  }catch(e){
+    lab.textContent="Could not make the picture";setTimeout(()=>{lab.textContent="Share as image"},3000);
+  }
+});
 
 document.querySelectorAll(".toggle[data-el]").forEach(b=>b.addEventListener("click",()=>show(+b.dataset.el)));
 document.querySelectorAll(".toggle[data-mode]").forEach(b=>b.addEventListener("click",()=>{
