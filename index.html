@@ -1127,7 +1127,7 @@ document.getElementById("sharebtn").addEventListener("click",async ev=>{
     const name=`happo-one-weather-${el}m-${todayStr()}.png`,file=new File([blob],name,{type:"image/png"});
     // the share sheet on a phone or tablet; on a computer the picture opens on the page with a Download button
     if(matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[file]})){
-      try{await navigator.share({files:[file],title:"Happo One daily weather"});return}
+      try{await navigator.share({files:[file]});return}  // the picture alone: with a title beside it, Copy in the share sheet copied the title and not the picture (CEO, 20 Dec 2026)
       catch(e){if(e&&e.name==="AbortError")return}  // closed without sharing; anything else falls through to the picture
     }
     if(shareUrl)URL.revokeObjectURL(shareUrl);
