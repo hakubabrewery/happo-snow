@@ -273,7 +273,7 @@ summary::marker{color:#647592}
 <section class="note">
   <p><b>Cards.</b> The middle of nine weather models. Small bars: new snow in cm for the morning (4:00 to 12:00), afternoon (12:00 to 20:00) and night (20:00 to 4:00); orange is rain in mm. Pale cards rest on fewer than five models. Dashed cards come from the American ensemble alone, scaled up to match the models on the days both cover, and are only a hint.</p>
   <p><b>The Day.</b> Powder rating out of 10. A 10 needs 30 cm of untracked fresh snow, cold and sun (overnight snow counts in full, yesterday's daytime snow about half, older snow a fifth); a cloudy day stops at 9. With no fresh snow a sunny, cold day scores up to 7 while the last snow has stayed cold, fading to 4 over about a week; a cloudy one 2 to 3. Heavy snow in the day adds a point at the base and middle and takes one off at the top. Rain, an avalanche estimate of 4 or more and lift-stopping wind pull it down. The Piste button rates groomed runs instead: a 10 is sun, light wind and between 0° and −10°; old snow is fine if it stayed cold; storms, wind and rain score low; after rain or a thaw then a freeze it stays at 5 (6 if it softens above zero) until 10 cm of new snow. An orange dot by the date marks a weekend or holiday.</p>
-  <p><b>Warnings.</b> Blizzard: heavy snow with medium to strong wind. Ice: rain or a thaw the day before, then a freeze, with little new snow on top. Wind (Gale when stronger): strong enough that lifts more likely stop than not. Wind figures are the models' wind times 4, to read like ridge wind. Warming: a quick rise above freezing in the day.</p>
+  <p><b>Warnings.</b> Blizzard: heavy snow with medium to strong wind. Ice: rain or a thaw the day before, then a freeze, with little new snow on top. Wind (Gale when stronger): strong enough that lifts more likely stop than not. Wind figures are the models' wind times 2, to read like ridge wind. Warming: a quick rise above freezing in the day.</p>
   <p><b>Avalanche strip.</b> A rough estimate (1 to 5) from the weather alone; it cannot see the snowpack. Before going off-piste, read the bulletin at <a href="https://nadare.jp/" target="_blank" rel="noopener">nadare.jp</a>.</p>
   <p><b>Charts.</b> Thin lines run from the lowest model to the highest. White line: freezing level; above the dashed line means rain at the height chosen. Orange days, and anything beyond two weeks, are only a hint.</p>
 </section>
@@ -306,7 +306,10 @@ let bundle;  // forecast.json beside the page (hosted copy); absent when opened 
 // low end of the gap), and it puts the level where lifts stopped more often than not (18 on the models' figure)
 // at 72 km/h, which is 20 metres a second. The rules (The Day, warnings, avalanche) still test the models' own
 // figure, because the lift closure research was done on it; only what is shown is scaled.
-const WX=4, wkm=v=>Math.round(v*WX).toString();
+// Brought down from 4 to 2 the same day (CEO, 19 Dec 2026: "maybe bring it back to 2x for now?"), after their
+// own Happo One pages showed 5 to 15 km/h at the top on calm days, where times 4 read 26 to 33
+// (snow-forecast-com-comparison-2026-12-19.md). To be compared again when a storm is inside their six days.
+const WX=2, wkm=v=>Math.round(v*WX).toString();
 // Rain or snow (CEO, 19 Dec 2026: "yes" to moving the line 1 °C warmer: all snow up to +1 °C, half up to +2 °C).
 // Against the resort's own figures over four winters the base read low because the models run about 1 °C warm while
 // it snows (forecast-models-vs-resort-snow-2026-12-19.md). Before this the line was half from 0 °C, rain above +1 °C.
@@ -561,7 +564,7 @@ function theDay(A,e){
 // but improves slightly with above zero temps."). The sizes below are the session's choices:
 //  starts at 10; cloud takes up to 4 off (full sun at 30% cloud or less, none at 80%);
 //  wind on the models' own figure: 9 and over 1 off, 12 and over 2, 18 and over 4, 20 and over 6 (light is under 9,
-//    which shows as under 36 km/h);
+//    which shows as under 18 km/h);
 //  temperature: a high above 0 takes 1 off, +3 or above 2 (soft, slushy); a low under -10 takes 1 off, under -15 2;
 //  a storm day: 3 cm or more of snow takes 1 off, 10 cm or more 3 (on top of its cloud and wind);
 //  rain: a real soaking holds the day to 1, 2 mm or more to 3;
