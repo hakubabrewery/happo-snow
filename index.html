@@ -283,7 +283,7 @@ summary::marker{color:#647592}
 
 <section class="note">
   <p><b>Cards.</b> The middle of nine weather models. Small bars: new snow in cm for the morning (4:00 to 12:00), afternoon (12:00 to 20:00) and night (20:00 to 4:00); orange is rain in mm. Pale cards rest on fewer than five models. Dashed cards come from the American ensemble alone, scaled up to match the models on the days both cover, and are only a hint.</p>
-  <p><b>The Day.</b> Powder rating out of 10. A 10 needs 30 cm of untracked fresh snow, cold and sun (overnight snow counts in full, yesterday's daytime snow about half, older snow a fifth); a cloudy day stops at 9. With no fresh snow a sunny, cold day scores up to 7 while the last snow has stayed cold, fading to 4 over about a week; a cloudy one 2 to 3. Heavy snow in the day adds a point at the base and middle and takes one off at the top. Rain, an avalanche estimate of 4 or more and lift-stopping wind pull it down. Rain the day before holds it low until enough snow covers it: about 15 cm when the rain turned straight to snow, 25 to 30 cm when it froze into an ice layer first. The Piste button rates groomed runs instead: a 10 is sun, light wind and between 0° and −10°; old snow is fine if it stayed cold; storms, wind and rain score low; after rain or a thaw then a freeze it stays at 5 (6 if it softens above zero) until 10 cm of new snow. An orange dot by the date marks a weekend or holiday.</p>
+  <p><b>The Day.</b> Powder rating out of 10. A 10 needs 30 cm of untracked fresh snow, cold and sun (overnight snow counts in full, yesterday's daytime snow about half, older snow a fifth); a cloudy day stops at 9. With no fresh snow a sunny, cold day scores up to 7 while the last snow has stayed cold, fading to 4 over about a week; a cloudy one 2 to 3. Heavy snow in the day adds a point at the base and middle and takes one off at the top. Rain, an avalanche estimate of 4 or more and lift-stopping wind pull it down. Rain the day before holds it low until enough snow covers it: about 15 cm when the rain turned straight to snow, 25 to 30 cm when it froze into an ice layer first (a gap before the snow with a low of −2° or colder). The Piste button rates groomed runs instead: a 10 is sun, light wind and between 0° and −10°; old snow is fine if it stayed cold; storms, wind and rain score low; after rain or a thaw then a freeze it stays at 5 (6 if it softens above zero) until 10 cm of new snow. An orange dot by the date marks a weekend or holiday.</p>
   <p><b>Warnings.</b> Blizzard: heavy snow with medium to strong wind. Ice: rain or a thaw the day before, then a freeze, with little new snow on top. Wind (Gale when stronger): strong enough that lifts more likely stop than not. Wind figures are the models' wind times 2, to read like ridge wind. Warming: a quick rise above freezing in the day.</p>
   <p><b>Avalanche strip.</b> A rough estimate (1 to 5) from the weather alone; it cannot see the snowpack. Before going off-piste, read the bulletin at <a href="https://nadare.jp/" target="_blank" rel="noopener">nadare.jp</a>.</p>
   <p><b>Charts.</b> Thin lines run from the lowest model to the highest. White line: freezing level; above the dashed line means rain at the height chosen. Orange days, and anything beyond two weeks, are only a hint.</p>
@@ -566,19 +566,22 @@ function theDay(A,e){
       // snowfall- this then creates a soft layer which can be fun to ski even with just 15cm on top of").
       // The snow on top is what fell after the last part of yesterday with rain (1 mm or more), plus this morning's
       // and half of this afternoon's. The rain "turned straight to snow" when the very next 8-hour part has snow
-      // (0.5 cm or more); otherwise there was a gap and it counts as an ice layer. The most the day can then score
+      // (0.5 cm or more); otherwise there was a gap, and a cold gap counts as an ice layer. The most the day can then score
       // (the session's sizes): soft layer 2 with nothing on top, 8 at 15 cm, no limit from 25 cm; ice layer 2 with
       // nothing, 5 at 15 cm, 8 at 25 cm, no limit from 30 cm.
       if(wet(a)){
         const rp=a.parts||[];let k=-1;
         for(let j=2;j>=0;j--)if(rp[j]&&rp[j].rain>=1){k=j;break}
         if(k<0){k=1;let best=0;rp.forEach((p,j)=>{if(p&&p.rain>best){best=p.rain;k=j}})}  // no part reaches 1 mm: the wettest part, or the afternoon if not known
-        const soft=(k<2?part(a,k+1):part(x,0))>=0.5;
+        // an ice layer needs a cold gap (CEO, 20 Dec 2026: "The ice layer gap before the snow must be cold - temps
+        // below about -2"). The page has no temperature for each part of a day, so the gap is judged on this
+        // morning's low: -2 or below is cold. A gap that stayed milder leaves a soft layer, as straight-to-snow does.
+        const direct=(k<2?part(a,k+1):part(x,0))>=0.5,mild=!direct&&!(x.tmin!=null&&x.tmin<=-2),soft=direct||mild;
         const cover=[0,1,2].reduce((t,j)=>t+(j>k?part(a,j):0),0)+part(x,0)+0.5*part(x,1);
         const cap=soft?(cover>=25?10:cover>=15?8+2*(cover-15)/10:2+6*cover/15)
                       :(cover>=30?10:cover>=25?8+2*(cover-25)/5:cover>=15?5+3*(cover-15)/10:2+3*cover/15);
         v=Math.min(v,cap);
-        why.push(soft?`rain the day before turned straight to snow (a soft layer), ${r0(cover)} cm on top`:`rain the day before, then a gap before the snow (an ice layer), ${r0(cover)} cm on top`);
+        why.push((direct?"rain the day before turned straight to snow (a soft layer)":mild?"rain the day before did not freeze hard (a soft layer)":`rain the day before, then a cold gap (low ${deg(x.tmin)}, an ice layer)`)+`, ${r0(cover)} cm on top`);
       }
       if(x.rain>=2||(!wet(a)&&a.rain>=2)){v=Math.max(0,v-1);why.push("a little rain mixed in")}
     }
