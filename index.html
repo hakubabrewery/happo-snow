@@ -21,7 +21,7 @@ header p{margin:0;color:var(--ink-2);font-size:14px}
 .seg{display:flex;gap:2px}
 .toggle{font:inherit;font-size:14px;color:var(--ink);cursor:pointer;min-height:40px;padding:8px 16px;white-space:nowrap;-webkit-tap-highlight-color:transparent}
 .toggle:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .tile{border-radius:var(--r-tile);padding:14px 16px}
 .tile .k{font-size:13px;color:var(--ink-2)}
 .tile .v{font-size:32px;font-weight:700;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:2px 0 2px}
@@ -191,7 +191,16 @@ header p{color:#e3ebf8;font-size:16px;font-weight:500;line-height:1.4}
 .legend{color:#a9b7cf}
 .note b{color:#dfe8f7}
 summary::marker{color:#647592}
-@media(max-width:560px){.tile .v{font-size:clamp(20px,6.3vw,26px)}}
+/* four totals in one row on a phone: "Next" and "range" go, the unit is small, the range has its own line */
+@media(max-width:560px){
+  .tiles{gap:6px}
+  .tile{padding:10px 4px;border-radius:16px;text-align:center}
+  .tile .nx{display:none}
+  .tile .v{font-size:clamp(20px,6.3vw,26px)}
+  .tile .v .u{font-size:12px;font-weight:700;letter-spacing:0}
+  .tile .r{font-size:11px}
+  .tile .rg{display:block;white-space:nowrap}
+}
 .legend .fl{width:16px;height:2px;background:var(--ink);flex:none}
 .dc .dd .bz{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--s2);margin-left:4px;vertical-align:middle}
 .dc .wn{margin-top:4px;width:calc(100% - 8px);border:1px solid #f5b83d;color:#f5b83d;border-radius:4px;font-size:10.5px;font-weight:650;line-height:14px;letter-spacing:.02em;white-space:normal;padding:1px 2px}
@@ -282,7 +291,7 @@ summary::marker{color:#647592}
 </section>
 
 <section class="note">
-  <p><b>Cards.</b> The middle of nine weather models. Small bars: new snow in cm for the morning (4:00 to 12:00), afternoon (12:00 to 20:00) and night (20:00 to 4:00); orange is rain in mm. Pale cards rest on fewer than five models. Dashed cards come from the American ensemble alone, scaled up to match the models on the days both cover, and are only a hint.</p>
+  <p><b>Cards.</b> The middle of nine weather models. Small bars: new snow in cm for the morning (4:00 to 12:00), afternoon (12:00 to 20:00) and night (20:00 to 4:00); orange is rain in mm. Pale cards rest on fewer than five models. Dashed cards come from the American ensemble alone, scaled up to match the models on the days both cover, and are only a hint. The 21-day total is the 14-day total plus those extra days.</p>
   <p><b>The Day.</b> Powder rating out of 10. A 10 needs 30 cm of untracked fresh snow, cold and sun (overnight snow counts in full, yesterday's daytime snow about half, older snow a fifth); a cloudy day stops at 9. With no fresh snow a sunny, cold day scores up to 7 while the last snow has stayed cold, fading to 4 over about a week; a cloudy one 2 to 3. Heavy snow in the day adds a point at the base and middle and takes one off at the top. Rain, an avalanche estimate of 4 or more and lift-stopping wind pull it down. Rain the day before holds it low until enough snow covers it: about 15 cm when the rain turned straight to snow, 25 to 30 cm when it froze into an ice layer first (a gap before the snow with a low of −2° or colder). The Piste button rates groomed runs instead: a 10 is sun, light wind and between 0° and −10°; old snow is fine if it stayed cold; storms, wind and rain score low; after rain or a thaw then a freeze it stays at 5 (6 if it softens above zero) until 10 cm of new snow. An orange dot by the date marks a weekend or holiday.</p>
   <p><b>Warnings.</b> Blizzard: heavy snow with medium to strong wind. Ice: rain or a thaw the day before, then a freeze, with little new snow on top. Wind (Gale when stronger): strong enough that lifts more likely stop than not. Wind figures are the models' wind times 2, to read like ridge wind. Warming: a quick rise above freezing in the day.</p>
   <p><b>Avalanche strip.</b> A rough estimate (1 to 5) from the weather alone; it cannot see the snowpack. Before going off-piste, read the bulletin at <a href="https://nadare.jp/" target="_blank" rel="noopener">nadare.jp</a>.</p>
@@ -884,12 +893,30 @@ async function load(e){
   }
   // model totals over windows, median across models
   const totals=k=>{const ds=daily.slice(0,k).map(x=>x.d);const t=MODELS.filter(mm=>counted(mm)&&!(k>3&&mm[0]==="jma_seamless")&&per[mm[0]]&&ds.every(d=>per[mm[0]][d])).map(([m])=>ds.reduce((s,d)=>s+per[m][d].snow,0));return t.length>=3?{med:median(t),lo:Math.min(...t),hi:Math.max(...t),n:t.length}:null};
-  return cache[e]={ensK,daily,far,hours,per,days,t3:totals(3),t7:totals(7),t14:totals(14),weeks};
+  const t14=totals(14);
+  // 21 days (CEO, 22 Dec 2026: "Add a 21 day snow total"): the 14-day total plus the days after it. A day the models
+  // still reach takes their middle, as on its card; the rest take the American ensemble's average scaled by ensK, as on
+  // the dashed cards. The range adds the 14-day range to the ensemble's (10th to 90th in 100 of its runs' totals).
+  const t21=(()=>{
+    if(!t14||!gefs)return null;
+    const t={med:t14.med,lo:t14.lo,hi:t14.hi,hint:true},rest=[];
+    for(let k=Math.min(14,daily.length);k<21;k++){
+      const x=dparts(daily[0].d);x.setDate(x.getDate()+k);
+      const d=ymd(x),c=daily.find(y=>y.d===d);
+      if(c){t.med+=c.med;t.lo+=c.min;t.hi+=c.max}else rest.push(d);
+    }
+    const v=gefs.filter(mm=>rest.every(d=>mm[d])).map(mm=>ensK*rest.reduce((s,d)=>s+mm[d].snow,0));
+    if(v.length<5)return null;
+    t.med+=v.reduce((s,a)=>s+a,0)/v.length;t.lo+=q(v,.1);t.hi+=q(v,.9);
+    return t;
+  })();
+  return cache[e]={ensK,daily,far,hours,per,days,t3:totals(3),t7:totals(7),t14,t21,weeks};
 }
 
-function tile(k,t,days){
-  if(!t)return `<div class="tile"><div class="k">${k}</div><div class="v">–</div></div>`;
-  return `<div class="tile"><div class="k">${k}</div><div class="v">${r0(t.med)} cm</div><div class="r">${t.n} models, range ${r0(t.lo)}–${r0(t.hi)} cm</div></div>`;
+function tile(n,t){
+  const k=`<div class="k"><span class="nx">Next </span>${n} days</div>`;
+  if(!t)return `<div class="tile">${k}<div class="v">–</div></div>`;
+  return `<div class="tile">${k}<div class="v">${r0(t.med)}<span class="u"> cm</span></div><div class="r">${t.hint?"Only a hint":t.n+" models"}<span class="nx">, range</span> <span class="rg">${r0(t.lo)}–${r0(t.hi)} cm</span></div></div>`;
 }
 
 function setupTip(plot,tip){
@@ -1001,7 +1028,7 @@ function tables(D){
 let current=null,fetchedWhen="";
 function render(){
   if(!current)return;
-  document.getElementById("tiles").innerHTML=tile("Next 3 days",current.t3)+tile("Next 7 days",current.t7)+tile("Next 14 days",current.t14);
+  document.getElementById("tiles").innerHTML=tile(3,current.t3)+tile(7,current.t7)+tile(14,current.t14)+tile(21,current.t21);
   drawJan();drawDays(current);drawHours(current);drawDaily(current);drawWeeks(current);tables(current);
 }
 
