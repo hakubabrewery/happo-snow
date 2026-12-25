@@ -63,6 +63,9 @@ summary{cursor:pointer;color:var(--ink-2);font-size:13.5px;padding:10px 0 4px}
 .note b{color:var(--ink)}
 .note a{color:var(--link,var(--s1))}
 .err{color:var(--s2);font-weight:600}
+/* the village weather station's reading, under the title (25 Dec 2026) */
+header #stn{margin-top:8px;font-size:13.5px;line-height:1.45;color:var(--ink-2)}
+#stn b{color:var(--ink)}
 @media (prefers-reduced-motion:no-preference){.plot rect{transition:height .2s,y .2s}}
 .days{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;scrollbar-width:none}
 .days::-webkit-scrollbar,.hours::-webkit-scrollbar{display:none}
@@ -221,6 +224,7 @@ summary::marker{color:#647592}
 <header>
   <h1>Happo One snow forecast</h1>
   <p id="stamp">Fetching the latest model runs…</p>
+  <p id="stn">Reading the village weather station…</p>
 </header>
 
 <div class="toggles" role="group" aria-label="Height on the mountain">
@@ -291,6 +295,7 @@ summary::marker{color:#647592}
 </section>
 
 <section class="note">
+  <p><b>Village weather station.</b> The page reads the weather agency's Hakuba village station (701 m) each time it opens and shows what it measures under the title. At the base only, the temperatures shown are corrected: an hour already measured shows the measured temperature brought up to 800 m, and the hours ahead are shifted by each model's gap to the station, fading out over about a day. Snow figures, The Day, the warnings and the avalanche estimate still use the models' own temperatures: on four winters of the resort's and the station's own snow, no temperature correction made the snow figures better. If the station cannot be read, the page shows the models as they are.</p>
   <p><b>Cards.</b> The middle of nine weather models. Small bars: new snow in cm for the morning (4:00 to 12:00), afternoon (12:00 to 20:00) and night (20:00 to 4:00); orange is rain in mm. Pale cards rest on fewer than five models. Dashed cards come from the American ensemble alone, scaled up to match the models on the days both cover, and are only a hint. The 21-day total is the 14-day total plus those extra days.</p>
   <p><b>The Day.</b> Powder rating out of 10. A 10 needs 30 cm of untracked fresh snow, cold and sun (overnight snow counts in full, yesterday's daytime snow about half, older snow a fifth); a cloudy day stops at 9. With no fresh snow a sunny, cold day scores up to 7 while the last snow has stayed cold, fading to 4 over about a week; a cloudy one 2 to 3. Heavy snow in the day adds a point at the base and middle and takes one off at the top. Rain, an avalanche estimate of 4 or more and lift-stopping wind pull it down. Rain the day before holds it low until enough snow covers it: about 15 cm when the rain turned straight to snow, 25 to 30 cm when it froze into an ice layer first (a gap before the snow with a low of −2° or colder). The Piste button rates groomed runs instead: a 10 is sun, light wind and between 0° and −10°; old snow is fine if it stayed cold; storms, wind and rain score low; after rain or a thaw then a freeze it stays at 5 (6 if it softens above zero) until 10 cm of new snow. An orange dot by the date marks a weekend or holiday.</p>
   <p><b>Warnings.</b> Blizzard: heavy snow with medium to strong wind. Ice: rain or a thaw the day before, then a freeze, with little new snow on top. Wind (Gale when stronger): strong enough that lifts more likely stop than not. Wind figures are the models' wind times 2, to read like ridge wind. Warming: a quick rise above freezing in the day.</p>
@@ -678,21 +683,21 @@ function warnings(A){
 
 // Hour by hour for the next 72 hours: the middle of the counted models for each hour (snow and rain worked out
 // per model with the same temperature rule as the daily figures, then the middle taken).
-function hourly(h){
+function hourly(h,TC){  // TC = each model's base temperatures corrected from the village station, or null
   const nowH=new Date(Date.now()+9*3600e3).toISOString().slice(0,13)+":00";  // this hour, Japan time
   let i0=h.time.findIndex(t=>t>=nowH);if(i0<0)return [];
   const out=[];
   for(let i=i0;i<h.time.length&&out.length<72;i++){
-    const sn=[],rn=[],tt=[],ww=[],cc=[];let day=null;
+    const sn=[],rn=[],tt=[],tc=[],ww=[],cc=[];let day=null;
     for(const[m]of OM){
       const at=k=>{const a=h[k+"_"+m];return a?a[i]:null};
       const p=at("precipitation"),t=at("temperature_2m"),w=at("wind_speed_10m"),c=at("cloud_cover"),dn=at("is_day");
-      if(p!=null&&t!=null){sn.push(p*ratio(t));rn.push(p*rainPart(t));tt.push(t)}
+      if(p!=null&&t!=null){sn.push(p*ratio(t));rn.push(p*rainPart(t));tt.push(t);if(TC&&TC[m]&&TC[m][i]!=null)tc.push(TC[m][i])}
       if(w!=null)ww.push(w);if(c!=null)cc.push(c);if(day==null&&dn!=null)day=dn>0;
     }
     if(tt.length<3)continue;
     const hr=+h.time[i].slice(11,13);
-    out.push({t:h.time[i],hr,n:tt.length,snow:median(sn),rain:median(rn),temp:median(tt),wind:ww.length>=2?median(ww):null,cloud:cc.length>=2?median(cc):null,day:day==null?(hr>=7&&hr<17):day});
+    out.push({t:h.time[i],hr,n:tt.length,snow:median(sn),rain:median(rn),temp:median(tt),tempS:tc.length>=3?median(tc):null,wind:ww.length>=2?median(ww):null,cloud:cc.length>=2?median(cc):null,day:day==null?(hr>=7&&hr<17):day});
   }
   return out;
 }
@@ -718,7 +723,7 @@ function drawHours(D){
       `<div class="hd${rowStart?" rs":""}">${showDay||rowStart?dlab(d):""}</div>`+
       `<div class="hh">${x.t.slice(11,16)}</div>`+
       `<svg class="ic" viewBox="0 0 32 32" role="img" aria-label="${label}">${ICON[k]}</svg>`+
-      `<div class="ht">${deg(x.temp)}</div>`+fall+
+      `<div class="ht">${deg(x.tempS??x.temp)}</div>`+fall+
       `<div class="hw${strong?" strong":""}">${WIND}${x.wind==null?"–":wkm(x.wind)}</div>`+
       `</div>`;
   }).join("");
@@ -750,7 +755,7 @@ function drawDays(D){
       `<svg class="ic" viewBox="0 0 32 32" role="img" aria-label="${label}"><title>${label}</title>${ICON[k]}</svg>`+
       `<div class="wl">${label}</div>`+
       `<div class="sn">${x.med>=1?r0(x.med)+" cm":"–"}</div>`+partBars(x,ptop)+
-      `<div class="t">${deg(x.tmax)} <span class="lo">/ ${deg(x.tmin)}</span></div>`+
+      `<div class="t">${deg(x.tmaxS??x.tmax)} <span class="lo">/ ${deg(x.tminS??x.tmin)}</span></div>`+
       `<div class="w${strong?" strong":""}" title="Strongest wind">${WIND}${x.wind==null?"–":wkm(x.wind)} km/h</div>`+
       (R(x)?`<div class="td${R(x).v>=8?" hot":""}" title="The Day for ${mode}, ${R(x).v} out of 10: ${esc(R(x).why.join("; "))}" aria-label="The Day rating for ${mode}, ${R(x).v} out of 10"><span class="tk">The Day</span><span class="tv"><b>${R(x).v}</b>/10</span></div>`:"")+
       (x.av?`<div class="av" style="background:${AV[x.av.lv][1]};color:${AV[x.av.lv][2]}" title="Avalanche estimate ${x.av.lv}, ${AV[x.av.lv][0]}: ${esc(x.av.why.join("; "))}" aria-label="Avalanche estimate ${x.av.lv}, ${AV[x.av.lv][0]}">${AVIC}${x.av.lv}</div>`:"")+
@@ -791,6 +796,91 @@ function drawJan(){
 fetch(JAN_URL,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{jan=j;render()}).catch(()=>{});
 const AVIC='<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1L9.5 9H.5z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>';
 
+// ---- The village weather station (CEO, 25 Dec 2026: "yes, put the station line and corrected temperatures on the
+// live page but no warning") ------------------------------------------------------------------------------------------
+// The weather agency's Hakuba village station (JMA AMeDAS 48141, 701 m) is read each time the page opens.
+// On 25 Dec 2026 it sat at +0.1 to +0.4 degrees all morning in heavy snow while the middle of the models had the base
+// at +2 to +3.5. What the test on four winters showed (station-correction-test-2026-12-25.md) decides what is done:
+//   1. The readings are SHOWN: temperature, water and new snow in the last hour, snow lying, new snow since midnight.
+//   2. The base TEMPERATURES SHOWN (hour cards, day high and low) are corrected. For each model the gap is its own
+//      base temperature, brought down to the station's height (STN_LAPSE), minus the measured temperature. An hour
+//      already measured is shifted by its own gap, so it shows the measured temperature brought up to 800 m. An hour
+//      to come is shifted by the model's average gap over the last three measured hours, fading by STN_TAU (the gap
+//      falls to about a third every 8 hours), and a gap is never taken as more than STN_CAP. In the test this cut the
+//      typical temperature error from 1.6 to 0.9 degrees one hour ahead, 1.2 at three hours and 1.4 at six.
+//   3. The SNOW figures are NOT changed. Tested on the resort's and the station's own snow, no temperature fix made
+//      them better, not even the true temperature for every hour; putting the corrected temperature through the
+//      page's rain-or-snow rule made them worse (the rule already allows for the models running warm). The same goes
+//      for The Day, the warnings and the avalanche estimate: they still test the models' own temperatures.
+//   4. No warning line. The trial copy had one for snow measured where the models have rain; the CEO left it out.
+// Only the base (800 m) is corrected: the station is on the valley floor and says nothing about the upper mountain.
+// If the station cannot be read, or its newest reading is over three hours old, nothing is corrected.
+const STN={id:"48141",alt:701};
+const STN_LAPSE=0.0065*(800-STN.alt),STN_TAU=8,STN_CAP=4;
+let stn;  // undefined until read; null if the station could not be read
+async function loadStation(){
+  if(stn!==undefined)return stn;
+  try{
+    const lt=(await fetch("https://www.jma.go.jp/bosai/amedas/data/latest_time.txt",{cache:"no-store"}).then(r=>r.text())).trim();
+    const t0=Date.parse(lt);if(!(Date.now()-t0<3*3600e3))throw new Error("station readings are old");
+    const jst=ms=>new Date(ms+9*3600e3).toISOString();
+    const blocks=new Set();  // the readings come in 3-hour files; the last nine cover 24 hours
+    for(let k=0;k<9;k++){const x=jst(t0-k*3*3600e3);blocks.add(x.slice(0,10).replace(/-/g,"")+"_"+String(Math.floor(+x.slice(11,13)/3)*3).padStart(2,"0"))}
+    const files=await Promise.all([...blocks].map(b=>fetch(`https://www.jma.go.jp/bosai/amedas/data/point/${STN.id}/${b}.json`).then(r=>r.ok?r.json():null).catch(()=>null)));
+    const obs={},val=a=>a&&a[0]!=null&&a[1]===0?a[0]:null;  // [value, quality flag]; 0 is a normal reading
+    const today=jst(t0).slice(0,10);
+    let last=null,depth=null,newToday=0;
+    for(const f of files)if(f)for(const k in f){
+      const r=f[k],t=val(r.temp);if(t==null)continue;
+      const key=`${k.slice(0,4)}-${k.slice(4,6)}-${k.slice(6,8)}T${k.slice(8,10)}:${k.slice(10,12)}`;
+      if(k.slice(10,12)==="00"){
+        obs[key]=t;
+        const s1=val(r.snow1h);if(s1!=null&&key.slice(0,10)===today&&key.slice(11,13)!=="00")newToday+=s1;  // the hour ending at 00:00 is yesterday's
+      }
+      if(!last||k>last.k)last={k,key,temp:t,p1:val(r.precipitation1h)};
+      const sd=val(r.snow);if(sd!=null&&(!depth||k>depth.k))depth={k,cm:sd,h1:val(r.snow1h)};
+    }
+    const hrs=Object.keys(obs).sort();if(hrs.length<2)throw new Error("too few readings");
+    stn={t0:hrs[hrs.length-1],recent:hrs.slice(-3),obs,last,depth,newToday};
+  }catch(e){stn=null;console.warn("Village station not read:",e)}
+  return stn;
+}
+// One model's base temperatures corrected by its gap to the station. T: the model's hourly temperatures at 800 m.
+function stnCorrect(S,times,T){
+  const own={};times.forEach((t,i)=>{if(S.obs[t]!=null&&T[i]!=null)own[t]=T[i]+STN_LAPSE-S.obs[t]});
+  const g=S.recent.map(t=>own[t]).filter(x=>x!=null);
+  const gap=g.length>=2?g.reduce((a,x)=>a+x,0)/g.length:null;
+  const cl=x=>Math.max(-STN_CAP,Math.min(STN_CAP,x)),t0=Date.parse(S.t0+":00+09:00");
+  return {gap,T:T.map((t,i)=>{
+    if(t==null)return t;
+    const tm=times[i];
+    if(own[tm]!=null)return t-cl(own[tm]);
+    if(gap==null||tm<=S.t0)return t;
+    return t-cl(gap)*Math.exp(-(Date.parse(tm+":00+09:00")-t0)/3600e3/STN_TAU);
+  })};
+}
+const deg1=v=>(v<0?"−":v>0?"+":"")+Math.abs(v).toFixed(1)+"°";
+function drawStn(){
+  const box=document.getElementById("stn");
+  if(stn===undefined){box.textContent="Reading the village weather station…";return}
+  if(!stn){box.textContent="The village weather station could not be read, so the base temperatures are the models' own.";return}
+  const L=stn.last,D=stn.depth;
+  let t=`Hakuba village station (701 m) at ${L.key.slice(11,16)}: <b>${deg1(L.temp)}</b>`+
+    (L.p1!=null&&L.p1>0?`, ${L.p1.toFixed(1)} mm of water in the last hour`:", dry in the last hour")+
+    (D&&D.h1>0?`, ${D.h1} cm of new snow in the hour to ${D.k.slice(8,10)}:00`:"")+
+    (stn.newToday>0?`, ${stn.newToday} cm of new snow since midnight`:"")+
+    (D&&D.cm>0?`, ${D.cm} cm lying`:"")+". ";
+  const info=current&&current.stnInfo;
+  if(bundle)t+="This copy reads a stored forecast, so nothing is corrected.";
+  else if(el!==800)t+="Temperatures are corrected at the base only; choose Base 800 m to see it.";
+  else if(info){
+    const g=info.gap,side=Math.abs(g)<0.25?"about right":g>0?`${g.toFixed(1)}° too warm`:`${Math.abs(g).toFixed(1)}° too cold`;
+    t+=`The middle of ${info.n} models has had the base ${side} over the last three hours, so the base temperatures below are corrected to match (the snow figures are not).`;
+  }
+  box.innerHTML=t;
+}
+// -------------------------------------------------------------------------------------------------------------------
+
 async function getJSON(url){const r=await fetch(url);if(!r.ok)throw new Error("HTTP "+r.status);const j=await r.json();if(j.error)throw new Error(j.reason||"error");return j}
 
 async function load(e){
@@ -800,12 +890,14 @@ async function load(e){
   if(bundle===undefined)bundle=await fetch("forecast.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
   const B=bundle&&bundle.heights&&bundle.heights[String(e)];
   let per={},weeks=[],ext={},hours=[],prt={},parts={},gefs=null,gx=null,fz=[],fzEns=[];
+  let extS={},stnInfo=null;  // day high and low from the corrected temperatures; what the station line says
   if(B){
     for(const m in B.per){per[m]={};for(const d in B.per[m])per[m][d]={snow:B.per[m][d][0],rain:B.per[m][d][1]}}
     weeks=B.weeks||[];
     for(const d in B.parts||{})parts[d]=B.parts[d].map(a=>a?{snow:a[0],rain:a[1]}:null);
   }else{
     const base=`latitude=${LAT}&longitude=${LON}&elevation=${e}&hourly=precipitation,temperature_2m&timezone=Asia%2FTokyo`;
+    const stnP=e===800?loadStation():null;  // the village station, for the base only
     const [det,ens,yr,ensw]=await Promise.all([
       getJSON(`https://api.open-meteo.com/v1/forecast?${base.replace("temperature_2m&","temperature_2m,wind_speed_10m,cloud_cover,is_day,freezing_level_height&")}&models=${OM.map(m=>m[0]).join(",")}&forecast_days=16&past_days=7`),
       getJSON(`https://ensemble-api.open-meteo.com/v1/ensemble?${base}&models=${ENS.map(m=>m[0]).join(",")}&forecast_days=35`).catch(()=>null),
@@ -819,7 +911,14 @@ async function load(e){
     for(const d of new Set(Object.values(prt).flatMap(o=>Object.keys(o))))parts[d]=[0,1,2].map(k=>{
       const v=OM.filter(([m])=>!jmaOut(m,d)&&prt[m]&&prt[m][d]&&prt[m][d][k][2]>=7).map(([m])=>prt[m][d][k]);
       return v.length>=3?{snow:median(v.map(a=>a[0])),rain:median(v.map(a=>a[1]))}:null});
-    hours=hourly(h);
+    // Corrected base temperatures, for showing only (stnCorrect above). Snow and the rules keep the models' own.
+    const S=stnP?await stnP:null;let TC=null;
+    if(S){
+      TC={};const gaps=[];
+      for(const[m]of OM){const T=h["temperature_2m_"+m];if(!T)continue;const c=stnCorrect(S,h.time,T);if(c.gap==null)continue;TC[m]=c.T;gaps.push(c.gap);extS[m]=extras(h.time,c.T,null,null)}
+      if(gaps.length>=3)stnInfo={gap:median(gaps),n:gaps.length};else TC=null;
+    }
+    hours=hourly(h,TC);
     // only the American and German models give a freezing level; each day takes the mean of those that do
     fz=OM.map(([m])=>h["freezing_level_height_"+m]).filter(F=>F&&F.some(v=>v!=null)).map(F=>fzDaily(h.time,F));
     if(ensw&&ensw.hourly)fzEns=Object.keys(ensw.hourly).filter(k=>k.startsWith("freezing_level_height")).map(k=>fzDaily(ensw.hourly.time,ensw.hourly[k]));
@@ -851,8 +950,10 @@ async function load(e){
     const cv=vals.filter(v=>v.c);
     const xs=MODELS.filter(mm=>counted(mm)&&ext[mm[0]]&&ext[mm[0]][d]).map(mm=>ext[mm[0]][d]);
     const mx=k=>{const a=xs.map(o=>o[k]).filter(v=>v!=null);return a.length>=2?median(a):null};
+    const xsS=MODELS.filter(mm=>counted(mm)&&extS[mm[0]]&&extS[mm[0]][d]).map(mm=>extS[mm[0]][d]);  // corrected from the village station (base only)
+    const mxS=k=>{const a=xsS.map(o=>o[k]).filter(v=>v!=null);return a.length>=3?median(a):null};
     const fd=fz.map(o=>o[d]).filter(Boolean);
-    return {d,vals,parts:parts[d]||null,fz:fd.length?{mean:fd.reduce((t,o)=>t+o.mean,0)/fd.length,lo:Math.min(...fd.map(o=>o.lo)),hi:Math.max(...fd.map(o=>o.hi))}:null,n:cv.length,tmax:mx("tmax"),tmin:mx("tmin"),wind:mx("wind"),cloud:mx("cloud"),med:cv.length>=3?median(cv.map(v=>v.snow)):null,min:cv.length?Math.min(...cv.map(v=>v.snow)):null,max:cv.length?Math.max(...cv.map(v=>v.snow)):null,rain:cv.length>=3?median(cv.map(v=>v.rain)):null};
+    return {d,vals,parts:parts[d]||null,fz:fd.length?{mean:fd.reduce((t,o)=>t+o.mean,0)/fd.length,lo:Math.min(...fd.map(o=>o.lo)),hi:Math.max(...fd.map(o=>o.hi))}:null,n:cv.length,tmax:mx("tmax"),tmin:mx("tmin"),tmaxS:mxS("tmax"),tminS:mxS("tmin"),wind:mx("wind"),cloud:mx("cloud"),med:cv.length>=3?median(cv.map(v=>v.snow)):null,min:cv.length?Math.min(...cv.map(v=>v.snow)):null,max:cv.length?Math.max(...cv.map(v=>v.snow)):null,rain:cv.length>=3?median(cv.map(v=>v.rain)):null};
   }).filter(x=>x.med!=null);
   avalanche(all);  // runs from the past week, so snow already fallen counts
   theDay(all,e);
@@ -910,7 +1011,7 @@ async function load(e){
     t.med+=v.reduce((s,a)=>s+a,0)/v.length;t.lo+=q(v,.1);t.hi+=q(v,.9);
     return t;
   })();
-  return cache[e]={ensK,daily,far,hours,per,days,t3:totals(3),t7:totals(7),t14,t21,weeks};
+  return cache[e]={stnInfo,ensK,daily,far,hours,per,days,t3:totals(3),t7:totals(7),t14,t21,weeks};
 }
 
 function tile(n,t){
@@ -1029,7 +1130,7 @@ let current=null,fetchedWhen="";
 function render(){
   if(!current)return;
   document.getElementById("tiles").innerHTML=tile(3,current.t3)+tile(7,current.t7)+tile(14,current.t14)+tile(21,current.t21);
-  drawJan();drawDays(current);drawHours(current);drawDaily(current);drawWeeks(current);tables(current);
+  drawStn();drawJan();drawDays(current);drawHours(current);drawDaily(current);drawWeeks(current);tables(current);
 }
 
 async function show(e){
@@ -1118,7 +1219,7 @@ async function shareCanvas(D){
         if(j===2)g.drawImage(im.moon,pc-4.5,yb+3,9,9);else T(PARTS[j][0],pc,yb+8,9.5,400,ink2);
       });
     }
-    const hi=deg(x.tmax)+" ",lo="/ "+deg(x.tmin),w1=mw(hi,12.5,600),w2=mw(lo,12.5,400);
+    const hi=deg(x.tmaxS??x.tmax)+" ",lo="/ "+deg(x.tminS??x.tmin),w1=mw(hi,12.5,600),w2=mw(lo,12.5,400);
     T(hi,cx-(w1+w2)/2,Y+166,12.5,600,ink,"left");T(lo,cx-(w1+w2)/2+w1,Y+166,12.5,400,ink2,"left");
     const strong=x.wind!=null&&x.wind>=18,wt=(x.wind==null?"–":wkm(x.wind))+" km/h",ww=mw(wt,11,strong?600:400)+14;
     g.drawImage(strong?im.windOn:im.wind,cx-ww/2,Y+176.5,11,11);T(wt,cx-ww/2+14,Y+182,11,strong?600:400,strong?ink:ink2,"left");
@@ -1204,6 +1305,7 @@ for(const[id,prev,next]of[["days","dprev","dnext"],["hours","hprev","hnext"]]){
   box.addEventListener("keydown",ev=>{if(ev.key==="ArrowRight"){stepBy(1);ev.preventDefault()}if(ev.key==="ArrowLeft"){stepBy(-1);ev.preventDefault()}});
 }
 const ro=new ResizeObserver(()=>render());ro.observe(document.querySelector("main"));
+loadStation().then(()=>drawStn());  // the village reading shows at every height
 show(1400);
 }
 </script>
