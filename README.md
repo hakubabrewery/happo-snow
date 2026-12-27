@@ -7,3 +7,13 @@ The page also shows the Japan Avalanche Network's latest Hakuba rating (data.nad
 been issued in the last two days, with a link to the full bulletin. A GitHub Action
 (`.github/workflows/jan.yml`) runs `fetch_jan.py` four times each morning, 05:30 to 08:30 Japan time:
 one request to the network's Hakuba list, saved as `jan.json`, committed only when it changes.
+
+## Hakuba resorts this morning
+
+`resorts.html` is a second page: the morning reports of the ten Hakuba Valley ski resorts on one
+screen (new snow, depth, temperature, weather, and every lift's status). A GitHub Action
+(`.github/workflows/resorts.yml`) runs `fetch_resort_reports.py` every 15 minutes from 06:30 to 10:30
+Japan time, from 1 December to 7 May. Each run reads the resorts' own reports on the Hakuba Valley
+site (hakubavalley.com/weather, 20 page requests) and commits `resorts.html`, `resorts.json` and
+`resort-update-log.csv` only when a report has changed. All figures belong to the resorts; this page
+only puts them side by side for personal use.

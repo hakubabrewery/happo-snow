@@ -1,0 +1,891 @@
+{
+ "collected": "2026-12-28 07:59",
+ "resorts": [
+  {
+   "key": "happo",
+   "name": "Happo-One",
+   "name_ja": "白馬八方尾根",
+   "town": "Hakuba Village",
+   "site": "https://www.happo-one.jp/",
+   "source": "https://www.hakubavalley.com/weather/detail_happo/",
+   "ok": true,
+   "weather_time": "2026-12-28 07:44",
+   "lift_time": "2026-12-28 07:44",
+   "today": true,
+   "areas": [
+    {
+     "area": "Kurobishi",
+     "weather": "Clear",
+     "temp_c": -8,
+     "depth_cm": 105,
+     "new_cm": 10,
+     "season_cm": 70,
+     "snow": "Groomed, soft"
+    }
+   ],
+   "lifts": [
+    {
+     "name": "Adam Gondola",
+     "name_ja": "八方尾根ゴンドラリフト「アダム」",
+     "state": "standby",
+     "note": "Last ride up 14:00"
+    },
+    {
+     "name": "Panorama",
+     "name_ja": "パノラマペア",
+     "state": "standby",
+     "note": "Course closes 15:20"
+    },
+    {
+     "name": "Kokusai 3",
+     "name_ja": "国際第3ペア",
+     "state": "standby",
+     "note": ""
+    },
+    {
+     "name": "Alpen Quad",
+     "name_ja": "アルペンクワッド",
+     "state": "standby",
+     "note": ""
+    },
+    {
+     "name": "Kurobishi Quad",
+     "name_ja": "黒菱第2クワッド",
+     "state": "standby",
+     "note": ""
+    },
+    {
+     "name": "Kurobishi 3",
+     "name_ja": "黒菱第3ペア",
+     "state": "standby",
+     "note": "Snow clearing"
+    },
+    {
+     "name": "Skyline 2",
+     "name_ja": "スカイライン第2ペア",
+     "state": "standby",
+     "note": ""
+    },
+    {
+     "name": "Happo Riesen Quad",
+     "name_ja": "八方リーゼンクワッド",
+     "state": "closed",
+     "note": "Not in its operating season"
+    },
+    {
+     "name": "Grat Quad",
+     "name_ja": "グラートクワッド",
+     "state": "standby",
+     "note": ""
+    },
+    {
+     "name": "Usagidaira",
+     "name_ja": "兎平ペア",
+     "state": "standby",
+     "note": ""
+    },
+    {
+     "name": "Kokusai 1",
+     "name_ja": "国際第1ペア",
+     "state": "standby",
+     "note": "Last ride down 15:30"
+    },
+    {
+     "name": "Nakiyama 3",
+     "name_ja": "名木山第3トリプル",
+     "state": "closed",
+     "note": "Not in its operating season"
+    },
+    {
+     "name": "Nakiyama 2",
+     "name_ja": "名木山第2ペア",
+     "state": "closed",
+     "note": "Not in its operating season"
+    },
+    {
+     "name": "Shirakaba 1",
+     "name_ja": "白樺第1ペア",
+     "state": "closed",
+     "note": "Not in its operating season"
+    },
+    {
+     "name": "Shirakaba 2",
+     "name_ja": "白樺第2ペア",
+     "state": "closed",
+     "note": "Not in its operating season"
+    },
+    {
+     "name": "Sakka Kitaone Quad",
+     "name_ja": "咲花北尾根クワッド",
+     "state": "standby",
+     "note": "Last ride down 16:00"
+    },
+    {
+     "name": "Kitaone 3",
+     "name_ja": "北尾根第3ペア",
+     "state": "closed",
+     "note": "Not in its operating season"
+    },
+    {
+     "name": "Sakka 3",
+     "name_ja": "咲花第3トリプル",
+     "state": "closed",
+     "note": "Not in its operating season"
+    },
+    {
+     "name": "Sakka 2",
+     "name_ja": "咲花第2ペア",
+     "state": "closed",
+     "note": "Not in its operating season"
+    },
+    {
+     "name": "Bunny Area Magic Carpet",
+     "name_ja": "バニーエリア マジックカーペット",
+     "state": "open",
+     "note": ""
+    }
+   ],
+   "counts": {
+    "open": 1,
+    "standby": 11,
+    "hours": 0,
+    "closed": 8
+   }
+  },
+  {
+   "key": "hakuba47",
+   "name": "Hakuba 47",
+   "name_ja": "Hakuba47",
+   "town": "Hakuba Village",
+   "site": "https://www.hakuba47.co.jp/winter/",
+   "source": "https://www.hakubavalley.com/weather/detail_hakuba47/",
+   "ok": true,
+   "weather_time": "2026-12-27 07:13",
+   "lift_time": "2026-12-27 07:13",
+   "today": false,
+   "areas": [
+    {
+     "area": "Top(1450)",
+     "weather": "Light snow",
+     "temp_c": -9,
+     "depth_cm": 100,
+     "new_cm": 1,
+     "season_cm": 143,
+     "snow": "New snow"
+    }
+   ],
+   "lifts": [
+    {
+     "name": "Gondola Line-8",
+     "name_ja": "ゴンドラLine-8",
+     "state": "standby",
+     "note": ""
+    },
+    {
+     "name": "Pair Line-A・B",
+     "name_ja": "ペアリフトLine-A.B",
+     "state": "standby",
+     "note": "(8:10am On time) Begin operation when the necessary checks have been completed."
+    },
+    {
+     "name": "Quad Lift Line-C",
+     "name_ja": "クワットリフトLine-C",
+     "state": "standby",
+     "note": "(8:40am On time) Begin operation when the necessary checks have been completed."
+    },
+    {
+     "name": "Pair Lift LineD",
+     "name_ja": "ペアリフトLine-D",
+     "state": "closed",
+     "note": "Runs when Gondola Line-8 is suspended."
+    },
+    {
+     "name": "Pair Lift LineE (High-speed)",
+     "name_ja": "高速ペアリフトLine-E",
+     "state": "standby",
+     "note": "(8:50am On time) Begin operation when the necessary checks have been completed."
+    }
+   ],
+   "counts": {
+    "open": 0,
+    "standby": 4,
+    "hours": 0,
+    "closed": 1
+   }
+  },
+  {
+   "key": "goryu",
+   "name": "Goryu",
+   "name_ja": "エイブル白馬五竜",
+   "town": "Hakuba Village",
+   "site": "https://www.hakubaescal.com/",
+   "source": "https://www.hakubavalley.com/weather/detail_goryu/",
+   "ok": true,
+   "weather_time": "2026-12-28 07:08",
+   "lift_time": "2026-12-28 07:08",
+   "today": true,
+   "areas": [
+    {
+     "area": "Alps-daira",
+     "weather": "Cloudy",
+     "temp_c": -7,
+     "depth_cm": 80,
+     "new_cm": 1,
+     "season_cm": 138,
+     "snow": "Corn snow"
+    }
+   ],
+   "lifts": [
+    {
+     "name": "Goryu Express",
+     "name_ja": "五竜テレキャビン",
+     "state": "standby",
+     "note": ""
+    },
+    {
+     "name": "Alps 1st Chair Lift",
+     "name_ja": "アルプス第1ペアリフト",
+     "state": "standby",
+     "note": ""
+    },
+    {
+     "name": "Alps 3rd Chair Lift",
+     "name_ja": "アルプス第3ペアリフト",
+     "state": "standby",
+     "note": ""
+    },
+    {
+     "name": "Alps 2nd・4th Chair Lift",
+     "name_ja": "アルプス第2・第4ペアリフト",
+     "state": "standby",
+     "note": "Alps 2nd lift only"
+    },
+    {
+     "name": "Toomi Sky Four Lift",
+     "name_ja": "とおみスカイフォーリフト",
+     "state": "closed",
+     "note": ""
+    },
+    {
+     "name": "Toomi Sky Four Lift（Sunrise Ski）",
+     "name_ja": "とおみスカイフォーリフト（早朝営業時）",
+     "state": "closed",
+     "note": "Sunrise Ski has ended for the 2026 season."
+    },
+    {
+     "name": "Toomi Sky Four Lift（Night Ski）",
+     "name_ja": "とおみスカイフォーリフト（ナイター営業時）",
+     "state": "closed",
+     "note": "Night Ski has ended for the 2026 season."
+    },
+    {
+     "name": "Toomi 1st Chair Lift",
+     "name_ja": "とおみ第1ペアリフト",
+     "state": "standby",
+     "note": ""
+    },
+    {
+     "name": "Tomi 2nd Chair Lift",
+     "name_ja": "とおみ第2ペアリフト",
+     "state": "closed",
+     "note": ""
+    },
+    {
+     "name": "Tomi 2nd Chair Lift（Night Ski）",
+     "name_ja": "とおみ第2ペアリフト（ナイター営業時）",
+     "state": "closed",
+     "note": "Night Ski has ended for the 2026 season."
+    },
+    {
+     "name": "Milky Four Lift",
+     "name_ja": "ミルキーフォーリフト",
+     "state": "standby",
+     "note": ""
+    },
+    {
+     "name": "Iimori 1st High-speed Pair",
+     "name_ja": "いいもり第1高速ペアリフト",
+     "state": "closed",
+     "note": ""
+    },
+    {
+     "name": "Iimori 6th Pair",
+     "name_ja": "いいもり第6ペアリフト",
+     "state": "closed",
+     "note": ""
+    },
+    {
+     "name": "Land Rover Cosmo Four Lift",
+     "name_ja": "LAND ROVER コスモフォーリフト",
+     "state": "closed",
+     "note": ""
+    }
+   ],
+   "counts": {
+    "open": 0,
+    "standby": 6,
+    "hours": 0,
+    "closed": 8
+   }
+  },
+  {
+   "key": "iwatake",
+   "name": "Iwatake",
+   "name_ja": "白馬岩岳",
+   "town": "Hakuba Village",
+   "site": "https://iwatake-mountain-resort.com/",
+   "source": "https://www.hakubavalley.com/weather/detail_iwatake/",
+   "ok": true,
+   "weather_time": "2026-12-28 07:49",
+   "lift_time": "2026-12-28 07:49",
+   "today": true,
+   "areas": [
+    {
+     "area": "Summit",
+     "weather": "Clear",
+     "temp_c": -6,
+     "depth_cm": 50,
+     "new_cm": 20,
+     "season_cm": 20,
+     "snow": "Powder"
+    }
+   ],
+   "lifts": [
+    {
+     "name": "Gondla Lift",
+     "name_ja": "ゴンドラリフト",
+     "state": "open",
+     "note": "For sightseeing only"
+    },
+    {
+     "name": "5sen South",
+     "name_ja": "５線サウス",
+     "state": "open",
+     "note": "For sightseeing only"
+    },
+    {
+     "name": "3sen North",
+     "name_ja": "３線ノース",
+     "state": "open",
+     "note": "Beginner course"
+    },
+    {
+     "name": "4sen East",
+     "name_ja": "４線イースト",
+     "state": "open",
+     "note": "Beginner course"
+    },
+    {
+     "name": "View2",
+     "name_ja": "ビュー2",
+     "state": "closed",
+     "note": ""
+    },
+    {
+     "name": "Sawa",
+     "name_ja": "沢",
+     "state": "closed",
+     "note": ""
+    },
+    {
+     "name": "Kamo 1",
+     "name_ja": "かも １",
+     "state": "closed",
+     "note": "Racing course, about 1,000 m long"
+    },
+    {
+     "name": "Rai Pair",
+     "name_ja": "らいペア",
+     "state": "closed",
+     "note": ""
+    },
+    {
+     "name": "Paradise Triple",
+     "name_ja": "パラダイストリプル",
+     "state": "closed",
+     "note": ""
+    },
+    {
+     "name": "Chuou Kousoku",
+     "name_ja": "中央高速",
+     "state": "closed",
+     "note": ""
+    }
+   ],
+   "counts": {
+    "open": 4,
+    "standby": 0,
+    "hours": 0,
+    "closed": 6
+   }
+  },
+  {
+   "key": "sanosaka",
+   "name": "Sanosaka",
+   "name_ja": "白馬さのさか",
+   "town": "Hakuba Village",
+   "site": "https://sanosaka.jp/",
+   "source": "https://www.hakubavalley.com/weather/detail_sanosaka/",
+   "ok": true,
+   "weather_time": "2026-12-28 07:35",
+   "lift_time": "2026-12-28 07:35",
+   "today": true,
+   "areas": [
+    {
+     "area": "",
+     "weather": "Cloudy",
+     "temp_c": -11,
+     "depth_cm": 25,
+     "new_cm": 3,
+     "season_cm": 30,
+     "snow": "Powder"
+    }
+   ],
+   "lifts": [
+    {
+     "name": "2nd Quad Lift",
+     "name_ja": "第2クワッドリフト",
+     "state": "standby",
+     "note": ""
+    },
+    {
+     "name": "3rd Quad Lift",
+     "name_ja": "第3クワッドリフト",
+     "state": "standby",
+     "note": ""
+    },
+    {
+     "name": "5th Pair Lift",
+     "name_ja": "第5ペアリフト",
+     "state": "closed",
+     "note": "Runs as soon as it is ready"
+    },
+    {
+     "name": "6th Pair Lift",
+     "name_ja": "第6ペアリフト",
+     "state": "standby",
+     "note": ""
+    }
+   ],
+   "counts": {
+    "open": 0,
+    "standby": 3,
+    "hours": 0,
+    "closed": 1
+   }
+  },
+  {
+   "key": "tsugaike",
+   "name": "Tsugaike",
+   "name_ja": "つがいけ",
+   "town": "Otari",
+   "site": "https://www.tsugaike.gr.jp/",
+   "source": "https://www.hakubavalley.com/weather/detail_tsugaike/",
+   "ok": true,
+   "weather_time": "2026-12-28 07:08",
+   "lift_time": "2026-12-28 07:08",
+   "today": true,
+   "areas": [
+    {
+     "area": "Tsuga-no-mori",
+     "weather": "Cloudy",
+     "temp_c": -9,
+     "depth_cm": 120,
+     "new_cm": 5,
+     "season_cm": 330,
+     "snow": ""
+    }
+   ],
+   "lifts": [
+    {
+     "name": "Tsugaike Ropeway",
+     "name_ja": "栂池ロープウェイ",
+     "state": "closed",
+     "note": ""
+    },
+    {
+     "name": "EVE Gondola",
+     "name_ja": "ゴンドラリフト２区",
+     "state": "standby",
+     "note": "Last ride up 15:00"
+    },
+    {
+     "name": "EVE Gondola（Sta.Shirakaba-Sta.Tsuga-no-mori）",
+     "name_ja": "ゴンドラリフト１区",
+     "state": "standby",
+     "note": "Last ride up 15:00"
+    },
+    {
+     "name": "Tsuga No.2 Pair",
+     "name_ja": "つが第2ペアリフト",
+     "state": "standby",
+     "note": ""
+    },
+    {
+     "name": "Tsuga No.1 Pair",
+     "name_ja": "つが第1ペアリフト",
+     "state": "closed",
+     "note": ""
+    },
+    {
+     "name": "Han-no-ki High Speed Pair",
+     "name_ja": "ハンの木高速ペアリフト",
+     "state": "standby",
+     "note": ""
+    },
+    {
+     "name": "T3",
+     "name_ja": "T3",
+     "state": "closed",
+     "note": ""
+    },
+    {
+     "name": "Han-no-ki No.1 Quad",
+     "name_ja": "ハンの木第1クワッドリフト",
+     "state": "closed",
+     "note": ""
+    },
+    {
+     "name": "Shirakaba Quad",
+     "name_ja": "白樺クワッドリフト",
+     "state": "closed",
+     "note": ""
+    },
+    {
+     "name": "Maruyama No.1 Quad",
+     "name_ja": "丸山第1クワッドリフト",
+     "state": "closed",
+     "note": ""
+    },
+    {
+     "name": "Karamatsu High Speed Pair",
+     "name_ja": "からまつ高速ペアリフト",
+     "state": "closed",
+     "note": ""
+    },
+    {
+     "name": "Champion Quad",
+     "name_ja": "チャンピオンクワッドリフト",
+     "state": "closed",
+     "note": ""
+    },
+    {
+     "name": "Tsugaike No.1 Pair",
+     "name_ja": "栂池第1ペアリフト",
+     "state": "closed",
+     "note": ""
+    },
+    {
+     "name": "Tsugaike Central Triple",
+     "name_ja": "栂池中央トリプルチェアリフト",
+     "state": "closed",
+     "note": ""
+    },
+    {
+     "name": "Kane-no-naru-oka Skyliner Ⅱ",
+     "name_ja": "鐘の鳴る丘スカイライナーⅡ",
+     "state": "closed",
+     "note": ""
+    },
+    {
+     "name": "Kane-no-naru-oka Skyliner Ⅲ",
+     "name_ja": "鐘の鳴る丘スカイライナーⅢ",
+     "state": "closed",
+     "note": ""
+    },
+    {
+     "name": "Kane-no-naru-oka Romance",
+     "name_ja": "鐘の鳴る丘ロマンスリフト",
+     "state": "closed",
+     "note": ""
+    }
+   ],
+   "counts": {
+    "open": 0,
+    "standby": 4,
+    "hours": 0,
+    "closed": 13
+   }
+  },
+  {
+   "key": "norikura",
+   "name": "Norikura",
+   "name_ja": "白馬乗鞍温泉",
+   "town": "Otari",
+   "site": "https://www.hakunori.com/",
+   "source": "https://www.hakubavalley.com/weather/detail_norikura/",
+   "ok": true,
+   "weather_time": "2026-12-28 07:08",
+   "lift_time": "2026-12-28 07:08",
+   "today": true,
+   "areas": [
+    {
+     "area": "",
+     "weather": "Cloudy",
+     "temp_c": -12,
+     "depth_cm": 50,
+     "new_cm": 5,
+     "season_cm": 100,
+     "snow": ""
+    }
+   ],
+   "lifts": [
+    {
+     "name": "Alps No.1 Pair",
+     "name_ja": "アルプス第1ペアリフト",
+     "state": "standby",
+     "note": ""
+    },
+    {
+     "name": "Alps No.3 High speed Pair",
+     "name_ja": "アルプス第3高速ペアリフト",
+     "state": "standby",
+     "note": "Getting ready to open"
+    },
+    {
+     "name": "Alps No.4 Pair",
+     "name_ja": "アルプス第4ペアリフト",
+     "state": "standby",
+     "note": ""
+    },
+    {
+     "name": "Alps No.5 High speed Pair",
+     "name_ja": "アルプス第5高速ペアリフト",
+     "state": "standby",
+     "note": "Getting ready to open"
+    },
+    {
+     "name": "Alps No.6 Pair",
+     "name_ja": "アルプス第6高速ペアリフト",
+     "state": "standby",
+     "note": ""
+    },
+    {
+     "name": "Alps No.8 Pair",
+     "name_ja": "アルプス第8ペアリフト",
+     "state": "standby",
+     "note": "Getting ready to open"
+    },
+    {
+     "name": "Alps No.9 Pair",
+     "name_ja": "アルプス第9ペアリフト",
+     "state": "standby",
+     "note": "Getting ready to open"
+    },
+    {
+     "name": "Alps No.10 Pair",
+     "name_ja": "アルプス第10ペアリフト",
+     "state": "standby",
+     "note": "Getting ready to open"
+    },
+    {
+     "name": "Alps No.11 Pair",
+     "name_ja": "アルプス第11ペアリフト（山岳観光リフト）",
+     "state": "standby",
+     "note": "Getting ready to open"
+    }
+   ],
+   "counts": {
+    "open": 0,
+    "standby": 9,
+    "hours": 0,
+    "closed": 0
+   }
+  },
+  {
+   "key": "cortina",
+   "name": "Cortina",
+   "name_ja": "白馬コルチナ",
+   "town": "Otari",
+   "site": "https://www.hgp.co.jp/cortina/ski/",
+   "source": "https://www.hakubavalley.com/weather/detail_cortina/",
+   "ok": true,
+   "weather_time": "2026-12-28 07:09",
+   "lift_time": "2026-12-28 07:09",
+   "today": true,
+   "areas": [
+    {
+     "area": "",
+     "weather": "Cloudy",
+     "temp_c": -9,
+     "depth_cm": 110,
+     "new_cm": 5,
+     "season_cm": 45,
+     "snow": "Powder"
+    }
+   ],
+   "lifts": [
+    {
+     "name": "Cortina 1st Pair Lift",
+     "name_ja": "コルチナ第1ペアリフト",
+     "state": "standby",
+     "note": ""
+    },
+    {
+     "name": "Cortina 2nd Quad Lift",
+     "name_ja": "コルチナ第2クワッドリフト",
+     "state": "standby",
+     "note": ""
+    },
+    {
+     "name": "Cortina 3rd Quad Lift",
+     "name_ja": "コルチナ第3クワッドリフト",
+     "state": "standby",
+     "note": ""
+    },
+    {
+     "name": "Cortina 4th Pair Lift",
+     "name_ja": "コルチナ第4ペアリフト",
+     "state": "standby",
+     "note": ""
+    },
+    {
+     "name": "Cortina 5th Pair Lift",
+     "name_ja": "コルチナ第5ペアリフト",
+     "state": "hours",
+     "note": ""
+    },
+    {
+     "name": "Cortina 6th Pair Lift",
+     "name_ja": "コルチナ第6ペアリフト",
+     "state": "standby",
+     "note": ""
+    }
+   ],
+   "counts": {
+    "open": 0,
+    "standby": 5,
+    "hours": 1,
+    "closed": 0
+   }
+  },
+  {
+   "key": "kashimayari",
+   "name": "Kashimayari",
+   "name_ja": "鹿島槍",
+   "town": "Omachi",
+   "site": "https://www.kashimayari.net/snow/",
+   "source": "https://www.hakubavalley.com/weather/detail_kashimayari/",
+   "ok": true,
+   "weather_time": "2026-12-28 07:26",
+   "lift_time": "2026-12-28 07:26",
+   "today": true,
+   "areas": [
+    {
+     "area": "",
+     "weather": "Clear",
+     "temp_c": -10,
+     "depth_cm": 45,
+     "new_cm": null,
+     "season_cm": null,
+     "snow": "Powder"
+    }
+   ],
+   "lifts": [
+    {
+     "name": "1st Quad Lift",
+     "name_ja": "第1クワッドリフト",
+     "state": "closed",
+     "note": "[Weekdays] 9:00~16:00"
+    },
+    {
+     "name": "2nd Pair Lift",
+     "name_ja": "第2ペアリフト",
+     "state": "open",
+     "note": "[Weekdays] 8:30~16:00"
+    },
+    {
+     "name": "5th Pair Lift",
+     "name_ja": "第5ペアリフト",
+     "state": "closed",
+     "note": "[Weekdays]9:00~16:00"
+    },
+    {
+     "name": "6th Quad Lift",
+     "name_ja": "第6クワッドリフト",
+     "state": "open",
+     "note": "[Weekday] 8:30~16:00"
+    },
+    {
+     "name": "7th Pair Lift",
+     "name_ja": "第7ペアリフト",
+     "state": "open",
+     "note": "[Weekdays] 9:00~15:30"
+    }
+   ],
+   "counts": {
+    "open": 3,
+    "standby": 0,
+    "hours": 0,
+    "closed": 2
+   }
+  },
+  {
+   "key": "jiigatake",
+   "name": "Jiigatake",
+   "name_ja": "爺ガ岳",
+   "town": "Omachi",
+   "site": "http://www.jiigatake.com/",
+   "source": "https://www.hakubavalley.com/weather/detail_jiigatake/",
+   "ok": true,
+   "weather_time": "2026-12-28 07:14",
+   "lift_time": "2026-12-28 07:14",
+   "today": true,
+   "areas": [
+    {
+     "area": "Base",
+     "weather": "Clear",
+     "temp_c": -9,
+     "depth_cm": 40,
+     "new_cm": null,
+     "season_cm": null,
+     "snow": "Man-made snow"
+    }
+   ],
+   "lifts": [
+    {
+     "name": "1st Pair Lift",
+     "name_ja": "第1ペアリフト",
+     "state": "open",
+     "note": ""
+    },
+    {
+     "name": "2nd Pair Lift",
+     "name_ja": "第2ペアリフト",
+     "state": "closed",
+     "note": ""
+    },
+    {
+     "name": "3rd Pair Lift",
+     "name_ja": "第3ペアリフト",
+     "state": "closed",
+     "note": ""
+    },
+    {
+     "name": "4th Pair Lift",
+     "name_ja": "第4ペアリフト",
+     "state": "closed",
+     "note": "Out of service."
+    },
+    {
+     "name": "TOROIKA",
+     "name_ja": "ちびっこトロイカ",
+     "state": "closed",
+     "note": "No service on weekdays"
+    },
+    {
+     "name": "Snow escalator",
+     "name_ja": "スノーエスカレーター",
+     "state": "open",
+     "note": ""
+    }
+   ],
+   "counts": {
+    "open": 2,
+    "standby": 0,
+    "hours": 0,
+    "closed": 4
+   }
+  }
+ ]
+}
