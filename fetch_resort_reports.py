@@ -255,60 +255,91 @@ def short_time(stamp, today):
 
 
 CSS = """
-:root{ /* layout: one column of resort rows; headline figures left, lift tally right; tap a row for its lifts */
-  --paper:#f3f5f7; --card:#ffffff; --ink:#16222e; --muted:#5d6b78; --line:#d9dfe5; --accent:#0b5c8a;
-  --open:#1f7a4d; --standby:#a8660a; --hours:#56708a; --closed:#8a949e; --stale:#9a3b2c; --stale-bg:#fbeeeb;
-  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif; --body:"Barlow","Segoe UI",system-ui,sans-serif;
+/* The same look as the Happo One snow forecast page (index.html in the same repository):
+   "Glacier Night", deep blue-black, ice-blue accent, big numbers. Dark only, as that page is.
+   Layout: a page switch, the date line, then one card per resort; tap a card for its lifts. */
+:root{
+  color-scheme:dark;
+  --page:#060b16; --surface:#0d1626; --ink:#eef4ff; --ink-2:#93a3bd; --ink-3:#647592;
+  --grid:#18243a; --axis:#2e3d58; --line:#1a2740;
+  --s1:#5cc8ff; --s2:#ff9150; --link:#7fd4ff;
+  --open:#4fd08a; --standby:#f5b83d; --hours:#7f9cc4; --closed:#44536e;
+  --font:system-ui,-apple-system,"SF Pro Display","Segoe UI","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;
+  --r-card:24px; --r-small:9px;
 }
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ color-scheme:dark;
-  --paper:#0f161d; --card:#17212b; --ink:#e6edf3; --muted:#95a3b0; --line:#2a3743; --accent:#6bb8e6;
-  --open:#55c48b; --standby:#e2a84a; --hours:#8fa9c2; --closed:#6f7c88; --stale:#f0907e; --stale-bg:#34201d; } }
-:root[data-theme="dark"]{ color-scheme:dark;
-  --paper:#0f161d; --card:#17212b; --ink:#e6edf3; --muted:#95a3b0; --line:#2a3743; --accent:#6bb8e6;
-  --open:#55c48b; --standby:#e2a84a; --hours:#8fa9c2; --closed:#6f7c88; --stale:#f0907e; --stale-bg:#34201d; }
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.4}
-main{max-width:720px;margin:0 auto;padding:20px 16px 40px;display:flex;flex-direction:column;gap:14px}
-header h1{font-family:var(--display);font-weight:600;font-size:34px;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:.01em}
-header p{margin:6px 0 0;color:var(--muted);font-size:14px}
-.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:1px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(120% 60% at 50% -10%,#14305a 0%,#0a1530 35%,#060b16 70%) no-repeat,#060b16;
+  color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5;overflow-x:clip;
+  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+main{max-width:1040px;margin:0 auto;padding:30px 16px 56px;display:flex;flex-direction:column;gap:16px}
+.toggles{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.seg{display:flex;gap:2px;background:rgba(255,255,255,.06);border-radius:14px;padding:4px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.toggle{font:inherit;font-size:14px;font-weight:600;color:#b6c4dc;min-height:40px;padding:8px 16px;
+  white-space:nowrap;border-radius:10px;text-decoration:none;display:flex;align-items:center;
+  justify-content:center;-webkit-tap-highlight-color:transparent}
+.toggle[aria-current="page"]{background:linear-gradient(180deg,#5cc8ff,#3a9cff);color:#041226;font-weight:750;
+  box-shadow:0 4px 14px rgba(60,160,255,.35)}
+.toggle:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+header{padding:6px 2px 0}
+header h1{text-transform:uppercase;letter-spacing:.04em;font-size:15px;line-height:1.1;font-weight:700;
+  color:#7fd4ff;margin:0 0 4px;text-wrap:balance}
+header p{margin:0;color:#e3ebf8;font-size:16px;font-weight:500;line-height:1.4}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:#a9b7cf;padding:0 2px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:-1px}
 .open{background:var(--open)} .standby{background:var(--standby)} .hours{background:var(--hours)} .closed{background:var(--closed)}
-h2{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:10px 0 -4px}
-.list{display:flex;flex-direction:column;gap:8px}
-details{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-details.old{border-left:4px solid var(--stale)}
-summary{list-style:none;cursor:pointer;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:start}
+h2{text-transform:uppercase;letter-spacing:.1em;font-size:11px;font-weight:700;color:var(--ink-2);margin:8px 2px -6px}
+.list{display:grid;grid-template-columns:1fr;gap:10px;align-items:start}
+@media(min-width:760px){.list{grid-template-columns:1fr 1fr}}
+details{background:linear-gradient(180deg,rgba(23,38,64,.9),rgba(13,22,38,.95));border-radius:var(--r-card);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);overflow:hidden}
+details.old{box-shadow:inset 0 0 0 1px rgba(255,145,80,.4)}
+summary{list-style:none;cursor:pointer;padding:16px 18px 14px;display:grid;grid-template-columns:1fr auto;
+  gap:6px 12px;align-items:start;-webkit-tap-highlight-color:transparent}
 summary::-webkit-details-marker{display:none}
-summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-.name{font-family:var(--display);font-weight:600;font-size:24px;line-height:1.1}
-.name small{font-family:var(--body);font-weight:400;font-size:12px;color:var(--muted);margin-left:6px}
-.when{font-size:12px;color:var(--muted);text-align:right;white-space:nowrap;padding-top:5px}
-.when.stale{color:var(--stale);font-weight:600}
-.figs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;font-variant-numeric:tabular-nums}
-.fig b{font-family:var(--display);font-weight:600;font-size:26px}
-.fig.new b{color:var(--accent)}
-.fig span{font-size:12px;color:var(--muted);margin-left:3px}
-.wx{font-size:14px;color:var(--muted)}
-.tally{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;font-variant-numeric:tabular-nums}
-.bar{grid-column:1/-1;display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--line)}
+summary:focus-visible{outline:2px solid var(--s1);outline-offset:-3px;border-radius:var(--r-card)}
+.name{font-size:20px;font-weight:800;line-height:1.2;letter-spacing:-.01em}
+.name small{font-weight:400;font-size:11.5px;color:var(--ink-2);margin-left:8px;letter-spacing:0}
+.when{font-size:11.5px;color:var(--ink-2);text-align:right;white-space:nowrap;padding-top:5px}
+.when.stale{color:var(--s2);font-weight:650}
+.figs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 18px;align-items:baseline;font-variant-numeric:tabular-nums}
+.fig{white-space:nowrap}
+.fig b{font-size:30px;font-weight:800;letter-spacing:-.03em;color:#fff}
+.fig.new b{color:#8fdcff}
+.fig span{font-size:11.5px;color:var(--ink-2);margin-left:4px}
+.wx{font-size:13.5px;color:#c3d0e6}
+.bar{grid-column:1/-1;display:flex;gap:2px;height:6px;border-radius:3px;overflow:hidden;margin-top:2px}
 .bar i{display:block;height:100%}
-.more{grid-column:1/-1;font-size:12px;color:var(--accent)}
+.tally{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#c3d0e6;font-variant-numeric:tabular-nums}
+.more{grid-column:1/-1;font-size:12.5px;color:var(--link)}
 details[open] .more{display:none}
-.stalebox{margin:0 14px 10px;padding:8px 10px;border-radius:6px;background:var(--stale-bg);color:var(--stale);font-size:13px}
-.body{border-top:1px solid var(--line);padding:10px 14px 14px;display:flex;flex-direction:column;gap:10px}
-.areas{font-size:14px;color:var(--muted)}
-table{width:100%;border-collapse:collapse;font-size:14px}
-td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.stalebox{margin:0 18px 12px;padding:8px 12px;border-radius:var(--r-small);background:rgba(255,145,80,.12);
+  color:#ffb489;font-size:12.5px}
+.body{border-top:1px solid var(--line);padding:12px 18px 16px;display:flex;flex-direction:column;gap:10px}
+.areas{font-size:12.5px;color:var(--ink-2)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+td{padding:7px 0;border-bottom:1px solid var(--grid);vertical-align:top}
 tr:last-child td{border-bottom:0}
-td.st{white-space:nowrap;text-align:right;padding-left:10px;color:var(--muted);font-size:13px}
-td .ja{display:block;font-size:11px;color:var(--muted)}
-td .note{display:block;font-size:12px;color:var(--muted)}
-tr.closed td:first-child{color:var(--muted)}
-.links{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px}
-a{color:var(--accent)}
-footer{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:6px;margin-top:6px}
+td.st{white-space:nowrap;text-align:right;padding-left:12px;color:var(--ink-2);font-size:12.5px}
+td .ja{display:block;font-size:11px;color:var(--ink-3)}
+td .note{display:block;font-size:12px;color:var(--ink-2)}
+tr.closed td:first-child{color:var(--ink-2)}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px}
+a{color:var(--link)}
+footer{font-size:12.5px;line-height:1.55;color:var(--ink-2);display:flex;flex-direction:column;gap:8px;
+  max-width:80ch;padding:6px 2px 0}
+@media(max-width:560px){
+  main{padding:22px 12px 48px;gap:14px}
+  header h1{font-size:13px}
+  .toggles{flex-wrap:nowrap}
+  .seg{flex:1 1 auto}
+  .toggle{flex:1 1 auto;padding:8px 4px;font-size:13px}
+  summary{padding:14px 14px 12px}
+  .body{padding:12px 14px 14px}
+  .stalebox{margin:0 14px 12px}
+  .fig b{font-size:26px}
+}
 """
 
 
@@ -325,10 +356,12 @@ def page(data):
            'Nagano, Japan. For each resort it shows new snow, snow depth, temperature, weather and how many lifts '
            'are running, preparing or closed, with the time the resort last updated its report. Tap a resort to '
            'see every lift. A ski conditions and lift status summary, built from the Hakuba Valley site.">',
-           '<link rel="preconnect" href="https://fonts.googleapis.com">',
-           '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&amp;'
-           'family=Barlow+Condensed:wght@600&amp;display=swap">',
-           '<style>%s</style>' % CSS, '</head>', '<body>', '<main>', '<header>',
+           '<style>%s</style>' % CSS, '</head>', '<body>', '<main>',
+           # the same switch sits at the top of the snow forecast page (index.html)
+           '<nav class="toggles" aria-label="Pages"><div class="seg">'
+           '<a class="toggle" href="./">Snow forecast</a>'
+           '<a class="toggle" href="resorts.html" aria-current="page">Resorts this morning</a></div></nav>',
+           '<header>',
            '<h1>Hakuba resorts this morning</h1>',
            '<p>%s %d %s. Latest change picked up at %s Japan time. %d of %d resorts have posted today\'s '
            'report.</p>'
