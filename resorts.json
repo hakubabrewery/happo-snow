@@ -1,5 +1,5 @@
 {
- "collected": "2026-12-28 09:19",
+ "collected": "2026-12-28 11:51",
  "resorts": [
   {
    "key": "happo",
@@ -45,26 +45,26 @@
     {
      "name": "Alpen Quad",
      "name_ja": "アルペンクワッド",
-     "state": "closed",
-     "note": "Strong wind"
+     "state": "open",
+     "note": ""
     },
     {
      "name": "Kurobishi Quad",
      "name_ja": "黒菱第2クワッド",
-     "state": "closed",
-     "note": "Strong wind"
+     "state": "open",
+     "note": ""
     },
     {
      "name": "Kurobishi 3",
      "name_ja": "黒菱第3ペア",
-     "state": "closed",
-     "note": "Strong wind"
+     "state": "open",
+     "note": ""
     },
     {
      "name": "Skyline 2",
      "name_ja": "スカイライン第2ペア",
-     "state": "closed",
-     "note": "Strong wind"
+     "state": "open",
+     "note": ""
     },
     {
      "name": "Happo Riesen Quad",
@@ -75,14 +75,14 @@
     {
      "name": "Grat Quad",
      "name_ja": "グラートクワッド",
-     "state": "closed",
-     "note": "Strong wind"
+     "state": "open",
+     "note": ""
     },
     {
      "name": "Usagidaira",
      "name_ja": "兎平ペア",
-     "state": "closed",
-     "note": "Strong wind"
+     "state": "open",
+     "note": ""
     },
     {
      "name": "Kokusai 1",
@@ -117,8 +117,8 @@
     {
      "name": "Sakka Kitaone Quad",
      "name_ja": "咲花北尾根クワッド",
-     "state": "closed",
-     "note": "強風のため下り線最終16：00"
+     "state": "open",
+     "note": "Last ride down 16:00"
     },
     {
      "name": "Kitaone 3",
@@ -141,15 +141,15 @@
     {
      "name": "Bunny Area Magic Carpet",
      "name_ja": "バニーエリア マジックカーペット",
-     "state": "closed",
+     "state": "open",
      "note": ""
     }
    ],
    "counts": {
-    "open": 4,
+    "open": 12,
     "standby": 0,
     "hours": 0,
-    "closed": 16
+    "closed": 8
    }
   },
   {
@@ -160,16 +160,16 @@
    "site": "https://www.hakuba47.co.jp/winter/",
    "source": "https://www.hakubavalley.com/weather/detail_hakuba47/",
    "ok": true,
-   "weather_time": "2026-12-27 07:13",
-   "lift_time": "2026-12-27 07:13",
-   "today": false,
+   "weather_time": "2026-12-28 06:59",
+   "lift_time": "2026-12-28 06:59",
+   "today": true,
    "areas": [
     {
      "area": "Top(1450)",
-     "weather": "Light snow",
-     "temp_c": -9,
-     "depth_cm": 100,
-     "new_cm": 1,
+     "weather": "Clear",
+     "temp_c": -8,
+     "depth_cm": 115,
+     "new_cm": 5,
      "season_cm": 143,
      "snow": "New snow"
     }
@@ -221,16 +221,16 @@
    "site": "https://www.hakubaescal.com/",
    "source": "https://www.hakubavalley.com/weather/detail_goryu/",
    "ok": true,
-   "weather_time": "2026-12-28 09:08",
-   "lift_time": "2026-12-28 09:08",
+   "weather_time": "2026-12-28 11:08",
+   "lift_time": "2026-12-28 11:08",
    "today": true,
    "areas": [
     {
      "area": "Alps-daira",
      "weather": "Cloudy",
-     "temp_c": -3,
+     "temp_c": 1,
      "depth_cm": 80,
-     "new_cm": 1,
+     "new_cm": 30,
      "season_cm": 139,
      "snow": "Corn snow"
     }
@@ -299,7 +299,7 @@
     {
      "name": "Milky Four Lift",
      "name_ja": "ミルキーフォーリフト",
-     "state": "standby",
+     "state": "open",
      "note": ""
     },
     {
@@ -322,8 +322,8 @@
     }
    ],
    "counts": {
-    "open": 5,
-    "standby": 1,
+    "open": 6,
+    "standby": 0,
     "hours": 0,
     "closed": 8
    }
@@ -427,15 +427,15 @@
    "site": "https://sanosaka.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_sanosaka/",
    "ok": true,
-   "weather_time": "2026-12-28 09:08",
-   "lift_time": "2026-12-28 09:08",
+   "weather_time": "2026-12-28 11:08",
+   "lift_time": "2026-12-28 11:08",
    "today": true,
    "areas": [
     {
      "area": "",
      "weather": "Cloudy",
-     "temp_c": -7,
-     "depth_cm": 25,
+     "temp_c": -3,
+     "depth_cm": 30,
      "new_cm": 3,
      "season_cm": 33,
      "snow": "Powder"
@@ -457,7 +457,7 @@
     {
      "name": "5th Pair Lift",
      "name_ja": "第5ペアリフト",
-     "state": "closed",
+     "state": "open",
      "note": "Runs as soon as it is ready"
     },
     {
@@ -468,10 +468,10 @@
     }
    ],
    "counts": {
-    "open": 3,
+    "open": 4,
     "standby": 0,
     "hours": 0,
-    "closed": 1
+    "closed": 0
    }
   },
   {
@@ -482,14 +482,14 @@
    "site": "https://www.tsugaike.gr.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_tsugaike/",
    "ok": true,
-   "weather_time": "2026-12-28 09:08",
-   "lift_time": "2026-12-28 09:08",
+   "weather_time": "2026-12-28 11:08",
+   "lift_time": "2026-12-28 11:08",
    "today": true,
    "areas": [
     {
      "area": "Tsuga-no-mori",
      "weather": "Cloudy",
-     "temp_c": -5,
+     "temp_c": -1,
      "depth_cm": 120,
      "new_cm": 5,
      "season_cm": 335,
@@ -615,18 +615,18 @@
    "site": "https://www.hakunori.com/",
    "source": "https://www.hakubavalley.com/weather/detail_norikura/",
    "ok": true,
-   "weather_time": "2026-12-28 09:08",
-   "lift_time": "2026-12-28 09:08",
+   "weather_time": "2026-12-28 11:08",
+   "lift_time": "2026-12-28 11:08",
    "today": true,
    "areas": [
     {
      "area": "",
      "weather": "Cloudy",
-     "temp_c": -9,
+     "temp_c": -4,
      "depth_cm": 50,
-     "new_cm": 5,
+     "new_cm": null,
      "season_cm": 105,
-     "snow": ""
+     "snow": "Groomed, soft"
     }
    ],
    "lifts": [
@@ -639,7 +639,7 @@
     {
      "name": "Alps No.3 High speed Pair",
      "name_ja": "アルプス第3高速ペアリフト",
-     "state": "standby",
+     "state": "closed",
      "note": "Getting ready to open"
     },
     {
@@ -651,7 +651,7 @@
     {
      "name": "Alps No.5 High speed Pair",
      "name_ja": "アルプス第5高速ペアリフト",
-     "state": "standby",
+     "state": "closed",
      "note": "Getting ready to open"
     },
     {
@@ -675,21 +675,21 @@
     {
      "name": "Alps No.10 Pair",
      "name_ja": "アルプス第10ペアリフト",
-     "state": "standby",
+     "state": "closed",
      "note": "Getting ready to open"
     },
     {
      "name": "Alps No.11 Pair",
      "name_ja": "アルプス第11ペアリフト（山岳観光リフト）",
-     "state": "standby",
+     "state": "closed",
      "note": "Getting ready to open"
     }
    ],
    "counts": {
     "open": 5,
-    "standby": 4,
+    "standby": 0,
     "hours": 0,
-    "closed": 0
+    "closed": 4
    }
   },
   {
@@ -700,14 +700,14 @@
    "site": "https://www.hgp.co.jp/cortina/ski/",
    "source": "https://www.hakubavalley.com/weather/detail_cortina/",
    "ok": true,
-   "weather_time": "2026-12-28 09:09",
-   "lift_time": "2026-12-28 09:09",
+   "weather_time": "2026-12-28 11:09",
+   "lift_time": "2026-12-28 11:09",
    "today": true,
    "areas": [
     {
      "area": "",
      "weather": "Cloudy",
-     "temp_c": -5,
+     "temp_c": null,
      "depth_cm": 110,
      "new_cm": 5,
      "season_cm": 50,
@@ -742,7 +742,7 @@
     {
      "name": "Cortina 5th Pair Lift",
      "name_ja": "コルチナ第5ペアリフト",
-     "state": "standby",
+     "state": "open",
      "note": ""
     },
     {
@@ -753,8 +753,8 @@
     }
    ],
    "counts": {
-    "open": 5,
-    "standby": 1,
+    "open": 6,
+    "standby": 0,
     "hours": 0,
     "closed": 0
    }
@@ -828,14 +828,14 @@
    "site": "http://www.jiigatake.com/",
    "source": "https://www.hakubavalley.com/weather/detail_jiigatake/",
    "ok": true,
-   "weather_time": "2026-12-28 09:08",
-   "lift_time": "2026-12-28 09:08",
+   "weather_time": "2026-12-28 11:08",
+   "lift_time": "2026-12-28 11:08",
    "today": true,
    "areas": [
     {
      "area": "Base",
-     "weather": "Clear",
-     "temp_c": -6,
+     "weather": "Snow",
+     "temp_c": -2,
      "depth_cm": 40,
      "new_cm": null,
      "season_cm": null,
