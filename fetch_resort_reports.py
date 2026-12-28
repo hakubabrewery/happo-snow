@@ -7,6 +7,10 @@ Reads each resort's own weather, snow and lift report from the Hakuba Valley sit
   resorts.json            the same facts as data
   resort-update-log.csv   one line each time a resort's report time changes, to learn when they update
 
+Each resort's card also carries a small outline map with every lift in its status colour. The map
+lines are in resort-maps.json beside this program, made once by build_resort_maps.py from
+OpenStreetMap. The reports say nothing about which ski runs are open, so the runs are drawn faint.
+
 Two pages are read per resort: the Japanese one (figures, statuses and notes) and the official
 English one (lift names and notes). 20 requests a run, nothing else. No AI, standard library only.
 The resorts' Facebook and Instagram posts cannot be read by a program and are not included.
@@ -288,7 +292,8 @@ header h1{text-transform:uppercase;letter-spacing:.04em;font-size:15px;line-heig
 header p{margin:0;color:#e3ebf8;font-size:16px;font-weight:500;line-height:1.4}
 .key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:#a9b7cf;padding:0 2px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:-1px}
-.open{background:var(--open)} .standby{background:var(--standby)} .hours{background:var(--hours)} .closed{background:var(--closed)}
+.dot.open,.bar .open{background:var(--open)} .dot.standby,.bar .standby{background:var(--standby)}
+.dot.hours,.bar .hours{background:var(--hours)} .dot.closed,.bar .closed{background:var(--closed)}
 h2{text-transform:uppercase;letter-spacing:.1em;font-size:11px;font-weight:700;color:var(--ink-2);margin:8px 2px -6px}
 .list{display:grid;grid-template-columns:1fr;gap:10px;align-items:start}
 @media(min-width:760px){.list{grid-template-columns:1fr 1fr}}
@@ -326,6 +331,24 @@ td .ja{display:block;font-size:11px;color:var(--ink-3)}
 td .note{display:block;font-size:12px;color:var(--ink-2)}
 tr.closed td:first-child{color:var(--ink-2)}
 .links{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px}
+/* the resort's outline map: ski runs faint, each lift in its status colour, numbered as in the list */
+.map{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;background:rgba(0,0,0,.25);
+  border-radius:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.map .runs{fill:none;stroke:#93a3bd;stroke-opacity:.34;stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round}
+.map .lf{fill:none;stroke-linecap:round;stroke-width:3.6}
+.map .lf.open{stroke:var(--open)} .map .lf.standby{stroke:var(--standby)} .map .lf.hours{stroke:var(--hours)}
+.map .lf.closed{stroke:#61728f;stroke-width:2;stroke-dasharray:.1 5}
+.map .tp.open{fill:var(--open)} .map .tp.standby{fill:var(--standby)} .map .tp.hours{fill:var(--hours)}
+.map .tp.closed{fill:#61728f}
+.map text{font-family:var(--font);font-variant-numeric:tabular-nums}
+.map .ln{font-size:10.5px;font-weight:750;fill:#fff;text-anchor:middle;dominant-baseline:central;
+  paint-order:stroke;stroke:#0a1322;stroke-width:3.2px;stroke-linejoin:round}
+.map .ln.closed{fill:#a9b7cf;font-weight:600}
+.map .nth{fill:#93a3bd}
+.map .nth text{font-size:9px;font-weight:700;text-anchor:middle}
+.mapnote{font-size:12px;line-height:1.5;color:var(--ink-2)}
+td .no{display:inline-block;min-width:20px;margin-right:6px;font-size:11.5px;font-weight:700;color:var(--ink-2);
+  font-variant-numeric:tabular-nums}
 a{color:var(--link)}
 footer{font-size:12.5px;line-height:1.55;color:var(--ink-2);display:flex;flex-direction:column;gap:8px;
   max-width:80ch;padding:6px 2px 0}
@@ -343,7 +366,40 @@ footer{font-size:12.5px;line-height:1.55;color:var(--ink-2);display:flex;flex-di
 """
 
 
-def page(data):
+STATE_ORDER = ["closed", "hours", "standby", "open"]  # drawn in this order, so running lifts sit on top
+
+
+def draw_map(r, m):
+    """The resort's outline map as SVG: runs faint, each lift in its status colour, numbered as in the list.
+
+    Returns the SVG and the list numbers of the lifts that have no line on the map."""
+    row = {x["name_ja"]: n for n, x in enumerate(r["lifts"], 1)}
+    drawn = set()
+    lines = []
+    for lift in m["lifts"]:
+        nums = [row[name] for name in lift["names"] if name in row]
+        if not nums:
+            continue  # the resort no longer reports this lift
+        drawn.update(nums)
+        state = max((r["lifts"][n - 1]["state"] for n in nums), key=STATE_ORDER.index)
+        lines.append((STATE_ORDER.index(state), state, lift, "/".join(str(n) for n in nums)))
+    lines.sort(key=lambda t: t[0])
+    out = ['<svg class="map" viewBox="0 0 %d %d" role="img" aria-label="Map of the lifts at %s, coloured by '
+           'status and numbered as in the list below">' % (m["w"], m["h"], esc(r["name"])),
+           '<path class="runs" d="%s"/>' % "".join(m["runs"])]
+    for _, state, lift, label in lines:
+        out.append('<path class="lf %s" d="%s"/><circle class="tp %s" cx="%d" cy="%d" r="%s"/>'
+                   % (state, lift["d"], state, lift["top"][0], lift["top"][1], "2" if state == "closed" else "3"))
+    for _, state, lift, label in lines:  # numbers last, above every line
+        out.append('<text class="ln %s" x="%d" y="%d">%s</text>' % (state, lift["mid"][0], lift["mid"][1], label))
+    out.append('<g class="nth" transform="translate(%d 20)"><path transform="rotate(%d)" d="M0 -11L4.5 5L0 2L-4.5 5Z"/>'
+               '<text y="19">N</text></g>' % (m["w"] - 20, m["north"]))
+    out.append('</svg>')
+    return "".join(out), [n for n in range(1, len(r["lifts"]) + 1) if n not in drawn]
+
+
+def page(data, maps=None):
+    maps = (maps or {}).get("resorts", {})
     today = data["collected"][:10]
     d = datetime.strptime(data["collected"], "%Y-%m-%d %H:%M")
     ok = [r for r in data["resorts"] if r["ok"]]
@@ -408,7 +464,8 @@ def page(data):
             '<i class="%s" style="width:%.1f%%"></i>' % (s, 100.0 * c[s] / total) for s in STATE_WORD if c[s]))
         out.append('<span class="tally">%s</span>' % "".join(
             '<span><i class="dot %s"></i>%d %s</span>' % (s, c[s], STATE_WORD[s].lower()) for s in STATE_WORD if c[s]))
-        out.append('<span class="more">Show all %d lifts</span>' % len(r["lifts"]))
+        out.append('<span class="more">Show the %s all %d lifts</span>'
+                   % ("lift map and" if r["key"] in maps else "list of", len(r["lifts"])))
         out.append('</summary>')
         if not r["today"]:
             out.append('<p class="stalebox">Not updated yet today. These are the figures from %s.</p>'
@@ -430,12 +487,22 @@ def page(data):
                 out.append('<div class="areas">%s</div>' % "<br>".join(lines))
         if r["lift_time"] and r["lift_time"] != r["weather_time"]:
             out.append('<div class="areas">Lift report updated %s.</div>' % esc(short_time(r["lift_time"], today)))
+        has_map = r["key"] in maps and r["lifts"]
+        if has_map:
+            svg, missing = draw_map(r, maps[r["key"]])
+            out.append(svg)
+            out.append('<div class="mapnote">Each lift is in its status colour and numbered as in the list below; '
+                       'uphill is up. The faint lines are ski runs, for bearings only: this report does not say '
+                       'which runs are open.%s</div>'
+                       % (" Not on the map: %s." % ", ".join("%d %s" % (n, esc(r["lifts"][n - 1]["name"]))
+                                                             for n in missing) if missing else ""))
         out.append('<table>')
-        for x in r["lifts"]:
+        for n, x in enumerate(r["lifts"], 1):
             ja = '<span class="ja">%s</span>' % esc(x["name_ja"]) if x["name_ja"] != x["name"] else ""
             note = '<span class="note">%s</span>' % esc(x["note"]) if x["note"] else ""
-            out.append('<tr class="%s"><td>%s%s%s</td><td class="st"><i class="dot %s"></i>%s</td></tr>'
-                       % (x["state"], esc(x["name"]), ja, note, x["state"], STATE_WORD[x["state"]]))
+            no = '<span class="no">%d</span>' % n if has_map else ""
+            out.append('<tr class="%s"><td>%s%s%s%s</td><td class="st"><i class="dot %s"></i>%s</td></tr>'
+                       % (x["state"], no, esc(x["name"]), ja, note, x["state"], STATE_WORD[x["state"]]))
         out.append('</table>')
         out.append('<div class="links"><a href="%s">Report on the Hakuba Valley site</a>'
                    '<a href="%s">Resort\'s own site</a></div>' % (esc(r["source"]), esc(r["site"])))
@@ -448,9 +515,20 @@ def page(data):
                '<span>The resorts\' morning posts on Facebook and Instagram are not included: those cannot be '
                'read by a program. Lift notes the program has no English for are shown in Japanese.</span>'
                '<span>The reports are checked every 15 minutes from 06:30 to 10:30 Japan time, 1 December to '
-               '7 May, and this page is rebuilt whenever one has changed.</span></footer>')
+               '7 May, and this page is rebuilt whenever one has changed.</span>'
+               '<span>Map lines: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> '
+               'contributors.</span></footer>')
     out += ['</main>', '</body>', '</html>']
     return "\n".join(out) + "\n"
+
+
+def load_maps():
+    """resort-maps.json, made by build_resort_maps.py, sits beside this program. Without it: no maps."""
+    path = Path(__file__).with_name("resort-maps.json")
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
 
 
 def log_updates(folder, data):
@@ -498,11 +576,21 @@ def main(argv):
             if not r["ok"]:
                 print("  %s: %s" % (r["key"], r["error"]))
         return 1
-    if old and old.get("resorts") == data["resorts"] and (folder / "resorts.html").exists():
-        print("Checked %s: no report has changed since %s." % (data["collected"], old.get("collected")))
+    if old and old.get("resorts") == data["resorts"]:
+        # Nothing new from the resorts: keep the time of the latest change. The page is still rewritten
+        # if this program or the maps have changed since it was last built.
+        checked, data["collected"] = data["collected"], old.get("collected") or data["collected"]
+        built = page(data, load_maps())
+        target = folder / "resorts.html"
+        if target.exists() and target.read_text(encoding="utf-8") == built:
+            print("Checked %s: no report has changed since %s." % (checked, data["collected"]))
+        else:
+            target.write_text(built, encoding="utf-8")
+            print("Checked %s: no report has changed since %s; the page was rebuilt because the program "
+                  "or the maps changed." % (checked, data["collected"]))
         return 0
     (folder / "resorts.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    (folder / "resorts.html").write_text(page(data), encoding="utf-8")
+    (folder / "resorts.html").write_text(page(data, load_maps()), encoding="utf-8")
     log_updates(folder, data)
     print("Collected %s: %d of %d resorts read, %d with today's report."
           % (data["collected"], len(read), len(data["resorts"]), sum(1 for r in read if r["today"])))

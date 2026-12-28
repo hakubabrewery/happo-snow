@@ -17,3 +17,9 @@ Japan time, from 1 December to 7 May. Each run reads the resorts' own reports on
 site (hakubavalley.com/weather, 20 page requests) and commits `resorts.html`, `resorts.json` and
 `resort-update-log.csv` only when a report has changed. All figures belong to the resorts; this page
 only puts them side by side for personal use.
+
+Each resort's card has a small outline map with every lift drawn in its status colour. The map lines
+(`resort-maps.json`, made once by `build_resort_maps.py`) are lift lines and ski runs from
+OpenStreetMap, (c) OpenStreetMap contributors, available under the Open Database License
+(openstreetmap.org/copyright). The runs are drawn only for bearings: the reports do not say which
+runs are open.
