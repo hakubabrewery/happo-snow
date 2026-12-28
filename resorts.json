@@ -1,5 +1,5 @@
 {
- "collected": "2026-12-28 16:55",
+ "collected": "2026-12-28 17:31",
  "resorts": [
   {
    "key": "happo",
@@ -150,6 +150,208 @@
     "standby": 0,
     "hours": 4,
     "closed": 15
+   },
+   "runs": {
+    "link": "https://www.happo-one.jp/gelande/lift/",
+    "stamp": "2026-12-28 10:39",
+    "stamp_kind": "last changed",
+    "items": [
+     {
+      "name": "Riesen Grat",
+      "name_ja": "リーゼングラートコース",
+      "state": "closed"
+     },
+     {
+      "name": "Kurobishi",
+      "name_ja": "黒菱ゲレンデ",
+      "state": "part"
+     },
+     {
+      "name": "Urakuro upper",
+      "name_ja": "裏黒コース 上部",
+      "state": "closed"
+     },
+     {
+      "name": "Usagidaira",
+      "name_ja": "兎平ゲレンデ",
+      "state": "open"
+     },
+     {
+      "name": "Tenbo",
+      "name_ja": "展望コース",
+      "state": "part"
+     },
+     {
+      "name": "Urakuro lower",
+      "name_ja": "裏黒コース 下部",
+      "state": "closed"
+     },
+     {
+      "name": "Skyline",
+      "name_ja": "スカイラインコース",
+      "state": "part"
+     },
+     {
+      "name": "Omusubi",
+      "name_ja": "おむすびコース",
+      "state": "closed"
+     },
+     {
+      "name": "Kitaone-no-taira",
+      "name_ja": "北尾根の平",
+      "state": "open"
+     },
+     {
+      "name": "Happo Parks",
+      "name_ja": "HAPPO PARKS",
+      "state": "closed"
+     },
+     {
+      "name": "Kitaone steep, upper",
+      "name_ja": "北尾根急斜面 上段",
+      "state": "closed"
+     },
+     {
+      "name": "Kitaone forest road",
+      "name_ja": "北尾根林道",
+      "state": "closed"
+     },
+     {
+      "name": "Kitaone steep, middle",
+      "name_ja": "北尾根急斜面 中段",
+      "state": "closed"
+     },
+     {
+      "name": "Kitaone steep, lower",
+      "name_ja": "北尾根急斜面 下段",
+      "state": "closed"
+     },
+     {
+      "name": "Kitaone new course",
+      "name_ja": "北尾根新コース",
+      "state": "closed"
+     },
+     {
+      "name": "馬留下林道",
+      "name_ja": "馬留下林道",
+      "state": "closed"
+     },
+     {
+      "name": "Sakka",
+      "name_ja": "咲花ゲレンデ",
+      "state": "closed"
+     },
+     {
+      "name": "Tatekko",
+      "name_ja": "たてっこ",
+      "state": "closed"
+     },
+     {
+      "name": "Panorama",
+      "name_ja": "パノラマコース",
+      "state": "part"
+     },
+     {
+      "name": "Panorama forest road",
+      "name_ja": "パノラマ林道",
+      "state": "closed"
+     },
+     {
+      "name": "Sakka Wave",
+      "name_ja": "咲花ウェーブ",
+      "state": "closed"
+     },
+     {
+      "name": "Kokusai steep",
+      "name_ja": "国際急斜面",
+      "state": "closed"
+     },
+     {
+      "name": "Kokusai traverse",
+      "name_ja": "国際トラバース",
+      "state": "closed"
+     },
+     {
+      "name": "Kokusai lower",
+      "name_ja": "国際 下部",
+      "state": "closed"
+     },
+     {
+      "name": "Central",
+      "name_ja": "セントラルコース",
+      "state": "closed"
+     },
+     {
+      "name": "Shirakaba north",
+      "name_ja": "白樺ゲレンデ北",
+      "state": "closed"
+     },
+     {
+      "name": "Shirakaba south",
+      "name_ja": "白樺ゲレンデ南",
+      "state": "closed"
+     },
+     {
+      "name": "Shirakaba centre, lower",
+      "name_ja": "白樺中央下部",
+      "state": "closed"
+     },
+     {
+      "name": "Riesen Slalom",
+      "name_ja": "リーゼンスラロームコース",
+      "state": "closed"
+     },
+     {
+      "name": "Usuba detour",
+      "name_ja": "ウスバ迂回路",
+      "state": "closed"
+     },
+     {
+      "name": "Valley-mae",
+      "name_ja": "バレー前",
+      "state": "closed"
+     },
+     {
+      "name": "Usuba lower",
+      "name_ja": "ウスバ下部",
+      "state": "closed"
+     },
+     {
+      "name": "Nakiyama wall",
+      "name_ja": "名木山ゲレンデ壁",
+      "state": "closed"
+     },
+     {
+      "name": "Nakiyama front",
+      "name_ja": "名木山正面",
+      "state": "closed"
+     },
+     {
+      "name": "Public course, upper",
+      "name_ja": "パブリックコース上部",
+      "state": "closed"
+     },
+     {
+      "name": "Public course",
+      "name_ja": "パブリックコース",
+      "state": "closed"
+     },
+     {
+      "name": "Nakiyama Snow Land",
+      "name_ja": "なきやまスノーランド",
+      "state": "closed"
+     },
+     {
+      "name": "Sodeguro",
+      "name_ja": "ソデグロ",
+      "state": "closed"
+     },
+     {
+      "name": "Usagidaira Bunny Area",
+      "name_ja": "うさぎ平バニーエリア",
+      "state": "open"
+     }
+    ]
    }
   },
   {
@@ -211,6 +413,88 @@
     "standby": 0,
     "hours": 4,
     "closed": 1
+   },
+   "runs": {
+    "link": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
+    "stamp": "2026-12-28 06:59",
+    "stamp_kind": "updated",
+    "items": [
+     {
+      "name": "R-1 upper",
+      "name_ja": "R-1上部（ルート1上部）",
+      "state": "open"
+     },
+     {
+      "name": "R-1 middle",
+      "name_ja": "R-1中部（ルート1中部）",
+      "state": "open"
+     },
+     {
+      "name": "R-1 lower",
+      "name_ja": "R-1下部（ルート1下部）",
+      "state": "open"
+     },
+     {
+      "name": "R-2",
+      "name_ja": "R-2（ルート2）",
+      "state": "open"
+     },
+     {
+      "name": "R-3",
+      "name_ja": "R-3（ルート3）",
+      "state": "open"
+     },
+     {
+      "name": "R-4",
+      "name_ja": "R-4（ルート4）",
+      "state": "open"
+     },
+     {
+      "name": "R-5",
+      "name_ja": "R-5（ルート5）",
+      "state": "open"
+     },
+     {
+      "name": "R-6",
+      "name_ja": "R-6（ルート6）",
+      "state": "open"
+     },
+     {
+      "name": "R-7 upper",
+      "name_ja": "R-7上部（ルート7上部）",
+      "state": "open"
+     },
+     {
+      "name": "R-7 lower",
+      "name_ja": "R-7下部（ルート7下部）",
+      "state": "open"
+     },
+     {
+      "name": "R-8 upper",
+      "name_ja": "R-8上部（ルート8上部）",
+      "state": "open"
+     },
+     {
+      "name": "R-8 lower",
+      "name_ja": "R-8下部（ルート8下部）",
+      "state": "open"
+     },
+     {
+      "name": "Freedom course",
+      "name_ja": "フリーダムコース",
+      "state": "closed"
+     },
+     {
+      "name": "Tree Riding Zone, Kamoshika (upper)",
+      "name_ja": "Tree Riding Zone かもしかエリア（上部）",
+      "state": "closed"
+     },
+     {
+      "name": "Tree Riding Zone, Osaru (lower)",
+      "name_ja": "Tree Riding Zone おさるエリア（下部）",
+      "state": "closed"
+     }
+    ]
    }
   },
   {
@@ -221,14 +505,14 @@
    "site": "https://www.hakubaescal.com/",
    "source": "https://www.hakubavalley.com/weather/detail_goryu/",
    "ok": true,
-   "weather_time": "2026-12-28 16:08",
-   "lift_time": "2026-12-28 16:08",
+   "weather_time": "2026-12-28 17:08",
+   "lift_time": "2026-12-28 17:08",
    "today": true,
    "areas": [
     {
      "area": "Alps-daira",
-     "weather": "Rain",
-     "temp_c": 3,
+     "weather": "Snow",
+     "temp_c": 2,
      "depth_cm": 80,
      "new_cm": 30,
      "season_cm": 139,
@@ -326,6 +610,143 @@
     "standby": 0,
     "hours": 6,
     "closed": 8
+   },
+   "runs": {
+    "link": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
+    "stamp": "2026-12-28 17:07",
+    "stamp_kind": "updated",
+    "items": [
+     {
+      "name": "Panorama",
+      "name_ja": "パノラマコース",
+      "state": "open"
+     },
+     {
+      "name": "Grand Prix",
+      "name_ja": "グランプリコース",
+      "state": "open"
+     },
+     {
+      "name": "Super",
+      "name_ja": "スーパーコース",
+      "state": "open"
+     },
+     {
+      "name": "Technical",
+      "name_ja": "テクニカルコース",
+      "state": "closed"
+     },
+     {
+      "name": "Champion Dynamic",
+      "name_ja": "チャンピオンダイナミックコース",
+      "state": "closed"
+     },
+     {
+      "name": "Champion Expert",
+      "name_ja": "チャンピオンエキスパートコース",
+      "state": "closed"
+     },
+     {
+      "name": "Woody",
+      "name_ja": "ウッディーコース",
+      "state": "closed"
+     },
+     {
+      "name": "Toomi slope",
+      "name_ja": "とおみゲレンデ",
+      "state": "open"
+     },
+     {
+      "name": "Toomi slope, early morning",
+      "name_ja": "とおみゲレンデ（早朝営業）",
+      "state": "closed"
+     },
+     {
+      "name": "Toomi slope, night",
+      "name_ja": "とおみゲレンデ（ナイター営業）",
+      "state": "closed"
+     },
+     {
+      "name": "Toomi slope, upper",
+      "name_ja": "とおみゲレンデ（上部）",
+      "state": "closed"
+     },
+     {
+      "name": "Ungroomed tree area",
+      "name_ja": "非圧雪ツリーエリア",
+      "state": "closed"
+     },
+     {
+      "name": "Soft Cream",
+      "name_ja": "ソフトクリームコース",
+      "state": "closed"
+     },
+     {
+      "name": "Merry Land",
+      "name_ja": "メリーランドコース",
+      "state": "closed"
+     },
+     {
+      "name": "Powder Snow",
+      "name_ja": "パウダースノーコース",
+      "state": "closed"
+     },
+     {
+      "name": "Sunny Way",
+      "name_ja": "サニーウェイコース",
+      "state": "closed"
+     },
+     {
+      "name": "DISCOVERY SPORT",
+      "name_ja": "DISCOVERY SPORT",
+      "state": "closed"
+     },
+     {
+      "name": "DEFENDER",
+      "name_ja": "DEFENDER",
+      "state": "closed"
+     },
+     {
+      "name": "DISCOVERY",
+      "name_ja": "DISCOVERY",
+      "state": "closed"
+     },
+     {
+      "name": "Snow Diving",
+      "name_ja": "スノーダイビングコース",
+      "state": "closed"
+     },
+     {
+      "name": "Adventure",
+      "name_ja": "アドベンチャーコース",
+      "state": "closed"
+     },
+     {
+      "name": "The Beginners: debut area",
+      "name_ja": "[THE BEGINNERS] デビューエリア",
+      "state": "closed"
+     },
+     {
+      "name": "The Beginners: Friendly Park",
+      "name_ja": "[THE BEGINNERS] フレンドリーパーク",
+      "state": "closed"
+     },
+     {
+      "name": "The Beginners: Adventure Tree Run",
+      "name_ja": "[THE BEGINNERS] アドベンチャーツリーラン",
+      "state": "closed"
+     },
+     {
+      "name": "The Beginners: step-up terrain",
+      "name_ja": "[THE BEGINNERS]ステップアップテレイン",
+      "state": "closed"
+     },
+     {
+      "name": "The Beginners: activity area",
+      "name_ja": "[THE BEGINNERS] アクティビティエリア",
+      "state": "closed"
+     }
+    ]
    }
   },
   {
@@ -417,6 +838,58 @@
     "standby": 0,
     "hours": 4,
     "closed": 6
+   },
+   "runs": {
+    "link": "https://iwatake-mountain-resort.com/winter/course_lift",
+    "stamp": "2026-12-27 08:23",
+    "stamp_kind": "updated",
+    "items": [
+     {
+      "name": "North",
+      "name_ja": "ノースゲレンデ",
+      "state": "open"
+     },
+     {
+      "name": "East",
+      "name_ja": "イーストゲレンデ",
+      "state": "open"
+     },
+     {
+      "name": "Iwatake Back Bowl",
+      "name_ja": "Iwatake Back Bowl",
+      "state": "closed"
+     },
+     {
+      "name": "South / Five Side",
+      "name_ja": "サウス / Five Side",
+      "state": "closed"
+     },
+     {
+      "name": "Hikage / Sawa",
+      "name_ja": "Hikage / 沢",
+      "state": "closed"
+     },
+     {
+      "name": "Sunny Valley",
+      "name_ja": "サニーバレーコース",
+      "state": "closed"
+     },
+     {
+      "name": "Base area (Kamoshika, Kometsuga)",
+      "name_ja": "山麓エリア(かもしか・こめつが)",
+      "state": "closed"
+     },
+     {
+      "name": "White Ribbon",
+      "name_ja": "ホワイトリボンコース",
+      "state": "closed"
+     },
+     {
+      "name": "Cross-country course",
+      "name_ja": "クロスカントリーコース",
+      "state": "closed"
+     }
+    ]
    }
   },
   {
@@ -427,14 +900,14 @@
    "site": "https://sanosaka.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_sanosaka/",
    "ok": true,
-   "weather_time": "2026-12-28 16:08",
-   "lift_time": "2026-12-28 16:08",
+   "weather_time": "2026-12-28 17:08",
+   "lift_time": "2026-12-28 17:08",
    "today": true,
    "areas": [
     {
      "area": "",
      "weather": "Snow",
-     "temp_c": -2,
+     "temp_c": -3,
      "depth_cm": 30,
      "new_cm": 3,
      "season_cm": 33,
@@ -472,6 +945,63 @@
     "standby": 0,
     "hours": 4,
     "closed": 0
+   },
+   "runs": {
+    "link": "https://sanosaka.jp/",
+    "stamp": null,
+    "stamp_kind": null,
+    "items": [
+     {
+      "name": "Paradise Downhill",
+      "name_ja": "パラダイスダウンヒル",
+      "state": "open"
+     },
+     {
+      "name": "Paradise",
+      "name_ja": "パラダイス",
+      "state": "open"
+     },
+     {
+      "name": "Carving slope",
+      "name_ja": "カービングゲレンデ",
+      "state": "open"
+     },
+     {
+      "name": "Lake Down",
+      "name_ja": "レイクダウン",
+      "state": "open"
+     },
+     {
+      "name": "Lake View",
+      "name_ja": "レイクビュー",
+      "state": "open"
+     },
+     {
+      "name": "New Paradise",
+      "name_ja": "ニューパラダイス",
+      "state": "open"
+     },
+     {
+      "name": "Carmen",
+      "name_ja": "カルメン",
+      "state": "open"
+     },
+     {
+      "name": "Lake Down access",
+      "name_ja": "レイクダウンアクセス",
+      "state": "open"
+     },
+     {
+      "name": "Paradise access",
+      "name_ja": "パラダイスアクセス",
+      "state": "open"
+     },
+     {
+      "name": "Race-training slope (private hire)",
+      "name_ja": "貸切ポールバーン",
+      "state": "open"
+     }
+    ]
    }
   },
   {
@@ -482,14 +1012,14 @@
    "site": "https://www.tsugaike.gr.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_tsugaike/",
    "ok": true,
-   "weather_time": "2026-12-28 16:08",
-   "lift_time": "2026-12-28 16:08",
+   "weather_time": "2026-12-28 17:08",
+   "lift_time": "2026-12-28 17:08",
    "today": true,
    "areas": [
     {
      "area": "Tsuga-no-mori",
      "weather": "Snow",
-     "temp_c": 1,
+     "temp_c": null,
      "depth_cm": 120,
      "new_cm": 5,
      "season_cm": 335,
@@ -605,6 +1135,98 @@
     "standby": 0,
     "hours": 5,
     "closed": 12
+   },
+   "runs": {
+    "link": "https://www.tsugaike.gr.jp/",
+    "stamp": "2026-12-28 17:05",
+    "stamp_kind": "last changed",
+    "items": [
+     {
+      "name": "TSUGAPOW DBD Powder Area",
+      "name_ja": "TSUGAPOW DBD パウダーエリア",
+      "state": "closed"
+     },
+     {
+      "name": "Kanenaru Gransnow Park",
+      "name_ja": "かねなる グランスノーパーク",
+      "state": "closed"
+     },
+     {
+      "name": "Kids Tree Run Area",
+      "name_ja": "キッズツリーランエリア",
+      "state": "closed"
+     },
+     {
+      "name": "Kids Park",
+      "name_ja": "キッズパーク",
+      "state": "closed"
+     },
+     {
+      "name": "Han-no-ki Slope",
+      "name_ja": "ハンの木ゲレンデ",
+      "state": "closed"
+     },
+     {
+      "name": "Maruyama Slope",
+      "name_ja": "丸山ゲレンデ",
+      "state": "closed"
+     },
+     {
+      "name": "TG Parks",
+      "name_ja": "TG Parks",
+      "state": "closed"
+     },
+     {
+      "name": "Course Through The Forest",
+      "name_ja": "林道コース",
+      "state": "closed"
+     },
+     {
+      "name": "Kane-no-naru-oka No.2 Slope",
+      "name_ja": "鐘の鳴る丘第2ゲレンデ",
+      "state": "closed"
+     },
+     {
+      "name": "Kane-no-naru-oka Slope",
+      "name_ja": "鐘の鳴る丘ゲレンデ",
+      "state": "closed"
+     },
+     {
+      "name": "Karamatsu Slope",
+      "name_ja": "からまつゲレンデ",
+      "state": "closed"
+     },
+     {
+      "name": "Oya-no-hara Slope",
+      "name_ja": "親の原ゲレンデ",
+      "state": "closed"
+     },
+     {
+      "name": "Champion Slope",
+      "name_ja": "チャンピオンゲレンデ",
+      "state": "closed"
+     },
+     {
+      "name": "Tsuga-no-mori Slope",
+      "name_ja": "栂の森ゲレンデ",
+      "state": "closed"
+     },
+     {
+      "name": "Shirakaba Slope",
+      "name_ja": "白樺ゲレンデ",
+      "state": "closed"
+     },
+     {
+      "name": "Uma-no-se Course",
+      "name_ja": "馬の背コース",
+      "state": "closed"
+     },
+     {
+      "name": "TG Parks (First Half)",
+      "name_ja": "TG Parks (First Half)",
+      "state": "closed"
+     }
+    ]
    }
   },
   {
@@ -615,14 +1237,14 @@
    "site": "https://www.hakunori.com/",
    "source": "https://www.hakubavalley.com/weather/detail_norikura/",
    "ok": true,
-   "weather_time": "2026-12-28 16:08",
-   "lift_time": "2026-12-28 16:08",
+   "weather_time": "2026-12-28 17:08",
+   "lift_time": "2026-12-28 17:08",
    "today": true,
    "areas": [
     {
      "area": "",
      "weather": "Cloudy",
-     "temp_c": -3,
+     "temp_c": -4,
      "depth_cm": 50,
      "new_cm": null,
      "season_cm": 105,
@@ -690,6 +1312,88 @@
     "standby": 0,
     "hours": 5,
     "closed": 4
+   },
+   "runs": {
+    "link": "https://www.hakunori.com/guide/?id=gelande_info",
+    "stamp": null,
+    "stamp_kind": null,
+    "items": [
+     {
+      "name": "Hakunori Family",
+      "name_ja": "はくのりファミリーコース",
+      "state": "closed"
+     },
+     {
+      "name": "Kamoshika",
+      "name_ja": "カモシカコース",
+      "state": "closed"
+     },
+     {
+      "name": "Highway",
+      "name_ja": "ハイウェイコース",
+      "state": "closed"
+     },
+     {
+      "name": "Snake",
+      "name_ja": "スネークコース",
+      "state": "closed"
+     },
+     {
+      "name": "Expert",
+      "name_ja": "エキスパートコース",
+      "state": "closed"
+     },
+     {
+      "name": "Wakaguri Central",
+      "name_ja": "若栗中央ゲレンデ",
+      "state": "closed"
+     },
+     {
+      "name": "Rabbit",
+      "name_ja": "ラビットコース",
+      "state": "closed"
+     },
+     {
+      "name": "Wakaguri Forest",
+      "name_ja": "若栗林間コース",
+      "state": "closed"
+     },
+     {
+      "name": "Satomi to Wakaguri access line",
+      "name_ja": "里見若栗アクセスライン",
+      "state": "closed"
+     },
+     {
+      "name": "Satomi Central",
+      "name_ja": "里見中央ゲレンデ",
+      "state": "closed"
+     },
+     {
+      "name": "Satomi Ridge",
+      "name_ja": "里見尾根コース",
+      "state": "open"
+     },
+     {
+      "name": "Hakunori Cross course",
+      "name_ja": "はくのりクロスコース",
+      "state": "closed"
+     },
+     {
+      "name": "Mogul course",
+      "name_ja": "モーグルコース",
+      "state": "wait"
+     },
+     {
+      "name": "Children's area",
+      "name_ja": "ちびっこ広場",
+      "state": "open"
+     },
+     {
+      "name": "Sky View",
+      "name_ja": "スカイビューコース",
+      "state": "closed"
+     }
+    ]
    }
   },
   {
@@ -700,14 +1404,14 @@
    "site": "https://www.hgp.co.jp/cortina/ski/",
    "source": "https://www.hakubavalley.com/weather/detail_cortina/",
    "ok": true,
-   "weather_time": "2026-12-28 16:09",
-   "lift_time": "2026-12-28 16:09",
+   "weather_time": "2026-12-28 17:09",
+   "lift_time": "2026-12-28 17:09",
    "today": true,
    "areas": [
     {
      "area": "",
      "weather": "Snow",
-     "temp_c": 2,
+     "temp_c": 1,
      "depth_cm": 110,
      "new_cm": 5,
      "season_cm": 50,
@@ -757,7 +1461,8 @@
     "standby": 0,
     "hours": 5,
     "closed": 0
-   }
+   },
+   "runs": null
   },
   {
    "key": "kashimayari",
@@ -818,6 +1523,73 @@
     "standby": 0,
     "hours": 0,
     "closed": 2
+   },
+   "runs": {
+    "link": "https://www.kashimayari.net/snow/fields/#course",
+    "stamp": "2026-12-28 07:20",
+    "stamp_kind": "updated",
+    "items": [
+     {
+      "name": "1A Toomi Grand View A",
+      "name_ja": "コース1：遠見グランドビューA",
+      "state": "closed"
+     },
+     {
+      "name": "1B, 1C Toomi Grand View B and C",
+      "name_ja": "コース1：遠見グランドビューB・C",
+      "state": "closed"
+     },
+     {
+      "name": "2 Kurosawa slope",
+      "name_ja": "コース2：黒沢ゲレンデ",
+      "state": "open"
+     },
+     {
+      "name": "3 Kashimayari forest road",
+      "name_ja": "鹿島槍林道コース",
+      "state": "closed"
+     },
+     {
+      "name": "5A",
+      "name_ja": "コース5-A",
+      "state": "closed"
+     },
+     {
+      "name": "5B",
+      "name_ja": "コース5-B",
+      "state": "closed"
+     },
+     {
+      "name": "5C",
+      "name_ja": "コース5-C",
+      "state": "closed"
+     },
+     {
+      "name": "6 Ipponbuna Downhill",
+      "name_ja": "一本ブナダウンヒルコース",
+      "state": "closed"
+     },
+     {
+      "name": "7 Maruyama slope",
+      "name_ja": "コース7：丸山ゲレンデ",
+      "state": "open"
+     },
+     {
+      "name": "9 Maruyama Bypass A",
+      "name_ja": "丸山バイパス A",
+      "state": "closed"
+     },
+     {
+      "name": "11 Nakatsuna Super forest road",
+      "name_ja": "中綱スーパー林道コース",
+      "state": "closed"
+     },
+     {
+      "name": "Long Downhill 4100 (1C, 9 and 11)",
+      "name_ja": "ロングダウンヒルコース・4100",
+      "state": "closed"
+     }
+    ]
    }
   },
   {
@@ -828,14 +1600,14 @@
    "site": "http://www.jiigatake.com/",
    "source": "https://www.hakubavalley.com/weather/detail_jiigatake/",
    "ok": true,
-   "weather_time": "2026-12-28 16:08",
-   "lift_time": "2026-12-28 16:08",
+   "weather_time": "2026-12-28 17:08",
+   "lift_time": "2026-12-28 17:08",
    "today": true,
    "areas": [
     {
      "area": "Base",
      "weather": "Snow",
-     "temp_c": -1,
+     "temp_c": -2,
      "depth_cm": 40,
      "new_cm": null,
      "season_cm": null,
@@ -885,6 +1657,48 @@
     "standby": 0,
     "hours": 0,
     "closed": 4
+   },
+   "runs": {
+    "link": "https://jiigatake.com/gelande/",
+    "stamp": "2026-12-28 10:18",
+    "stamp_kind": "updated",
+    "items": [
+     {
+      "name": "Echo slope",
+      "name_ja": "エコーゲレンデ",
+      "state": "open"
+     },
+     {
+      "name": "Kids' Park",
+      "name_ja": "キッズパーク",
+      "state": "closed"
+     },
+     {
+      "name": "Kamoshika",
+      "name_ja": "かもしかコース",
+      "state": "closed"
+     },
+     {
+      "name": "Forest course (snow dog run)",
+      "name_ja": "林間 （スノードッグラン） コース",
+      "state": "closed"
+     },
+     {
+      "name": "Raicho",
+      "name_ja": "雷鳥コース",
+      "state": "closed"
+     },
+     {
+      "name": "Rabbit",
+      "name_ja": "ラビットコース",
+      "state": "closed"
+     },
+     {
+      "name": "Poruru",
+      "name_ja": "ポルルコース",
+      "state": "closed"
+     }
+    ]
    }
   }
  ]
