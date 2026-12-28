@@ -9,14 +9,23 @@ Reads each resort's own weather, snow and lift report from the Hakuba Valley sit
 
 Each resort's card also carries a small outline map with every lift in its status colour. The map
 lines are in resort-maps.json beside this program, made once by build_resort_maps.py from
-OpenStreetMap. The reports say nothing about which ski runs are open, so the runs are drawn faint.
+OpenStreetMap.
 
-Two pages are read per resort: the Japanese one (figures, statuses and notes) and the official
-English one (lift names and notes). 20 requests a run, nothing else. No AI, standard library only.
-The resorts' Facebook and Instagram posts cannot be read by a program and are not included.
+The runs the resort itself says are open are shaded on the map (CEO, 2026-12-28: "Shade the runs
+that the resort has said are open"). The Hakuba Valley site says nothing about runs, so each
+resort's run list is read from the resort's own website (RUN_SOURCES below): nine of the ten publish
+one a program can read; Cortina does not. A run is shaded only where the map's line carries a name
+that plainly matches the resort's name for it (the RUNS table in build_resort_maps.py); every run on
+the resort's list is also written out under the map, shaded or not. Nothing is worked out from the
+lifts: a run is shown open only because the resort's list says so.
 
-The files are rewritten only when a resort's report has changed since the last run. A resort whose
-page cannot be read on one run keeps its last report.
+Two pages are read per resort from the Hakuba Valley site: the Japanese one (figures, statuses and
+notes) and the official English one (lift names and notes), 20 requests, and 9 more for the run
+lists. Nothing else. No AI, standard library only. The resorts' Facebook and Instagram posts cannot
+be read by a program and are not included.
+
+The files are rewritten only when a resort's report or run list has changed since the last run. A
+resort whose page cannot be read on one run keeps its last report, and the same goes for a run list.
 
     python fetch_resort_reports.py <output folder>            fetch live and write the three files
     python fetch_resort_reports.py <output folder> --season   the same, but do nothing outside 1 Dec to 7 May
@@ -28,11 +37,13 @@ is hakubabrewery.github.io/happo-snow/resorts.html. This file in the factory is 
 here, then copy it to the repository.
 """
 import csv
+import gzip
 import html
 import json
 import re
 import sys
 import time
+import unicodedata
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -111,7 +122,10 @@ def get(url):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "ja,en;q=0.8"})
             with urllib.request.urlopen(req, timeout=30) as r:
-                return r.read().decode("utf-8", errors="replace")
+                raw = r.read()
+            if raw[:2] == b"\x1f\x8b":  # some of the run-list sites send the page compressed unasked
+                raw = gzip.decompress(raw)
+            return raw.decode("utf-8", errors="replace")
         except Exception as e:  # the page is reported as unread; the run goes on
             last = e
             time.sleep(3)
@@ -202,6 +216,299 @@ def build(key, name, name_ja, town, site, ja_page, en_page, today):
     return r
 
 
+# ------------------------------------------------------------------------- the resorts' own run lists
+#
+# CEO, 2026-12-28: "Shade the runs that the resort has said are open". Each reader below takes one
+# resort's own page and returns (the list's time or None, what that time means, rows), a row being
+# (the run's name as the resort writes it, state, an English name if the page gives one).
+# States: open, part (part open), wait (the resort has not decided, or uses a word this program does
+# not know), closed. Nothing here is worked out from the lifts.
+
+RUN_WORD = {"open": "Open", "part": "Part open", "wait": "Not confirmed", "closed": "Closed"}
+RUN_ORDER = ["closed", "wait", "part", "open"]  # drawn in this order, so open runs sit on top
+
+
+def norm(name):
+    """A run name with full-width forms folded and spaces dropped; build_resort_maps.py matches on the same."""
+    return re.sub(r"\s+", "", unicodedata.normalize("NFKC", name or ""))
+
+
+def plain(fragment):
+    """A piece of a page as text."""
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", fragment)).replace("\u3000", " ")).strip()
+
+
+def stamp_in(text):
+    """The first date and time in the text, in any of the forms the resorts use -> '2026-12-28 07:20'."""
+    m = re.search(r"(\d{4})\s*[/.年-]\s*(\d{1,2})\s*[/.月-]\s*(\d{1,2})\s*日?[T\s]*(\d{1,2}):(\d{2})", text or "")
+    return "%04d-%02d-%02d %02d:%02d" % tuple(int(x) for x in m.groups()) if m else None
+
+
+def run_state(word):
+    w = norm(word).lower()
+    if "一部" in w or w == "partial":
+        return "part"
+    if w in ("ng", "close", "closed", "×", "✕", "✖", "x") or re.search(r"不可|閉鎖|クローズ|休|終了", w):
+        return "closed"
+    if w in ("ok", "open", "○", "◯", "〇") or re.search(r"滑走可|営業中|オープン", w):
+        return "open"
+    return "wait"
+
+
+def runs_happo(fetch):
+    """Happo-One: the data behind the open/closed map on the resort's lift page (gelandemap.com)."""
+    d = json.loads(fetch("https://gelandemap.com/api/public/maps/happo-one/library"))
+    word = {"open": "open", "groomed": "open", "ungroomed": "open", "partial": "part", "closed": "closed"}
+    rows, newest = [], ""
+    for a in d.get("areas", []):
+        if a.get("type") == "course" and a.get("name"):
+            rows.append((a["name"], word.get(a.get("openStatus"), "wait"), None))
+            newest = max(newest, a.get("updatedAt") or "")
+    # Each run carries the time it was last changed, in UTC; the newest of them is the list's time.
+    m = re.match(r"(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)", newest)
+    stamp = (datetime(*[int(x) for x in m.groups()], tzinfo=timezone.utc).astimezone(JST)
+             .strftime("%Y-%m-%d %H:%M")) if m else None
+    return stamp, "last changed", rows
+
+
+GORYU_RUNS = "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/"
+
+
+def runs_goryu(fetch, hakuba47=False):
+    """Goryu's slope page lists Goryu's runs and Hakuba 47's, each section with its own time.
+
+    Rows whose name starts with * split a run already listed into shorter stretches; they are left out."""
+    rows, stamps = [], []
+    for title, updated, body in re.findall(
+            r'<h2 class="c-status-table__title">(.*?)</h2>\s*<p class="c-status-table__update">(.*?)</p>'
+            r'.*?<table>(.*?)</table>', fetch(GORYU_RUNS), re.S):
+        if ("47" in plain(title)) != hakuba47:
+            continue
+        stamps.append(stamp_in(plain(updated)) or "")
+        for row in re.findall(r"<tr>(.*?)</tr>", body, re.S):
+            c = [plain(x) for x in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
+            if len(c) >= 2 and c[0] and not c[0].startswith("*"):
+                rows.append((c[0], run_state(c[1]), None))
+    return max(stamps, default="") or None, "updated", rows
+
+
+def runs_hakuba47(fetch):
+    return runs_goryu(fetch, hakuba47=True)
+
+
+def runs_iwatake(fetch):
+    page = fetch("https://iwatake-mountain-resort.com/winter/course_lift")
+    rows = []
+    for body in re.findall(r'<table class="course"[^>]*>(.*?)</table>', page, re.S):
+        for row in re.findall(r"<tr>(.*?)</tr>", body, re.S):
+            name = re.search(r'class="course_name">(.*?)</td>', row, re.S)
+            state = re.search(r'class="course_state\s*([a-z_]*)"[^>]*>(.*?)</td>', row, re.S)
+            if name and state:
+                rows.append((plain(name.group(1)), run_state(state.group(1) or plain(state.group(2))), None))
+    m = re.search(r'class="course_update_data">([^<]*)', page)
+    return stamp_in(m.group(1)) if m else None, "updated", rows
+
+
+def runs_sanosaka(fetch):
+    """Sanosaka's front page. The time printed there is the time the page was opened, so none is used."""
+    page = fetch("https://sanosaka.jp/")
+    i = page.find("コース営業状況")
+    rows = []
+    if i >= 0:
+        for row in re.findall(r"<tr>(.*?)</tr>", page[i:page.find("</table>", i)], re.S):
+            c = [plain(x) for x in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
+            if len(c) >= 2 and c[0] and c[0] != "コース名":
+                rows.append((c[0], run_state(c[1]), None))
+    return None, None, rows
+
+
+TSUGAIKE_MAP = "https://my.getslopes.com/b1c4c0d2-3bb1-7b0a-73fe-33d86e833874/interactive_map"
+TSUGAIKE_LIVE = "https://my.getslopes.com/api/v2/resorts/live?resort=b1c4c0d2-3bb1-7b0a-73fe-33d86e833874"
+# The status digits of the Tsugaike map, as its own script reads them: 0, 4, 9 closed; 1, 5, 6 open;
+# 7, 8 part open; 2 on hold; 3 scheduled.
+TSUGAIKE_CODE = {"0": "closed", "4": "closed", "9": "closed", "1": "open", "5": "open", "6": "open",
+                 "7": "part", "8": "part", "2": "wait", "3": "wait"}
+
+
+def runs_tsugaike(fetch):
+    """Tsugaike: the interactive map on the resort's front page (getslopes.com).
+
+    The map page names the runs in order; a short status feed gives one digit for each, in that order.
+    A slope drawn in several pieces is one row: open if every piece is, closed if none is, else part open."""
+    m = re.search(r'data-page="([^"]*)"', fetch(TSUGAIKE_MAP))
+    if not m:
+        raise ValueError("the map page carries no run names")
+    nav = json.loads(html.unescape(m.group(1)))["props"]["navData"]
+    named = sorted((v for v in nav.values() if v.get("dataType") == "runs"), key=lambda v: v["index"])
+    feed = fetch(TSUGAIKE_LIVE).split()
+    digits = next((x[1:] for x in feed if re.fullmatch(r"r\d+", x)), "")
+    if len(digits) != len(named):
+        raise ValueError("the status feed has %d runs and the map %d" % (len(digits), len(named)))
+    groups = {}
+    for v, digit in zip(named, digits):
+        p = v.get("properties", {})
+        ja = re.sub(r"^\d+\s*", "", (p.get("name_ja") or p.get("name") or "").strip())
+        if not ja or ja == "Connector":
+            continue
+        en = re.sub(r"^\d+\s*", "", (p.get("name_en") or "").strip()) or None
+        g = groups.setdefault(norm(ja), {"ja": ja, "en": en, "states": []})
+        g["states"].append(TSUGAIKE_CODE.get(digit, "wait"))
+    rows = []
+    for g in groups.values():
+        kinds = set(g["states"])
+        state = g["states"][0] if len(kinds) == 1 else ("part" if kinds & {"open", "part"} else "wait")
+        rows.append((g["ja"], state, g["en"]))
+    t = next((x[1:] for x in feed if re.fullmatch(r"t\d{9,11}", x)), None)
+    stamp = datetime.fromtimestamp(int(t), JST).strftime("%Y-%m-%d %H:%M") if t else None
+    return stamp, "last changed", rows
+
+
+def runs_norikura(fetch):
+    """Norikura marks each run with a picture: a circle (open), a triangle (not decided) or a cross."""
+    page = fetch("https://www.hakunori.com/guide/?id=gelande_info")
+    i = page.find("オープン状況")
+    rows = []
+    if i >= 0:
+        for row in re.findall(r"<tr>(.*?)</tr>", page[i:page.find("</table>", i)], re.S):
+            name = re.search(r'<td class="first">(.*?)</td>', row, re.S)
+            sign = re.search(r"sign_(maru|sankaku|batsu)", row)
+            if name and sign:
+                rows.append((plain(name.group(1)),
+                             {"maru": "open", "sankaku": "wait", "batsu": "closed"}[sign.group(1)], None))
+    return None, None, rows
+
+
+def runs_kashimayari(fetch):
+    page = fetch("https://www.kashimayari.net/snow/fields/")
+    i = page.find('fields-course-lift-info_name">コース情報')
+    if i < 0:
+        raise ValueError("no course list on the page")
+    j = page.find('fields-course-lift-info_name"', i + 10)
+    part = page[i:j if j > 0 else len(page)]
+    rows = []
+    for name, state in re.findall(r'fields-course-lift-info_table-course">(.*?)</div>\s*'
+                                  r'<div class="fields-course-lift-info_table-status">(.*?)</div>', part, re.S):
+        if plain(name) and plain(name) != "コース名":
+            rows.append((plain(name), run_state(plain(state)), None))
+    m = re.search(r'fields-course-lift-info_update-time">([^<]*)', part)
+    return stamp_in(m.group(1)) if m else None, "updated", rows
+
+
+def runs_jiigatake(fetch):
+    page = fetch("https://jiigatake.com/gelande/")
+    i = page.find("コース一覧")
+    rows = []
+    if i >= 0:
+        for name, state in re.findall(r'm-operation-card__name">(.*?)</p>\s*<p class="m-operation-card__status">'
+                                      r'(.*?)</p>', page[i:page.find("</ul>", i)], re.S):
+            rows.append((plain(name), run_state(plain(state)), None))
+    m = re.search(r'<time datetime="([^"]*)"', page)
+    return stamp_in(m.group(1)) if m else None, "updated", rows
+
+
+# resort -> (the page a person opens to see the same list, the reader). Cortina publishes no run list
+# a program can read: on 2026-12-28 its own site was a maintenance notice pointing to Facebook.
+RUN_SOURCES = {
+    "happo": ("https://www.happo-one.jp/gelande/lift/", runs_happo),
+    "hakuba47": (GORYU_RUNS, runs_hakuba47),
+    "goryu": (GORYU_RUNS, runs_goryu),
+    "iwatake": ("https://iwatake-mountain-resort.com/winter/course_lift", runs_iwatake),
+    "sanosaka": ("https://sanosaka.jp/", runs_sanosaka),
+    "tsugaike": ("https://www.tsugaike.gr.jp/", runs_tsugaike),
+    "norikura": ("https://www.hakunori.com/guide/?id=gelande_info", runs_norikura),
+    "kashimayari": ("https://www.kashimayari.net/snow/fields/#course", runs_kashimayari),
+    "jiigatake": ("https://jiigatake.com/gelande/", runs_jiigatake),
+}
+
+# English for the run names, written by hand on 2026-12-28. A name not here is shown as the resort writes it.
+RUN_EN = {norm(k): v for k, v in {
+    # Happo-One
+    "リーゼングラートコース": "Riesen Grat", "黒菱ゲレンデ": "Kurobishi", "裏黒コース 上部": "Urakuro upper",
+    "裏黒コース 下部": "Urakuro lower", "兎平ゲレンデ": "Usagidaira", "展望コース": "Tenbo",
+    "スカイラインコース": "Skyline", "おむすびコース": "Omusubi", "北尾根の平": "Kitaone-no-taira",
+    "HAPPO PARKS": "Happo Parks", "北尾根急斜面 上段": "Kitaone steep, upper", "北尾根急斜面 中段": "Kitaone steep, middle",
+    "北尾根急斜面 下段": "Kitaone steep, lower", "北尾根林道": "Kitaone forest road", "北尾根新コース": "Kitaone new course",
+    "咲花ゲレンデ": "Sakka", "たてっこ": "Tatekko", "パノラマコース": "Panorama", "パノラマ林道": "Panorama forest road",
+    "咲花ウェーブ": "Sakka Wave", "国際急斜面": "Kokusai steep", "国際トラバース": "Kokusai traverse",
+    "国際 下部": "Kokusai lower", "セントラルコース": "Central", "白樺ゲレンデ北": "Shirakaba north",
+    "白樺ゲレンデ南": "Shirakaba south", "白樺中央下部": "Shirakaba centre, lower",
+    "リーゼンスラロームコース": "Riesen Slalom", "ウスバ迂回路": "Usuba detour", "ウスバ下部": "Usuba lower",
+    "名木山ゲレンデ壁": "Nakiyama wall", "名木山正面": "Nakiyama front", "パブリックコース上部": "Public course, upper",
+    "パブリックコース": "Public course", "なきやまスノーランド": "Nakiyama Snow Land", "ソデグロ": "Sodeguro",
+    "うさぎ平バニーエリア": "Usagidaira Bunny Area", "バレー前": "Valley-mae",
+    # Goryu
+    "グランプリコース": "Grand Prix", "スーパーコース": "Super", "テクニカルコース": "Technical",
+    "チャンピオンダイナミックコース": "Champion Dynamic", "チャンピオンエキスパートコース": "Champion Expert",
+    "ウッディーコース": "Woody", "とおみゲレンデ": "Toomi slope", "とおみゲレンデ（早朝営業）": "Toomi slope, early morning",
+    "とおみゲレンデ（ナイター営業）": "Toomi slope, night", "とおみゲレンデ（上部）": "Toomi slope, upper",
+    "非圧雪ツリーエリア": "Ungroomed tree area", "ソフトクリームコース": "Soft Cream", "メリーランドコース": "Merry Land",
+    "パウダースノーコース": "Powder Snow", "サニーウェイコース": "Sunny Way", "スノーダイビングコース": "Snow Diving",
+    "アドベンチャーコース": "Adventure", "[THE BEGINNERS] デビューエリア": "The Beginners: debut area",
+    "[THE BEGINNERS] フレンドリーパーク": "The Beginners: Friendly Park",
+    "[THE BEGINNERS] アドベンチャーツリーラン": "The Beginners: Adventure Tree Run",
+    "[THE BEGINNERS]ステップアップテレイン": "The Beginners: step-up terrain",
+    "[THE BEGINNERS] アクティビティエリア": "The Beginners: activity area",
+    # Hakuba 47 (its numbered routes are handled in run_name)
+    "フリーダムコース": "Freedom course", "Tree Riding Zone かもしかエリア（上部）": "Tree Riding Zone, Kamoshika (upper)",
+    "Tree Riding Zone おさるエリア（下部）": "Tree Riding Zone, Osaru (lower)",
+    # Iwatake
+    "ノースゲレンデ": "North", "イーストゲレンデ": "East", "サウス / Five Side": "South / Five Side",
+    "Hikage / 沢": "Hikage / Sawa", "サニーバレーコース": "Sunny Valley",
+    "山麓エリア(かもしか・こめつが)": "Base area (Kamoshika, Kometsuga)", "ホワイトリボンコース": "White Ribbon",
+    "クロスカントリーコース": "Cross-country course",
+    # Sanosaka
+    "パラダイスダウンヒル": "Paradise Downhill", "パラダイス": "Paradise", "カービングゲレンデ": "Carving slope",
+    "レイクダウン": "Lake Down", "レイクビュー": "Lake View", "ニューパラダイス": "New Paradise", "カルメン": "Carmen",
+    "レイクダウンアクセス": "Lake Down access", "パラダイスアクセス": "Paradise access",
+    "貸切ポールバーン": "Race-training slope (private hire)",
+    # Tsugaike (most names come in English from the resort's own map)
+    "TSUGAPOW DBD パウダーエリア": "Tsugapow DBD powder area", "かねなる グランスノーパーク": "Kanenaru Gransnow Park",
+    "キッズツリーランエリア": "Kids' tree run area", "キッズパーク": "Kids' Park", "林道コース": "Forest road course",
+    # Norikura
+    "はくのりファミリーコース": "Hakunori Family", "カモシカコース": "Kamoshika", "ハイウェイコース": "Highway",
+    "スネークコース": "Snake", "エキスパートコース": "Expert", "若栗中央ゲレンデ": "Wakaguri Central",
+    "ラビットコース": "Rabbit", "若栗林間コース": "Wakaguri Forest", "里見若栗アクセスライン": "Satomi to Wakaguri access line",
+    "里見中央ゲレンデ": "Satomi Central", "里見尾根コース": "Satomi Ridge", "はくのりクロスコース": "Hakunori Cross course",
+    "モーグルコース": "Mogul course", "ちびっこ広場": "Children's area", "スカイビューコース": "Sky View",
+    # Kashimayari
+    "コース1：遠見グランドビューA": "1A Toomi Grand View A", "コース1：遠見グランドビューB・C": "1B, 1C Toomi Grand View B and C",
+    "コース2：黒沢ゲレンデ": "2 Kurosawa slope", "鹿島槍林道コース": "3 Kashimayari forest road",
+    "コース5-A": "5A", "コース5-B": "5B", "コース5-C": "5C", "一本ブナダウンヒルコース": "6 Ipponbuna Downhill",
+    "コース7：丸山ゲレンデ": "7 Maruyama slope", "丸山バイパス A": "9 Maruyama Bypass A",
+    "中綱スーパー林道コース": "11 Nakatsuna Super forest road", "ロングダウンヒルコース・4100": "Long Downhill 4100 (1C, 9 and 11)",
+    # Jiigatake
+    "エコーゲレンデ": "Echo slope", "かもしかコース": "Kamoshika", "林間（スノードッグラン）コース": "Forest course (snow dog run)",
+    "雷鳥コース": "Raicho", "ポルルコース": "Poruru",
+}.items()}
+
+
+def run_name(ja, given=None):
+    if given and not JAPANESE.search(given):
+        return given
+    k = norm(ja)
+    if k in RUN_EN:
+        return RUN_EN[k]
+    m = re.fullmatch(r"(R-\d)(上部|中部|下部)?\(ルート\d(?:上部|中部|下部)?\)", k)  # Hakuba 47: R-1上部（ルート1上部）
+    if m:
+        return m.group(1) + {"上部": " upper", "中部": " middle", "下部": " lower", None: ""}[m.group(2)]
+    return ja
+
+
+def run_list(key, fetch):
+    """One resort's own run list, as it goes into resorts.json. Raises if the list cannot be read."""
+    link, reader = RUN_SOURCES[key]
+    stamp, kind, rows = reader(fetch)
+    if not rows:
+        raise ValueError("no runs found on the resort's page")
+    return {"link": link, "stamp": stamp, "stamp_kind": kind if stamp else None,
+            "items": [{"name": run_name(ja, en), "name_ja": ja, "state": state} for ja, state, en in rows]}
+
+
+def saved_name(url):
+    """The file a run-list page is kept under in a folder of saved pages (for testing)."""
+    return "runs_%s.txt" % re.sub(r"[^a-z0-9]+", "_", url.lower().split("://", 1)[-1]).strip("_")[:90]
+
+
 def in_season(day):
     """1 December to 7 May, both included (CEO, 2026-12-28)."""
     return (day.month, day.day) >= (12, 1) or (day.month, day.day) <= (5, 7)
@@ -237,6 +544,33 @@ def collect(saved=None, previous=None):
             resorts.append({"key": key, "name": name, "name_ja": name_ja, "town": town, "site": site,
                             "source": "%s/weather/detail_%s/" % (BASE, key), "ok": False,
                             "error": "%s: %s" % (type(e).__name__, e)})
+
+    # The run lists, from the resorts' own sites. One that cannot be read keeps the list read last time.
+    pages = {}
+
+    def fetch(url):
+        if url not in pages:
+            try:
+                pages[url] = ((saved / saved_name(url)).read_text(encoding="utf-8", errors="replace")
+                              if saved else get(url))
+            except Exception as e:  # remembered, so a page two resorts share is not tried twice
+                pages[url] = e
+        if isinstance(pages[url], Exception):
+            raise pages[url]
+        return pages[url]
+
+    for r in resorts:
+        if not r["ok"]:
+            continue
+        if r["key"] not in RUN_SOURCES:
+            r["runs"] = None
+            continue
+        try:
+            r["runs"] = run_list(r["key"], fetch)
+        except Exception as e:
+            r["runs"] = previous.get(r["key"], {}).get("runs")
+            print("  %s for %s (%s: %s)" % ("kept the last run list" if r["runs"] else "no run list",
+                                           r["key"], type(e).__name__, e))
     return {"collected": now.strftime("%Y-%m-%d %H:%M"), "resorts": resorts}, live
 
 
@@ -331,10 +665,14 @@ td .ja{display:block;font-size:11px;color:var(--ink-3)}
 td .note{display:block;font-size:12px;color:var(--ink-2)}
 tr.closed td:first-child{color:var(--ink-2)}
 .links{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px}
-/* the resort's outline map: ski runs faint, each lift in its status colour, numbered as in the list */
+/* the resort's outline map: each lift in its status colour, numbered as in the list; the runs the
+   resort's own list says are open in bright blue, every other run faint */
 .map{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;background:rgba(0,0,0,.25);
   border-radius:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
 .map .runs{fill:none;stroke:#93a3bd;stroke-opacity:.34;stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round}
+.map .rn{fill:none;stroke-linejoin:round;stroke-linecap:round;stroke:#93a3bd;stroke-opacity:.34;stroke-width:1.2}
+.map .rn.open{stroke:var(--s1);stroke-opacity:.95;stroke-width:2.4}
+.map .rn.part{stroke:var(--s1);stroke-opacity:.9;stroke-width:2.2;stroke-dasharray:5 4}
 .map .lf{fill:none;stroke-linecap:round;stroke-width:3.6}
 .map .lf.open{stroke:var(--open)} .map .lf.standby{stroke:var(--standby)} .map .lf.hours{stroke:var(--hours)}
 .map .lf.closed{stroke:#61728f;stroke-width:2;stroke-dasharray:.1 5}
@@ -347,6 +685,19 @@ tr.closed td:first-child{color:var(--ink-2)}
 .map .nth{fill:#93a3bd}
 .map .nth text{font-size:9px;font-weight:700;text-anchor:middle}
 .mapnote{font-size:12px;line-height:1.5;color:var(--ink-2)}
+.mapnote .sw{display:inline-block;width:18px;height:0;border-top:3px solid var(--s1);vertical-align:middle;margin:0 5px 0 1px}
+.mapnote .sw.part{border-top-style:dashed}
+/* the resort's own run list, in words */
+.runsaid{font-size:13px;line-height:1.55;color:#c3d0e6;display:flex;flex-direction:column;gap:5px}
+.runsaid .head{font-size:12px;color:var(--ink-2)}
+.runsaid .head b{color:var(--ink);font-weight:700}
+.runsaid .late{color:var(--s2);font-weight:650}
+.runsaid p{margin:0}
+.runsaid .rs{font-weight:700;margin-right:6px;white-space:nowrap}
+.runsaid .rs.open,.runsaid .rs.part{color:var(--s1)} .runsaid .rs.wait{color:var(--standby)}
+.runsaid .rs.closed{color:var(--ink-2)}
+.runsaid p.closed{color:var(--ink-2);font-size:12.5px}
+.tally .runs b{color:var(--s1);font-weight:700}
 td .no{display:inline-block;min-width:20px;margin-right:6px;font-size:11.5px;font-weight:700;color:var(--ink-2);
   font-variant-numeric:tabular-nums}
 a{color:var(--link)}
@@ -370,9 +721,25 @@ STATE_ORDER = ["closed", "hours", "standby", "open"]  # drawn in this order, so 
 
 
 def draw_map(r, m):
-    """The resort's outline map as SVG: runs faint, each lift in its status colour, numbered as in the list.
+    """The resort's outline map as SVG: each lift in its status colour, numbered as in the list, and each
+    run line that answers to a name on the resort's own run list in that run's state. A line that answers
+    to several names (the map has one line where the resort lists two stretches) is open only if all of
+    them are, and part open if some are.
 
-    Returns the SVG and the list numbers of the lifts that have no line on the map."""
+    Returns the SVG, the list numbers of the lifts that have no line on the map, and the names (as norm()
+    gives them) of the listed runs that do have a line."""
+    said = {norm(x["name_ja"]): x["state"] for x in (r.get("runs") or {}).get("items", [])}
+    faint, shaded, on_map = m.get("plain", ""), [], set()
+    for run in m.get("runs", []):
+        states = [said[n] for n in run["names"] if n in said]
+        if not states:
+            faint += run["d"]  # the resort's list no longer has this name
+            continue
+        on_map.update(n for n in run["names"] if n in said)
+        kinds = set(states)
+        state = states[0] if len(kinds) == 1 else ("part" if kinds & {"open", "part"} else "wait")
+        shaded.append((RUN_ORDER.index(state), state, run["d"]))
+    shaded.sort(key=lambda t: t[0])
     row = {x["name_ja"]: n for n, x in enumerate(r["lifts"], 1)}
     drawn = set()
     lines = []
@@ -384,9 +751,12 @@ def draw_map(r, m):
         state = max((r["lifts"][n - 1]["state"] for n in nums), key=STATE_ORDER.index)
         lines.append((STATE_ORDER.index(state), state, lift, "/".join(str(n) for n in nums)))
     lines.sort(key=lambda t: t[0])
-    out = ['<svg class="map" viewBox="0 0 %d %d" role="img" aria-label="Map of the lifts at %s, coloured by '
-           'status and numbered as in the list below">' % (m["w"], m["h"], esc(r["name"])),
-           '<path class="runs" d="%s"/>' % "".join(m["runs"])]
+    out = ['<svg class="map" viewBox="0 0 %d %d" role="img" aria-label="Map of %s: the lifts coloured by '
+           'status and numbered as in the list below, and the runs the resort says are open in bright blue">'
+           % (m["w"], m["h"], esc(r["name"])),
+           '<path class="runs" d="%s"/>' % faint]
+    for _, state, d in shaded:
+        out.append('<path class="rn %s" d="%s"/>' % (state, d))
     for _, state, lift, label in lines:
         out.append('<path class="lf %s" d="%s"/><circle class="tp %s" cx="%d" cy="%d" r="%s"/>'
                    % (state, lift["d"], state, lift["top"][0], lift["top"][1], "2" if state == "closed" else "3"))
@@ -395,7 +765,52 @@ def draw_map(r, m):
     out.append('<g class="nth" transform="translate(%d 20)"><path transform="rotate(%d)" d="M0 -11L4.5 5L0 2L-4.5 5Z"/>'
                '<text y="19">N</text></g>' % (m["w"] - 20, m["north"]))
     out.append('</svg>')
-    return "".join(out), [n for n in range(1, len(r["lifts"]) + 1) if n not in drawn]
+    return "".join(out), [n for n in range(1, len(r["lifts"]) + 1) if n not in drawn], on_map
+
+
+def runs_in_words(r, on_map, has_map, today):
+    """The resort's own run list under the map: whose list it is and its time, then the runs by state.
+    A run with no line on the map carries a star, unless none of the resort's runs has a line."""
+    runs = r["runs"]
+    stamp = runs.get("stamp")
+    if not stamp:
+        when = "the resort gives no time for it"
+    elif stamp[:10] == today:
+        when = "%s %s" % (runs.get("stamp_kind") or "updated", short_time(stamp, today))
+    else:
+        when = '<span class="late">%s %s, not today</span>' % (runs.get("stamp_kind") or "updated",
+                                                             esc(short_time(stamp, today)))
+    out = ['<div class="runsaid">', '<div class="head"><b>Runs, from the resort\'s own list</b> (%s)</div>' % when]
+    star = has_map and bool(on_map)
+    starred = False
+    for state in ("open", "part", "wait", "closed"):
+        names = []
+        for x in runs["items"]:
+            if x["state"] == state:
+                off = star and norm(x["name_ja"]) not in on_map
+                starred = starred or off
+                names.append(esc(x["name"]) + ("*" if off else ""))
+        if names:
+            out.append('<p class="%s"><span class="rs %s">%s (%d)</span>%s</p>'
+                       % (state, state, RUN_WORD[state], len(names), ", ".join(names)))
+    if starred:
+        out.append('<div class="head">* on the resort\'s list, but with no line of its own on the map.</div>')
+    out.append('</div>')
+    return "".join(out)
+
+
+def runs_tally(r, today):
+    """One line for the closed card: how many of the resort's listed runs it says are open."""
+    runs = r.get("runs")
+    if not runs:
+        return ""
+    n = {s: sum(1 for x in runs["items"] if x["state"] == s) for s in RUN_WORD}
+    said = "%d open" % n["open"] + (" and %d part open" % n["part"] if n["part"] else "")
+    old = ""
+    if runs.get("stamp") and runs["stamp"][:10] != today:
+        old = ' <span class="when stale">list from %s</span>' % esc(short_time(runs["stamp"], today))
+    return ('<span class="tally"><span class="runs">Runs: <b>%s</b> of %d listed%s</span></span>'
+            % (said, len(runs["items"]), old))
 
 
 def page(data, maps=None):
@@ -411,7 +826,8 @@ def page(data, maps=None):
            '<meta name="claude:search" content="A one-page morning report for the ten Hakuba Valley ski resorts in '
            'Nagano, Japan. For each resort it shows new snow, snow depth, temperature, weather and how many lifts '
            'are running, preparing or closed, with the time the resort last updated its report. Tap a resort to '
-           'see every lift. A ski conditions and lift status summary, built from the Hakuba Valley site.">',
+           'see every lift on a map, and which ski runs the resort says are open. A ski conditions, lift status '
+           'and open runs summary, built from the Hakuba Valley site and the resorts\' own sites.">',
            '<style>%s</style>' % CSS, '</head>', '<body>', '<main>',
            # the same switch sits at the top of the snow forecast page (index.html)
            '<nav class="toggles" aria-label="Pages"><div class="seg">'
@@ -464,8 +880,10 @@ def page(data, maps=None):
             '<i class="%s" style="width:%.1f%%"></i>' % (s, 100.0 * c[s] / total) for s in STATE_WORD if c[s]))
         out.append('<span class="tally">%s</span>' % "".join(
             '<span><i class="dot %s"></i>%d %s</span>' % (s, c[s], STATE_WORD[s].lower()) for s in STATE_WORD if c[s]))
-        out.append('<span class="more">Show the %s all %d lifts</span>'
-                   % ("lift map and" if r["key"] in maps else "list of", len(r["lifts"])))
+        out.append(runs_tally(r, today))
+        out.append('<span class="more">Show the %s all %d lifts%s</span>'
+                   % ("map and" if r["key"] in maps else "list of", len(r["lifts"]),
+                      " and the run list" if r.get("runs") else ""))
         out.append('</summary>')
         if not r["today"]:
             out.append('<p class="stalebox">Not updated yet today. These are the figures from %s.</p>'
@@ -488,14 +906,26 @@ def page(data, maps=None):
         if r["lift_time"] and r["lift_time"] != r["weather_time"]:
             out.append('<div class="areas">Lift report updated %s.</div>' % esc(short_time(r["lift_time"], today)))
         has_map = r["key"] in maps and r["lifts"]
+        on_map = set()
         if has_map:
-            svg, missing = draw_map(r, maps[r["key"]])
+            svg, missing, on_map = draw_map(r, maps[r["key"]])
             out.append(svg)
+            if not r.get("runs"):
+                about = ('The faint lines are ski runs, for bearings only: %s.'
+                         % ("this resort publishes no run list a program can read" if r["key"] not in RUN_SOURCES
+                            else "this resort's run list could not be read"))
+            elif on_map:
+                about = ('<i class="sw"></i>a run the resort\'s own list says is open, <i class="sw part"></i>part '
+                         'open. Faint lines are runs that are closed, or that the map does not name.')
+            else:
+                about = ('The faint lines are ski runs, for bearings only: the map data does not name this '
+                         'resort\'s runs, so none can be shaded. Its run list is below in words.')
             out.append('<div class="mapnote">Each lift is in its status colour and numbered as in the list below; '
-                       'uphill is up. The faint lines are ski runs, for bearings only: this report does not say '
-                       'which runs are open.%s</div>'
-                       % (" Not on the map: %s." % ", ".join("%d %s" % (n, esc(r["lifts"][n - 1]["name"]))
-                                                             for n in missing) if missing else ""))
+                       'uphill is up. %s%s</div>'
+                       % (about, " Lifts not on the map: %s." % ", ".join(
+                           "%d %s" % (n, esc(r["lifts"][n - 1]["name"])) for n in missing) if missing else ""))
+        if r.get("runs"):
+            out.append(runs_in_words(r, on_map, has_map, today))
         out.append('<table>')
         for n, x in enumerate(r["lifts"], 1):
             ja = '<span class="ja">%s</span>' % esc(x["name_ja"]) if x["name_ja"] != x["name"] else ""
@@ -504,14 +934,21 @@ def page(data, maps=None):
             out.append('<tr class="%s"><td>%s%s%s%s</td><td class="st"><i class="dot %s"></i>%s</td></tr>'
                        % (x["state"], no, esc(x["name"]), ja, note, x["state"], STATE_WORD[x["state"]]))
         out.append('</table>')
-        out.append('<div class="links"><a href="%s">Report on the Hakuba Valley site</a>'
-                   '<a href="%s">Resort\'s own site</a></div>' % (esc(r["source"]), esc(r["site"])))
+        out.append('<div class="links"><a href="%s">Report on the Hakuba Valley site</a>%s'
+                   '<a href="%s">Resort\'s own site</a></div>'
+                   % (esc(r["source"]),
+                      '<a href="%s">Resort\'s run list</a>' % esc(r["runs"]["link"]) if r.get("runs") else "",
+                      esc(r["site"])))
         out.append('</div></details>')
     out.append('</div>')
     out.append('<footer><span>Every figure is the resort\'s own report on the Hakuba Valley site '
                '(<a href="https://www.hakubavalley.com/weather/">hakubavalley.com/weather</a>), read by a '
                'program. Snow figures are in centimetres at the point each resort measures. A dash means the '
                'resort gave no figure.</span>'
+               '<span>Which runs are open comes from each resort\'s own website (linked in its card as '
+               '"Resort\'s run list"), with the time the resort gives for it. A run is shown open only because '
+               'that list says so; nothing is worked out from the lifts. Cortina publishes no run list a '
+               'program can read.</span>'
                '<span>The resorts\' morning posts on Facebook and Instagram are not included: those cannot be '
                'read by a program. Lift notes the program has no English for are shown in Japanese.</span>'
                '<span>The reports are checked every 15 minutes from 06:30 to 10:30 Japan time, 1 December to '

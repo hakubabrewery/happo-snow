@@ -16,10 +16,19 @@ LIFTS below ties each lift name in the resorts' reports (Japanese, as the Hakuba
 it) to its line or lines on the map, by OpenStreetMap way number. A lift left out has no line on the
 map (a beginners' carpet, for example) and is listed under the map as not drawn. The table was made
 by reading the two name lists side by side on 2026-12-28.
+
+RUNS ties each ski run name in a resort's own run list (Japanese, as the resort's website writes it)
+to the run lines that carry a name on the map, so the page can shade the runs the resort says are
+open. Only names that plainly match are tied. A run left out of RUNS, or a line with no name on the
+map, is never shaded: the page lists such runs in words instead. OpenStreetMap names no runs at all
+at Goryu or Hakuba 47, so those two have no entries. Made by reading the name lists side by side on
+2026-12-28.
 """
 import json
 import math
+import re
 import sys
+import unicodedata
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -97,7 +106,66 @@ LIFTS = {
     },
 }
 
+# the resort's name for a run -> the names on the map of the lines that are that run
+RUNS = {
+    "happo": {
+        "リーゼングラートコース": ["リーゼングラートコース"], "黒菱ゲレンデ": ["黒菱ゲレンデ"],
+        # the map has one line for Urakuro; the resort reports its upper and lower halves
+        "裏黒コース 上部": ["裏黒"], "裏黒コース 下部": ["裏黒"],
+        "兎平ゲレンデ": ["兎平ゲレンデ"], "スカイラインコース": ["スカイラインコース"], "おむすびコース": ["おむすび"],
+        "HAPPO PARKS": ["HAPPO PARKS"],
+        # the map splits Sakka into north and south; the resort reports it as one
+        "咲花ゲレンデ": ["咲花ゲレンデ北", "咲花ゲレンデ南"],
+        "パノラマコース": ["パノラマコース"], "パノラマ林道": ["パノラマ林道"], "咲花ウェーブ": ["咲花ウェーブ"],
+        "国際 下部": ["国際下部"], "セントラルコース": ["セントラルコース"], "白樺ゲレンデ北": ["白樺ゲレンデ北"],
+        "白樺ゲレンデ南": ["白樺ゲレンデ南"], "リーゼンスラロームコース": ["リーゼンスラロームコース"],
+        "ウスバ迂回路": ["ウスバ迂回路"], "ウスバ下部": ["ウスバ下部"],
+        # the map has two lines both named Nakiyama; the resort reports its wall and its front
+        "名木山ゲレンデ壁": ["名木山ゲレンデ"], "名木山正面": ["名木山ゲレンデ"],
+        "パブリックコース上部": ["パブリックコース"], "パブリックコース": ["パブリックコース"],
+    },
+    "iwatake": {
+        "ノースゲレンデ": ["ノース"], "イーストゲレンデ": ["イースト"], "ホワイトリボンコース": ["ホワイトリボン"],
+        # the resort's own page for "Iwatake Back Bowl" is filed as /course/view-d
+        "Iwatake Back Bowl": ["ViewD"],
+    },
+    "sanosaka": {
+        "パラダイスダウンヒル": ["パラダイスダウンヒル"], "パラダイス": ["パラダイス"], "レイクダウン": ["レイクダウン"],
+        "レイクビュー": ["レイクビュー"], "ニューパラダイス": ["ニューパラダイス"], "カルメン": ["カルメン"],
+    },
+    "tsugaike": {  # the resort's list numbers its slopes; the number is dropped before matching
+        "馬の背コース": ["Uma-no-se Course"], "チャンピオンゲレンデ": ["Champion Slope"],
+        "栂の森ゲレンデ": ["Tsuga-no-mori Slope"], "ハンの木ゲレンデ": ["Han-no-ki Slope"],
+        "白樺ゲレンデ": ["Shirakaba Slope"], "鐘の鳴る丘ゲレンデ": ["Kane-no-naru-oka Slope", "鐘の鳴る丘ゲレンデ"],
+        "からまつゲレンデ": ["Karamatsu Slope"], "親の原ゲレンデ": ["Oya-no-hara Slope"],
+    },
+    "norikura": {
+        "はくのりファミリーコース": ["はくのりファミリーコース"], "カモシカコース": ["カモシカコース"],
+        "ハイウェイコース": ["ハイウエイコース"], "スネークコース": ["スネークコース"],
+        "エキスパートコース": ["エキスパートコース"], "若栗中央ゲレンデ": ["若栗中央ゲレンデ"],
+        "ラビットコース": ["ラビットコース"], "若栗林間コース": ["若栗林間コース"], "里見中央ゲレンデ": ["里見中央ゲレンデ"],
+        "里見尾根コース": ["里見尾根コース"], "スカイビューコース": ["スカイビューゲレンデ"],
+    },
+    "kashimayari": {
+        "コース1：遠見グランドビューA": ["遠見グランドビューA"],
+        "コース1：遠見グランドビューB・C": ["遠見グランドビューB", "遠見グランドビューC"],
+        "コース2：黒沢ゲレンデ": ["黒沢ゲレンデ"], "鹿島槍林道コース": ["鹿島槍林道コース"], "コース5-A": ["コース5-A"],
+        "コース5-B": ["コース5-B"], "コース5-C": ["コース5-C"], "一本ブナダウンヒルコース": ["一本ブナダウンヒルコース"],
+        "コース7：丸山ゲレンデ": ["丸山ゲレンデコース"], "丸山バイパス A": ["丸山バイパスAコース"],
+    },
+    "jiigatake": {
+        "エコーゲレンデ": ["エコーゲレンデ"], "かもしかコース": ["かもしかコース"],
+        "林間（スノードッグラン）コース": ["林間(ドッグラン)コース"], "雷鳥コース": ["雷鳥コース"],
+        "ラビットコース": ["ラビットコース"],
+    },
+}
+
 W, MAX_H, PAD = 360, 400, 16  # the drawing box, in units that are about one pixel on a phone
+
+
+def norm(name):
+    """A run name with full-width forms folded and spaces dropped; the page program matches on the same."""
+    return re.sub(r"\s+", "", unicodedata.normalize("NFKC", name or ""))
 
 
 def inside(pt, poly):
@@ -176,6 +244,16 @@ def build(osm):
             x, y = metres(p)
             return (x * math.cos(a) - y * math.sin(a), -(x * math.sin(a) + y * math.cos(a)))
 
+        # which of the resort's run names each run line answers to (none: the line is never shaded)
+        table = RUNS.get(key, {})
+        on_map = {e["tags"].get("name") for e in runs}
+        for report, osm_names in table.items():
+            for n in osm_names:
+                if n not in on_map:
+                    problems.append("%s: no run line named %s (for %s) is on the map any more" % (key, n, report))
+        tied = [sorted(norm(report) for report, osm_names in table.items() if e["tags"].get("name") in osm_names)
+                for e in runs]
+
         lift_pts = [[turned(p) for p in e["geometry"]] for e, _ in lifts]
         run_pts = [[turned(p) for p in e["geometry"]] for e in runs]
         every = [p for line in lift_pts + run_pts for p in line]
@@ -196,7 +274,13 @@ def build(osm):
                                                      [((line[0][0] + line[-1][0]) / 2, (line[0][1] + line[-1][1]) / 2)])[0]],
                        "top": [round(v) for v in fit([line[-1]])[0]]}
                       for (e, names), line in zip(lifts, lift_pts)],
-            "runs": [path(simplify(fit(line), 1.2)) for line in run_pts],
+            # run lines the resort's list never names, as one faint path
+            "plain": "".join(path(simplify(fit(line), 1.2)) for line, names in zip(run_pts, tied) if not names),
+            # run lines that answer to names in the resort's own run list, one entry per set of names
+            "runs": [{"names": list(group),
+                      "d": "".join(path(simplify(fit(line), 1.2))
+                                   for line, names in zip(run_pts, tied) if tuple(names) == group)}
+                     for group in sorted({tuple(names) for names in tied if names})],
         }
     return maps, problems
 
@@ -225,8 +309,9 @@ def main(argv):
     (folder / "resort-maps.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n",
                                              encoding="utf-8")
     for key, m in maps.items():
-        print("%-12s %d lift lines, %d runs, %dx%d, north at %d degrees, %.1f m per unit"
-              % (key, len(m["lifts"]), len(m["runs"]), m["w"], m["h"], m["north"], m["metres_per_unit"]))
+        print("%-12s %d lift lines, %d run names tied to lines, %dx%d, north at %d degrees, %.1f m per unit"
+              % (key, len(m["lifts"]), len({n for r in m["runs"] for n in r["names"]}), m["w"], m["h"],
+                 m["north"], m["metres_per_unit"]))
     print("Written: %s (%d bytes)" % (folder / "resort-maps.json", (folder / "resort-maps.json").stat().st_size))
     return 0
 
