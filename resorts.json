@@ -1,5 +1,5 @@
 {
- "collected": "2026-12-28 11:51",
+ "collected": "2026-12-28 13:25",
  "resorts": [
   {
    "key": "happo",
@@ -57,14 +57,14 @@
     {
      "name": "Kurobishi 3",
      "name_ja": "黒菱第3ペア",
-     "state": "open",
-     "note": ""
+     "state": "closed",
+     "note": "強風の為"
     },
     {
      "name": "Skyline 2",
      "name_ja": "スカイライン第2ペア",
-     "state": "open",
-     "note": ""
+     "state": "closed",
+     "note": "強風の為"
     },
     {
      "name": "Happo Riesen Quad",
@@ -146,10 +146,10 @@
     }
    ],
    "counts": {
-    "open": 12,
+    "open": 10,
     "standby": 0,
     "hours": 0,
-    "closed": 8
+    "closed": 10
    }
   },
   {
@@ -221,14 +221,14 @@
    "site": "https://www.hakubaescal.com/",
    "source": "https://www.hakubavalley.com/weather/detail_goryu/",
    "ok": true,
-   "weather_time": "2026-12-28 11:08",
-   "lift_time": "2026-12-28 11:08",
+   "weather_time": "2026-12-28 13:08",
+   "lift_time": "2026-12-28 13:08",
    "today": true,
    "areas": [
     {
      "area": "Alps-daira",
-     "weather": "Cloudy",
-     "temp_c": 1,
+     "weather": "Snow",
+     "temp_c": 2,
      "depth_cm": 80,
      "new_cm": 30,
      "season_cm": 139,
@@ -427,14 +427,14 @@
    "site": "https://sanosaka.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_sanosaka/",
    "ok": true,
-   "weather_time": "2026-12-28 11:08",
-   "lift_time": "2026-12-28 11:08",
+   "weather_time": "2026-12-28 13:08",
+   "lift_time": "2026-12-28 13:08",
    "today": true,
    "areas": [
     {
      "area": "",
-     "weather": "Cloudy",
-     "temp_c": -3,
+     "weather": "Snow",
+     "temp_c": -2,
      "depth_cm": 30,
      "new_cm": 3,
      "season_cm": 33,
@@ -458,7 +458,7 @@
      "name": "5th Pair Lift",
      "name_ja": "第5ペアリフト",
      "state": "open",
-     "note": "Runs as soon as it is ready"
+     "note": ""
     },
     {
      "name": "6th Pair Lift",
@@ -482,14 +482,14 @@
    "site": "https://www.tsugaike.gr.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_tsugaike/",
    "ok": true,
-   "weather_time": "2026-12-28 11:08",
-   "lift_time": "2026-12-28 11:08",
+   "weather_time": "2026-12-28 13:08",
+   "lift_time": "2026-12-28 13:08",
    "today": true,
    "areas": [
     {
      "area": "Tsuga-no-mori",
-     "weather": "Cloudy",
-     "temp_c": -1,
+     "weather": "Snow",
+     "temp_c": null,
      "depth_cm": 120,
      "new_cm": 5,
      "season_cm": 335,
@@ -615,8 +615,8 @@
    "site": "https://www.hakunori.com/",
    "source": "https://www.hakubavalley.com/weather/detail_norikura/",
    "ok": true,
-   "weather_time": "2026-12-28 11:08",
-   "lift_time": "2026-12-28 11:08",
+   "weather_time": "2026-12-28 13:08",
+   "lift_time": "2026-12-28 13:08",
    "today": true,
    "areas": [
     {
@@ -700,13 +700,13 @@
    "site": "https://www.hgp.co.jp/cortina/ski/",
    "source": "https://www.hakubavalley.com/weather/detail_cortina/",
    "ok": true,
-   "weather_time": "2026-12-28 11:09",
-   "lift_time": "2026-12-28 11:09",
+   "weather_time": "2026-12-28 13:09",
+   "lift_time": "2026-12-28 13:09",
    "today": true,
    "areas": [
     {
      "area": "",
-     "weather": "Cloudy",
+     "weather": "Snow",
      "temp_c": null,
      "depth_cm": 110,
      "new_cm": 5,
@@ -828,14 +828,14 @@
    "site": "http://www.jiigatake.com/",
    "source": "https://www.hakubavalley.com/weather/detail_jiigatake/",
    "ok": true,
-   "weather_time": "2026-12-28 11:08",
-   "lift_time": "2026-12-28 11:08",
+   "weather_time": "2026-12-28 13:08",
+   "lift_time": "2026-12-28 13:08",
    "today": true,
    "areas": [
     {
      "area": "Base",
      "weather": "Snow",
-     "temp_c": -2,
+     "temp_c": -1,
      "depth_cm": 40,
      "new_cm": null,
      "season_cm": null,
