@@ -3,7 +3,7 @@
 Reads each resort's own weather, snow and lift report from the Hakuba Valley site
 (hakubavalley.com), which every resort fills in itself each morning, and writes:
 
-  resorts.html            the page (no scripts, opens anywhere)
+  resorts.html            the page (opens anywhere; its one script is the weather stations chart)
   resorts.json            the same facts as data
   resort-update-log.csv   one line each time a resort's report time changes, to learn when they update
 
@@ -15,9 +15,21 @@ The runs the resort itself says are open are shaded on the map (CEO, 2026-12-28:
 that the resort has said are open"). The Hakuba Valley site says nothing about runs, so each
 resort's run list is read from the resort's own website (RUN_SOURCES below): nine of the ten publish
 one a program can read; Cortina does not. A run is shaded only where the map's line carries a name
-that plainly matches the resort's name for it (the RUNS table in build_resort_maps.py); every run on
-the resort's list is also written out under the map, shaded or not. Nothing is worked out from the
-lifts: a run is shown open only because the resort's list says so.
+that plainly matches the resort's name for it (the RUNS table in build_resort_maps.py) or, at Goryu
+and Hakuba 47, where the line was matched to the name by eye (RUN_LINES there; CEO, 2026-12-29);
+every run on the resort's list is also written out under the map, shaded or not. Nothing is worked
+out from the lifts: a run is shown open only because the resort's list says so.
+
+At the top of the page sits a small chart of fresh snow at the Hakuba and Otari weather stations
+(CEO, 2026-12-29: "a small chart showing the fresh snow measured at the Hakuba weather station and
+the Otari weather station over the last 6, 12, 24 and 48 hours as well as live temp. You can get
+this from JMA"). This program does not fetch those figures: the page itself reads them from the
+Japan Meteorological Agency each time it is opened (STATION_SCRIPT below, the page's one script), so
+they are live at any hour and not only when this program has run. The agency publishes snowfall for
+6, 12 and 24 hours; 48 hours is its 24-hour figure now added to its 24-hour figure of 24 hours
+before, which matches the agency's own 48-hour table. Otari has no thermometer, so the temperature
+is Hakuba's alone. Without scripts, or if the agency cannot be reached, the chart says so and
+links to the agency's pages; the rest of the page needs no scripts.
 
 Two pages are read per resort from the Hakuba Valley site: the Japanese one (figures, statuses and
 notes) and the official English one (lift names and notes), 20 requests, and 9 more for the run
@@ -698,6 +710,24 @@ tr.closed td:first-child{color:var(--ink-2)}
 .runsaid .rs.closed{color:var(--ink-2)}
 .runsaid p.closed{color:var(--ink-2);font-size:12.5px}
 .tally .runs b{color:var(--s1);font-weight:700}
+/* fresh snow at the two weather stations: one bar per period, both stations on one scale */
+.stations{background:linear-gradient(180deg,rgba(23,38,64,.9),rgba(13,22,38,.95));border-radius:var(--r-card);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);padding:16px 18px 14px;display:flex;flex-direction:column;gap:12px}
+.stations h2{margin:0;color:var(--ink-2)}
+.stgrid{display:grid;grid-template-columns:1fr;gap:16px 28px}
+@media(min-width:760px){.stgrid{grid-template-columns:1fr 1fr}}
+.stn{display:flex;flex-direction:column;gap:5px}
+.stn .sname{font-size:17px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+.stn .sname small{font-weight:400;font-size:11.5px;color:var(--ink-2);margin-left:8px;letter-spacing:0}
+.stn .snow{font-size:12.5px;color:#c3d0e6;font-variant-numeric:tabular-nums}
+.stn .snow b{font-size:22px;font-weight:800;color:#fff;letter-spacing:-.02em;margin-right:3px}
+.srow{display:grid;grid-template-columns:34px 1fr 62px;gap:8px;align-items:center;font-size:12.5px;
+  font-variant-numeric:tabular-nums}
+.srow .sl{color:var(--ink-2);text-align:right;white-space:nowrap}
+.srow .strack{display:block;height:10px;border-left:1px solid var(--axis)}
+.srow .strack i{display:block;height:100%;width:0;background:var(--s1);border-radius:0 4px 4px 0}
+.srow b{font-weight:700;color:var(--ink);white-space:nowrap}
+.stnote{font-size:12px;line-height:1.5;color:var(--ink-2)}
 td .no{display:inline-block;min-width:20px;margin-right:6px;font-size:11.5px;font-weight:700;color:var(--ink-2);
   font-variant-numeric:tabular-nums}
 a{color:var(--link)}
@@ -712,9 +742,151 @@ footer{font-size:12.5px;line-height:1.55;color:var(--ink-2);display:flex;flex-di
   summary{padding:14px 14px 12px}
   .body{padding:12px 14px 14px}
   .stalebox{margin:0 14px 12px}
+  .stations{padding:14px 14px 12px}
   .fig b{font-size:26px}
 }
 """
+
+
+# The two Japan Meteorological Agency stations in the chart at the top of the page: the agency's
+# station number, name, height above sea level in metres (from the agency's station table), and
+# whether the station has a thermometer (Otari measures only rain and snow).
+STATIONS = [("48141", "Hakuba", "白馬", 701, True), ("48097", "Otari", "小谷", 553, False)]
+STATION_PAGE = "https://www.jma.go.jp/bosai/amedas/#amdno=%s&format=table1h&elems=53414"
+
+# Runs in the reader's browser each time the page is opened. For each station it reads the agency's
+# newest three-hour file of readings (temperature every ten minutes; snow on the hour) and the file
+# for 24 hours before the newest snow reading, then fills in the chart. Each reading comes with a
+# quality mark: 0 and 1 are good, 4 means some hours were missing (shown as "at least"), anything
+# else is treated as no reading. Times are kept as Japan clock time whatever the phone is set to.
+STATION_SCRIPT = r"""
+(function () {
+  var BASE = 'https://www.jma.go.jp/bosai/amedas/data/';
+  var box = document.getElementById('stations');
+  if (!box || !window.fetch || !window.Promise) { return; }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function parse(s) {
+    var m = /^(\d{4})-?(\d\d)-?(\d\d)T?(\d\d):?(\d\d)/.exec(s);
+    return m ? new Date(Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5])) : null;
+  }
+  function key(d) {
+    return '' + d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + pad(d.getUTCHours()) +
+      pad(d.getUTCMinutes()) + '00';
+  }
+  function get(url, text) {
+    return fetch(url, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) { throw new Error(url); }
+      return text ? r.text() : r.json();
+    });
+  }
+  function block(code, d) {
+    return get(BASE + 'point/' + code + '/' + key(d).slice(0, 8) + '_' + pad(Math.floor(d.getUTCHours() / 3) * 3) + '.json');
+  }
+  function read(entry, name) {
+    var v = entry && entry[name];
+    if (!v || typeof v[0] !== 'number' || (v[1] !== 0 && v[1] !== 1 && v[1] !== 4)) { return null; }
+    return { n: v[0], short: v[1] === 4 };
+  }
+  function newest(data, name) {
+    var keys = Object.keys(data || {}).sort().reverse();
+    for (var i = 0; i < keys.length; i++) {
+      if (read(data[keys[i]], name)) { return { at: parse(keys[i]), entry: data[keys[i]] }; }
+    }
+    return null;
+  }
+  function station(code, latest) {
+    return block(code, latest).then(function (cur) {
+      var snow = newest(cur, 'snow24h');
+      if (snow) { return [cur, snow]; }
+      return block(code, new Date(latest.getTime() - 3 * 3600e3)).then(function (old) {
+        return [cur, newest(old, 'snow24h')];
+      });
+    }).then(function (got) {
+      var snow = got[1], out = { temp: newest(got[0], 'temp'), snow: snow, v: {} };
+      if (!snow) { return out; }
+      [6, 12, 24].forEach(function (h) { out.v[h] = read(snow.entry, 'snow' + h + 'h'); });
+      out.depth = read(snow.entry, 'snow');
+      var before = new Date(snow.at.getTime() - 24 * 3600e3);
+      return block(code, before).then(function (prev) {
+        var a = out.v[24], b = read(prev[key(before)], 'snow24h');
+        out.v[48] = a && b ? { n: a.n + b.n, short: a.short || b.short } : null;
+        return out;
+      }, function () { return out; });
+    });
+  }
+  function clock(d) {
+    var now = new Date(Date.now() + 9 * 3600e3), t = pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes());
+    if (now.getUTCFullYear() === d.getUTCFullYear() && now.getUTCMonth() === d.getUTCMonth() &&
+        now.getUTCDate() === d.getUTCDate()) { return t; }
+    return t + ' on ' + d.getUTCDate() + ' ' +
+      ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getUTCMonth()];
+  }
+  function cm(x) { return x ? (x.short ? 'at least ' : '') + x.n + ' cm' : '\u2013'; }
+  function failed(el) {
+    el.querySelector('.snow').textContent = 'The agency\u2019s figures could not be read just now.';
+  }
+  get(BASE + 'latest_time.txt', true).then(function (t) {
+    var latest = parse(t);
+    if (!latest) { throw new Error('time'); }
+    var cards = [].slice.call(box.querySelectorAll('.stn'));
+    return Promise.all(cards.map(function (el) {
+      return station(el.getAttribute('data-code'), latest).then(null, function () { return null; });
+    })).then(function (all) {
+      var top = 20;  // the bars' full length in cm: the largest figure showing, and never less than 20
+      all.forEach(function (s) {
+        if (s) { [6, 12, 24, 48].forEach(function (h) { if (s.v[h]) { top = Math.max(top, s.v[h].n); } }); }
+      });
+      cards.forEach(function (el, i) {
+        var s = all[i];
+        if (!s || !s.snow) { failed(el); return; }
+        var bits = [];
+        if (el.getAttribute('data-temp')) {
+          bits.push(s.temp ? '<b>' + s.temp.entry.temp[0].toFixed(1).replace('-', '\u2212') + '\u00b0C</b> at ' +
+            clock(s.temp.at) : 'No temperature reading just now');
+        } else {
+          bits.push('No thermometer at this station');
+        }
+        if (s.depth) { bits.push(s.depth.n + ' cm lying on the ground'); }
+        el.querySelector('.snow').innerHTML = bits.join(' \u00b7 ');
+        [6, 12, 24, 48].forEach(function (h) {
+          var row = el.querySelector('[data-h="' + h + '"]'), x = s.v[h];
+          row.querySelector('i').style.width = (x ? Math.min(100, 100 * x.n / top) : 0) + '%';
+          row.querySelector('b').textContent = cm(x);
+          row.title = 'Fresh snow in the ' + h + ' hours to ' + clock(s.snow.at) + ': ' + cm(x);
+        });
+        el.querySelector('.sto').textContent = 'Fresh snow up to ' + clock(s.snow.at) + ', over the last:';
+      });
+    });
+  }).then(null, function () {
+    [].forEach.call(box.querySelectorAll('.stn'), failed);
+  });
+})();
+"""
+
+
+def stations_chart():
+    """The chart's frame, as the page is written: names, empty bars and where the figures will go."""
+    out = ['<section class="stations" id="stations">',
+           '<h2>Fresh snow at the weather stations</h2>', '<div class="stgrid">']
+    for code, name, name_ja, height, thermometer in STATIONS:
+        out.append('<div class="stn" data-code="%s"%s>' % (code, ' data-temp="1"' if thermometer else ""))
+        out.append('<div class="sname">%s<small>%s, weather station at %d m</small></div>' % (name, name_ja, height))
+        out.append('<div class="snow">Reading the weather agency\'s figures…</div>')
+        out.append('<div class="stnote sto">Fresh snow, over the last:</div>')
+        for hours in (6, 12, 24, 48):
+            out.append('<div class="srow" data-h="%d"><span class="sl">%d h</span>'
+                       '<span class="strack"><i></i></span><b>–</b></div>' % (hours, hours))
+        out.append('</div>')
+    out.append('</div>')
+    out.append('<div class="stnote">Measured by the Japan Meteorological Agency and read from it each time this '
+               'page is opened: %s. Both stations are in the valley, far below the ski slopes, so the resorts\' '
+               'own figures below will differ. The bars share one scale. 48 h is the agency\'s 24-hour figure '
+               'added to its 24-hour figure of the day before.'
+               '<noscript> This chart needs scripts switched on; the links show the same figures.</noscript></div>'
+               % " and ".join('<a href="%s">%s readings</a>' % (STATION_PAGE % code, name)
+                              for code, name, _, _, _ in STATIONS))
+    out.append('</section>')
+    return "".join(out)
 
 
 STATE_ORDER = ["closed", "hours", "standby", "open"]  # drawn in this order, so running lifts sit on top
@@ -826,8 +998,10 @@ def page(data, maps=None):
            '<meta name="claude:search" content="A one-page morning report for the ten Hakuba Valley ski resorts in '
            'Nagano, Japan. For each resort it shows new snow, snow depth, temperature, weather and how many lifts '
            'are running, preparing or closed, with the time the resort last updated its report. Tap a resort to '
-           'see every lift on a map, and which ski runs the resort says are open. A ski conditions, lift status '
-           'and open runs summary, built from the Hakuba Valley site and the resorts\' own sites.">',
+           'see every lift on a map, and which ski runs the resort says are open. At the top, fresh snow over '
+           'the last 6, 12, 24 and 48 hours at the Hakuba and Otari weather stations, with the live temperature '
+           'at Hakuba, from the Japan Meteorological Agency. A ski conditions, lift status and open runs '
+           'summary, built from the Hakuba Valley site and the resorts\' own sites.">',
            '<style>%s</style>' % CSS, '</head>', '<body>', '<main>',
            # the same switch sits at the top of the snow forecast page (index.html)
            '<nav class="toggles" aria-label="Pages"><div class="seg">'
@@ -839,6 +1013,7 @@ def page(data, maps=None):
            'report.</p>'
            % (d.strftime("%A"), d.day, d.strftime("%B %Y"), d.strftime("%H:%M"), fresh, len(data["resorts"])),
            '</header>',
+           stations_chart(),
            '<div class="key">'
            '<span><i class="dot open"></i>Running</span><span><i class="dot standby"></i>Preparing to open</span>'
            '<span><i class="dot hours"></i>Outside its hours</span><span><i class="dot closed"></i>Closed</span></div>']
@@ -917,6 +1092,9 @@ def page(data, maps=None):
             elif on_map:
                 about = ('<i class="sw"></i>a run the resort\'s own list says is open, <i class="sw part"></i>part '
                          'open. Faint lines are runs that are closed, or that the map does not name.')
+                if maps[r["key"]].get("by_eye"):  # Goryu and Hakuba 47: see RUN_LINES in build_resort_maps.py
+                    about += (' The map data does not name this resort\'s runs: each line was matched to its '
+                              'name by eye, from the resort\'s piste map.')
             else:
                 about = ('The faint lines are ski runs, for bearings only: the map data does not name this '
                          'resort\'s runs, so none can be shaded. Its run list is below in words.')
@@ -941,7 +1119,7 @@ def page(data, maps=None):
                       esc(r["site"])))
         out.append('</div></details>')
     out.append('</div>')
-    out.append('<footer><span>Every figure is the resort\'s own report on the Hakuba Valley site '
+    out.append('<footer><span>Every figure in a resort\'s card is the resort\'s own report on the Hakuba Valley site '
                '(<a href="https://www.hakubavalley.com/weather/">hakubavalley.com/weather</a>), read by a '
                'program. Snow figures are in centimetres at the point each resort measures. A dash means the '
                'resort gave no figure.</span>'
@@ -955,7 +1133,7 @@ def page(data, maps=None):
                '7 May, and this page is rebuilt whenever one has changed.</span>'
                '<span>Map lines: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> '
                'contributors.</span></footer>')
-    out += ['</main>', '</body>', '</html>']
+    out += ['</main>', '<script>%s</script>' % STATION_SCRIPT, '</body>', '</html>']
     return "\n".join(out) + "\n"
 
 

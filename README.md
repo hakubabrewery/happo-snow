@@ -28,6 +28,13 @@ The runs each resort's own website says are open are shaded on its map, and the 
 list is written out under the map with the time the resort gives for it. Nine of the ten resorts
 publish a run list a program can read; Cortina does not. A run is shaded only where the map's line
 carries a name that plainly matches the resort's name for it (the `RUNS` table in
-`build_resort_maps.py`). OpenStreetMap names none of the runs at Goryu or Hakuba 47, so those two
-have their run lists in words only. Nothing is worked out from the lifts: a run is shown open only
-because the resort's list says so.
+`build_resort_maps.py`). OpenStreetMap names none of the runs at Goryu or Hakuba 47: there each line
+was matched to its name by eye, from the piste map Goryu publishes for both resorts (the `RUN_LINES`
+table), and the page says so under those two maps. Nothing is worked out from the lifts: a run is
+shown open only because the resort's list says so.
+
+At the top of the page a small chart shows fresh snow over the last 6, 12, 24 and 48 hours at the
+Japan Meteorological Agency's Hakuba and Otari weather stations, the snow lying on the ground, and
+the temperature at Hakuba (Otari has no thermometer). The page reads these from the agency itself
+each time it is opened, with the page's one script, so they are live at any hour. 48 hours is the
+agency's 24-hour figure added to its 24-hour figure of the day before.

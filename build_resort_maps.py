@@ -20,9 +20,19 @@ by reading the two name lists side by side on 2026-12-28.
 RUNS ties each ski run name in a resort's own run list (Japanese, as the resort's website writes it)
 to the run lines that carry a name on the map, so the page can shade the runs the resort says are
 open. Only names that plainly match are tied. A run left out of RUNS, or a line with no name on the
-map, is never shaded: the page lists such runs in words instead. OpenStreetMap names no runs at all
-at Goryu or Hakuba 47, so those two have no entries. Made by reading the name lists side by side on
-2026-12-28.
+map, is never shaded: the page lists such runs in words instead. Made by reading the name lists side
+by side on 2026-12-28.
+
+RUN_LINES does the same job for Goryu and Hakuba 47, where OpenStreetMap names no runs at all. There
+the lines were matched by eye (CEO, 2026-12-29: "Yes match Goryu and 47 by eye") against the piste map
+Goryu publishes for both resorts (hakubagoryu.jp/ski/gelande/course-map/), using where each line starts
+and ends among the lifts, its height, its length and its grade. An entry is a whole line, by its
+OpenStreetMap way number, or a stretch of one: (way, from, to), counted in the way's points from its
+top, where a half means half way to the next point. A stretch goes on the map of the resort whose
+list names it, whichever resort's outline it lies in. Where the piste map does not show where one
+listed stretch ends and the next begins (Hakuba 47's upper, middle and lower stretches), the line
+between the two likely places is tied to both names, so it is shaded open only when both are open.
+Hakuba 47's own website refuses to be read by a program, so its own course guide was not seen.
 """
 import json
 import math
@@ -160,6 +170,51 @@ RUNS = {
     },
 }
 
+# Goryu and Hakuba 47: the resort's name for a run -> its lines, matched by eye (see the note at the top)
+RUN_LINES = {
+    "goryu": {
+        # one long line on the map runs from the top of the Alps No.1 pair along the ridge into Hakuba 47;
+        # its first stretch, and the short line down to the foot of that lift, are Panorama
+        "パノラマコース": [(454570742, 0, 9), 454570734],
+        # one line runs from the top of the Alps No.3 pair to the top of the Toomi No.2 pair: Grand Prix to
+        # the foot of the Alps lifts, Champion Dynamic to where Champion Expert turns off, then Woody
+        "グランプリコース": [(454570745, 0, 8.5)],
+        "チャンピオンダイナミックコース": [(454570745, 8.5, 12)],
+        "ウッディーコース": [(454570745, 12, 31)],
+        "スーパーコース": [454570739],            # from beside the gondola's top station to the foot of the Alps lifts
+        "テクニカルコース": [454570738],          # the line above Super that crosses under the Alps No.3 pair
+        "チャンピオンエキスパートコース": [454570736],
+        "とおみゲレンデ": [454570764],            # from the top of the Toomi Sky Four to the base
+        "とおみゲレンデ（上部）": [454570762],    # from the top of the Toomi No.2 pair down to the main slope
+        "パウダースノーコース": [454570757],      # beside the Iimori No.6 pair, on its north side
+        "サニーウェイコース": [454570750],        # from the top of the Cosmo Four across to the Iimori No.6 pair
+        "ソフトクリームコース": [454570752],      # beside the Milky Four
+        "メリーランドコース": [454570754],        # beside the Iimori No.1 high-speed pair
+        "DISCOVERY": [1453341584],                # south of the Cosmo Four
+        "DEFENDER": [454570747],                  # north of the Cosmo Four, next to it
+        "DISCOVERY SPORT": [454570749],           # the outer line north of the Cosmo Four
+        "スノーダイビングコース": [454570748],
+        "アドベンチャーコース": [454570746],      # from the top of Hakuba 47's Line C down to the top of the Cosmo Four
+    },
+    "hakuba47": {
+        # the same long line as Goryu's Panorama: beside Line E, then the traverse to the gondola's top,
+        # then down past the top of the Line A.B pairs to the top of Line D
+        "R-1上部（ルート1上部）": [(454570742, 9, 18), 1453341585],
+        "R-8上部（ルート8上部）": [(454570742, 9, 18), 1453341585, (454570742, 18, 60)],
+        "R-8下部（ルート8下部）": [(454570742, 18, 65)],
+        "R-7上部（ルート7上部）": [(454570742, 60, 71), (154250577, 0, 15)],
+        "R-7下部（ルート7下部）": [154250577, 384123113],
+        # one line from the top of Line C to the base; the middle stretch ends somewhere between its 10th
+        # and 19th points (the two places the beginners' Route 7 comes alongside)
+        "R-1中部（ルート1中部）": [(454570729, 0, 19)],
+        "R-1下部（ルート1下部）": [(454570729, 10, 41)],
+        "R-2（ルート2）": [454570723],            # advanced: ends at the top of the Line A.B pairs
+        "R-3（ルート3）": [454570722],            # expert: ends at the gondola's top
+        "R-5（ルート5）": [454570740],            # beside the Line A.B pairs
+        "R-6（ルート6）": [454570741],            # from above the top of Line D across to the foot of Line C
+    },
+}
+
 W, MAX_H, PAD = 360, 400, 16  # the drawing box, in units that are about one pixel on a phone
 
 
@@ -205,6 +260,50 @@ def path(pts):
     return "".join(out)
 
 
+def stretch(geometry, a, b):
+    """The points of a line from position a to position b; a half is half way to the next point."""
+    def at(t):
+        i = min(int(t), len(geometry) - 2)
+        f = t - i
+        p, q = geometry[i], geometry[i + 1]
+        return {"lon": p["lon"] + (q["lon"] - p["lon"]) * f, "lat": p["lat"] + (q["lat"] - p["lat"]) * f}
+    inner = [geometry[i] for i in range(int(math.floor(a)) + 1, int(math.ceil(b)))]
+    return [at(a)] + inner + [at(b)]
+
+
+def run_lines(ways, runs_all):
+    """Every run line, cut where RUN_LINES cuts it. Returns the lines, each with the way it came from, its
+    points and, by resort, the normalised run names it was tied to by eye; and a list of problems."""
+    claims, problems = {}, []  # way -> [(resort, run name, from, to)]
+    for key, table in RUN_LINES.items():
+        for report, parts in table.items():
+            for part in parts:
+                way, a, b = part if isinstance(part, tuple) else (part, 0, None)
+                if way not in ways:
+                    problems.append("%s: way %d (%s) is no longer on the map" % (key, way, report))
+                    continue
+                last = len(ways[way]["geometry"]) - 1
+                b = last if b is None else b
+                if not 0 <= a < b <= last:
+                    problems.append("%s: way %d has points 0 to %d, not %s to %s (%s)" % (key, way, last, a, b, report))
+                    continue
+                claims.setdefault(way, []).append((key, norm(report), a, b))
+    lines = []
+    for e in runs_all:
+        got = claims.get(e["id"])
+        if not got:
+            lines.append({"way": e, "geometry": e["geometry"], "tied": {}})
+            continue
+        cuts = sorted({0, len(e["geometry"]) - 1} | {c[2] for c in got} | {c[3] for c in got})
+        for a, b in zip(cuts, cuts[1:]):
+            tied = {}
+            for key, name, x, y in got:
+                if x <= a and b <= y:
+                    tied.setdefault(key, []).append(name)
+            lines.append({"way": e, "geometry": stretch(e["geometry"], a, b), "tied": tied})
+    return lines, problems
+
+
 def build(osm):
     ways = {e["id"]: e for e in osm["elements"] if e["type"] == "way"}
     outlines = {AREA[e["tags"]["name"]]: [(p["lon"], p["lat"]) for p in e["geometry"]]
@@ -212,7 +311,8 @@ def build(osm):
                 and e["tags"].get("name") in AREA}
     runs_all = [e for e in ways.values() if e.get("tags", {}).get("piste:type") == "downhill"
                 and e["tags"].get("area") != "yes"]
-    maps, problems = {}, []
+    maps = {}
+    all_lines, problems = run_lines(ways, runs_all)
     for key, table in LIFTS.items():
         if key not in outlines:
             problems.append("%s: no resort outline on the map" % key)
@@ -225,9 +325,11 @@ def build(osm):
                     continue
                 by_way.setdefault(i, []).append(name)
         lifts = [(ways[i], names) for i, names in by_way.items()]
-        runs = [e for e in runs_all
-                if inside((e["geometry"][len(e["geometry"]) // 2]["lon"],
-                           e["geometry"][len(e["geometry"]) // 2]["lat"]), outlines[key])]
+        # a line tied by eye goes to the resort whose list names it; any other, to the outline it lies in
+        runs = [ln for ln in all_lines
+                if key in ln["tied"] or (not ln["tied"] and inside(
+                    (ln["way"]["geometry"][len(ln["way"]["geometry"]) // 2]["lon"],
+                     ln["way"]["geometry"][len(ln["way"]["geometry"]) // 2]["lat"]), outlines[key]))]
         pts = [(p["lon"], p["lat"]) for e, _ in lifts for p in e["geometry"]]
         lon0 = sum(p[0] for p in pts) / len(pts)
         lat0 = sum(p[1] for p in pts) / len(pts)
@@ -246,16 +348,17 @@ def build(osm):
 
         # which of the resort's run names each run line answers to (none: the line is never shaded)
         table = RUNS.get(key, {})
-        on_map = {e["tags"].get("name") for e in runs}
+        on_map = {ln["way"]["tags"].get("name") for ln in runs}
         for report, osm_names in table.items():
             for n in osm_names:
                 if n not in on_map:
                     problems.append("%s: no run line named %s (for %s) is on the map any more" % (key, n, report))
-        tied = [sorted(norm(report) for report, osm_names in table.items() if e["tags"].get("name") in osm_names)
-                for e in runs]
+        tied = [sorted({norm(report) for report, osm_names in table.items()
+                        if ln["way"]["tags"].get("name") in osm_names} | set(ln["tied"].get(key, [])))
+                for ln in runs]
 
         lift_pts = [[turned(p) for p in e["geometry"]] for e, _ in lifts]
-        run_pts = [[turned(p) for p in e["geometry"]] for e in runs]
+        run_pts = [[turned(p) for p in ln["geometry"]] for ln in runs]
         every = [p for line in lift_pts + run_pts for p in line]
         x0, x1 = min(p[0] for p in every), max(p[0] for p in every)
         y0, y1 = min(p[1] for p in every), max(p[1] for p in every)
@@ -269,6 +372,7 @@ def build(osm):
         maps[key] = {
             "w": W, "h": height, "north": round(-math.degrees(a)) % 360,
             "metres_per_unit": round(1 / scale, 1),
+            "by_eye": key in RUN_LINES,  # the page says so under the map
             "lifts": [{"names": names, "d": path(fit(line)),
                        "mid": [round(v) for v in fit([line[len(line) // 2]] if len(line) > 2 else
                                                      [((line[0][0] + line[-1][0]) / 2, (line[0][1] + line[-1][1]) / 2)])[0]],
