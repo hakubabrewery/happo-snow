@@ -38,3 +38,25 @@ Japan Meteorological Agency's Hakuba and Otari weather stations, the snow lying 
 the temperature at Hakuba (Otari has no thermometer). The page reads these from the agency itself
 each time it is opened, with the page's one script, so they are live at any hour. 48 hours is the
 agency's 24-hour figure added to its 24-hour figure of the day before.
+
+Each resort's card also says which of its key lifts were not seen running the day before (Happo's
+Alpen and Skyline, Hakuba 47's Line C, Goryu's gondola, Tsugaike's Tsuga 2, Norikura's lifts 10 and
+11, Cortina's lifts 4 and 5). No resort publishes yesterday's record, so every run writes what it saw
+of those lifts into `lift-days.json` (the last ten days). A lift is named only if no check that day
+found it running and at least one check fell between 10:00 and 15:00; a lift that ran only between
+two checks would be missed, and the page says so.
+
+Under the title the page shows the Japan Avalanche Network's most recent Hakuba rating with the day
+and time it was issued, read from `jan.json` each time the page is opened. The resorts job runs
+`fetch_jan.py` as well, so the rating is as new as the latest run.
+
+## Hakuba webcams
+
+`webcams.html` is a third page: one still picture per camera from the resorts' own live cameras,
+grouped by resort. `build_webcams.py` reads each resort's camera page on every run of the resorts job
+(9 page requests) and writes `webcams.html` and `webcams.json`, because a YouTube stream gets a new
+address whenever it is restarted. No picture is kept or copied here: the reader's phone loads each one
+from where the resort's camera already publishes it (YouTube's own preview of the live stream, a
+panomax.com panorama's newest preview, or the skiday.app frame the resort's own page embeds). A tap
+opens the live view. Hakuba 47's site refuses a program, and Norikura's and Cortina's sites showed no
+camera on 30 December 2026; those three are named at the foot of the page.

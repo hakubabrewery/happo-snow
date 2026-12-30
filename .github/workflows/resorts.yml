@@ -4,7 +4,11 @@ name: Hakuba resorts morning page
 # GitHub's clock is UTC, nine hours behind Japan: 06:30 to 08:45 in Japan is 21:30 to 23:45 UTC on
 # the day before, and 09:00 to 10:30 is 00:00 to 01:30 UTC on the same day. The lines below cover
 # exactly 1 December to 7 May in Japan time, and the program checks the season again itself (--season).
-# 20 small page requests per run. The files are committed only when a resort's report has changed.
+# 29 small page requests per run for the reports and run lists. Each run also writes down what it saw of
+# the key lifts (lift-days.json, so the next day's page can say which were not seen running), rebuilds
+# the webcam page from the resorts' camera pages (build_webcams.py, 9 requests) and reads the avalanche
+# network's newest Hakuba rating (fetch_jan.py, 1 request), so the pages show the most recent one.
+# A failure of either of those two leaves its file as it was and does not stop the reports.
 on:
   schedule:
     # 06:30 to 08:45 Japan time (the UTC day before: 30 November to 6 May)
@@ -33,9 +37,15 @@ jobs:
       - uses: actions/checkout@v4
       # A run started by hand ("Run workflow") works on any date; a scheduled one checks the season.
       - run: python3 fetch_resort_reports.py . ${{ github.event_name == 'schedule' && '--season' || '' }}
+      - name: Webcam page
+        continue-on-error: true
+        run: python3 build_webcams.py .
+      - name: Avalanche rating
+        continue-on-error: true
+        run: python3 fetch_jan.py
       - name: Save if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add resorts.html resorts.json resort-update-log.csv
+          git add resorts.html resorts.json resort-update-log.csv lift-days.json webcams.html webcams.json jan.json
           git diff --cached --quiet || (git commit -m "Resort reports $(TZ=Asia/Tokyo date '+%F %H:%M')" && git pull --rebase -q && git push)

@@ -1,0 +1,243 @@
+{
+ "collected": "2026-12-30 20:01",
+ "resorts": [
+  {
+   "key": "happo",
+   "name": "Happo-One",
+   "name_ja": "白馬八方尾根",
+   "site": "https://www.happo-one.jp/",
+   "link": "https://www.happo-one.jp/gelande/livecamera/",
+   "cams": [
+    {
+     "name": "Alpen Quad",
+     "name_ja": "アルペンクワッド",
+     "height": "1,678 m",
+     "kind": "youtube",
+     "id": "21HCv58C99o"
+    },
+    {
+     "name": "Usagidaira",
+     "name_ja": "うさぎ平ゲレンデ",
+     "height": "1,391 m",
+     "kind": "youtube",
+     "id": "9ej1bDX8Kd8"
+    },
+    {
+     "name": "Panorama",
+     "name_ja": "パノラマゲレンデ",
+     "height": "1,198 m",
+     "kind": "youtube",
+     "id": "8xqRaPJX_N4"
+    },
+    {
+     "name": "Gondola Shirakaba",
+     "name_ja": "ゴンドラ乗り場",
+     "height": "770 m",
+     "kind": "youtube",
+     "id": "hMY3VnL4Pyk"
+    },
+    {
+     "name": "Car Park 3",
+     "name_ja": "第3駐車場",
+     "height": "737 m",
+     "kind": "youtube",
+     "id": "BHo4tHKIDow"
+    },
+    {
+     "name": "Powder meter (snow stake)",
+     "name_ja": "パウダーメーター",
+     "height": "1,390 m",
+     "kind": "frame",
+     "url": "https://skiday.app/b4OicWBFAfhUvy3TZowr/869223040348680/embed"
+    }
+   ],
+   "kept": false
+  },
+  {
+   "key": "hakuba47",
+   "name": "Hakuba 47",
+   "name_ja": "Hakuba47",
+   "site": "https://www.hakuba47.co.jp/winter/",
+   "link": null,
+   "cams": [],
+   "why": "its website refuses to be read by a program, so its cameras cannot be listed here"
+  },
+  {
+   "key": "goryu",
+   "name": "Goryu",
+   "name_ja": "エイブル白馬五竜",
+   "site": "https://www.hakubaescal.com/",
+   "link": "https://www.hakubagoryu.jp/live-camera/",
+   "cams": [
+    {
+     "name": "Alps-daira panorama",
+     "name_ja": "アルプス平",
+     "height": null,
+     "kind": "panorama",
+     "url": "https://goryu.panomax.com/",
+     "picture": "https://panodata.panomax.com/cams/14339/preview_og.jpg"
+    },
+    {
+     "name": "Car park 2",
+     "name_ja": "第2駐車場",
+     "height": "820 m",
+     "kind": "youtube",
+     "id": "SOUN3HgDiSU"
+    },
+    {
+     "name": "Escal Plaza entrance",
+     "name_ja": "エスカルプラザ玄関",
+     "height": "820 m",
+     "kind": "youtube",
+     "id": "A9Ppm0hZ9js"
+    },
+    {
+     "name": "Gondola, Toomi station",
+     "name_ja": "ゴンドラとおみ駅",
+     "height": "840 m",
+     "kind": "youtube",
+     "id": "Bvd_ywu_GXo"
+    },
+    {
+     "name": "Iimori base centre",
+     "name_ja": "いいもりベースセンター",
+     "height": null,
+     "kind": "youtube",
+     "id": "OCg2s_pgl0Q"
+    }
+   ],
+   "kept": false
+  },
+  {
+   "key": "iwatake",
+   "name": "Iwatake",
+   "name_ja": "白馬岩岳",
+   "site": "https://iwatake-mountain-resort.com/",
+   "link": "https://iwatake.panomax.com/",
+   "cams": [
+    {
+     "name": "Mountain-top panorama",
+     "name_ja": "",
+     "height": null,
+     "kind": "panorama",
+     "url": "https://iwatake.panomax.com/",
+     "picture": "https://panodata.panomax.com/cams/7033/preview_og.jpg"
+    }
+   ],
+   "kept": false
+  },
+  {
+   "key": "sanosaka",
+   "name": "Sanosaka",
+   "name_ja": "白馬さのさか",
+   "site": "https://sanosaka.jp/",
+   "link": "https://sanosaka.jp/",
+   "cams": [],
+   "kept": false
+  },
+  {
+   "key": "tsugaike",
+   "name": "Tsugaike",
+   "name_ja": "つがいけ",
+   "site": "https://www.tsugaike.gr.jp/",
+   "link": "https://www.tsugaike.gr.jp/snow/livecamera/",
+   "cams": [
+    {
+     "name": "Gondola top, Tsuga-no-mori station",
+     "name_ja": "ゴンドラリフト山頂（栂の森駅）",
+     "height": "1,580 m",
+     "kind": "frame",
+     "url": "https://skiday.app/Y2oE7beX4q7UrkXyQIx9/ie9KVgBJ5G9R1jlmtfxp/embed"
+    },
+    {
+     "name": "Snow stake at the gondola top, Tsuga-no-mori station",
+     "name_ja": "ゴンドラリフト山頂積雪計(栂の森駅・スノーステーク）",
+     "height": "1,580 m",
+     "kind": "frame",
+     "url": "https://skiday.app/Y2oE7beX4q7UrkXyQIx9/865036042041226/embed"
+    },
+    {
+     "name": "Tsugaike Nature Park and the three Hakuba peaks",
+     "name_ja": "栂池自然園と白馬三山",
+     "height": "1,900 m",
+     "kind": "frame",
+     "url": "https://skiday.app/emHjDgWUUgt0bg1H7v0z/865036047347206/embed"
+    },
+    {
+     "name": "Kane-no-naru-oka slope",
+     "name_ja": "鐘の鳴る丘ゲレンデ",
+     "height": "800 m",
+     "kind": "frame",
+     "url": "https://skiday.app/Y2oE7beX4q7UrkXyQIx9/ZOnFf6zRy8AEphO7dA1q/embed"
+    },
+    {
+     "name": "Central car park",
+     "name_ja": "中央駐車場",
+     "height": null,
+     "kind": "youtube",
+     "id": "2yuXHxRIBBY"
+    }
+   ],
+   "kept": false
+  },
+  {
+   "key": "norikura",
+   "name": "Norikura",
+   "name_ja": "白馬乗鞍温泉",
+   "site": "https://www.hakunori.com/",
+   "link": null,
+   "cams": [],
+   "why": "no camera was found on its website"
+  },
+  {
+   "key": "cortina",
+   "name": "Cortina",
+   "name_ja": "白馬コルチナ",
+   "site": "https://www.hgp.co.jp/cortina/ski/",
+   "link": null,
+   "cams": [],
+   "why": "no camera was found on its website"
+  },
+  {
+   "key": "kashimayari",
+   "name": "Kashimayari",
+   "name_ja": "鹿島槍",
+   "site": "https://www.kashimayari.net/snow/",
+   "link": "https://www.kashimayari.net/snow/fields/",
+   "cams": [
+    {
+     "name": "Central slope",
+     "name_ja": "中央ゲレンデ",
+     "height": null,
+     "kind": "youtube",
+     "id": "4F0Y_9SO3-0"
+    },
+    {
+     "name": "Summit",
+     "name_ja": "山頂",
+     "height": null,
+     "kind": "youtube",
+     "id": "p7wHPjWmDSc"
+    }
+   ],
+   "kept": false
+  },
+  {
+   "key": "jiigatake",
+   "name": "Jiigatake",
+   "name_ja": "爺ガ岳",
+   "site": "http://www.jiigatake.com/",
+   "link": "https://jiigatake.com/",
+   "cams": [
+    {
+     "name": "Live camera",
+     "name_ja": "",
+     "height": null,
+     "kind": "link",
+     "url": "https://www.youtube.com/channel/UCku4SwzWL8LLDFm4f8twlsQ/live"
+    }
+   ],
+   "kept": false
+  }
+ ]
+}

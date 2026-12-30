@@ -3,9 +3,24 @@
 Reads each resort's own weather, snow and lift report from the Hakuba Valley site
 (hakubavalley.com), which every resort fills in itself each morning, and writes:
 
-  resorts.html            the page (opens anywhere; its one script is the weather stations chart)
+  resorts.html            the page (opens anywhere; its two small scripts are the weather stations chart
+                          and the avalanche rating line)
   resorts.json            the same facts as data
   resort-update-log.csv   one line each time a resort's report time changes, to learn when they update
+  lift-days.json          what each check saw of the key lifts, for the last ten days (see below)
+
+Key lifts, the day before (CEO, 2026-12-30: "on the resort reports can you mention if key lifts didn't
+open at all the day before - these are Cortina 4 and 5, Norikura 10 and 11, Tsugaike Tsuga 2, Happo
+Alpen and Skyline, Goryu/47 Line C, Goryu Gondola"). No resort publishes yesterday's lift record, so
+this program keeps its own: at every check it writes each key lift's status into lift-days.json. The
+next day, a key lift that no check found running is named on its resort's card as "not seen running
+yesterday", with the number of checks. That is said only if at least one check fell between 10:00
+and 15:00; otherwise the card says the page cannot tell. It is a record of checks, not of the whole
+day: a lift that ran only between two checks is missed, and the page says so.
+
+Under the title sits the Japan Avalanche Network's most recent Hakuba rating with the day and time it
+was issued (CEO, 2026-12-30: "We also need the most recent JAN data with the date"). The page reads
+it from jan.json beside it (written by fetch_jan.py) each time it is opened.
 
 Each resort's card also carries a small outline map with every lift in its status colour. The map
 lines are in resort-maps.json beside this program, made once by build_resort_maps.py from
@@ -24,7 +39,7 @@ At the top of the page sits a small chart of fresh snow at the Hakuba and Otari 
 (CEO, 2026-12-29: "a small chart showing the fresh snow measured at the Hakuba weather station and
 the Otari weather station over the last 6, 12, 24 and 48 hours as well as live temp. You can get
 this from JMA"). This program does not fetch those figures: the page itself reads them from the
-Japan Meteorological Agency each time it is opened (STATION_SCRIPT below, the page's one script), so
+Japan Meteorological Agency each time it is opened (STATION_SCRIPT below), so
 they are live at any hour and not only when this program has run. The agency publishes snowfall for
 6, 12 and 24 hours; 48 hours is its 24-hour figure now added to its 24-hour figure of 24 hours
 before, which matches the agency's own 48-hour table. Otari has no thermometer, so the temperature
@@ -531,7 +546,7 @@ def collect(saved=None, previous=None):
     today = now.strftime("%Y-%m-%d")
     previous = {r["key"]: r for r in (previous or {}).get("resorts", []) if r.get("ok")}
     resorts = []
-    live = 0  # how many resort pages were actually read on this run
+    live = []  # the resorts whose pages were actually read on this run
     for key, name, name_ja, town, site in RESORTS:
         try:
             if saved:
@@ -545,7 +560,7 @@ def collect(saved=None, previous=None):
                 except Exception:
                     en_page = None  # the Japanese page alone is enough; names stay in Japanese
             resorts.append(build(key, name, name_ja, town, site, ja_page, en_page, today))
-            live += 1
+            live.append(key)
         except Exception as e:
             if key in previous:  # keep the last report read; its own time shows how old it is
                 kept = dict(previous[key])
@@ -586,7 +601,170 @@ def collect(saved=None, previous=None):
     return {"collected": now.strftime("%Y-%m-%d %H:%M"), "resorts": resorts}, live
 
 
+# ------------------------------------------------------------------------ key lifts, the day before
+#
+# CEO, 2026-12-30: "on the resort reports can you mention if key lifts didn't open at all the day
+# before - these are Cortina 4 and 5, Norikura 10 and 11, Tsugaike Tsuga 2, Happo Alpen and Skyline,
+# Goryu/47 Line C, Goryu Gondola."
+#
+# resort -> [(a piece of the lift's Japanese name on the Hakuba Valley site, what the page calls it)].
+# Line C is Hakuba 47's lift and is on Hakuba 47's card; the gondola is Goryu's (its "Telecabin").
+KEY_LIFTS = {
+    "happo": [("アルペンクワッド", "Alpen"), ("スカイライン第2ペア", "Skyline")],
+    "hakuba47": [("Line-C", "Line C")],
+    "goryu": [("テレキャビン", "Gondola")],
+    "tsugaike": [("つが第2ペア", "Tsuga 2")],
+    "norikura": [("アルプス第10ペア", "Lift 10"), ("アルプス第11ペア", "Lift 11")],
+    "cortina": [("コルチナ第4ペア", "Lift 4"), ("コルチナ第5ペア", "Lift 5")],
+}
+KEY_DAYS_KEPT = 10
+# "Not seen running" is said only if a check fell inside these hours, when a lift that is going to
+# run that day is normally running.
+MIDDAY = ("10:00", "15:00")
+
+
+def key_states(r):
+    """{the page's name for a key lift: (its status, its note)} as this resort's report has them now."""
+    out = {}
+    for piece, label in KEY_LIFTS.get(r["key"], []):
+        for x in r.get("lifts", []):
+            if norm(piece) in norm(x["name_ja"]):
+                out[label] = (x["state"], x.get("note") or "")
+                break
+    return out
+
+
+def load_days(folder):
+    try:
+        days = json.loads((folder / "lift-days.json").read_text(encoding="utf-8")).get("days")
+        return days if isinstance(days, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def record_key_lifts(folder, data, live, stamp):
+    """Add this check to lift-days.json: for each resort read on this run, each key lift's status.
+
+    A check is [time, {lift: status}] or [time, {lift: status}, {lift: note}] (the resort's note on a lift
+    that is closed or preparing).
+    A resort whose page could not be read on this run adds nothing. The last ten days are kept."""
+    days = load_days(folder)
+    day, at = stamp[:10], stamp[11:16]
+    for r in data["resorts"]:
+        if not r.get("ok") or r["key"] not in live or r["key"] not in KEY_LIFTS:
+            continue
+        seen = key_states(r)
+        for _, label in KEY_LIFTS[r["key"]]:
+            if label not in seen:
+                print("  key lift %s is not in %s's report: its name there may have changed" % (label, r["key"]))
+        if not seen:
+            continue
+        checks = days.setdefault(day, {}).setdefault(r["key"], [])
+        if checks and checks[-1][0] >= at:
+            continue  # this minute is already written down
+        check = [at, {label: state for label, (state, _) in seen.items()}]
+        notes = {label: note for label, (state, note) in seen.items() if note and state in ("closed", "standby")}
+        if notes:
+            check.append(notes)
+        checks.append(check)
+    for old in sorted(days)[:-KEY_DAYS_KEPT]:
+        del days[old]
+    # one check to a line, so the file reads as a list
+    out = ['{', ' "about": "What each check of the resorts\' reports saw of the key lifts, by day (Japan time). '
+           'Written by fetch_resort_reports.py; the last %d days.",' % KEY_DAYS_KEPT, ' "days": {']
+    for d, day_name in enumerate(sorted(days)):
+        out.append('  %s: {' % json.dumps(day_name))
+        keys = [k for k in KEY_LIFTS if k in days[day_name]]
+        for n, key in enumerate(keys):
+            out.append('   %s: [' % json.dumps(key))
+            rows = days[day_name][key]
+            for i, row in enumerate(rows):
+                out.append('    %s%s' % (json.dumps(row, ensure_ascii=False), "," if i < len(rows) - 1 else ""))
+            out.append('   ]%s' % ("," if n < len(keys) - 1 else ""))
+        out.append('  }%s' % ("," if d < len(days) - 1 else ""))
+    out += [' }', '}']
+    text = "\n".join(out) + "\n"
+    json.loads(text)  # never write a file that cannot be read back
+    (folder / "lift-days.json").write_text(text, encoding="utf-8")
+    return days
+
+
+def key_lift_day(days, day, key):
+    """What the checks made on one day saw of one resort's key lifts.
+
+    -> None if the resort has no key lifts, else {"labels", "checks" (their times), "midday" (was any
+    check inside MIDDAY), "lifts": [(label, time it was first seen running or None, how many checks saw
+    it, the last note while not running)]}."""
+    if key not in KEY_LIFTS:
+        return None
+    labels = [label for _, label in KEY_LIFTS[key]]
+    checks = (days or {}).get(day, {}).get(key, [])
+    times = [c[0] for c in checks]
+    lifts = []
+    for label in labels:
+        seen = [(c[0], c[1][label]) for c in checks if label in c[1]]
+        ran = next((t for t, state in seen if state == "open"), None)
+        note = ""
+        for c in checks:
+            if len(c) > 2 and c[2].get(label):
+                note = c[2][label]
+        lifts.append((label, ran, len(seen), note))
+    return {"labels": labels, "checks": times, "midday": any(MIDDAY[0] <= t <= MIDDAY[1] for t in times),
+            "lifts": lifts}
+
+
+def and_list(items):
+    items = list(items)
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+
+def yesterday_lines(days, today, key):
+    """(the line for the front of the card or "", the fuller line for inside it or "") about the key
+    lifts on the day before `today`."""
+    day = (datetime.strptime(today, "%Y-%m-%d") - timedelta(days=1))
+    k = key_lift_day(days, day.strftime("%Y-%m-%d"), key)
+    if not k:
+        return "", ""
+    name = "%s %d %s" % (day.strftime("%a"), day.day, day.strftime("%b"))
+    lifts = "lift" if len(k["labels"]) == 1 else "lifts"
+    if not k["checks"]:
+        return "", ('Key %s (%s): no check was made yesterday (%s), so the page cannot say whether %s ran.'
+                    % (lifts, esc(and_list(k["labels"])), name, "it" if len(k["labels"]) == 1 else "they"))
+    n = len(k["checks"])
+    span = ("%d checks between %s and %s" % (n, k["checks"][0], k["checks"][-1]) if n > 1
+            else "one check at %s" % k["checks"][0])
+    if not k["midday"]:
+        return "", ('Key %s (%s) yesterday (%s): %s, none between %s and %s, so the page cannot say whether %s ran.'
+                    % (lifts, esc(and_list(k["labels"])), name, span, MIDDAY[0], MIDDAY[1],
+                       "it" if len(k["labels"]) == 1 else "they"))
+    not_seen = [label for label, ran, seen, _ in k["lifts"] if seen and not ran]
+    bits = []
+    for label, ran, seen, note in k["lifts"]:
+        if not seen:
+            bits.append("%s was not in the report" % esc(label))
+        elif ran:
+            bits.append("%s was running at the %s check" % (esc(label), ran))
+        else:
+            bits.append("%s was not running at any check%s" % (esc(label), " (the resort's note: %s)" % esc(note) if note else ""))
+    inside = "Key %s yesterday (%s), from %s: %s." % (lifts, name, span, "; ".join(bits))
+    front = ""
+    if not_seen:
+        front = ('<span class="yest">Not seen running yesterday: <b>%s</b> (%s)</span>'
+                 % (esc(and_list(not_seen)), "%d checks" % n if n > 1 else "one check"))
+    return front, inside
+
+
 # ----------------------------------------------------------------------------------------- the page
+
+# The switch at the top of every page of the site; the snow forecast page (index.html) carries the same.
+PAGES = [("./", "Snow forecast"), ("resorts.html", "Resorts this morning"), ("webcams.html", "Webcams")]
+
+
+def nav(current):
+    return ('<nav class="toggles" aria-label="Pages"><div class="seg">%s</div></nav>' % "".join(
+        '<a class="toggle" href="%s"%s>%s</a>' % (href, ' aria-current="page"' if href == current else "", label)
+        for href, label in PAGES))
+
 
 def esc(x):
     return html.escape(str(x), quote=True)
@@ -728,6 +906,14 @@ tr.closed td:first-child{color:var(--ink-2)}
 .srow .strack i{display:block;height:100%;width:0;background:var(--s1);border-radius:0 4px 4px 0}
 .srow b{font-weight:700;color:var(--ink);white-space:nowrap}
 .stnote{font-size:12px;line-height:1.5;color:var(--ink-2)}
+/* the key lifts the day before, and the avalanche network's rating */
+.yest{grid-column:1/-1;font-size:13px;color:#ffcf8a}
+.yest b{color:#fff;font-weight:700}
+.jan{font-size:13.5px;margin:0;padding:0 2px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;color:#e3ebf8}
+.jan .n{display:inline-block;min-width:18px;border-radius:5px;text-align:center;font-weight:700;font-size:12px;
+  line-height:18px;margin-right:4px}
+.jan .m{color:var(--ink-2)}
+.jan .late{color:var(--s2);font-weight:650}
 td .no{display:inline-block;min-width:20px;margin-right:6px;font-size:11.5px;font-weight:700;color:var(--ink-2);
   font-variant-numeric:tabular-nums}
 a{color:var(--link)}
@@ -745,6 +931,50 @@ footer{font-size:12.5px;line-height:1.55;color:var(--ink-2);display:flex;flex-di
   .stations{padding:14px 14px 12px}
   .fig b{font-size:26px}
 }
+@media(max-width:380px){nav .toggle{font-size:12px;padding:8px 2px}}
+"""
+
+
+# Runs in the reader's browser each time the page is opened: the Japan Avalanche Network's most recent
+# Hakuba rating, from jan.json beside the page (fetch_jan.py writes it), with the day and time the
+# network issued it (CEO, 2026-12-30: "We also need the most recent JAN data with the date"). Shown
+# however old it is, because it carries its date; one that is not today's is marked. The colours are
+# the network's own five levels, as on the snow forecast page.
+JAN_SCRIPT = r"""
+(function () {
+  var box = document.getElementById('jan');
+  if (!box || !window.fetch) { return; }
+  var LV = { Low: 1, Moderate: 2, Considerable: 3, High: 4, Extreme: 5 };
+  var COL = [null, ['#50b848', '#000'], ['#fff200', '#000'], ['#f7941e', '#000'], ['#ed1c24', '#fff'], ['#231f20', '#fff']];
+  var DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+  }
+  function pill(word) {
+    var v = LV[word];
+    if (!v) { return '<span class="m">no rating</span>'; }
+    return '<span><span class="n" style="background:' + COL[v][0] + ';color:' + COL[v][1] + '">' + v + '</span>' + esc(word) + '</span>';
+  }
+  fetch('jan.json', { cache: 'no-store' }).then(function (r) {
+    if (!r.ok) { throw new Error('jan'); }
+    return r.json();
+  }).then(function (j) {
+    var m = /^(\d{4})-(\d\d)-(\d\d)T(\d\d:\d\d)/.exec(j.issued || '');
+    if (!m) { return; }
+    var d = new Date(Date.UTC(+m[1], m[2] - 1, +m[3]));
+    var now = new Date(Date.now() + 9 * 3600e3);  // Japan clock time, whatever the phone is set to
+    var today = now.getUTCFullYear() === +m[1] && now.getUTCMonth() === m[2] - 1 && now.getUTCDate() === +m[3];
+    var when = DOW[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MON[d.getUTCMonth()] + ' ' + m[1] + ', ' + m[4];
+    var link = /^https:\/\/([a-z0-9-]+\.)*nadare\.jp\//.test(j.url || '') ? j.url : 'https://nadare.jp/';
+    box.innerHTML = '<b>Japan Avalanche Network, Hakuba.</b> ' +
+      (today ? '<span>Issued today, ' + when + ':</span> '
+             : '<span class="late">Most recent rating, issued ' + when + ' (not today’s):</span> ') +
+      '<span class="m">Alpine</span> ' + pill(j.alpine) + ' <span class="m">Treeline</span> ' + pill(j.treeline) +
+      ' <span class="m">Below treeline</span> ' + pill(j.below_treeline) +
+      ' <a href="' + esc(link) + '" target="_blank" rel="noopener">Read the bulletin</a>';
+  }).then(null, function () {});
+})();
 """
 
 
@@ -985,7 +1215,7 @@ def runs_tally(r, today):
             % (said, len(runs["items"]), old))
 
 
-def page(data, maps=None):
+def page(data, maps=None, days=None):
     maps = (maps or {}).get("resorts", {})
     today = data["collected"][:10]
     d = datetime.strptime(data["collected"], "%Y-%m-%d %H:%M")
@@ -1000,19 +1230,21 @@ def page(data, maps=None):
            'are running, preparing or closed, with the time the resort last updated its report. Tap a resort to '
            'see every lift on a map, and which ski runs the resort says are open. At the top, fresh snow over '
            'the last 6, 12, 24 and 48 hours at the Hakuba and Otari weather stations, with the live temperature '
-           'at Hakuba, from the Japan Meteorological Agency. A ski conditions, lift status and open runs '
-           'summary, built from the Hakuba Valley site and the resorts\' own sites.">',
+           'at Hakuba, from the Japan Meteorological Agency, and the Japan Avalanche Network\'s most recent '
+           'Hakuba rating with its date. Each card also says which of its key lifts were not seen running '
+           'the day before. A ski conditions, lift status and open runs summary, built from the Hakuba '
+           'Valley site and the resorts\' own sites.">',
            '<style>%s</style>' % CSS, '</head>', '<body>', '<main>',
-           # the same switch sits at the top of the snow forecast page (index.html)
-           '<nav class="toggles" aria-label="Pages"><div class="seg">'
-           '<a class="toggle" href="./">Snow forecast</a>'
-           '<a class="toggle" href="resorts.html" aria-current="page">Resorts this morning</a></div></nav>',
+           nav("resorts.html"),  # the same switch sits at the top of the snow forecast page (index.html)
            '<header>',
            '<h1>Hakuba resorts this morning</h1>',
            '<p>%s %d %s. Latest change picked up at %s Japan time. %d of %d resorts have posted today\'s '
            'report.</p>'
            % (d.strftime("%A"), d.day, d.strftime("%B %Y"), d.strftime("%H:%M"), fresh, len(data["resorts"])),
            '</header>',
+           '<p class="jan" id="jan"><b>Japan Avalanche Network, Hakuba.</b> <span class="m">The most recent rating '
+           'could not be read just now.</span> <a href="https://nadare.jp/" target="_blank" rel="noopener">'
+           'Read the bulletin at nadare.jp</a></p>',
            stations_chart(),
            '<div class="key">'
            '<span><i class="dot open"></i>Running</span><span><i class="dot standby"></i>Preparing to open</span>'
@@ -1056,6 +1288,8 @@ def page(data, maps=None):
         out.append('<span class="tally">%s</span>' % "".join(
             '<span><i class="dot %s"></i>%d %s</span>' % (s, c[s], STATE_WORD[s].lower()) for s in STATE_WORD if c[s]))
         out.append(runs_tally(r, today))
+        yest_front, yest_inside = yesterday_lines(days, today, r["key"])
+        out.append(yest_front)
         out.append('<span class="more">Show the %s all %d lifts%s</span>'
                    % ("map and" if r["key"] in maps else "list of", len(r["lifts"]),
                       " and the run list" if r.get("runs") else ""))
@@ -1080,6 +1314,8 @@ def page(data, maps=None):
                 out.append('<div class="areas">%s</div>' % "<br>".join(lines))
         if r["lift_time"] and r["lift_time"] != r["weather_time"]:
             out.append('<div class="areas">Lift report updated %s.</div>' % esc(short_time(r["lift_time"], today)))
+        if yest_inside:
+            out.append('<div class="areas">%s</div>' % yest_inside)
         has_map = r["key"] in maps and r["lifts"]
         on_map = set()
         if has_map:
@@ -1127,13 +1363,22 @@ def page(data, maps=None):
                '"Resort\'s run list"), with the time the resort gives for it. A run is shown open only because '
                'that list says so; nothing is worked out from the lifts. Cortina publishes no run list a '
                'program can read.</span>'
+               '<span>"Not seen running yesterday" is about each resort\'s key lifts (Happo\'s Alpen and Skyline, '
+               'Hakuba 47\'s Line C, Goryu\'s gondola, Tsugaike\'s Tsuga 2, Norikura\'s lifts 10 and 11, '
+               'Cortina\'s lifts 4 and 5). No resort publishes yesterday\'s record, so this page keeps its own: '
+               'each time it checks the reports it writes down whether each key lift is running. A lift is named '
+               'only if no check that day found it running and at least one check fell between %s and %s. A lift '
+               'that ran only between two checks would be missed; open a card to see how many checks there '
+               'were and when.</span>'
+               '<span>The avalanche rating under the title is the Japan Avalanche Network\'s most recent one for '
+               'Hakuba, with the day and time it was issued.</span>'
                '<span>The resorts\' morning posts on Facebook and Instagram are not included: those cannot be '
                'read by a program. Lift notes the program has no English for are shown in Japanese.</span>'
                '<span>The reports are checked every 15 minutes from 06:30 to 10:30 Japan time, 1 December to '
                '7 May, and this page is rebuilt whenever one has changed.</span>'
                '<span>Map lines: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> '
-               'contributors.</span></footer>')
-    out += ['</main>', '<script>%s</script>' % STATION_SCRIPT, '</body>', '</html>']
+               'contributors.</span></footer>' % MIDDAY)
+    out += ['</main>', '<script>%s</script>' % STATION_SCRIPT, '<script>%s</script>' % JAN_SCRIPT, '</body>', '</html>']
     return "\n".join(out) + "\n"
 
 
@@ -1191,11 +1436,13 @@ def main(argv):
             if not r["ok"]:
                 print("  %s: %s" % (r["key"], r["error"]))
         return 1
+    # every check is written down, changed report or not: tomorrow's page reads the key lifts from it
+    days = record_key_lifts(folder, data, live, data["collected"])
     if old and old.get("resorts") == data["resorts"]:
         # Nothing new from the resorts: keep the time of the latest change. The page is still rewritten
         # if this program or the maps have changed since it was last built.
         checked, data["collected"] = data["collected"], old.get("collected") or data["collected"]
-        built = page(data, load_maps())
+        built = page(data, load_maps(), days)
         target = folder / "resorts.html"
         if target.exists() and target.read_text(encoding="utf-8") == built:
             print("Checked %s: no report has changed since %s." % (checked, data["collected"]))
@@ -1205,7 +1452,7 @@ def main(argv):
                   "or the maps changed." % (checked, data["collected"]))
         return 0
     (folder / "resorts.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    (folder / "resorts.html").write_text(page(data, load_maps()), encoding="utf-8")
+    (folder / "resorts.html").write_text(page(data, load_maps(), days), encoding="utf-8")
     log_updates(folder, data)
     print("Collected %s: %d of %d resorts read, %d with today's report."
           % (data["collected"], len(read), len(data["resorts"]), sum(1 for r in read if r["today"])))

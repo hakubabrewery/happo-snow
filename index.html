@@ -220,6 +220,7 @@ summary::marker{color:#647592}
 /* the switch between this page and the resorts page (28 Dec 2026) */
 a.toggle{display:flex;align-items:center;justify-content:center;text-decoration:none}
 .toggle[aria-current="page"]{background:linear-gradient(180deg,#5cc8ff,#3a9cff);color:#041226;font-weight:750;box-shadow:0 4px 14px rgba(60,160,255,.35)}
+@media(max-width:380px){nav .toggle{font-size:12px;padding:8px 2px}}
 </style>
 </head>
 <body>
@@ -227,6 +228,7 @@ a.toggle{display:flex;align-items:center;justify-content:center;text-decoration:
 <nav class="toggles" aria-label="Pages"><div class="seg">
   <a class="toggle" href="./" aria-current="page">Snow forecast</a>
   <a class="toggle" href="resorts.html">Resorts this morning</a>
+  <a class="toggle" href="webcams.html">Webcams</a>
 </div></nav>
 <header>
   <h1>Happo One snow forecast</h1>
