@@ -252,9 +252,11 @@ def build(key, name, name_ja, town, site, ja_page, en_page, today):
 # Hakuba Valley site untouched since 29 December (40 cm new, 155 cm deep) while its own home page gave
 # that morning's figures. The home page (happo-one.jp) has one box for each of three measuring points,
 # each with snow depth, new snow, temperature, a weather symbol and its own "Update at" time.
-# Rule: Happo's snow, temperature and weather come from its own page whenever the point shown at the top
-# of the card was updated there later than the Hakuba Valley report; otherwise the Hakuba Valley report
-# stays. Lifts always come from the Hakuba Valley site. The point at the top of the card is Usagidaira
+# Rule (CEO, 2026-12-31: "check the resorts own website first and then Hakuba valleys if the resorts one
+# hasn't updated for the day"): Happo's snow, temperature and weather come from its own page if the
+# point shown at the top of the card was updated there today. If not, the Hakuba Valley report is used,
+# unless the own page is still the newer of the two.
+# Lifts always come from the Hakuba Valley site. The point at the top of the card is Usagidaira
 # (1,400 m), the height the snow forecast page is drawn for; the other two are listed inside the card.
 # The page gives no snow quality and no season total, so those are left out when it is used.
 HAPPO_HOME = "https://www.happo-one.jp/"
@@ -300,8 +302,9 @@ def use_happo_own(r, page, today):
         del x["first"]
     if not first or first["depth_cm"] is None:
         raise ValueError("the Usagidaira figures were not found on Happo's own page")
-    if (r.get("weather_time") or "") >= first["time"]:
-        return "the Hakuba Valley report (%s) is as new as Happo's own page (%s): kept" % (r["weather_time"], first["time"])
+    if first["time"][:10] != today and (r.get("weather_time") or "") >= first["time"]:
+        return ("Happo's own page is not today's (%s) and the Hakuba Valley report (%s) is no older: "
+                "the Hakuba Valley report is kept" % (first["time"], r["weather_time"]))
     r["hv_weather_time"] = r.get("weather_time")
     r["areas"] = [first] + [x for x in rows if x is not first]
     r["weather_time"] = first["time"]
@@ -1640,7 +1643,7 @@ def page(data, maps=None, days=None):
         if r.get("figures_from"):  # Happo: see use_happo_own
             out.append('<div class="areas">Snow, temperature and weather are from <a href="%s">the resort\'s own '
                        'website</a>; the figures at the top of this card are the first point listed. Its report '
-                       'on the Hakuba Valley site is older (%s). Lifts are from the Hakuba Valley site.</div>'
+                       'on the Hakuba Valley site is from %s. Lifts are from the Hakuba Valley site.</div>'
                        % (esc(r["figures_from"]), tm(r.get("hv_weather_time"))))
         if r["lift_time"] and r["lift_time"] != r["weather_time"]:
             out.append('<div class="areas">Lift report updated %s.</div>' % tm(r["lift_time"]))
@@ -1698,7 +1701,7 @@ def page(data, maps=None, days=None):
                '(<a href="https://www.hakubavalley.com/weather/">hakubavalley.com/weather</a>), read by a '
                'program. Snow figures are in centimetres at the point each resort measures. A dash means the '
                'resort gave no figure. Happo-One\'s snow, temperature and weather are read from its own website '
-               '(happo-one.jp) whenever those are newer than its report on the Hakuba Valley site.</span>'
+               '(happo-one.jp) when it has updated them today, and otherwise from whichever report is newer.</span>'
                '<span>"Resort\'s report" on a card is the time the resort posted that report, with its snow, '
                'weather and lift figures, on the Hakuba Valley site. It is not the time this page was last '
                'refreshed: the line under the title says when this page last checked the reports. A report '
