@@ -1,5 +1,5 @@
 {
- "collected": "2026-12-29 17:00",
+ "collected": "2026-12-30 11:03",
  "resorts": [
   {
    "key": "happo",
@@ -11,7 +11,7 @@
    "ok": true,
    "weather_time": "2026-12-29 08:07",
    "lift_time": "2026-12-29 08:07",
-   "today": true,
+   "today": false,
    "areas": [
     {
      "area": "Kurobishi",
@@ -27,43 +27,43 @@
     {
      "name": "Adam Gondola",
      "name_ja": "八方尾根ゴンドラリフト「アダム」",
-     "state": "hours",
+     "state": "open",
      "note": ""
     },
     {
      "name": "Panorama",
      "name_ja": "パノラマペア",
-     "state": "hours",
+     "state": "open",
      "note": ""
     },
     {
      "name": "Kokusai 3",
      "name_ja": "国際第3ペア",
-     "state": "hours",
+     "state": "open",
      "note": ""
     },
     {
      "name": "Alpen Quad",
      "name_ja": "アルペンクワッド",
-     "state": "hours",
+     "state": "open",
      "note": ""
     },
     {
      "name": "Kurobishi Quad",
      "name_ja": "黒菱第2クワッド",
-     "state": "hours",
+     "state": "open",
      "note": ""
     },
     {
      "name": "Kurobishi 3",
      "name_ja": "黒菱第3ペア",
-     "state": "hours",
+     "state": "open",
      "note": ""
     },
     {
      "name": "Skyline 2",
      "name_ja": "スカイライン第2ペア",
-     "state": "hours",
+     "state": "open",
      "note": ""
     },
     {
@@ -75,25 +75,25 @@
     {
      "name": "Grat Quad",
      "name_ja": "グラートクワッド",
-     "state": "hours",
+     "state": "open",
      "note": ""
     },
     {
      "name": "Usagidaira",
      "name_ja": "兎平ペア",
-     "state": "hours",
+     "state": "open",
      "note": ""
     },
     {
      "name": "Kokusai 1",
      "name_ja": "国際第1ペア",
-     "state": "hours",
+     "state": "open",
      "note": ""
     },
     {
      "name": "Nakiyama 3",
      "name_ja": "名木山第3トリプル",
-     "state": "hours",
+     "state": "open",
      "note": ""
     },
     {
@@ -117,7 +117,7 @@
     {
      "name": "Sakka Kitaone Quad",
      "name_ja": "咲花北尾根クワッド",
-     "state": "hours",
+     "state": "open",
      "note": ""
     },
     {
@@ -141,19 +141,19 @@
     {
      "name": "Bunny Area Magic Carpet",
      "name_ja": "バニーエリア マジックカーペット",
-     "state": "hours",
+     "state": "open",
      "note": ""
     }
    ],
    "counts": {
-    "open": 0,
+    "open": 13,
     "standby": 0,
-    "hours": 13,
+    "hours": 0,
     "closed": 7
    },
    "runs": {
     "link": "https://www.happo-one.jp/gelande/lift/",
-    "stamp": "2026-12-29 12:32",
+    "stamp": "2026-12-30 09:47",
     "stamp_kind": "last changed",
     "items": [
      {
@@ -214,17 +214,17 @@
      {
       "name": "Kitaone forest road",
       "name_ja": "北尾根林道",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "Kitaone steep, middle",
       "name_ja": "北尾根急斜面 中段",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "Kitaone steep, lower",
       "name_ja": "北尾根急斜面 下段",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "Kitaone new course",
@@ -234,17 +234,17 @@
      {
       "name": "馬留下林道",
       "name_ja": "馬留下林道",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "Sakka",
       "name_ja": "咲花ゲレンデ",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "Tatekko",
       "name_ja": "たてっこ",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "Panorama",
@@ -254,12 +254,12 @@
      {
       "name": "Panorama forest road",
       "name_ja": "パノラマ林道",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "Sakka Wave",
       "name_ja": "咲花ウェーブ",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "Kokusai steep",
@@ -269,12 +269,12 @@
      {
       "name": "Kokusai traverse",
       "name_ja": "国際トラバース",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "Kokusai lower",
       "name_ja": "国際 下部",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "Central",
@@ -294,7 +294,7 @@
      {
       "name": "Shirakaba centre, lower",
       "name_ja": "白樺中央下部",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "Riesen Slalom",
@@ -304,7 +304,7 @@
      {
       "name": "Usuba detour",
       "name_ja": "ウスバ迂回路",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "Valley-mae",
@@ -344,7 +344,7 @@
      {
       "name": "Sodeguro",
       "name_ja": "ソデグロ",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "Usagidaira Bunny Area",
@@ -362,16 +362,16 @@
    "site": "https://www.hakuba47.co.jp/winter/",
    "source": "https://www.hakubavalley.com/weather/detail_hakuba47/",
    "ok": true,
-   "weather_time": "2026-12-29 08:38",
-   "lift_time": "2026-12-29 08:38",
+   "weather_time": "2026-12-30 07:02",
+   "lift_time": "2026-12-30 07:02",
    "today": true,
    "areas": [
     {
      "area": "Top(1450)",
-     "weather": "Snow",
-     "temp_c": -4,
-     "depth_cm": 140,
-     "new_cm": 50,
+     "weather": "Cloudy",
+     "temp_c": -5,
+     "depth_cm": 170,
+     "new_cm": 30,
      "season_cm": 143,
      "snow": "New snow"
     }
@@ -380,43 +380,43 @@
     {
      "name": "Gondola Line-8",
      "name_ja": "ゴンドラLine-8",
-     "state": "hours",
+     "state": "open",
      "note": ""
     },
     {
      "name": "Pair Line-A・B",
      "name_ja": "ペアリフトLine-A.B",
-     "state": "hours",
+     "state": "open",
      "note": "(8:10am On time) Begin operation when the necessary checks have been completed."
     },
     {
      "name": "Quad Lift Line-C",
      "name_ja": "クワットリフトLine-C",
-     "state": "hours",
+     "state": "open",
      "note": "(8:40am On time) Begin operation when the necessary checks have been completed."
     },
     {
      "name": "Pair Lift LineD",
      "name_ja": "ペアリフトLine-D",
-     "state": "hours",
+     "state": "open",
      "note": ""
     },
     {
      "name": "Pair Lift LineE (High-speed)",
      "name_ja": "高速ペアリフトLine-E",
-     "state": "hours",
+     "state": "open",
      "note": "(8:50am On time) Begin operation when the necessary checks have been completed."
     }
    ],
    "counts": {
-    "open": 0,
+    "open": 5,
     "standby": 0,
-    "hours": 5,
+    "hours": 0,
     "closed": 0
    },
    "runs": {
     "link": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
-    "stamp": "2026-12-29 08:38",
+    "stamp": "2026-12-30 07:02",
     "stamp_kind": "updated",
     "items": [
      {
@@ -505,16 +505,16 @@
    "site": "https://www.hakubaescal.com/",
    "source": "https://www.hakubavalley.com/weather/detail_goryu/",
    "ok": true,
-   "weather_time": "2026-12-29 16:08",
-   "lift_time": "2026-12-29 16:08",
+   "weather_time": "2026-12-30 08:08",
+   "lift_time": "2026-12-30 08:08",
    "today": true,
    "areas": [
     {
      "area": "Alps-daira",
-     "weather": "Snow",
-     "temp_c": 1,
-     "depth_cm": 100,
-     "new_cm": 35,
+     "weather": "Cloudy",
+     "temp_c": -6,
+     "depth_cm": 130,
+     "new_cm": 40,
      "season_cm": 174,
      "snow": "Powder"
     }
@@ -523,25 +523,25 @@
     {
      "name": "Goryu Express",
      "name_ja": "五竜テレキャビン",
-     "state": "hours",
+     "state": "open",
      "note": ""
     },
     {
      "name": "Alps 1st Chair Lift",
      "name_ja": "アルプス第1ペアリフト",
-     "state": "hours",
+     "state": "open",
      "note": ""
     },
     {
      "name": "Alps 3rd Chair Lift",
      "name_ja": "アルプス第3ペアリフト",
-     "state": "hours",
+     "state": "open",
      "note": ""
     },
     {
      "name": "Alps 2nd・4th Chair Lift",
      "name_ja": "アルプス第2・第4ペアリフト",
-     "state": "hours",
+     "state": "open",
      "note": "Alps 2nd lift only"
     },
     {
@@ -559,13 +559,13 @@
     {
      "name": "Toomi Sky Four Lift（Night Ski）",
      "name_ja": "とおみスカイフォーリフト（ナイター営業時）",
-     "state": "standby",
+     "state": "hours",
      "note": "Night Ski has ended for the 2026 season."
     },
     {
      "name": "Toomi 1st Chair Lift",
      "name_ja": "とおみ第1ペアリフト",
-     "state": "hours",
+     "state": "open",
      "note": ""
     },
     {
@@ -583,19 +583,19 @@
     {
      "name": "Milky Four Lift",
      "name_ja": "ミルキーフォーリフト",
-     "state": "hours",
+     "state": "open",
      "note": ""
     },
     {
      "name": "Iimori 1st High-speed Pair",
      "name_ja": "いいもり第1高速ペアリフト",
-     "state": "closed",
+     "state": "standby",
      "note": ""
     },
     {
      "name": "Iimori 6th Pair",
      "name_ja": "いいもり第6ペアリフト",
-     "state": "closed",
+     "state": "standby",
      "note": ""
     },
     {
@@ -606,14 +606,14 @@
     }
    ],
    "counts": {
-    "open": 1,
-    "standby": 1,
-    "hours": 6,
-    "closed": 6
+    "open": 7,
+    "standby": 2,
+    "hours": 1,
+    "closed": 4
    },
    "runs": {
     "link": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
-    "stamp": "2026-12-29 16:07",
+    "stamp": "2026-12-30 10:07",
     "stamp_kind": "updated",
     "items": [
      {
@@ -684,12 +684,12 @@
      {
       "name": "Merry Land",
       "name_ja": "メリーランドコース",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "Powder Snow",
       "name_ja": "パウダースノーコース",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "Sunny Way",
@@ -757,17 +757,17 @@
    "site": "https://iwatake-mountain-resort.com/",
    "source": "https://www.hakubavalley.com/weather/detail_iwatake/",
    "ok": true,
-   "weather_time": "2026-12-29 07:45",
-   "lift_time": "2026-12-29 07:45",
+   "weather_time": "2026-12-30 07:56",
+   "lift_time": "2026-12-30 07:56",
    "today": true,
    "areas": [
     {
      "area": "Summit",
-     "weather": "Blizzard",
-     "temp_c": -3,
-     "depth_cm": 60,
+     "weather": "Fog",
+     "temp_c": -6,
+     "depth_cm": 80,
      "new_cm": 20,
-     "season_cm": 40,
+     "season_cm": 60,
      "snow": "New snow"
     }
    ],
@@ -775,31 +775,31 @@
     {
      "name": "Gondla Lift",
      "name_ja": "ゴンドラリフト",
-     "state": "hours",
+     "state": "open",
      "note": "For sightseeing only"
     },
     {
      "name": "5sen South",
      "name_ja": "５線サウス",
-     "state": "hours",
+     "state": "open",
      "note": "For sightseeing only"
     },
     {
      "name": "3sen North",
      "name_ja": "３線ノース",
-     "state": "hours",
+     "state": "open",
      "note": "Beginner course"
     },
     {
      "name": "4sen East",
      "name_ja": "４線イースト",
-     "state": "hours",
+     "state": "open",
      "note": "Beginner course"
     },
     {
      "name": "View2",
      "name_ja": "ビュー2",
-     "state": "closed",
+     "state": "open",
      "note": ""
     },
     {
@@ -834,16 +834,26 @@
     }
    ],
    "counts": {
-    "open": 0,
+    "open": 5,
     "standby": 0,
-    "hours": 4,
-    "closed": 6
+    "hours": 0,
+    "closed": 5
    },
    "runs": {
     "link": "https://iwatake-mountain-resort.com/winter/course_lift",
-    "stamp": "2026-12-27 08:23",
+    "stamp": "2026-12-30 09:57",
     "stamp_kind": "updated",
     "items": [
+     {
+      "name": "Iwatake Back Bowl",
+      "name_ja": "Iwatake Back Bowl",
+      "state": "wait"
+     },
+     {
+      "name": "South / Five Side",
+      "name_ja": "サウス / Five Side",
+      "state": "open"
+     },
      {
       "name": "North",
       "name_ja": "ノースゲレンデ",
@@ -855,16 +865,6 @@
       "state": "open"
      },
      {
-      "name": "Iwatake Back Bowl",
-      "name_ja": "Iwatake Back Bowl",
-      "state": "closed"
-     },
-     {
-      "name": "South / Five Side",
-      "name_ja": "サウス / Five Side",
-      "state": "closed"
-     },
-     {
       "name": "Hikage / Sawa",
       "name_ja": "Hikage / 沢",
       "state": "closed"
@@ -872,7 +872,7 @@
      {
       "name": "Sunny Valley",
       "name_ja": "サニーバレーコース",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "Base area (Kamoshika, Kometsuga)",
@@ -900,17 +900,17 @@
    "site": "https://sanosaka.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_sanosaka/",
    "ok": true,
-   "weather_time": "2026-12-29 16:08",
-   "lift_time": "2026-12-29 16:08",
+   "weather_time": "2026-12-30 10:08",
+   "lift_time": "2026-12-30 10:08",
    "today": true,
    "areas": [
     {
      "area": "",
-     "weather": "Snow",
-     "temp_c": -3,
-     "depth_cm": 40,
-     "new_cm": 5,
-     "season_cm": 38,
+     "weather": "Cloudy",
+     "temp_c": -5,
+     "depth_cm": 30,
+     "new_cm": 30,
+     "season_cm": 68,
      "snow": "New snow"
     }
    ],
@@ -918,32 +918,32 @@
     {
      "name": "2nd Quad Lift",
      "name_ja": "第2クワッドリフト",
-     "state": "hours",
+     "state": "open",
      "note": ""
     },
     {
      "name": "3rd Quad Lift",
      "name_ja": "第3クワッドリフト",
-     "state": "hours",
+     "state": "open",
      "note": ""
     },
     {
      "name": "5th Pair Lift",
      "name_ja": "第5ペアリフト",
-     "state": "hours",
+     "state": "open",
      "note": ""
     },
     {
      "name": "6th Pair Lift",
      "name_ja": "第6ペアリフト",
-     "state": "hours",
+     "state": "open",
      "note": ""
     }
    ],
    "counts": {
-    "open": 0,
+    "open": 4,
     "standby": 0,
-    "hours": 4,
+    "hours": 0,
     "closed": 0
    },
    "runs": {
@@ -1012,17 +1012,17 @@
    "site": "https://www.tsugaike.gr.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_tsugaike/",
    "ok": true,
-   "weather_time": "2026-12-29 16:08",
-   "lift_time": "2026-12-29 16:08",
+   "weather_time": "2026-12-30 10:08",
+   "lift_time": "2026-12-30 10:08",
    "today": true,
    "areas": [
     {
      "area": "Tsuga-no-mori",
      "weather": "Snow",
-     "temp_c": -1,
+     "temp_c": -3,
      "depth_cm": 120,
      "new_cm": 5,
-     "season_cm": 340,
+     "season_cm": 345,
      "snow": ""
     }
    ],
@@ -1036,19 +1036,19 @@
     {
      "name": "EVE Gondola",
      "name_ja": "ゴンドラリフト２区",
-     "state": "hours",
+     "state": "open",
      "note": "Last ride up 15:00"
     },
     {
      "name": "EVE Gondola（Sta.Shirakaba-Sta.Tsuga-no-mori）",
      "name_ja": "ゴンドラリフト１区",
-     "state": "hours",
+     "state": "open",
      "note": "Last ride up 15:00"
     },
     {
      "name": "Tsuga No.2 Pair",
      "name_ja": "つが第2ペアリフト",
-     "state": "hours",
+     "state": "open",
      "note": ""
     },
     {
@@ -1078,7 +1078,7 @@
     {
      "name": "Shirakaba Quad",
      "name_ja": "白樺クワッドリフト",
-     "state": "closed",
+     "state": "open",
      "note": ""
     },
     {
@@ -1108,43 +1108,43 @@
     {
      "name": "Tsugaike Central Triple",
      "name_ja": "栂池中央トリプルチェアリフト",
-     "state": "closed",
+     "state": "open",
      "note": ""
     },
     {
      "name": "Kane-no-naru-oka Skyliner Ⅱ",
      "name_ja": "鐘の鳴る丘スカイライナーⅡ",
-     "state": "hours",
+     "state": "open",
      "note": ""
     },
     {
      "name": "Kane-no-naru-oka Skyliner Ⅲ",
      "name_ja": "鐘の鳴る丘スカイライナーⅢ",
-     "state": "hours",
+     "state": "open",
      "note": ""
     },
     {
      "name": "Kane-no-naru-oka Romance",
      "name_ja": "鐘の鳴る丘ロマンスリフト",
-     "state": "hours",
+     "state": "open",
      "note": ""
     }
    ],
    "counts": {
-    "open": 0,
+    "open": 8,
     "standby": 0,
-    "hours": 6,
-    "closed": 11
+    "hours": 0,
+    "closed": 9
    },
    "runs": {
     "link": "https://www.tsugaike.gr.jp/",
-    "stamp": "2026-12-29 16:51",
+    "stamp": "2026-12-30 10:31",
     "stamp_kind": "last changed",
     "items": [
      {
       "name": "TSUGAPOW DBD Powder Area",
       "name_ja": "TSUGAPOW DBD パウダーエリア",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "Kanenaru Gransnow Park",
@@ -1164,7 +1164,7 @@
      {
       "name": "Han-no-ki Slope",
       "name_ja": "ハンの木ゲレンデ",
-      "state": "part"
+      "state": "open"
      },
      {
       "name": "Maruyama Slope",
@@ -1214,12 +1214,12 @@
      {
       "name": "Shirakaba Slope",
       "name_ja": "白樺ゲレンデ",
-      "state": "part"
+      "state": "open"
      },
      {
       "name": "Uma-no-se Course",
       "name_ja": "馬の背コース",
-      "state": "part"
+      "state": "open"
      },
      {
       "name": "TG Parks (First Half)",
@@ -1237,17 +1237,17 @@
    "site": "https://www.hakunori.com/",
    "source": "https://www.hakubavalley.com/weather/detail_norikura/",
    "ok": true,
-   "weather_time": "2026-12-29 16:08",
-   "lift_time": "2026-12-29 16:08",
+   "weather_time": "2026-12-30 10:08",
+   "lift_time": "2026-12-30 10:08",
    "today": true,
    "areas": [
     {
      "area": "",
      "weather": "Cloudy",
-     "temp_c": -4,
-     "depth_cm": 50,
+     "temp_c": -6,
+     "depth_cm": 80,
      "new_cm": 20,
-     "season_cm": 125,
+     "season_cm": 145,
      "snow": "Groomed, soft"
     }
    ],
@@ -1255,19 +1255,19 @@
     {
      "name": "Alps No.1 Pair",
      "name_ja": "アルプス第1ペアリフト",
-     "state": "hours",
+     "state": "open",
      "note": ""
     },
     {
      "name": "Alps No.3 High speed Pair",
      "name_ja": "アルプス第3高速ペアリフト",
-     "state": "closed",
+     "state": "open",
      "note": ""
     },
     {
      "name": "Alps No.4 Pair",
      "name_ja": "アルプス第4ペアリフト",
-     "state": "hours",
+     "state": "open",
      "note": ""
     },
     {
@@ -1279,19 +1279,19 @@
     {
      "name": "Alps No.6 Pair",
      "name_ja": "アルプス第6高速ペアリフト",
-     "state": "hours",
+     "state": "open",
      "note": ""
     },
     {
      "name": "Alps No.8 Pair",
      "name_ja": "アルプス第8ペアリフト",
-     "state": "hours",
+     "state": "open",
      "note": "Getting ready to open"
     },
     {
      "name": "Alps No.9 Pair",
      "name_ja": "アルプス第9ペアリフト",
-     "state": "hours",
+     "state": "open",
      "note": "Getting ready to open"
     },
     {
@@ -1308,10 +1308,10 @@
     }
    ],
    "counts": {
-    "open": 0,
+    "open": 6,
     "standby": 0,
-    "hours": 5,
-    "closed": 4
+    "hours": 0,
+    "closed": 3
    },
    "runs": {
     "link": "https://www.hakunori.com/guide/?id=gelande_info",
@@ -1321,32 +1321,32 @@
      {
       "name": "Hakunori Family",
       "name_ja": "はくのりファミリーコース",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "Kamoshika",
       "name_ja": "カモシカコース",
-      "state": "wait"
+      "state": "open"
      },
      {
       "name": "Highway",
       "name_ja": "ハイウェイコース",
-      "state": "wait"
+      "state": "open"
      },
      {
       "name": "Snake",
       "name_ja": "スネークコース",
-      "state": "wait"
+      "state": "closed"
      },
      {
       "name": "Expert",
       "name_ja": "エキスパートコース",
-      "state": "wait"
+      "state": "closed"
      },
      {
       "name": "Wakaguri Central",
       "name_ja": "若栗中央ゲレンデ",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "Rabbit",
@@ -1356,17 +1356,17 @@
      {
       "name": "Wakaguri Forest",
       "name_ja": "若栗林間コース",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "Satomi to Wakaguri access line",
       "name_ja": "里見若栗アクセスライン",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "Satomi Central",
       "name_ja": "里見中央ゲレンデ",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "Satomi Ridge",
@@ -1391,7 +1391,7 @@
      {
       "name": "Sky View",
       "name_ja": "スカイビューコース",
-      "state": "closed"
+      "state": "wait"
      }
     ]
    }
@@ -1404,17 +1404,17 @@
    "site": "https://www.hgp.co.jp/cortina/ski/",
    "source": "https://www.hakubavalley.com/weather/detail_cortina/",
    "ok": true,
-   "weather_time": "2026-12-29 16:09",
-   "lift_time": "2026-12-29 16:09",
+   "weather_time": "2026-12-30 10:09",
+   "lift_time": "2026-12-30 10:09",
    "today": true,
    "areas": [
     {
      "area": "",
      "weather": "Snow",
-     "temp_c": null,
-     "depth_cm": 120,
+     "temp_c": -2,
+     "depth_cm": 160,
      "new_cm": 30,
-     "season_cm": 80,
+     "season_cm": 110,
      "snow": "Powder"
     }
    ],
@@ -1422,7 +1422,7 @@
     {
      "name": "Cortina 1st Pair Lift",
      "name_ja": "コルチナ第1ペアリフト",
-     "state": "hours",
+     "state": "open",
      "note": ""
     },
     {
@@ -1434,32 +1434,32 @@
     {
      "name": "Cortina 3rd Quad Lift",
      "name_ja": "コルチナ第3クワッドリフト",
-     "state": "hours",
+     "state": "open",
      "note": ""
     },
     {
      "name": "Cortina 4th Pair Lift",
      "name_ja": "コルチナ第4ペアリフト",
-     "state": "hours",
+     "state": "open",
      "note": ""
     },
     {
      "name": "Cortina 5th Pair Lift",
      "name_ja": "コルチナ第5ペアリフト",
-     "state": "hours",
+     "state": "open",
      "note": ""
     },
     {
      "name": "Cortina 6th Pair Lift",
      "name_ja": "コルチナ第6ペアリフト",
-     "state": "hours",
+     "state": "open",
      "note": ""
     }
    ],
    "counts": {
-    "open": 1,
+    "open": 6,
     "standby": 0,
-    "hours": 5,
+    "hours": 0,
     "closed": 0
    },
    "runs": null
@@ -1472,17 +1472,17 @@
    "site": "https://www.kashimayari.net/snow/",
    "source": "https://www.hakubavalley.com/weather/detail_kashimayari/",
    "ok": true,
-   "weather_time": "2026-12-29 07:25",
-   "lift_time": "2026-12-29 07:25",
+   "weather_time": "2026-12-30 08:54",
+   "lift_time": "2026-12-30 08:54",
    "today": true,
    "areas": [
     {
      "area": "",
      "weather": "Clear",
-     "temp_c": -4,
-     "depth_cm": 50,
-     "new_cm": 15,
-     "season_cm": 15,
+     "temp_c": -6,
+     "depth_cm": 60,
+     "new_cm": 20,
+     "season_cm": 35,
      "snow": "Powder"
     }
    ],
@@ -1490,7 +1490,7 @@
     {
      "name": "1st Quad Lift",
      "name_ja": "第1クワッドリフト",
-     "state": "closed",
+     "state": "open",
      "note": "[Weekdays] 9:00~16:00"
     },
     {
@@ -1519,20 +1519,20 @@
     }
    ],
    "counts": {
-    "open": 3,
+    "open": 4,
     "standby": 0,
     "hours": 0,
-    "closed": 2
+    "closed": 1
    },
    "runs": {
     "link": "https://www.kashimayari.net/snow/fields/#course",
-    "stamp": "2026-12-29 07:20",
+    "stamp": "2026-12-30 09:50",
     "stamp_kind": "updated",
     "items": [
      {
       "name": "1A Toomi Grand View A",
       "name_ja": "コース1：遠見グランドビューA",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "1B, 1C Toomi Grand View B and C",
@@ -1547,7 +1547,7 @@
      {
       "name": "3 Kashimayari forest road",
       "name_ja": "鹿島槍林道コース",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "5A",
@@ -1567,7 +1567,7 @@
      {
       "name": "6 Ipponbuna Downhill",
       "name_ja": "一本ブナダウンヒルコース",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "7 Maruyama slope",
@@ -1600,17 +1600,17 @@
    "site": "http://www.jiigatake.com/",
    "source": "https://www.hakubavalley.com/weather/detail_jiigatake/",
    "ok": true,
-   "weather_time": "2026-12-29 16:08",
-   "lift_time": "2026-12-29 16:08",
+   "weather_time": "2026-12-30 10:08",
+   "lift_time": "2026-12-30 10:08",
    "today": true,
    "areas": [
     {
      "area": "Base",
-     "weather": "Snow",
-     "temp_c": -2,
-     "depth_cm": 40,
-     "new_cm": 10,
-     "season_cm": 10,
+     "weather": "Cloudy",
+     "temp_c": -4,
+     "depth_cm": 60,
+     "new_cm": 20,
+     "season_cm": 30,
      "snow": "New snow"
     }
    ],
@@ -1624,14 +1624,14 @@
     {
      "name": "2nd Pair Lift",
      "name_ja": "第2ペアリフト",
-     "state": "closed",
+     "state": "open",
      "note": ""
     },
     {
      "name": "3rd Pair Lift",
      "name_ja": "第3ペアリフト",
      "state": "closed",
-     "note": ""
+     "note": "12月31日から運行予定"
     },
     {
      "name": "4th Pair Lift",
@@ -1653,14 +1653,14 @@
     }
    ],
    "counts": {
-    "open": 2,
+    "open": 3,
     "standby": 0,
     "hours": 0,
-    "closed": 4
+    "closed": 3
    },
    "runs": {
     "link": "https://jiigatake.com/gelande/",
-    "stamp": "2026-12-29 07:12",
+    "stamp": "2026-12-30 07:14",
     "stamp_kind": "updated",
     "items": [
      {
@@ -1671,7 +1671,7 @@
      {
       "name": "Kids' Park",
       "name_ja": "キッズパーク",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "Kamoshika",
@@ -1686,12 +1686,12 @@
      {
       "name": "Raicho",
       "name_ja": "雷鳥コース",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "Rabbit",
       "name_ja": "ラビットコース",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "Poruru",
