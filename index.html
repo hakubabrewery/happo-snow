@@ -99,17 +99,6 @@ header #stn{margin-top:8px;font-size:13.5px;line-height:1.45;color:var(--ink-2)}
 .dc .av{margin-top:5px;width:calc(100% - 10px);border-radius:var(--r-small);font-size:12px;font-weight:700;line-height:18px;display:flex;align-items:center;justify-content:center;gap:3px}
 .dc .av svg{width:10px;height:10px}
 .dc .av.jn{font-size:10.5px;letter-spacing:.02em}
-.jan{margin:0 0 12px;padding:10px 12px 12px;border:1px solid var(--axis);border-radius:14px;background:rgba(255,255,255,.035);font-size:13px;line-height:1.35}
-.jan .jh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.jan .jh b{font-size:13.5px;font-weight:700;min-width:0}
-.jan a{color:var(--link,var(--s1));white-space:nowrap;font-size:12.5px;flex:none}
-.jan .jw{color:var(--ink-2);font-size:12.5px;margin:1px 0 9px}
-.jan .jw.late{color:var(--s2);font-weight:650}
-.jan .jg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:420px}
-.jan .jk{display:block;font-size:11.5px;color:var(--ink-2);white-space:nowrap;margin:0 0 3px 2px}
-.jan .jv{display:block;border-radius:var(--r-small);padding:5px 3px;text-align:center;font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid rgba(255,255,255,.22)}
-.jan .jv.none{border-style:dashed;color:var(--ink-2);font-weight:400}
-@media(max-width:480px){.jan{padding:10px 9px 11px}.jan .jh b{font-size:13px}.jan .jg{gap:4px}.jan .jv{font-size:11.5px;letter-spacing:-.015em;padding:5px 0}}
 .avkey{display:flex;flex-wrap:wrap;gap:6px 12px;margin:4px 0 6px;padding:0;list-style:none;font-size:12.5px;color:var(--ink-2);align-items:center}
 .avkey li{display:flex;align-items:center;gap:5px}
 .avkey .n{display:inline-block;min-width:18px;border-radius:5px;text-align:center;font-weight:700;font-size:12px;line-height:18px}
@@ -265,7 +254,6 @@ a.toggle{display:flex;align-items:center;justify-content:center;text-decoration:
 <section class="card" id="weather">
   <h2 id="wtitle">Daily weather</h2>
   <div class="navs"><button id="dprev" aria-label="Earlier days">‹</button><button id="dnext" aria-label="Later days">›</button></div>
-  <div class="jan" id="jan" hidden></div>
   <div class="days" id="days" tabindex="0" aria-label="Daily weather, scroll sideways"></div>
   <ul class="avkey" id="avkey" aria-label="Avalanche estimate key"></ul>
   <div class="sharerow"><button class="sharebtn" id="sharebtn" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10V2M5 4.5L8 1.5l3 3M3 8v5.5h10V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Share as image</span></button></div>
@@ -797,21 +785,8 @@ function janStrip(d){
   const v=JLV[jan[janBand()]];if(!v)return "";
   return `<div class="av jn" style="background:${AV[v][1]};color:${AV[v][2]}" title="Japan Avalanche Network, ${janBand()==="treeline"?"treeline":"below treeline"}: ${v} ${AV[v][0]}" aria-label="Japan Avalanche Network rating ${v}, ${AV[v][0]}">JAN ${v}</div>`;
 }
-function drawJan(){
-  const box=document.getElementById("jan");
-  const day=janIssuedDay();
-  // show today's bulletin, or one from the last two days while today's is not out yet; hide out of season
-  const age=day?Math.round((dparts(todayStr())-dparts(day))/864e5):99;
-  if(!janRated()||age<0||age>2){box.hidden=true;return}
-  // A small panel (CEO, 30 Dec 2026: "Tidy up the JAN avalanche report zone please. Looks messy now"): the heading with
-  // the link to the bulletin, when it was issued, then one box for each height band, each label above its own rating.
-  const band=(name,k)=>{const v=JLV[jan[k]];return `<div><span class="jk">${name}</span>`+(v?`<span class="jv" style="background:${AV[v][1]};color:${AV[v][2]}">${v} ${AV[v][0]}</span>`:`<span class="jv none">no rating</span>`)+`</div>`};
-  const when=age===0?`Issued today at ${jan.issued.slice(11,16)}`:`Issued ${dlong(day)} at ${jan.issued.slice(11,16)} · none yet today`;
-  box.innerHTML=`<div class="jh"><b>Japan Avalanche Network, Hakuba</b><a href="${esc(jan.url)}" target="_blank" rel="noopener" aria-label="Read the bulletin at nadare.jp">Bulletin ›</a></div>`+
-    `<div class="jw${age?" late":""}">${when}</div>`+
-    `<div class="jg">${band("Alpine","alpine")}${band("Treeline","treeline")}${band("Below treeline","below_treeline")}</div>`;
-  box.hidden=false;
-}
+// The panel of all three height bands that sat above the day cards was taken off this page (CEO, 31 Dec 2026:
+// "Remove the Jan rating's from above the weather forecasts"). It is still on the resorts page. Today's card keeps its JAN tag.
 fetch(JAN_URL,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{jan=j;render()}).catch(()=>{});
 const AVIC='<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1L9.5 9H.5z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>';
 
@@ -1149,7 +1124,7 @@ let current=null,fetchedWhen="";
 function render(){
   if(!current)return;
   document.getElementById("tiles").innerHTML=tile(3,current.t3)+tile(7,current.t7)+tile(14,current.t14)+tile(21,current.t21);
-  drawStn();drawJan();drawDays(current);drawHours(current);drawDaily(current);drawWeeks(current);tables(current);
+  drawStn();drawDays(current);drawHours(current);drawDaily(current);drawWeeks(current);tables(current);
 }
 
 async function show(e){
