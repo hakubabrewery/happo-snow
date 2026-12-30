@@ -59,7 +59,9 @@ resort whose page cannot be read on one run keeps its last report, and the same 
     python fetch_resort_reports.py <output folder> --from <folder of saved pages>   (for testing)
 
 Installed in the public GitHub repository hakubabrewery/happo-snow, where .github/workflows/resorts.yml
-runs it every 15 minutes from 06:30 to 10:30 Japan time, 1 December to 7 May (CEO, 2026-12-28). The page
+runs it every 15 minutes from 06:30 to 10:30 Japan time, 1 December to 7 May (CEO, 2026-12-28), and then
+on the hour from 11:00 to 16:00, so the key lifts are seen through the day (CEO, 2026-12-30: "Yes add
+the hourly checks 10:00 to 16:00"; 10:00 was already one of the morning checks). The page
 is hakubabrewery.github.io/happo-snow/resorts.html. This file in the factory is the original: change it
 here, then copy it to the repository.
 """
@@ -1374,7 +1376,8 @@ def page(data, maps=None, days=None):
                'Hakuba, with the day and time it was issued.</span>'
                '<span>The resorts\' morning posts on Facebook and Instagram are not included: those cannot be '
                'read by a program. Lift notes the program has no English for are shown in Japanese.</span>'
-               '<span>The reports are checked every 15 minutes from 06:30 to 10:30 Japan time, 1 December to '
+               '<span>The reports are checked every 15 minutes from 06:30 to 10:30 Japan time and then every '
+               'hour until 16:00, 1 December to '
                '7 May, and this page is rebuilt whenever one has changed.</span>'
                '<span>Map lines: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> '
                'contributors.</span></footer>' % MIDDAY)

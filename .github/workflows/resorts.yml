@@ -1,8 +1,10 @@
 name: Hakuba resorts morning page
 # Reads the ten Hakuba Valley resorts' own morning reports (hakubavalley.com) into resorts.html.
-# Every 15 minutes from 06:30 to 10:30 Japan time, from 1 December to 7 May only.
+# Every 15 minutes from 06:30 to 10:30 Japan time, then on the hour from 11:00 to 16:00 so the key lifts
+# are seen through the day, from 1 December to 7 May only.
 # GitHub's clock is UTC, nine hours behind Japan: 06:30 to 08:45 in Japan is 21:30 to 23:45 UTC on
-# the day before, and 09:00 to 10:30 is 00:00 to 01:30 UTC on the same day. The lines below cover
+# the day before, 09:00 to 10:30 is 00:00 to 01:30 UTC on the same day, and 11:00 to 16:00 is 02:00 to
+# 07:00 UTC on the same day. The lines below cover
 # exactly 1 December to 7 May in Japan time, and the program checks the season again itself (--season).
 # 29 small page requests per run for the reports and run lists. Each run also writes down what it saw of
 # the key lifts (lift-days.json, so the next day's page can say which were not seen running), rebuilds
@@ -23,6 +25,9 @@ on:
     - cron: "0,15,30 1 * 12,1,2,3,4 *"
     - cron: "*/15 0 1-7 5 *"
     - cron: "0,15,30 1 1-7 5 *"
+    # 11:00 to 16:00 Japan time, on the hour (the same UTC day: 1 December to 7 May)
+    - cron: "0 2-7 * 12,1,2,3,4 *"
+    - cron: "0 2-7 1-7 5 *"
   workflow_dispatch:
 permissions:
   contents: write
