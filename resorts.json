@@ -1,5 +1,5 @@
 {
- "collected": "2026-12-30 11:23",
+ "collected": "2026-12-30 13:41",
  "resorts": [
   {
    "key": "happo",
@@ -153,7 +153,7 @@
    },
    "runs": {
     "link": "https://www.happo-one.jp/gelande/lift/",
-    "stamp": "2026-12-30 09:47",
+    "stamp": "2026-12-30 13:00",
     "stamp_kind": "last changed",
     "items": [
      {
@@ -209,7 +209,7 @@
      {
       "name": "Kitaone steep, upper",
       "name_ja": "北尾根急斜面 上段",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "Kitaone forest road",
@@ -279,7 +279,7 @@
      {
       "name": "Central",
       "name_ja": "セントラルコース",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "Shirakaba north",
@@ -589,7 +589,7 @@
     {
      "name": "Iimori 1st High-speed Pair",
      "name_ja": "いいもり第1高速ペアリフト",
-     "state": "standby",
+     "state": "open",
      "note": ""
     },
     {
@@ -606,14 +606,14 @@
     }
    ],
    "counts": {
-    "open": 8,
-    "standby": 1,
+    "open": 9,
+    "standby": 0,
     "hours": 1,
     "closed": 4
    },
    "runs": {
     "link": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
-    "stamp": "2026-12-30 11:14",
+    "stamp": "2026-12-30 13:07",
     "stamp_kind": "updated",
     "items": [
      {
@@ -900,16 +900,16 @@
    "site": "https://sanosaka.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_sanosaka/",
    "ok": true,
-   "weather_time": "2026-12-30 11:08",
-   "lift_time": "2026-12-30 11:08",
+   "weather_time": "2026-12-30 13:08",
+   "lift_time": "2026-12-30 13:08",
    "today": true,
    "areas": [
     {
      "area": "",
      "weather": "Cloudy",
      "temp_c": -3,
-     "depth_cm": 30,
-     "new_cm": 30,
+     "depth_cm": 60,
+     "new_cm": null,
      "season_cm": 68,
      "snow": "New snow"
     }
@@ -1012,8 +1012,8 @@
    "site": "https://www.tsugaike.gr.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_tsugaike/",
    "ok": true,
-   "weather_time": "2026-12-30 11:08",
-   "lift_time": "2026-12-30 11:08",
+   "weather_time": "2026-12-30 13:08",
+   "lift_time": "2026-12-30 13:08",
    "today": true,
    "areas": [
     {
@@ -1237,8 +1237,8 @@
    "site": "https://www.hakunori.com/",
    "source": "https://www.hakubavalley.com/weather/detail_norikura/",
    "ok": true,
-   "weather_time": "2026-12-30 11:08",
-   "lift_time": "2026-12-30 11:08",
+   "weather_time": "2026-12-30 13:08",
+   "lift_time": "2026-12-30 13:08",
    "today": true,
    "areas": [
     {
@@ -1404,13 +1404,13 @@
    "site": "https://www.hgp.co.jp/cortina/ski/",
    "source": "https://www.hakubavalley.com/weather/detail_cortina/",
    "ok": true,
-   "weather_time": "2026-12-30 11:09",
-   "lift_time": "2026-12-30 11:09",
+   "weather_time": "2026-12-30 13:09",
+   "lift_time": "2026-12-30 13:09",
    "today": true,
    "areas": [
     {
      "area": "",
-     "weather": "Snow",
+     "weather": "Cloudy",
      "temp_c": null,
      "depth_cm": 160,
      "new_cm": 30,
@@ -1600,8 +1600,8 @@
    "site": "http://www.jiigatake.com/",
    "source": "https://www.hakubavalley.com/weather/detail_jiigatake/",
    "ok": true,
-   "weather_time": "2026-12-30 11:08",
-   "lift_time": "2026-12-30 11:08",
+   "weather_time": "2026-12-30 13:08",
+   "lift_time": "2026-12-30 13:08",
    "today": true,
    "areas": [
     {
