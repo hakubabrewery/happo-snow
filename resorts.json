@@ -1,5 +1,5 @@
 {
- "collected": "2026-12-31 08:33",
+ "collected": "2026-12-31 08:45",
  "resorts": [
   {
    "key": "happo",
@@ -1161,7 +1161,7 @@
    },
    "runs": {
     "link": "https://www.tsugaike.gr.jp/",
-    "stamp": "2026-12-31 08:19",
+    "stamp": "2026-12-31 08:41",
     "stamp_kind": "last changed",
     "items": [
      {
@@ -1182,7 +1182,7 @@
      {
       "name": "Kids Park",
       "name_ja": "キッズパーク",
-      "state": "open"
+      "state": "closed"
      },
      {
       "name": "Han-no-ki Slope",
