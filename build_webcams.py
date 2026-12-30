@@ -21,11 +21,14 @@ restarted, so the list is read again from the resorts' pages on every run. A res
 be read on one run keeps the cameras read last time. The files are rewritten only when the list has
 changed.
 
-Seven of the ten resorts show cameras a program can read (Happo, Goryu, Iwatake, Sanosaka, Tsugaike,
-Kashimayari, and Jiigatake as a link only). Hakuba 47's site refuses a program (403); Norikura's and
-Cortina's sites showed no camera on 2026-12-30. Those three are named at the foot of the page.
+Eight of the ten resorts have cameras a program can read (Happo, Hakuba 47, Goryu, Iwatake, Sanosaka,
+Tsugaike, Kashimayari, and Jiigatake as a link only). Hakuba 47's own site refuses a program (403): its
+camera is read from Hakuba Village's live channel on YouTube instead, the address the CEO gave on
+2026-12-30 (youtube.com/watch?v=nzJj0EZxMqg, "Hakuba47 ライブカメラ" on 白馬村ライブチャンネル). That channel
+also carries a live camera for Iwatake, shown beside Iwatake's panorama. Norikura's and Cortina's sites
+showed no camera on 2026-12-30; those two are named at the foot of the page.
 
-Nine page requests per run. No AI, standard library only. The page has no script.
+Ten page requests per run. No AI, standard library only. The page has no script.
 
     python build_webcams.py <output folder>
     python build_webcams.py <output folder> --from <folder of saved pages>   (for testing)
@@ -175,26 +178,92 @@ def cams_jiigatake(fetch):
 
 
 def cams_sanosaka(fetch):
-    page = fetch("https://sanosaka.jp/")
+    """Sanosaka's front page embeds its one camera, which is the one on Hakuba Village's live channel:
+    if the resort's page cannot be read, the camera is taken from the channel instead."""
     out = []
-    for box in re.findall(r'class="small-camera-box">(.*?)</section>', page, re.S):
-        for src in re.findall(r'<iframe[^>]*?\s(?:data-src|src)="([^"]+)"', box):
-            cam = from_frame(src, {"name": "Slope camera", "name_ja": "", "height": None}, fetch)
-            if cam:
-                out.append(cam)
+    try:
+        for box in re.findall(r'class="small-camera-box">(.*?)</section>', fetch("https://sanosaka.jp/"), re.S):
+            for src in re.findall(r'<iframe[^>]*?\s(?:data-src|src)="([^"]+)"', box):
+                cam = from_frame(src, {"name": "Slope camera", "name_ja": "", "height": None}, fetch)
+                if cam:
+                    out.append(cam)
+    except Exception as e:
+        print("  sanosaka: the resort's page was not read (%s: %s)" % (type(e).__name__, e))
+    if not out:
+        vid = village_camera(fetch, "さのさか")
+        if vid:
+            out.append({"name": "Slope camera", "name_ja": "白馬村ライブチャンネル", "height": None, "kind": "youtube", "id": vid})
     return out
 
 
+# Hakuba Village's live channel on YouTube (白馬村ライブチャンネル), which carries one live camera for each of
+# several resorts. The CEO gave its Hakuba 47 camera on 2026-12-30. A stream's address changes when it is
+# restarted, so the channel's list of streams is read on every run and the camera found by its title.
+VILLAGE_CHANNEL = "https://www.youtube.com/channel/UCPldIceiQxfDX-nHAQOem7w/streams"
+
+
+def village_camera(fetch, piece):
+    """The channel's stream that is live now and has `piece` in its title -> its YouTube id, or None.
+    Raises if the channel's page cannot be read or no longer lists its streams the way this reads them."""
+    m = re.search(r"var ytInitialData = (\{.*?\});</script>", fetch(VILLAGE_CHANNEL), re.S)
+    if not m:
+        raise ValueError("the channel page carries no list of streams")
+    found = []
+
+    def walk(x):
+        if isinstance(x, dict):
+            v = x.get("lockupViewModel")
+            if isinstance(v, dict) and v.get("contentId"):
+                title = ((v.get("metadata") or {}).get("lockupMetadataViewModel") or {}).get("title") or {}
+                found.append((v["contentId"], title.get("content") or "",
+                              "THUMBNAIL_OVERLAY_BADGE_STYLE_LIVE" in json.dumps(v)))
+            for k in x.values():
+                walk(k)
+        elif isinstance(x, list):
+            for k in x:
+                walk(k)
+
+    walk(json.loads(m.group(1)))
+    if not found:
+        raise ValueError("no stream found on the channel page")
+    for vid, title, is_live in found:
+        if is_live and norm(piece) in norm(title) and re.fullmatch(r"[\w-]{11}", vid):
+            return vid
+    return None
+
+
+def cams_hakuba47(fetch):
+    """Hakuba 47's own site refuses a program; its camera is the one on Hakuba Village's live channel."""
+    vid = village_camera(fetch, "Hakuba47")
+    if not vid:
+        return []
+    return [{"name": "Live camera", "name_ja": "白馬村ライブチャンネル", "height": None, "kind": "youtube", "id": vid}]
+
+
 def cams_iwatake(fetch):
-    """Iwatake's front page links its one panorama camera."""
-    m = re.search(r'href="(https://[\w-]+\.panomax\.com/?)"', fetch("https://iwatake-mountain-resort.com/"))
-    cam = from_frame(m.group(1), {"name": "Mountain-top panorama", "name_ja": "", "height": None}, fetch) if m else None
-    return [cam] if cam else []
+    """Iwatake's front page links its one panorama camera; Hakuba Village's live channel carries a
+    second, live one. Either alone is shown if the other cannot be read."""
+    out = []
+    try:
+        m = re.search(r'href="(https://[\w-]+\.panomax\.com/?)"', fetch("https://iwatake-mountain-resort.com/"))
+        cam = from_frame(m.group(1), {"name": "Mountain-top panorama", "name_ja": "", "height": None}, fetch) if m else None
+        if cam:
+            out.append(cam)
+    except Exception as e:
+        print("  iwatake: the resort's page was not read (%s: %s)" % (type(e).__name__, e))
+    try:
+        vid = village_camera(fetch, "岩岳")
+        if vid:
+            out.append({"name": "Live camera", "name_ja": "白馬村ライブチャンネル", "height": None, "kind": "youtube", "id": vid})
+    except Exception as e:
+        print("  iwatake: the village channel was not read (%s: %s)" % (type(e).__name__, e))
+    return out
 
 
 # resort -> (the page a person opens to see the same cameras, the reader)
 CAMERA_PAGES = {
     "happo": ("https://www.happo-one.jp/gelande/livecamera/", cams_happo),
+    "hakuba47": (VILLAGE_CHANNEL, cams_hakuba47),
     "goryu": ("https://www.hakubagoryu.jp/live-camera/", cams_goryu),
     "iwatake": ("https://iwatake.panomax.com/", cams_iwatake),
     "sanosaka": ("https://sanosaka.jp/", cams_sanosaka),
@@ -204,7 +273,6 @@ CAMERA_PAGES = {
 }
 # The resorts with no camera a program can read, and why (looked at on 2026-12-30).
 NO_CAMERAS = {
-    "hakuba47": "its website refuses to be read by a program, so its cameras cannot be listed here",
     "norikura": "no camera was found on its website",
     "cortina": "no camera was found on its website",
 }
@@ -318,7 +386,7 @@ def page(data):
            '<meta name="robots" content="noindex, nofollow">',
            '<title>Hakuba webcams</title>',
            '<meta name="claude:search" content="Webcam pictures from the Hakuba Valley ski resorts in Nagano, Japan, '
-           'on one page: Happo-One, Goryu, Iwatake, Sanosaka, Tsugaike, Kashimayari and Jiigatake. Each picture is '
+           'on one page: Happo-One, Hakuba 47, Goryu, Iwatake, Sanosaka, Tsugaike, Kashimayari and Jiigatake. Each picture is '
            'a recent still from the resort\'s own live camera; tap it to watch the camera live.">',
            '<style>%s%s</style>' % (CSS, CAM_CSS), '</head>', '<body>', '<main>',
            nav("webcams.html"),
@@ -330,8 +398,9 @@ def page(data):
            '</header>']
     for r in with_cams:
         out.append('<div class="rhead"><h2>%s<small>%s</small></h2><a href="%s" target="_blank" rel="noopener">'
-                   'Resort\'s camera page</a>%s</div>'
+                   '%s</a>%s</div>'
                    % (esc(r["name"]), esc(r["name_ja"]), esc(r["link"]),
+                      "Hakuba Village's live channel" if r["link"] == VILLAGE_CHANNEL else "Resort's camera page",
                       '<span class="late">camera page not read on the last check: this is the list from before</span>'
                       if r.get("kept") else ""))
         out.append('<div class="cams">%s</div>' % "".join(card(r, c) for c in r["cams"]))
@@ -346,7 +415,9 @@ def page(data):
                'the resort\'s camera already publishes it. A camera streamed on YouTube shows YouTube\'s own preview '
                'of the live stream, renewed every few minutes; a panorama shows its newest preview; the powder '
                'meter and four of Tsugaike\'s cameras are the same small frames the resorts\' own pages show. A '
-               'picture that looks old (see the time printed on it) means the camera or its stream has stopped.</span>'
+               'picture that looks old (see the time printed on it) means the camera or its stream has stopped. '
+               'Hakuba 47\'s camera, and the live one at Iwatake, are the ones on Hakuba Village\'s own live '
+               'channel on YouTube.</span>'
                '<span>The list of cameras is read again from the resorts\' own pages each time the resort reports '
                'are checked, because a stream gets a new address when it is restarted. Camera list last changed '
                '%s %d %s, %s Japan time.</span></footer>'

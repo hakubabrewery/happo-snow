@@ -1,5 +1,5 @@
 {
- "collected": "2026-12-30 20:01",
+ "collected": "2026-12-30 20:16",
  "resorts": [
   {
    "key": "happo",
@@ -58,9 +58,17 @@
    "name": "Hakuba 47",
    "name_ja": "Hakuba47",
    "site": "https://www.hakuba47.co.jp/winter/",
-   "link": null,
-   "cams": [],
-   "why": "its website refuses to be read by a program, so its cameras cannot be listed here"
+   "link": "https://www.youtube.com/channel/UCPldIceiQxfDX-nHAQOem7w/streams",
+   "cams": [
+    {
+     "name": "Live camera",
+     "name_ja": "白馬村ライブチャンネル",
+     "height": null,
+     "kind": "youtube",
+     "id": "nzJj0EZxMqg"
+    }
+   ],
+   "kept": false
   },
   {
    "key": "goryu",
@@ -122,6 +130,13 @@
      "kind": "panorama",
      "url": "https://iwatake.panomax.com/",
      "picture": "https://panodata.panomax.com/cams/7033/preview_og.jpg"
+    },
+    {
+     "name": "Live camera",
+     "name_ja": "白馬村ライブチャンネル",
+     "height": null,
+     "kind": "youtube",
+     "id": "e3EliJKC6z8"
     }
    ],
    "kept": false
@@ -132,7 +147,15 @@
    "name_ja": "白馬さのさか",
    "site": "https://sanosaka.jp/",
    "link": "https://sanosaka.jp/",
-   "cams": [],
+   "cams": [
+    {
+     "name": "Slope camera",
+     "name_ja": "白馬村ライブチャンネル",
+     "height": null,
+     "kind": "youtube",
+     "id": "XuxdWTzEn8s"
+    }
+   ],
    "kept": false
   },
   {

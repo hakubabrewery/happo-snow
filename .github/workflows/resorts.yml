@@ -8,7 +8,7 @@ name: Hakuba resorts morning page
 # exactly 1 December to 7 May in Japan time, and the program checks the season again itself (--season).
 # 29 small page requests per run for the reports and run lists. Each run also writes down what it saw of
 # the key lifts (lift-days.json, so the next day's page can say which were not seen running), rebuilds
-# the webcam page from the resorts' camera pages (build_webcams.py, 9 requests) and reads the avalanche
+# the webcam page from the resorts' camera pages (build_webcams.py, 10 requests) and reads the avalanche
 # network's newest Hakuba rating (fetch_jan.py, 1 request), so the pages show the most recent one.
 # A failure of either of those two leaves its file as it was and does not stop the reports.
 on:

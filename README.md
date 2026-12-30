@@ -54,9 +54,11 @@ and time it was issued, read from `jan.json` each time the page is opened. The r
 
 `webcams.html` is a third page: one still picture per camera from the resorts' own live cameras,
 grouped by resort. `build_webcams.py` reads each resort's camera page on every run of the resorts job
-(9 page requests) and writes `webcams.html` and `webcams.json`, because a YouTube stream gets a new
+(10 page requests) and writes `webcams.html` and `webcams.json`, because a YouTube stream gets a new
 address whenever it is restarted. No picture is kept or copied here: the reader's phone loads each one
 from where the resort's camera already publishes it (YouTube's own preview of the live stream, a
 panomax.com panorama's newest preview, or the skiday.app frame the resort's own page embeds). A tap
-opens the live view. Hakuba 47's site refuses a program, and Norikura's and Cortina's sites showed no
-camera on 30 December 2026; those three are named at the foot of the page.
+opens the live view. Hakuba 47's own site refuses a program, so its camera is the one on Hakuba
+Village's live channel on YouTube; the same channel gives Iwatake a live camera beside its panorama,
+and Sanosaka's when that resort's own page cannot be read. Norikura's and Cortina's sites showed no
+camera on 30 December 2026; those two are named at the foot of the page.
