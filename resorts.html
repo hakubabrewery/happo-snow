@@ -133,11 +133,20 @@ tr.closed td:first-child{color:var(--ink-2)}
 /* the key lifts the day before, and the avalanche network's rating */
 .yest{grid-column:1/-1;font-size:13px;color:#ffcf8a}
 .yest b{color:#fff;font-weight:700}
-.jan{font-size:13.5px;margin:0;padding:0 2px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;color:#e3ebf8}
-.jan .n{display:inline-block;min-width:18px;border-radius:5px;text-align:center;font-weight:700;font-size:12px;
-  line-height:18px;margin-right:4px}
+.jan{background:linear-gradient(180deg,rgba(23,38,64,.9),rgba(13,22,38,.95));border-radius:var(--r-card);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);padding:14px 18px 16px;font-size:13px;line-height:1.35;color:#e3ebf8}
+.jan .jh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.jan h2{margin:0;min-width:0}
+.jan a{white-space:nowrap;font-size:12.5px;flex:none}
+.jan .jw{margin:5px 0 10px}
+.jan .jw.late{color:var(--s2);font-weight:650}
+.jan .jg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:420px}
+.jan .jk{display:block;font-size:11.5px;color:var(--ink-2);white-space:nowrap;margin:0 0 3px 2px}
+.jan .jv{display:block;border-radius:var(--r-small);padding:5px 3px;text-align:center;font-weight:700;
+  font-size:clamp(11.5px,3.3vw,13px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  border:1px solid rgba(255,255,255,.22)}
+.jan .jv.none{border-style:dashed;color:var(--ink-2);font-weight:400}
 .jan .m{color:var(--ink-2)}
-.jan .late{color:var(--s2);font-weight:650}
 td .no{display:inline-block;min-width:20px;margin-right:6px;font-size:11.5px;font-weight:700;color:var(--ink-2);
   font-variant-numeric:tabular-nums}
 a{color:var(--link)}
@@ -153,6 +162,7 @@ footer{font-size:12.5px;line-height:1.55;color:var(--ink-2);display:flex;flex-di
   .body{padding:12px 14px 14px}
   .stalebox{margin:0 14px 12px}
   .stations{padding:14px 14px 12px}
+  .jan{padding:14px 14px 14px}
   .fig b{font-size:26px}
 }
 @media(max-width:380px){nav .toggle{font-size:12px;padding:8px 2px}}
@@ -165,7 +175,7 @@ footer{font-size:12.5px;line-height:1.55;color:var(--ink-2);display:flex;flex-di
 <h1>Hakuba resorts this morning</h1>
 <p>Wednesday 30 December 2026. Latest change picked up at 20:00 Japan time. 9 of 10 resorts have posted today's report.</p>
 </header>
-<p class="jan" id="jan"><b>Japan Avalanche Network, Hakuba.</b> <span class="m">The most recent rating could not be read just now.</span> <a href="https://nadare.jp/" target="_blank" rel="noopener">Read the bulletin at nadare.jp</a></p>
+<section class="jan" id="jan" aria-label="Avalanche rating"><div class="jh"><h2>Japan Avalanche Network, Hakuba</h2><a href="https://nadare.jp/" target="_blank" rel="noopener" aria-label="Read the bulletin at nadare.jp">Bulletin ›</a></div><div class="jw m">The most recent rating could not be read just now.</div></section>
 <section class="stations" id="stations"><h2>Fresh snow at the weather stations</h2><div class="stgrid"><div class="stn" data-code="48141" data-temp="1"><div class="sname">Hakuba<small>白馬, weather station at 701 m</small></div><div class="snow">Reading the weather agency's figures…</div><div class="stnote sto">Fresh snow, over the last:</div><div class="srow" data-h="6"><span class="sl">6 h</span><span class="strack"><i></i></span><b>–</b></div><div class="srow" data-h="12"><span class="sl">12 h</span><span class="strack"><i></i></span><b>–</b></div><div class="srow" data-h="24"><span class="sl">24 h</span><span class="strack"><i></i></span><b>–</b></div><div class="srow" data-h="48"><span class="sl">48 h</span><span class="strack"><i></i></span><b>–</b></div></div><div class="stn" data-code="48097"><div class="sname">Otari<small>小谷, weather station at 553 m</small></div><div class="snow">Reading the weather agency's figures…</div><div class="stnote sto">Fresh snow, over the last:</div><div class="srow" data-h="6"><span class="sl">6 h</span><span class="strack"><i></i></span><b>–</b></div><div class="srow" data-h="12"><span class="sl">12 h</span><span class="strack"><i></i></span><b>–</b></div><div class="srow" data-h="24"><span class="sl">24 h</span><span class="strack"><i></i></span><b>–</b></div><div class="srow" data-h="48"><span class="sl">48 h</span><span class="strack"><i></i></span><b>–</b></div></div></div><div class="stnote">Measured by the Japan Meteorological Agency and read from it each time this page is opened: <a href="https://www.jma.go.jp/bosai/amedas/#amdno=48141&format=table1h&elems=53414">Hakuba readings</a> and <a href="https://www.jma.go.jp/bosai/amedas/#amdno=48097&format=table1h&elems=53414">Otari readings</a>. Both stations are in the valley, far below the ski slopes, so the resorts' own figures below will differ. The bars share one scale. 48 h is the agency's 24-hour figure added to its 24-hour figure of the day before.<noscript> This chart needs scripts switched on; the links show the same figures.</noscript></div></section>
 <div class="key"><span><i class="dot open"></i>Running</span><span><i class="dot standby"></i>Preparing to open</span><span><i class="dot hours"></i>Outside its hours</span><span><i class="dot closed"></i>Closed</span></div>
 <h2>Hakuba Village</h2>
@@ -595,10 +605,11 @@ footer{font-size:12.5px;line-height:1.55;color:var(--ink-2);display:flex;flex-di
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
   }
-  function pill(word) {
+  function band(name, word) {
     var v = LV[word];
-    if (!v) { return '<span class="m">no rating</span>'; }
-    return '<span><span class="n" style="background:' + COL[v][0] + ';color:' + COL[v][1] + '">' + v + '</span>' + esc(word) + '</span>';
+    return '<div><span class="jk">' + name + '</span>' +
+      (v ? '<span class="jv" style="background:' + COL[v][0] + ';color:' + COL[v][1] + '">' + v + ' ' + esc(word) + '</span>'
+         : '<span class="jv none">no rating</span>') + '</div>';
   }
   fetch('jan.json', { cache: 'no-store' }).then(function (r) {
     if (!r.ok) { throw new Error('jan'); }
@@ -611,12 +622,12 @@ footer{font-size:12.5px;line-height:1.55;color:var(--ink-2);display:flex;flex-di
     var today = now.getUTCFullYear() === +m[1] && now.getUTCMonth() === m[2] - 1 && now.getUTCDate() === +m[3];
     var when = DOW[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MON[d.getUTCMonth()] + ' ' + m[1] + ', ' + m[4];
     var link = /^https:\/\/([a-z0-9-]+\.)*nadare\.jp\//.test(j.url || '') ? j.url : 'https://nadare.jp/';
-    box.innerHTML = '<b>Japan Avalanche Network, Hakuba.</b> ' +
-      (today ? '<span>Issued today, ' + when + ':</span> '
-             : '<span class="late">Most recent rating, issued ' + when + ' (not today’s):</span> ') +
-      '<span class="m">Alpine</span> ' + pill(j.alpine) + ' <span class="m">Treeline</span> ' + pill(j.treeline) +
-      ' <span class="m">Below treeline</span> ' + pill(j.below_treeline) +
-      ' <a href="' + esc(link) + '" target="_blank" rel="noopener">Read the bulletin</a>';
+    box.innerHTML = '<div class="jh"><h2>Japan Avalanche Network, Hakuba</h2><a href="' + esc(link) +
+      '" target="_blank" rel="noopener" aria-label="Read the bulletin at nadare.jp">Bulletin ›</a></div>' +
+      (today ? '<div class="jw">Issued today, ' + when + '</div>'
+             : '<div class="jw late">Most recent rating, issued ' + when + ' (not today’s)</div>') +
+      '<div class="jg">' + band('Alpine', j.alpine) + band('Treeline', j.treeline) +
+      band('Below treeline', j.below_treeline) + '</div>';
   }).then(null, function () {});
 })();
 </script>

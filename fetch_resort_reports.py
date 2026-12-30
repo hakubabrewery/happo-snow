@@ -911,11 +911,20 @@ tr.closed td:first-child{color:var(--ink-2)}
 /* the key lifts the day before, and the avalanche network's rating */
 .yest{grid-column:1/-1;font-size:13px;color:#ffcf8a}
 .yest b{color:#fff;font-weight:700}
-.jan{font-size:13.5px;margin:0;padding:0 2px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;color:#e3ebf8}
-.jan .n{display:inline-block;min-width:18px;border-radius:5px;text-align:center;font-weight:700;font-size:12px;
-  line-height:18px;margin-right:4px}
+.jan{background:linear-gradient(180deg,rgba(23,38,64,.9),rgba(13,22,38,.95));border-radius:var(--r-card);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);padding:14px 18px 16px;font-size:13px;line-height:1.35;color:#e3ebf8}
+.jan .jh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.jan h2{margin:0;min-width:0}
+.jan a{white-space:nowrap;font-size:12.5px;flex:none}
+.jan .jw{margin:5px 0 10px}
+.jan .jw.late{color:var(--s2);font-weight:650}
+.jan .jg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:420px}
+.jan .jk{display:block;font-size:11.5px;color:var(--ink-2);white-space:nowrap;margin:0 0 3px 2px}
+.jan .jv{display:block;border-radius:var(--r-small);padding:5px 3px;text-align:center;font-weight:700;
+  font-size:clamp(11.5px,3.3vw,13px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  border:1px solid rgba(255,255,255,.22)}
+.jan .jv.none{border-style:dashed;color:var(--ink-2);font-weight:400}
 .jan .m{color:var(--ink-2)}
-.jan .late{color:var(--s2);font-weight:650}
 td .no{display:inline-block;min-width:20px;margin-right:6px;font-size:11.5px;font-weight:700;color:var(--ink-2);
   font-variant-numeric:tabular-nums}
 a{color:var(--link)}
@@ -931,6 +940,7 @@ footer{font-size:12.5px;line-height:1.55;color:var(--ink-2);display:flex;flex-di
   .body{padding:12px 14px 14px}
   .stalebox{margin:0 14px 12px}
   .stations{padding:14px 14px 12px}
+  .jan{padding:14px 14px 14px}
   .fig b{font-size:26px}
 }
 @media(max-width:380px){nav .toggle{font-size:12px;padding:8px 2px}}
@@ -941,7 +951,9 @@ footer{font-size:12.5px;line-height:1.55;color:var(--ink-2);display:flex;flex-di
 # Hakuba rating, from jan.json beside the page (fetch_jan.py writes it), with the day and time the
 # network issued it (CEO, 2026-12-30: "We also need the most recent JAN data with the date"). Shown
 # however old it is, because it carries its date; one that is not today's is marked. The colours are
-# the network's own five levels, as on the snow forecast page.
+# the network's own five levels, as on the snow forecast page. Laid out as a small card (CEO, 2026-12-30:
+# "Tidy up the JAN avalanche report zone please. Looks messy now"): the heading with the link to the
+# bulletin, when it was issued, then one box for each height band, each label above its own rating.
 JAN_SCRIPT = r"""
 (function () {
   var box = document.getElementById('jan');
@@ -953,10 +965,11 @@ JAN_SCRIPT = r"""
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
   }
-  function pill(word) {
+  function band(name, word) {
     var v = LV[word];
-    if (!v) { return '<span class="m">no rating</span>'; }
-    return '<span><span class="n" style="background:' + COL[v][0] + ';color:' + COL[v][1] + '">' + v + '</span>' + esc(word) + '</span>';
+    return '<div><span class="jk">' + name + '</span>' +
+      (v ? '<span class="jv" style="background:' + COL[v][0] + ';color:' + COL[v][1] + '">' + v + ' ' + esc(word) + '</span>'
+         : '<span class="jv none">no rating</span>') + '</div>';
   }
   fetch('jan.json', { cache: 'no-store' }).then(function (r) {
     if (!r.ok) { throw new Error('jan'); }
@@ -969,12 +982,12 @@ JAN_SCRIPT = r"""
     var today = now.getUTCFullYear() === +m[1] && now.getUTCMonth() === m[2] - 1 && now.getUTCDate() === +m[3];
     var when = DOW[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MON[d.getUTCMonth()] + ' ' + m[1] + ', ' + m[4];
     var link = /^https:\/\/([a-z0-9-]+\.)*nadare\.jp\//.test(j.url || '') ? j.url : 'https://nadare.jp/';
-    box.innerHTML = '<b>Japan Avalanche Network, Hakuba.</b> ' +
-      (today ? '<span>Issued today, ' + when + ':</span> '
-             : '<span class="late">Most recent rating, issued ' + when + ' (not today’s):</span> ') +
-      '<span class="m">Alpine</span> ' + pill(j.alpine) + ' <span class="m">Treeline</span> ' + pill(j.treeline) +
-      ' <span class="m">Below treeline</span> ' + pill(j.below_treeline) +
-      ' <a href="' + esc(link) + '" target="_blank" rel="noopener">Read the bulletin</a>';
+    box.innerHTML = '<div class="jh"><h2>Japan Avalanche Network, Hakuba</h2><a href="' + esc(link) +
+      '" target="_blank" rel="noopener" aria-label="Read the bulletin at nadare.jp">Bulletin ›</a></div>' +
+      (today ? '<div class="jw">Issued today, ' + when + '</div>'
+             : '<div class="jw late">Most recent rating, issued ' + when + ' (not today’s)</div>') +
+      '<div class="jg">' + band('Alpine', j.alpine) + band('Treeline', j.treeline) +
+      band('Below treeline', j.below_treeline) + '</div>';
   }).then(null, function () {});
 })();
 """
@@ -1244,9 +1257,10 @@ def page(data, maps=None, days=None):
            'report.</p>'
            % (d.strftime("%A"), d.day, d.strftime("%B %Y"), d.strftime("%H:%M"), fresh, len(data["resorts"])),
            '</header>',
-           '<p class="jan" id="jan"><b>Japan Avalanche Network, Hakuba.</b> <span class="m">The most recent rating '
-           'could not be read just now.</span> <a href="https://nadare.jp/" target="_blank" rel="noopener">'
-           'Read the bulletin at nadare.jp</a></p>',
+           '<section class="jan" id="jan" aria-label="Avalanche rating"><div class="jh"><h2>Japan Avalanche Network, '
+           'Hakuba</h2><a href="https://nadare.jp/" target="_blank" rel="noopener" '
+           'aria-label="Read the bulletin at nadare.jp">Bulletin ›</a></div>'
+           '<div class="jw m">The most recent rating could not be read just now.</div></section>',
            stations_chart(),
            '<div class="key">'
            '<span><i class="dot open"></i>Running</span><span><i class="dot standby"></i>Preparing to open</span>'
