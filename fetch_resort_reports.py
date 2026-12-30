@@ -47,7 +47,7 @@ is Hakuba's alone. Without scripts, or if the agency cannot be reached, the char
 links to the agency's pages; the rest of the page needs no scripts.
 
 Two pages are read per resort from the Hakuba Valley site: the Japanese one (figures, statuses and
-notes) and the official English one (lift names and notes), 20 requests, and 9 more for the run
+notes) and the official English one (lift names and notes), 20 requests, one for Happo's own home page (its snow and weather, see use_happo_own), and 9 more for the run
 lists. Nothing else. No AI, standard library only. The resorts' Facebook and Instagram posts cannot
 be read by a program and are not included.
 
@@ -244,6 +244,70 @@ def build(key, name, name_ja, town, site, ja_page, en_page, today):
         })
     r["counts"] = {s: sum(1 for x in r["lifts"] if x["state"] == s) for s in STATE_WORD}
     return r
+
+
+# ------------------------------------------------------------------------- Happo-One's own figures
+#
+# CEO, 2026-12-31: "Can you get the happo data from their own website?" Happo had left its report on the
+# Hakuba Valley site untouched since 29 December (40 cm new, 155 cm deep) while its own home page gave
+# that morning's figures. The home page (happo-one.jp) has one box for each of three measuring points,
+# each with snow depth, new snow, temperature, a weather symbol and its own "Update at" time.
+# Rule: Happo's snow, temperature and weather come from its own page whenever the point shown at the top
+# of the card was updated there later than the Hakuba Valley report; otherwise the Hakuba Valley report
+# stays. Lifts always come from the Hakuba Valley site. The point at the top of the card is Usagidaira
+# (1,400 m), the height the snow forecast page is drawn for; the other two are listed inside the card.
+# The page gives no snow quality and no season total, so those are left out when it is used.
+HAPPO_HOME = "https://www.happo-one.jp/"
+HAPPO_POINTS = {"黒菱": "Kurobishi", "兎平": "Usagidaira", "ゴンドラ山麓駅": "Gondola base station"}
+HAPPO_FIRST = "兎平"
+HAPPO_SKY = {"SUN": "Clear", "CLOUD": "Cloudy", "RAIN": "Rain", "SNOW": "Snow"}  # the page's four symbols
+
+
+def happo_points(page):
+    """Happo's home page -> one row for each measuring point that gives a time, as the page lists them."""
+    rows = []
+    for box in page.split('<div class="condition-box">')[1:]:
+        box = box.split('class="livecam"')[0]
+        name = re.search(r'<span class="jp">(.*?)</span>', box, re.S)
+        stamp = stamp_in(plain((re.search(r'<div class="update">(.*?)</div>', box, re.S) or [None, ""])[1]))
+        if not name or not stamp:
+            continue
+        name = plain(name.group(1))
+        high = re.search(r'<span class="elevation">[^<\d]*([\d,]+)\s*m', box)
+
+        def figure(pattern):
+            m = re.search(pattern, box, re.S)
+            return int(m.group(1)) if m else None
+
+        sky = re.search(r'<div class="weather">\s*<span class="([^"]*)"', box)
+        rows.append({
+            "area": HAPPO_POINTS.get(name, name) + (" (%s m)" % high.group(1) if high else ""),
+            "weather": HAPPO_SKY.get(sky.group(1).strip(), "") if sky else "",
+            "temp_c": figure(r'class="temp">\s*<strong>\s*(-?\d+)\s*</strong>'),
+            "depth_cm": figure(r'積雪</span>\s*<strong>\s*(-?\d+)\s*</strong>'),
+            "new_cm": figure(r'新雪</span>\s*<strong>\s*(-?\d+)\s*</strong>'),
+            "season_cm": None, "snow": "", "time": stamp, "first": name == HAPPO_FIRST,
+        })
+    return rows
+
+
+def use_happo_own(r, page, today):
+    """Put Happo's own figures into its record if they are newer than the Hakuba Valley report.
+    Returns what was done, in words."""
+    rows = happo_points(page)
+    first = next((x for x in rows if x["first"]), None)
+    for x in rows:
+        del x["first"]
+    if not first or first["depth_cm"] is None:
+        raise ValueError("the Usagidaira figures were not found on Happo's own page")
+    if (r.get("weather_time") or "") >= first["time"]:
+        return "the Hakuba Valley report (%s) is as new as Happo's own page (%s): kept" % (r["weather_time"], first["time"])
+    r["hv_weather_time"] = r.get("weather_time")
+    r["areas"] = [first] + [x for x in rows if x is not first]
+    r["weather_time"] = first["time"]
+    r["figures_from"] = HAPPO_HOME
+    r["today"] = first["time"][:10] == today
+    return "snow and weather taken from Happo's own page (%s)" % first["time"]
 
 
 # ------------------------------------------------------------------------- the resorts' own run lists
@@ -564,6 +628,13 @@ def collect(saved=None, previous=None):
                     en_page = None  # the Japanese page alone is enough; names stay in Japanese
             resorts.append(build(key, name, name_ja, town, site, ja_page, en_page, today))
             live.append(key)
+            if key == "happo":
+                try:
+                    own = ((saved / "happo_home.html").read_text(encoding="utf-8", errors="replace")
+                           if saved else get(HAPPO_HOME))
+                    print("  happo: %s" % use_happo_own(resorts[-1], own, today))
+                except Exception as e:  # the Hakuba Valley figures stay as they are
+                    print("  happo: its own page was not used (%s: %s)" % (type(e).__name__, e))
         except Exception as e:
             if key in previous:  # keep the last report read; its own time shows how old it is
                 kept = dict(previous[key])
@@ -864,6 +935,7 @@ header p.late{margin-top:6px;padding:10px 12px;border-radius:var(--r-small);back
 details[open] .more{display:none}
 .body{border-top:1px solid var(--line);padding:12px 18px 16px;display:flex;flex-direction:column;gap:10px}
 .areas{font-size:12.5px;color:var(--ink-2)}
+.areas a{color:var(--link)}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
 td{padding:7px 0;border-bottom:1px solid var(--grid);vertical-align:top}
 tr:last-child td{border-bottom:0}
@@ -1561,9 +1633,15 @@ def page(data, maps=None, days=None):
                             "%s°C" % show(x["temp_c"]), x["weather"]] + bits
                 label = "Measured at %s" % x["area"] if x["area"] else ""
                 if label or bits:
-                    lines.append(esc(". ".join(p for p in [label, ", ".join(b for b in bits if b)] if p) + "."))
+                    lines.append(esc(". ".join(p for p in [label, ", ".join(b for b in bits if b)] if p))
+                                 + (" (%s)" % tm(x["time"], "updated") if x.get("time") else "") + ".")
             if lines:
                 out.append('<div class="areas">%s</div>' % "<br>".join(lines))
+        if r.get("figures_from"):  # Happo: see use_happo_own
+            out.append('<div class="areas">Snow, temperature and weather are from <a href="%s">the resort\'s own '
+                       'website</a>; the figures at the top of this card are the first point listed. Its report '
+                       'on the Hakuba Valley site is older (%s). Lifts are from the Hakuba Valley site.</div>'
+                       % (esc(r["figures_from"]), tm(r.get("hv_weather_time"))))
         if r["lift_time"] and r["lift_time"] != r["weather_time"]:
             out.append('<div class="areas">Lift report updated %s.</div>' % tm(r["lift_time"]))
         if yest_inside:
@@ -1619,7 +1697,8 @@ def page(data, maps=None, days=None):
     out.append('<footer><span>Every figure in a resort\'s card is the resort\'s own report on the Hakuba Valley site '
                '(<a href="https://www.hakubavalley.com/weather/">hakubavalley.com/weather</a>), read by a '
                'program. Snow figures are in centimetres at the point each resort measures. A dash means the '
-               'resort gave no figure.</span>'
+               'resort gave no figure. Happo-One\'s snow, temperature and weather are read from its own website '
+               '(happo-one.jp) whenever those are newer than its report on the Hakuba Valley site.</span>'
                '<span>"Resort\'s report" on a card is the time the resort posted that report, with its snow, '
                'weather and lift figures, on the Hakuba Valley site. It is not the time this page was last '
                'refreshed: the line under the title says when this page last checked the reports. A report '
