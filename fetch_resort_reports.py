@@ -47,7 +47,8 @@ is Hakuba's alone. Without scripts, or if the agency cannot be reached, the char
 links to the agency's pages; the rest of the page needs no scripts.
 
 Two pages are read per resort from the Hakuba Valley site: the Japanese one (figures, statuses and
-notes) and the official English one (lift names and notes), 20 requests, one for Happo's own home page (its snow and weather, see use_happo_own), and 9 more for the run
+notes) and the official English one (lift names and notes), 20 requests, one for Happo's own home page (its snow and weather, see use_happo_own), one for Goryu's lift page
+(lift status comes from the resorts' own sites first, see use_own_lifts), and 9 more for the run
 lists. Nothing else. No AI, standard library only. The resorts' Facebook and Instagram posts cannot
 be read by a program and are not included.
 
@@ -517,6 +518,220 @@ RUN_SOURCES = {
     "jiigatake": ("https://jiigatake.com/gelande/", runs_jiigatake),
 }
 
+# ------------------------------------------------------------- lift status, from the resorts' own sites
+#
+# CEO, 2026-12-31: "Why don't you take the new snow from Hackaba Valley and the lift running data from
+# their site first? Sometimes resorts will update their own site with a lift opening or closing, but
+# not Hackaba Valley site."
+# Each reader below takes one resort's own page and returns (the list's time or None, rows), a row being
+# (the lift's name as the resort writes it, the resort's word or mark for its state, the resort's note).
+# The Hakuba Valley list stays the frame, because its lifts, names and order are what the maps, the
+# marks and the key lifts are tied to: use_own_lifts() gives each lift on it the own site's state.
+# Not read: Happo (the data behind its own map marks every lift "closed today" and was last touched on
+# 17 December), Norikura and Cortina (no lift status found on their sites). Those stay on the Hakuba
+# Valley list. Snow, temperature and weather are not touched here.
+
+# The resorts' words and marks. "shut" is a lift the site only says is not running, without saying
+# whether it is preparing or closed for the day (Tsugaike's map).
+OWN_WORD = {
+    "運行中": "open", "営業中": "open", "○": "open", "◯": "open", "〇": "open", "open": "open",
+    "準備中": "standby", "△": "standby", "standby": "standby",
+    "運休中": "closed", "運休": "closed", "停止中": "closed", "×": "closed", "✕": "closed", "✖": "closed",
+    "営業終了": "hours", "運行終了": "hours", "営業時間外": "hours", "終了": "hours",
+    "shut": "shut",
+}
+# A lift the resort's own site names differently from the Hakuba Valley site: own name -> Hakuba Valley name.
+LIFT_ALIAS = {
+    "iwatake": {"沢リフト": "沢"},
+    "tsugaike": {"栂第2ペアリフト": "つが第2ペアリフト"},
+    "jiigatake": {"トロイカ": "ちびっこトロイカ"},
+}
+GORYU_LIFTS = "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/"
+
+
+def table_rows(part):
+    """The cells of each row of the first table in this piece of a page, as text."""
+    return [[plain(c) for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
+            for row in re.findall(r"<tr.*?</tr>", part, re.S)]
+
+
+def lifts_goryu(fetch, hakuba47=False):
+    """Goryu's lift page lists Goryu's lifts in two sections and Hakuba 47's in a third, each with its time."""
+    rows, stamps = [], []
+    for title, updated, body in re.findall(
+            r'<h2 class="c-status-table__title">(.*?)</h2>\s*<p class="c-status-table__update">(.*?)</p>'
+            r'.*?<table>(.*?)</table>', fetch(GORYU_LIFTS), re.S):
+        if ("47" in plain(title)) != hakuba47:
+            continue
+        stamps.append(stamp_in(plain(updated)) or "")
+        rows += [(c[0], c[1], c[3] if len(c) > 3 else "") for c in table_rows(body) if len(c) >= 2 and c[0]]
+    return max(stamps, default="") or None, rows
+
+
+def lifts_hakuba47(fetch):
+    return lifts_goryu(fetch, hakuba47=True)
+
+
+def lifts_iwatake(fetch):
+    page = fetch("https://iwatake-mountain-resort.com/winter/course_lift")
+    rows = []
+    for body in re.findall(r'<table class="lift"[^>]*>(.*?)</table>', page, re.S):
+        rows += [(c[0], c[1], c[4] if len(c) > 4 else "") for c in table_rows(body) if len(c) >= 2 and c[0]]
+    m = re.search(r'class="lift_update_data">([^<]*)', page)
+    return stamp_in(m.group(1)) if m else None, rows
+
+
+def lifts_sanosaka(fetch):
+    """Sanosaka's front page. The time printed there is the time the page was opened, so none is used."""
+    page = fetch("https://sanosaka.jp/")
+    i = page.find("リフト運行情報")
+    rows = []
+    if i >= 0:
+        rows = [(c[0], c[1], c[3] if len(c) > 3 else "") for c in table_rows(page[i:page.find("</table>", i)])
+                if len(c) >= 2 and c[0]]
+    return None, rows
+
+
+def lifts_tsugaike(fetch):
+    """Tsugaike: the same map and status feed as its runs (runs_tsugaike), one digit for each lift.
+    The map's digits do not tell a lift that is preparing from one closed for the day."""
+    m = re.search(r'data-page="([^"]*)"', fetch(TSUGAIKE_MAP))
+    if not m:
+        raise ValueError("the map page carries no lift names")
+    nav = json.loads(html.unescape(m.group(1)))["props"]["navData"]
+    named = sorted((v for v in nav.values() if v.get("dataType") == "lifts"), key=lambda v: v["index"])
+    feed = fetch(TSUGAIKE_LIVE).split()
+    digits = next((x[1:] for x in feed if re.fullmatch(r"l\d+", x)), "")
+    if len(digits) != len(named):
+        raise ValueError("the status feed has %d lifts and the map %d" % (len(digits), len(named)))
+    word = {"1": "open", "5": "open", "6": "open", "7": "open", "8": "open", "2": "standby", "3": "standby"}
+    rows = []
+    for v, digit in zip(named, digits):
+        p = v.get("properties", {})
+        name = (p.get("name_ja") or p.get("name") or "").strip()
+        if name:
+            rows.append((name, word.get(digit, "shut"), ""))
+    t = next((x[1:] for x in feed if re.fullmatch(r"t\d{9,11}", x)), None)
+    return (datetime.fromtimestamp(int(t), JST).strftime("%Y-%m-%d %H:%M") if t else None), rows
+
+
+def lifts_kashimayari(fetch):
+    page = fetch("https://www.kashimayari.net/snow/fields/")
+    i = page.find('fields-course-lift-info_name">リフト運行情報')
+    if i < 0:
+        raise ValueError("no lift list on the page")
+    j = page.find('fields-course-lift-info_header"', i)
+    part = page[i:j if j > 0 else len(page)]
+    rows = []
+    for piece in part.split('fields-course-lift-info_table-no">')[1:]:
+        name = re.search(r'fields-course-lift-info_table-course">(.*?)</div>', piece, re.S)
+        mark = re.search(r'fields-course-lift-info_table-status_\d+">(.*?)</div>', piece, re.S)
+        if name and mark:
+            rows.append((plain(name.group(1)), plain(mark.group(1)), ""))
+    m = re.search(r'fields-course-lift-info_update-time">([^<]*)', part)
+    return stamp_in(m.group(1)) if m else None, rows
+
+
+def lifts_jiigatake(fetch):
+    page = fetch("https://jiigatake.com/gelande/")
+    i = page.find("リフト一覧")
+    rows = []
+    if i >= 0:
+        rows = [(plain(name), plain(state), "") for name, state in re.findall(
+            r'm-operation-card__name">(.*?)</p>\s*<p class="m-operation-card__status">(.*?)</p>',
+            page[i:page.find("</ul>", i)], re.S)]
+    m = re.search(r'<time datetime="([^"]*)"', page)
+    return stamp_in(m.group(1)) if m else None, rows
+
+
+# resort -> (the page a reader can follow, the reader)
+OWN_LIFTS = {
+    "hakuba47": (GORYU_LIFTS, lifts_hakuba47),
+    "goryu": (GORYU_LIFTS, lifts_goryu),
+    "iwatake": ("https://iwatake-mountain-resort.com/winter/course_lift", lifts_iwatake),
+    "sanosaka": ("https://sanosaka.jp/", lifts_sanosaka),
+    "tsugaike": ("https://www.tsugaike.gr.jp/", lifts_tsugaike),
+    "kashimayari": ("https://www.kashimayari.net/snow/fields/#lift", lifts_kashimayari),
+    "jiigatake": ("https://jiigatake.com/gelande/", lifts_jiigatake),
+}
+
+
+def use_own_lifts(r, stamp, rows, today, link, before=None):
+    """Give each lift on the resort's Hakuba Valley list the state its own site shows. Returns what was
+    done, in words. `before` is the resort's record from the last check, if there was one.
+
+    The own site comes first (CEO, 2026-12-31). It is set aside altogether only if it carries a time
+    that is not today's and the Hakuba Valley lift report is no older. Lift by lift:
+      - the own site says running, preparing, closed or finished for the day: that is the state;
+      - it says preparing and the Hakuba Valley site says outside its hours (a night lift in the
+        morning): outside its hours, the finer of the two;
+      - it only says not running ("shut"): the Hakuba Valley word if that is also a not-running one,
+        otherwise closed;
+      - it does not list the lift, or uses a word this program does not know: the Hakuba Valley state stays.
+    The newer change wins. The CEO's reason for the own site was that a resort sometimes changes a
+    lift on one site and not the other, and on 31 December that was seen the other way round too
+    (Iwatake's View 2: open on the Hakuba Valley site while Iwatake's own page, updated half an hour
+    earlier, still said preparing). Neither site gives a time for a single lift, so each lift
+    remembers what both sites said at the last check ("own", "hv") and which one it is following
+    ("lead"). If only one site has changed its word since then, that site is followed from now on;
+    if both or neither have, nothing changes. A lift seen for the first time follows the own site.
+    The resort's note replaces the Hakuba Valley note when the own site's state is the one shown and
+    differs from the Hakuba Valley one."""
+    if stamp and stamp[:10] != today and (r.get("lift_time") or "") >= stamp:
+        return ("its own lift list is not today's (%s) and the Hakuba Valley one (%s) is no older: the "
+                "Hakuba Valley list is kept" % (stamp, r.get("lift_time")))
+    alias = {norm(k): norm(v) for k, v in LIFT_ALIAS.get(r["key"], {}).items()}
+    own = {}
+    for name, word, note in rows:
+        if norm(name) == "リフト名":  # a heading row
+            continue
+        state = OWN_WORD.get(norm(word))
+        if not state:
+            print("  %s: its own site uses a lift word this program does not know: %s (%s)" % (r["key"], word, name))
+            continue
+        own[alias.get(norm(name), norm(name))] = (state, note)
+    earlier = {norm(x["name_ja"]): x for x in (before or {}).get("lifts", [])}
+    differ, newer, rest = [], [], []
+    for x in r["lifts"]:
+        hit = own.get(norm(x["name_ja"]))
+        if not hit:
+            rest.append(x["name"])
+            continue
+        said, note = hit
+        hv = x["state"]
+        lead = "own"
+        old = earlier.get(norm(x["name_ja"]))
+        if old and "own" in old and "hv" in old:
+            lead = old.get("lead") or "own"
+            own_moved, hv_moved = old["own"] != said, old["hv"] != hv
+            if own_moved != hv_moved:
+                lead = "own" if own_moved else "hv"
+        x["own"], x["hv"], x["lead"] = said, hv, lead
+        state = said
+        if said == "shut":
+            state = hv if hv != "open" else "closed"
+        elif said == "standby" and hv == "hours":
+            state = "hours"
+        if state == hv:
+            if note and not x["note"]:
+                x["note"] = note_text(note, "")
+        elif lead == "own":
+            differ.append("%s %s -> %s" % (x["name_ja"], hv, state))
+            x["state"] = state
+            x["note"] = note_text(note, "") if note else ""
+        else:
+            newer.append(x["name"])
+    if len(rest) == len(r["lifts"]):
+        raise ValueError("none of its own lift names matches the Hakuba Valley list")
+    r["counts"] = {s: sum(1 for x in r["lifts"] if x["state"] == s) for s in STATE_WORD}
+    r["lifts_from"], r["own_lift_time"], r["lifts_hv_only"], r["lifts_hv_newer"] = link, stamp, rest, newer
+    return "lifts from its own site (%s), %d matched%s%s%s" % (
+        stamp or "no time given", len(r["lifts"]) - len(rest),
+        ", shown differently from the Hakuba Valley list: %s" % "; ".join(differ) if differ else "",
+        ", the Hakuba Valley site's newer change kept for: %s" % ", ".join(newer) if newer else "",
+        ", not on its own list: %s" % ", ".join(rest) if rest else "")
+
+
 # English for the run names, written by hand on 2026-12-28. A name not here is shown as the resort writes it.
 RUN_EN = {norm(k): v for k, v in {
     # Happo-One
@@ -675,6 +890,18 @@ def collect(saved=None, previous=None):
             r["runs"] = previous.get(r["key"], {}).get("runs")
             print("  %s for %s (%s: %s)" % ("kept the last run list" if r["runs"] else "no run list",
                                            r["key"], type(e).__name__, e))
+
+    # Lift status, from the resorts' own sites first (use_own_lifts). A resort kept from the last run
+    # already carries it. If the own site cannot be read the Hakuba Valley list stays as it is.
+    for r in resorts:
+        if not r["ok"] or r["key"] not in live or r["key"] not in OWN_LIFTS:
+            continue
+        link, reader = OWN_LIFTS[r["key"]]
+        try:
+            stamp, rows = reader(fetch)
+            print("  %s: %s" % (r["key"], use_own_lifts(r, stamp, rows, today, link, previous.get(r["key"]))))
+        except Exception as e:
+            print("  %s: its own lift list was not used (%s: %s)" % (r["key"], type(e).__name__, e))
     return {"collected": now.strftime("%Y-%m-%d %H:%M"), "resorts": resorts}, live
 
 
@@ -1645,7 +1872,16 @@ def page(data, maps=None, days=None):
                        'website</a>; the figures at the top of this card are the first point listed. Its report '
                        'on the Hakuba Valley site is from %s. Lifts are from the Hakuba Valley site.</div>'
                        % (esc(r["figures_from"]), tm(r.get("hv_weather_time"))))
-        if r["lift_time"] and r["lift_time"] != r["weather_time"]:
+        if r.get("lifts_from"):  # see use_own_lifts
+            rest, newer = r.get("lifts_hv_only") or [], r.get("lifts_hv_newer") or []
+            out.append('<div class="areas">Lift status is from <a href="%s">the resort\'s own website</a>%s.%s%s</div>'
+                       % (esc(r["lifts_from"]),
+                          " (%s)" % tm(r["own_lift_time"], "updated") if r.get("own_lift_time") else "",
+                          " The Hakuba Valley site has changed these more recently, so its word is shown: %s."
+                          % esc(", ".join(newer)) if newer else "",
+                          " Not listed there, so from the Hakuba Valley site: %s." % esc(", ".join(rest))
+                          if rest else ""))
+        elif r["lift_time"] and r["lift_time"] != r["weather_time"]:
             out.append('<div class="areas">Lift report updated %s.</div>' % tm(r["lift_time"]))
         if yest_inside:
             out.append('<div class="areas">%s</div>' % yest_inside)
@@ -1702,6 +1938,12 @@ def page(data, maps=None, days=None):
                'program. Snow figures are in centimetres at the point each resort measures. A dash means the '
                'resort gave no figure. Happo-One\'s snow, temperature and weather are read from its own website '
                '(happo-one.jp) when it has updated them today, and otherwise from whichever report is newer.</span>'
+               '<span>Whether a lift is running is read from the resort\'s own website first, for the seven '
+               'resorts that publish it in a form a program can read (Hakuba 47, Goryu, Iwatake, Sanosaka, '
+               'Tsugaike, Kashimayari and Jiigatake), because a resort sometimes changes a lift there and not '
+               'on the Hakuba Valley site. If the Hakuba Valley site changes a lift after the resort\'s own '
+               'site last did, that newer change is shown and the card says so. Happo-One, Norikura and '
+               'Cortina lifts are from the Hakuba Valley site.</span>'
                '<span>"Resort\'s report" on a card is the time the resort posted that report, with its snow, '
                'weather and lift figures, on the Hakuba Valley site. It is not the time this page was last '
                'refreshed: the line under the title says when this page last checked the reports. A report '
