@@ -731,13 +731,13 @@ def yesterday_lines(days, today, key):
     name = "%s %d %s" % (day.strftime("%a"), day.day, day.strftime("%b"))
     lifts = "lift" if len(k["labels"]) == 1 else "lifts"
     if not k["checks"]:
-        return "", ('Key %s (%s): no check was made yesterday (%s), so the page cannot say whether %s ran.'
+        return "", ('Key %s (%s): no check was made on %s, so the page cannot say whether %s ran.'
                     % (lifts, esc(and_list(k["labels"])), name, "it" if len(k["labels"]) == 1 else "they"))
     n = len(k["checks"])
     span = ("%d checks between %s and %s" % (n, k["checks"][0], k["checks"][-1]) if n > 1
             else "one check at %s" % k["checks"][0])
     if not k["midday"]:
-        return "", ('Key %s (%s) yesterday (%s): %s, none between %s and %s, so the page cannot say whether %s ran.'
+        return "", ('Key %s (%s) on %s: %s, none between %s and %s, so the page cannot say whether %s ran.'
                     % (lifts, esc(and_list(k["labels"])), name, span, MIDDAY[0], MIDDAY[1],
                        "it" if len(k["labels"]) == 1 else "they"))
     not_seen = [label for label, ran, seen, _ in k["lifts"] if seen and not ran]
@@ -749,11 +749,11 @@ def yesterday_lines(days, today, key):
             bits.append("%s was running at the %s check" % (esc(label), ran))
         else:
             bits.append("%s was not running at any check%s" % (esc(label), " (the resort's note: %s)" % esc(note) if note else ""))
-    inside = "Key %s yesterday (%s), from %s: %s." % (lifts, name, span, "; ".join(bits))
+    inside = "Key %s on %s, from %s: %s." % (lifts, name, span, "; ".join(bits))
     front = ""
     if not_seen:
-        front = ('<span class="yest">Not seen running yesterday: <b>%s</b> (%s)</span>'
-                 % (esc(and_list(not_seen)), "%d checks" % n if n > 1 else "one check"))
+        front = ('<span class="yest">Not seen running <span class="yd" data-day="%s">on %s</span>: <b>%s</b> (%s)</span>'
+                 % (day.strftime("%Y-%m-%d"), name, esc(and_list(not_seen)), "%d checks" % n if n > 1 else "one check"))
     return front, inside
 
 
@@ -777,12 +777,24 @@ def show(n, unit=""):
     return "–" if n is None else "%s%s" % (n, unit)
 
 
-def short_time(stamp, today):
-    """'2026-12-28 07:08' -> '07:08' today, otherwise '27 Dec 08:27'."""
+def full_time(stamp):
+    """'2026-12-28 07:08' -> '28 Dec 07:08'. The date is always written, because the page is also read on
+    later days; the reader's browser turns it into "today" or "yesterday" (TIME_SCRIPT)."""
     if not stamp:
         return "no time given"
     d = datetime.strptime(stamp, "%Y-%m-%d %H:%M")
-    return d.strftime("%H:%M") if stamp[:10] == today else "%d %s" % (d.day, d.strftime("%b %H:%M"))
+    return "%d %s" % (d.day, d.strftime("%b %H:%M"))
+
+
+def tm(stamp, pre="", hide_today=False):
+    """A time on the page, with the words that go before it. TIME_SCRIPT rewrites it for the day the page
+    is read on, marks it if it is not that day's, and hides it if it is and hide_today is set."""
+    lead = pre + " " if pre else ""
+    if not stamp:
+        return esc(lead + "no time given")
+    return '<span class="tm" data-t="%s"%s%s>%s</span>' % (
+        esc(stamp), ' data-pre="%s"' % esc(pre) if pre else "", ' data-today="hide"' if hide_today else "",
+        esc(lead + full_time(stamp)))
 
 
 CSS = """
@@ -833,8 +845,12 @@ summary::-webkit-details-marker{display:none}
 summary:focus-visible{outline:2px solid var(--s1);outline-offset:-3px;border-radius:var(--r-card)}
 .name{font-size:20px;font-weight:800;line-height:1.2;letter-spacing:-.01em}
 .name small{font-weight:400;font-size:11.5px;color:var(--ink-2);margin-left:8px;letter-spacing:0}
-.when{font-size:11.5px;color:var(--ink-2);text-align:right;white-space:nowrap;padding-top:5px}
-.when.stale{color:var(--s2);font-weight:650}
+.name{grid-column:1/-1}
+.when{grid-column:1/-1;font-size:12.5px;color:var(--ink-2);margin-top:-3px}
+.when.stale,.tm.late{color:var(--s2);font-weight:650}
+details.old .fig b{opacity:.5}
+header p.late{margin-top:6px;padding:10px 12px;border-radius:var(--r-small);background:rgba(255,145,80,.12);
+  color:#ffb489;font-size:14px}
 .figs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 18px;align-items:baseline;font-variant-numeric:tabular-nums}
 .fig{white-space:nowrap}
 .fig b{font-size:30px;font-weight:800;letter-spacing:-.03em;color:#fff}
@@ -846,8 +862,6 @@ summary:focus-visible{outline:2px solid var(--s1);outline-offset:-3px;border-rad
 .tally{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#c3d0e6;font-variant-numeric:tabular-nums}
 .more{grid-column:1/-1;font-size:12.5px;color:var(--link)}
 details[open] .more{display:none}
-.stalebox{margin:0 18px 12px;padding:8px 12px;border-radius:var(--r-small);background:rgba(255,145,80,.12);
-  color:#ffb489;font-size:12.5px}
 .body{border-top:1px solid var(--line);padding:12px 18px 16px;display:flex;flex-direction:column;gap:10px}
 .areas{font-size:12.5px;color:var(--ink-2)}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
@@ -940,7 +954,6 @@ footer{font-size:12.5px;line-height:1.55;color:var(--ink-2);display:flex;flex-di
   .toggle{flex:1 1 auto;padding:8px 4px;font-size:13px}
   summary{padding:14px 14px 12px}
   .body{padding:12px 14px 14px}
-  .stalebox{margin:0 14px 12px}
   .stations{padding:14px 14px 12px}
   .jan{padding:14px 14px 14px}
   .fig b{font-size:26px}
@@ -990,6 +1003,112 @@ JAN_SCRIPT = r"""
              : '<div class="jw late">Most recent rating, issued ' + when + ' (not today’s)</div>') +
       '<div class="jg">' + band('Alpine', j.alpine) + band('Treeline', j.treeline) +
       band('Below treeline', j.below_treeline) + '</div>';
+  }).then(null, function () {});
+})();
+"""
+
+
+# CEO, 2026-12-31: "I think it should be clearer about when the fresh snow depth and information is
+# actually from, as in if it's from yesterday and not up to date. Also the time where it says updated,
+# is that when the web page is updated, this one, or when the resorts web page was updated, or it
+# doesn't really make sense at the moment."
+# The page is built when a report changes, but it is read later, sometimes the next morning before the
+# first check of the day. So the page is written with full dates, and this script, run in the reader's
+# browser, words every time for the day it is read on (Japan time, whatever the phone is set to):
+#   - each card: "Resort's report: today 07:02", or in orange "yesterday 19:08", and the card is marked
+#     old (its figures dimmed) when the report is not today's;
+#   - the line under the title: when this page last checked the reports. Every check is written to
+#     lift-days.json, changed report or not, so the newest check is read from there; if that fails the
+#     time of the last change (data-collected) is used. If there has been no check today the line says so;
+#   - the run lists' times, and the day "Not seen running" is about.
+TIME_SCRIPT = r"""
+(function () {
+  var DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September',
+    'October', 'November', 'December'];
+  var lastCheck = null;  // the newest check in lift-days.json, once it has been read
+  function parse(s) {  // '2026-12-30 07:02' or '2026-12-30' -> the day's number, its date and the time
+    var m = /^(\d{4})-(\d\d)-(\d\d)(?: (\d\d:\d\d))?/.exec(s || '');
+    if (!m) { return null; }
+    var d = Date.UTC(+m[1], m[2] - 1, +m[3]);
+    return { n: Math.round(d / 864e5), d: new Date(d), at: m[4] || '' };
+  }
+  function shortDay(p) { return DOW[p.d.getUTCDay()] + ' ' + p.d.getUTCDate() + ' ' + MON[p.d.getUTCMonth()]; }
+  function words(p, t) {
+    var back = t - p.n;
+    return (back === 0 ? 'today' : back === 1 ? 'yesterday' : shortDay(p)) + (p.at ? ' ' + p.at : '');
+  }
+  function draw() {
+    var t = Math.floor((Date.now() + 9 * 3600e3) / 864e5);  // today's number by the Japan clock
+    var head = document.getElementById('asof');
+    var seen = head ? parse(head.getAttribute('data-collected')) : null;
+    if (lastCheck && (!seen || lastCheck.n > seen.n || (lastCheck.n === seen.n && lastCheck.at > seen.at))) {
+      seen = lastCheck;
+    }
+    var checked = !!seen && seen.n === t;
+    var i, el, p, w, now, fresh = 0;
+    var cards = document.querySelectorAll('details[data-rep]');
+    for (i = 0; i < cards.length; i++) {
+      el = cards[i];
+      p = parse(el.getAttribute('data-rep'));
+      w = el.querySelector('.when');
+      if (!p || !w) { continue; }
+      now = p.n === t;
+      if (now) { fresh++; }
+      el.className = now ? '' : 'old';
+      w.className = now ? 'when' : 'when stale';
+      w.textContent = 'Resort’s report: ' + words(p, t) + (now || !checked ? '' : '. Nothing posted yet today.');
+    }
+    var times = document.querySelectorAll('.tm[data-t]');
+    for (i = 0; i < times.length; i++) {
+      el = times[i];
+      p = parse(el.getAttribute('data-t'));
+      if (!p) { continue; }
+      now = p.n === t;
+      el.className = now ? 'tm' : 'tm late';
+      el.hidden = now && el.getAttribute('data-today') === 'hide';
+      el.textContent = (el.getAttribute('data-pre') ? el.getAttribute('data-pre') + ' ' : '') + words(p, t);
+    }
+    var days = document.querySelectorAll('.yd[data-day]');
+    for (i = 0; i < days.length; i++) {
+      p = parse(days[i].getAttribute('data-day'));
+      if (p) { days[i].textContent = t - p.n === 1 ? 'yesterday' : 'on ' + shortDay(p); }
+    }
+    if (head && seen) {
+      var d = new Date(t * 864e5);
+      var date = DAY[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MONTH[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+      if (checked) {
+        head.className = '';
+        head.textContent = date + '. Resorts’ reports last checked today at ' + seen.at + ' Japan time. ' + fresh +
+          ' of ' + head.getAttribute('data-total') + ' resorts have posted today’s report.';
+      } else {
+        head.className = 'late';
+        head.textContent = 'Not checked yet today (' + date + '). The resorts’ reports were last checked ' +
+          words({ n: seen.n, d: seen.d, at: '' }, t) + ' at ' + seen.at +
+          ' Japan time, so everything below is from then or earlier.';
+      }
+    }
+  }
+  draw();
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { draw(); } });
+  window.addEventListener('pageshow', draw);
+  if (!window.fetch) { return; }
+  fetch('lift-days.json', { cache: 'no-store' }).then(function (r) {
+    if (!r.ok) { throw new Error('days'); }
+    return r.json();
+  }).then(function (j) {
+    var best = '', day, key, rows, at;
+    for (day in j.days) {
+      for (key in j.days[day]) {
+        rows = j.days[day][key];
+        at = rows.length ? day + ' ' + rows[rows.length - 1][0] : '';
+        if (at > best) { best = at; }
+      }
+    }
+    lastCheck = parse(best);
+    draw();
   }).then(null, function () {});
 })();
 """
@@ -1314,13 +1433,7 @@ def runs_in_words(r, on_map, has_map, today):
     A run with no line on the map carries a star, unless none of the resort's runs has a line."""
     runs = r["runs"]
     stamp = runs.get("stamp")
-    if not stamp:
-        when = "the resort gives no time for it"
-    elif stamp[:10] == today:
-        when = "%s %s" % (runs.get("stamp_kind") or "updated", short_time(stamp, today))
-    else:
-        when = '<span class="late">%s %s, not today</span>' % (runs.get("stamp_kind") or "updated",
-                                                             esc(short_time(stamp, today)))
+    when = tm(stamp, runs.get("stamp_kind") or "updated") if stamp else "the resort gives no time for it"
     out = ['<div class="runsaid">', '<div class="head"><b>Runs, from the resort\'s own list</b> (%s)</div>' % when]
     star = has_map and bool(on_map)
     starred = False
@@ -1348,8 +1461,8 @@ def runs_tally(r, today):
     n = {s: sum(1 for x in runs["items"] if x["state"] == s) for s in RUN_WORD}
     said = "%d open" % n["open"] + (" and %d part open" % n["part"] if n["part"] else "")
     old = ""
-    if runs.get("stamp") and runs["stamp"][:10] != today:
-        old = ' <span class="when stale">list from %s</span>' % esc(short_time(runs["stamp"], today))
+    if runs.get("stamp"):  # shown only when the list is not from the day the page is read on
+        old = " " + tm(runs["stamp"], "list from", hide_today=True)
     return ('<span class="tally"><span class="runs">Runs: <b>%s</b> of %d listed%s</span></span>'
             % (said, len(runs["items"]), old))
 
@@ -1377,9 +1490,12 @@ def page(data, maps=None, days=None):
            nav("resorts.html"),  # the same switch sits at the top of the snow forecast page (index.html)
            '<header>',
            '<h1>Hakuba resorts this morning</h1>',
-           '<p>%s %d %s. Latest change picked up at %s Japan time. %d of %d resorts have posted today\'s '
-           'report.</p>'
-           % (d.strftime("%A"), d.day, d.strftime("%B %Y"), d.strftime("%H:%M"), fresh, len(data["resorts"])),
+           # TIME_SCRIPT rewrites this line for the day the page is read on, and says so if the reports
+           # have not been checked that day.
+           '<p id="asof" data-collected="%s" data-total="%d">The resorts\' reports as read on %s %d %s at %s '
+           'Japan time. %d of %d resorts had posted a report that day.</p>'
+           % (esc(data["collected"]), len(data["resorts"]), d.strftime("%A"), d.day, d.strftime("%B %Y"),
+              d.strftime("%H:%M"), fresh, len(data["resorts"])),
            '</header>',
            '<section class="jan" id="jan" aria-label="Avalanche rating"><div class="jh"><h2>Japan Avalanche Network, '
            'Hakuba</h2><a href="https://nadare.jp/" target="_blank" rel="noopener" '
@@ -1409,12 +1525,11 @@ def page(data, maps=None, days=None):
         c = r["counts"]
         total = len(r["lifts"]) or 1
         stamp = r["weather_time"] or r["lift_time"]
-        out.append('<details class="%s">' % ("" if r["today"] else "old"))
+        out.append('<details class="%s" data-rep="%s">' % ("" if r["today"] else "old", esc(stamp or "")))
         out.append('<summary>')
         out.append('<span class="name">%s<small>%s</small></span>' % (esc(r["name"]), esc(r["name_ja"])))
-        out.append('<span class="when%s">%s</span>' % ("" if r["today"] else " stale",
-                                                       esc(("updated " if r["today"] else "last report ")
-                                                           + short_time(stamp, today))))
+        out.append('<span class="when%s">Resort\'s report: %s</span>' % ("" if r["today"] else " stale",
+                                                                         esc(full_time(stamp))))
         if a:
             out.append('<span class="figs">'
                        '<span class="fig new"><b>%s</b><span>cm new</span></span>'
@@ -1434,9 +1549,6 @@ def page(data, maps=None, days=None):
                    % ("map and" if r["key"] in maps else "list of", len(r["lifts"]),
                       " and the run list" if r.get("runs") else ""))
         out.append('</summary>')
-        if not r["today"]:
-            out.append('<p class="stalebox">Not updated yet today. These are the figures from %s.</p>'
-                       % esc(short_time(stamp, today)))
         out.append('<div class="body">')
         if r["areas"]:
             lines = []
@@ -1453,7 +1565,7 @@ def page(data, maps=None, days=None):
             if lines:
                 out.append('<div class="areas">%s</div>' % "<br>".join(lines))
         if r["lift_time"] and r["lift_time"] != r["weather_time"]:
-            out.append('<div class="areas">Lift report updated %s.</div>' % esc(short_time(r["lift_time"], today)))
+            out.append('<div class="areas">Lift report updated %s.</div>' % tm(r["lift_time"]))
         if yest_inside:
             out.append('<div class="areas">%s</div>' % yest_inside)
         has_map = r["key"] in maps and r["lifts"]
@@ -1508,6 +1620,10 @@ def page(data, maps=None, days=None):
                '(<a href="https://www.hakubavalley.com/weather/">hakubavalley.com/weather</a>), read by a '
                'program. Snow figures are in centimetres at the point each resort measures. A dash means the '
                'resort gave no figure.</span>'
+               '<span>"Resort\'s report" on a card is the time the resort posted that report, with its snow, '
+               'weather and lift figures, on the Hakuba Valley site. It is not the time this page was last '
+               'refreshed: the line under the title says when this page last checked the reports. A report '
+               'from an earlier day is written in orange and its figures are dimmed.</span>'
                '<span>Which runs are open comes from each resort\'s own website (linked in its card as '
                '"Resort\'s run list"), with the time the resort gives for it. A run is shown open only because '
                'that list says so; nothing is worked out from the lifts. Cortina publishes no run list a '
@@ -1528,7 +1644,8 @@ def page(data, maps=None, days=None):
                '7 May, and this page is rebuilt whenever one has changed.</span>'
                '<span>Map lines: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> '
                'contributors.</span></footer>' % MIDDAY)
-    out += ['</main>', '<script>%s</script>' % STATION_SCRIPT, '<script>%s</script>' % JAN_SCRIPT, '</body>', '</html>']
+    out += ['</main>', '<script>%s</script>' % TIME_SCRIPT, '<script>%s</script>' % STATION_SCRIPT,
+            '<script>%s</script>' % JAN_SCRIPT, '</body>', '</html>']
     return "\n".join(out) + "\n"
 
 
