@@ -1,5 +1,5 @@
 {
- "collected": "2026-12-30 20:16",
+ "collected": "2026-12-31 08:29",
  "resorts": [
   {
    "key": "happo",
@@ -150,7 +150,7 @@
    "cams": [
     {
      "name": "Slope camera",
-     "name_ja": "白馬村ライブチャンネル",
+     "name_ja": "",
      "height": null,
      "kind": "youtube",
      "id": "XuxdWTzEn8s"
