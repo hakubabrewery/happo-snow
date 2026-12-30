@@ -54,8 +54,12 @@ summary::-webkit-details-marker{display:none}
 summary:focus-visible{outline:2px solid var(--s1);outline-offset:-3px;border-radius:var(--r-card)}
 .name{font-size:20px;font-weight:800;line-height:1.2;letter-spacing:-.01em}
 .name small{font-weight:400;font-size:11.5px;color:var(--ink-2);margin-left:8px;letter-spacing:0}
-.when{font-size:11.5px;color:var(--ink-2);text-align:right;white-space:nowrap;padding-top:5px}
-.when.stale{color:var(--s2);font-weight:650}
+.name{grid-column:1/-1}
+.when{grid-column:1/-1;font-size:12.5px;color:var(--ink-2);margin-top:-3px}
+.when.stale,.tm.late{color:var(--s2);font-weight:650}
+details.old .fig b{opacity:.5}
+header p.late{margin-top:6px;padding:10px 12px;border-radius:var(--r-small);background:rgba(255,145,80,.12);
+  color:#ffb489;font-size:14px}
 .figs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 18px;align-items:baseline;font-variant-numeric:tabular-nums}
 .fig{white-space:nowrap}
 .fig b{font-size:30px;font-weight:800;letter-spacing:-.03em;color:#fff}
@@ -67,8 +71,6 @@ summary:focus-visible{outline:2px solid var(--s1);outline-offset:-3px;border-rad
 .tally{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#c3d0e6;font-variant-numeric:tabular-nums}
 .more{grid-column:1/-1;font-size:12.5px;color:var(--link)}
 details[open] .more{display:none}
-.stalebox{margin:0 18px 12px;padding:8px 12px;border-radius:var(--r-small);background:rgba(255,145,80,.12);
-  color:#ffb489;font-size:12.5px}
 .body{border-top:1px solid var(--line);padding:12px 18px 16px;display:flex;flex-direction:column;gap:10px}
 .areas{font-size:12.5px;color:var(--ink-2)}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
@@ -79,7 +81,7 @@ td .ja{display:block;font-size:11px;color:var(--ink-3)}
 td .note{display:block;font-size:12px;color:var(--ink-2)}
 tr.closed td:first-child{color:var(--ink-2)}
 .links{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px}
-/* the resort's outline map: each lift in its status colour, numbered as in the list; the runs the
+/* the resort's outline map: each lift in its status colour, marked with its own number; the runs the
    resort's own list says are open in bright blue, every other run faint */
 .map{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;background:rgba(0,0,0,.25);
   border-radius:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
@@ -96,6 +98,7 @@ tr.closed td:first-child{color:var(--ink-2)}
 .map .ln{font-size:10.5px;font-weight:750;fill:#fff;text-anchor:middle;dominant-baseline:central;
   paint-order:stroke;stroke:#0a1322;stroke-width:3.2px;stroke-linejoin:round}
 .map .ln.closed{fill:#a9b7cf;font-weight:600}
+.map .ln.w{font-size:9.5px;letter-spacing:-.02em}
 .map .nth{fill:#93a3bd}
 .map .nth text{font-size:9px;font-weight:700;text-anchor:middle}
 .mapnote{font-size:12px;line-height:1.5;color:var(--ink-2)}
@@ -133,12 +136,21 @@ tr.closed td:first-child{color:var(--ink-2)}
 /* the key lifts the day before, and the avalanche network's rating */
 .yest{grid-column:1/-1;font-size:13px;color:#ffcf8a}
 .yest b{color:#fff;font-weight:700}
-.jan{font-size:13.5px;margin:0;padding:0 2px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;color:#e3ebf8}
-.jan .n{display:inline-block;min-width:18px;border-radius:5px;text-align:center;font-weight:700;font-size:12px;
-  line-height:18px;margin-right:4px}
+.jan{background:linear-gradient(180deg,rgba(23,38,64,.9),rgba(13,22,38,.95));border-radius:var(--r-card);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);padding:14px 18px 16px;font-size:13px;line-height:1.35;color:#e3ebf8}
+.jan .jh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.jan h2{margin:0;min-width:0}
+.jan a{white-space:nowrap;font-size:12.5px;flex:none}
+.jan .jw{margin:5px 0 10px}
+.jan .jw.late{color:var(--s2);font-weight:650}
+.jan .jg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:420px}
+.jan .jk{display:block;font-size:11.5px;color:var(--ink-2);white-space:nowrap;margin:0 0 3px 2px}
+.jan .jv{display:block;border-radius:var(--r-small);padding:5px 3px;text-align:center;font-weight:700;
+  font-size:clamp(11.5px,3.3vw,13px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  border:1px solid rgba(255,255,255,.22)}
+.jan .jv.none{border-style:dashed;color:var(--ink-2);font-weight:400}
 .jan .m{color:var(--ink-2)}
-.jan .late{color:var(--s2);font-weight:650}
-td .no{display:inline-block;min-width:20px;margin-right:6px;font-size:11.5px;font-weight:700;color:var(--ink-2);
+td .no{display:inline-block;min-width:31px;margin-right:6px;font-size:11.5px;font-weight:700;color:var(--ink-2);
   font-variant-numeric:tabular-nums}
 a{color:var(--link)}
 footer{font-size:12.5px;line-height:1.55;color:var(--ink-2);display:flex;flex-direction:column;gap:8px;
@@ -151,8 +163,8 @@ footer{font-size:12.5px;line-height:1.55;color:var(--ink-2);display:flex;flex-di
   .toggle{flex:1 1 auto;padding:8px 4px;font-size:13px}
   summary{padding:14px 14px 12px}
   .body{padding:12px 14px 14px}
-  .stalebox{margin:0 14px 12px}
   .stations{padding:14px 14px 12px}
+  .jan{padding:14px 14px 14px}
   .fig b{font-size:26px}
 }
 @media(max-width:380px){nav .toggle{font-size:12px;padding:8px 2px}}
