@@ -1471,6 +1471,8 @@ def page(data, maps=None, days=None):
                 if maps[r["key"]].get("by_eye"):  # Goryu and Hakuba 47: see RUN_LINES in build_resort_maps.py
                     about += (' The map data does not name this resort\'s runs: each line was matched to its '
                               'name by eye, from the resort\'s piste map.')
+                if maps[r["key"]].get("tie_note"):  # Tsugaike and Happo: TIE_NOTES in build_resort_maps.py
+                    about += " " + esc(maps[r["key"]]["tie_note"])
             else:
                 about = ('The faint lines are ski runs, for bearings only: the map data does not name this '
                          'resort\'s runs, so none can be shaded. Its run list is below in words.')

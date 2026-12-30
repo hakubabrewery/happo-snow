@@ -33,6 +33,20 @@ list names it, whichever resort's outline it lies in. Where the piste map does n
 listed stretch ends and the next begins (Hakuba 47's upper, middle and lower stretches), the line
 between the two likely places is tied to both names, so it is shaded open only when both are open.
 Hakuba 47's own website refuses to be read by a program, so its own course guide was not seen.
+
+Link runs at Tsugaike and Happo (CEO, 2026-12-31: "map shows runs being open with no way to reach
+them"; asked whether to "match the missing link runs by eye at Tsugaike and Happo, as we did for Goryu
+and Hakuba 47", the CEO answered "yes"). The map data leaves some stretches without a name, or under a
+name the resort does not use, so an open run could sit on the map with nothing open leading to it.
+  Tsugaike: the map data cuts Han-no-ki Slope in two and calls the upper half "Han-no-ki Green Slope".
+    It starts at the gondola's top station, runs down beside the Han-no-ki high-speed pair and ends
+    31 m from the top of the lower half. The resort's own page gives Han-no-ki Slope as one 3,000 m
+    run and its piste map draws it from the top. Both halves are now tied to it (RUNS).
+  Happo: four lines are tied in RUN_LINES by where they lie inside the run outlines of the resort's own
+    open-and-closed map (gelandemap.com/api/public/maps/happo-one/library, the same data the page reads
+    the run list from; each run there is an outline in map coordinates). A stretch goes to the run whose
+    outline it lies in. Read on 2026-12-31.
+TIE_NOTES is the sentence the page prints under such a map.
 """
 import json
 import math
@@ -145,7 +159,9 @@ RUNS = {
     },
     "tsugaike": {  # the resort's list numbers its slopes; the number is dropped before matching
         "馬の背コース": ["Uma-no-se Course"], "チャンピオンゲレンデ": ["Champion Slope"],
-        "栂の森ゲレンデ": ["Tsuga-no-mori Slope"], "ハンの木ゲレンデ": ["Han-no-ki Slope"],
+        "栂の森ゲレンデ": ["Tsuga-no-mori Slope"],
+        # the map data cuts this run in two; its upper half, from the gondola's top, is "Han-no-ki Green Slope"
+        "ハンの木ゲレンデ": ["Han-no-ki Slope", "Han-no-ki Green Slope"],
         "白樺ゲレンデ": ["Shirakaba Slope"], "鐘の鳴る丘ゲレンデ": ["Kane-no-naru-oka Slope", "鐘の鳴る丘ゲレンデ"],
         "からまつゲレンデ": ["Karamatsu Slope"], "親の原ゲレンデ": ["Oya-no-hara Slope"],
     },
@@ -213,6 +229,34 @@ RUN_LINES = {
         "R-5（ルート5）": [454570740],            # beside the Line A.B pairs
         "R-6（ルート6）": [454570741],            # from above the top of Line D across to the foot of Line C
     },
+    # Happo: lines the map data leaves unnamed, or names "Olympic course", by the resort's own run outlines
+    "happo": {
+        # an unnamed line from the foot of the Kokusai No.3 pair across the foot of Panorama to the top of
+        # Central: inside Panorama's outline to point 4.5, then 30 m of Kokusai steep, then Central
+        "パノラマコース": [(1560753378, 0, 4.5)],
+        "セントラルコース": [(1560753378, 5.05, 6)],
+        # "Olympic course I" on the map lies wholly inside the outline of Kokusai steep
+        "国際急斜面": [(1560753378, 4.5, 5.05), 454576777],
+        # "Olympic course II" on the map lies inside the outline of Tatekko (98%)
+        "たてっこ": [454576778],
+        # an unnamed line from the foot of Sakka Wave across to Shirakaba: its first stretch is inside Sakka
+        # Wave's outline, its last inside Shirakaba north's. Between them it is the Kokusai traverse: both
+        # ends of that stretch are inside the traverse's outline, and where it crosses the foot of Kokusai
+        # steep (points 9.5 to 11.3) it is still the traverse, so it follows the traverse's state alone.
+        "咲花ウェーブ": [(454576781, 0, 2.5)],
+        "国際トラバース": [(454576781, 2.5, 12.9)],
+        "白樺ゲレンデ北": [(454576781, 13.35, 14)],
+    },
+}
+
+BY_EYE = {"goryu", "hakuba47"}  # every run line of these was matched by eye; the page says so under the map
+
+# the sentence the page prints under a map where only some lines were tied by hand
+TIE_NOTES = {
+    "tsugaike": "The map data cuts Han-no-ki Slope in two and names its upper half differently; both halves "
+                "are shown as the one run the resort lists.",
+    "happo": "Four lines the map data does not name as the resort does (the links to Central, Tatekko, Kokusai "
+             "steep and the Kokusai traverse) were matched by where they lie in the resort's own run map.",
 }
 
 W, MAX_H, PAD = 360, 400, 16  # the drawing box, in units that are about one pixel on a phone
@@ -372,7 +416,8 @@ def build(osm):
         maps[key] = {
             "w": W, "h": height, "north": round(-math.degrees(a)) % 360,
             "metres_per_unit": round(1 / scale, 1),
-            "by_eye": key in RUN_LINES,  # the page says so under the map
+            "by_eye": key in BY_EYE,  # the page says so under the map
+            "tie_note": TIE_NOTES.get(key, ""),
             "lifts": [{"names": names, "d": path(fit(line)),
                        "mid": [round(v) for v in fit([line[len(line) // 2]] if len(line) > 2 else
                                                      [((line[0][0] + line[-1][0]) / 2, (line[0][1] + line[-1][1]) / 2)])[0]],
