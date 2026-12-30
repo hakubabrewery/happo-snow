@@ -62,3 +62,14 @@ opens the live view. Hakuba 47's own site refuses a program, so its camera is th
 Village's live channel on YouTube; the same channel gives Iwatake a live camera beside its panorama,
 and Sanosaka's when that resort's own page cannot be read. Norikura's and Cortina's sites showed no
 camera on 30 December 2026; those two are named at the foot of the page.
+
+## iPhone widget
+
+`widget.js` is a Home Screen widget for the free Scriptable app on iPhone and iPad: new snow in cm for
+today and the two days after (Japan dates) at the top, middle and base of Happo One. It makes one request
+to Open-Meteo about once an hour for the same nine models as the forecast page and works the figures out
+the same way (each hour's precipitation turned into snow or rain by its temperature, added up by day for
+each model, the middle model shown), so its figures agree with the page's cards and its "Next 3 days"
+tile. A tap opens the forecast page. `widget.html` is the page to send to a friend: a button that copies
+the script, and the steps to add the widget. The widget reads nothing from the phone and sends nothing
+anywhere but the weather request. Weather data by Open-Meteo.com (CC BY 4.0).
