@@ -69,6 +69,7 @@ import csv
 import gzip
 import html
 import json
+import math
 import re
 import sys
 import time
@@ -857,7 +858,7 @@ td .ja{display:block;font-size:11px;color:var(--ink-3)}
 td .note{display:block;font-size:12px;color:var(--ink-2)}
 tr.closed td:first-child{color:var(--ink-2)}
 .links{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px}
-/* the resort's outline map: each lift in its status colour, numbered as in the list; the runs the
+/* the resort's outline map: each lift in its status colour, marked with its own number; the runs the
    resort's own list says are open in bright blue, every other run faint */
 .map{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;background:rgba(0,0,0,.25);
   border-radius:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
@@ -874,6 +875,7 @@ tr.closed td:first-child{color:var(--ink-2)}
 .map .ln{font-size:10.5px;font-weight:750;fill:#fff;text-anchor:middle;dominant-baseline:central;
   paint-order:stroke;stroke:#0a1322;stroke-width:3.2px;stroke-linejoin:round}
 .map .ln.closed{fill:#a9b7cf;font-weight:600}
+.map .ln.w{font-size:9.5px;letter-spacing:-.02em}
 .map .nth{fill:#93a3bd}
 .map .nth text{font-size:9px;font-weight:700;text-anchor:middle}
 .mapnote{font-size:12px;line-height:1.5;color:var(--ink-2)}
@@ -925,7 +927,7 @@ tr.closed td:first-child{color:var(--ink-2)}
   border:1px solid rgba(255,255,255,.22)}
 .jan .jv.none{border-style:dashed;color:var(--ink-2);font-weight:400}
 .jan .m{color:var(--ink-2)}
-td .no{display:inline-block;min-width:20px;margin-right:6px;font-size:11.5px;font-weight:700;color:var(--ink-2);
+td .no{display:inline-block;min-width:31px;margin-right:6px;font-size:11.5px;font-weight:700;color:var(--ink-2);
   font-variant-numeric:tabular-nums}
 a{color:var(--link)}
 footer{font-size:12.5px;line-height:1.55;color:var(--ink-2);display:flex;flex-direction:column;gap:8px;
@@ -1136,15 +1138,126 @@ def stations_chart():
 
 STATE_ORDER = ["closed", "hours", "standby", "open"]  # drawn in this order, so running lifts sit on top
 
+# What each lift is marked with on its resort's map and beside its name in the list. CEO, 2026-12-30:
+# "the numbers on this image should line up much more closely across all of the resorts with the actual
+# lift numbers." (Until then a lift carried its place in the list, so Norikura's Lift 10 was marked 8.)
+#
+# A lift whose name carries the resort's own number or line letter is marked with exactly that, with no
+# table needed: Norikura's アルプス第10 is 10, Sanosaka's 第5 is 5, Iwatake's ３線 is 3, Hakuba 47's Line-C
+# is C (own_mark below). The table is for the rest. Where a resort names its lifts and several share a
+# number (Happo has five "No.3" lifts), the mark is a letter or two from the name and then the lift's own
+# number: K3 is Kokusai 3, N3 is Nakiyama 3. A lift with no number at all has letters only; every gondola
+# is G. No number is made up. Keyed by the lift's name as the Hakuba Valley site writes it.
+# A value in brackets is for one row of the report that is several lines on the map: the mark for the
+# list first, then one mark for each line, in the order build_resort_maps.py lists the lines.
+MAP_MARKS = {
+    "happo": {
+        "八方尾根ゴンドラリフト「アダム」": "G", "パノラマペア": "P", "国際第3ペア": "Ko3", "アルペンクワッド": "A",
+        "黒菱第2クワッド": "Kb2", "黒菱第3ペア": "Kb3", "スカイライン第2ペア": "Sk2", "八方リーゼンクワッド": "R",
+        "グラートクワッド": "Gr", "兎平ペア": "U", "国際第1ペア": "Ko1", "名木山第3トリプル": "N3",
+        "名木山第2ペア": "N2", "白樺第1ペア": "Sh1", "白樺第2ペア": "Sh2", "咲花北尾根クワッド": "KQ",
+        "北尾根第3ペア": "Ki3", "咲花第3トリプル": "Sa3", "咲花第2ペア": "Sa2",
+    },
+    "goryu": {
+        "五竜テレキャビン": "G", "アルプス第1ペアリフト": "A1", "アルプス第3ペアリフト": "A3",
+        # one row in the report, two lines on the map: way 309911080 is Alps No.2, way 309911079 is No.4
+        "アルプス第2・第4ペアリフト": ("A2·4", "A2", "A4"),
+        "とおみスカイフォーリフト": "SF", "とおみ第1ペアリフト": "T1", "とおみ第2ペアリフト": "T2",
+        "ミルキーフォーリフト": "M", "いいもり第1高速ペアリフト": "I1", "いいもり第6ペアリフト": "I6",
+        "LAND ROVER コスモフォーリフト": "C",
+    },
+    "iwatake": {
+        "ゴンドラリフト": "G", "ビュー2": "V2", "沢": "Sw", "かも １": "K1", "らいペア": "R", "中央高速": "C",
+    },
+    "tsugaike": {
+        "栂池ロープウェイ": "RW", "ゴンドラリフト２区": "G", "ゴンドラリフト１区": "G", "つが第2ペアリフト": "Ts2",
+        "つが第1ペアリフト": "Ts1", "ハンの木高速ペアリフト": "HP", "T3": "T3", "ハンの木第1クワッドリフト": "H1",
+        "白樺クワッドリフト": "S", "丸山第1クワッドリフト": "M1", "からまつ高速ペアリフト": "K",
+        "チャンピオンクワッドリフト": "C", "栂池第1ペアリフト": "Tk1", "栂池中央トリプルチェアリフト": "TC",
+        "鐘の鳴る丘スカイライナーⅡ": "SL2", "鐘の鳴る丘スカイライナーⅢ": "SL3", "鐘の鳴る丘ロマンスリフト": "R",
+    },
+    "jiigatake": {"スノーエスカレーター": "SE"},
+}
+
+
+def own_mark(name_ja):
+    """The resort's own number or line letter, where the lift's name carries one: アルプス第10ペアリフト -> 10,
+    ３線ノース -> 3, ペアリフトLine-A.B -> A·B. None where the name has none."""
+    s = unicodedata.normalize("NFKC", name_ja or "")
+    m = re.search(r"Line-?\s*([A-Z0-9]+(?:\.[A-Z0-9]+)*)", s)
+    if m:
+        return m.group(1).replace(".", "·")
+    m = re.search(r"第\s*(\d+)", s) or re.search(r"(\d+)\s*線", s)
+    return m.group(1) if m else None
+
+
+def lift_marks(r, m):
+    """For each lift of the report that has a line on the map (by its place in the list, from 1): its mark
+    for the list, and its marks for its lines, in the map's order. From MAP_MARKS, else the lift's own
+    number. A lift the table does not know whose number another lift there already carries, or that has no
+    number, gets letters from its English name in front, so that no two lifts on one map are marked alike."""
+    table = MAP_MARKS.get(r["key"], {})
+    drawn = {name for lift in m["lifts"] for name in lift["names"]}
+    marks, taken = {}, {}
+    for n, x in enumerate(r["lifts"], 1):  # the table's marks first: they are the ones chosen by hand
+        if x["name_ja"] in drawn and x["name_ja"] in table:
+            got = table[x["name_ja"]]
+            marks[n] = (got[0], list(got[1:])) if isinstance(got, tuple) else (got, [])
+            taken.setdefault(marks[n][0], x["name_ja"])
+    for n, x in enumerate(r["lifts"], 1):
+        if x["name_ja"] not in drawn or n in marks:
+            continue
+        own = own_mark(x["name_ja"])
+        mark = own
+        if not mark or mark in taken:
+            letters = re.sub(r"[^A-Za-z]", "", x["name"] or "")[:2].capitalize()
+            mark = (letters + (own or "")) or str(n)
+            print("  %s: no map mark is set for %s (%s); it is marked %s" % (r["key"], x["name_ja"], x["name"], mark))
+        marks[n] = (mark, [])
+        taken.setdefault(mark, x["name_ja"])
+    return marks
+
+
+def mark_place(lift, label, placed):
+    """Where a lift's mark goes: the middle of its line, or, if another mark already sits there, the nearest
+    place along the line that is clear (the least covered one if none is). The mark's box is added to placed."""
+    pts = [(int(x), int(y)) for x, y in re.findall(r"[ML](-?\d+) (-?\d+)", lift["d"])]
+    steps = [math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:])]
+    total = sum(steps)
+
+    def at(t):
+        left = t * total
+        for (a, b), step in zip(zip(pts, pts[1:]), steps):
+            if left <= step and step:
+                return (a[0] + (b[0] - a[0]) * left / step, a[1] + (b[1] - a[1]) * left / step)
+            left -= step
+        return pts[-1]
+
+    half_w, half_h = (5.6 if len(label) > 2 else 6.4) * len(label) / 2 + 2, 6.5
+    spots = [tuple(lift["mid"])]
+    if total:
+        spots += [at(t) for t in (.5, .42, .58, .34, .66, .26, .74, .18, .82)]
+    best = None
+    for x, y in spots:
+        over = sum(max(0, min(x + half_w, q[2]) - max(x - half_w, q[0])) * max(0, min(y + half_h, q[3]) - max(y - half_h, q[1]))
+                   for q in placed)
+        if best is None or over < best[0]:
+            best = (over, x, y)
+        if not over:
+            break
+    placed.append((best[1] - half_w, best[2] - half_h, best[1] + half_w, best[2] + half_h))
+    return round(best[1]), round(best[2])
+
 
 def draw_map(r, m):
-    """The resort's outline map as SVG: each lift in its status colour, numbered as in the list, and each
-    run line that answers to a name on the resort's own run list in that run's state. A line that answers
-    to several names (the map has one line where the resort lists two stretches) is open only if all of
-    them are, and part open if some are.
+    """The resort's outline map as SVG: each lift in its status colour and marked with its own number
+    (lift_marks), and each run line that answers to a name on the resort's own run list in that run's
+    state. A line that answers to several names (the map has one line where the resort lists two
+    stretches) is open only if all of them are, and part open if some are.
 
-    Returns the SVG, the list numbers of the lifts that have no line on the map, and the names (as norm()
-    gives them) of the listed runs that do have a line."""
+    Returns the SVG, each drawn lift's mark for the list (by its place in the list, from 1), the places of
+    the lifts that have no line on the map, and the names (as norm() gives them) of the listed runs that
+    do have a line."""
     said = {norm(x["name_ja"]): x["state"] for x in (r.get("runs") or {}).get("items", [])}
     faint, shaded, on_map = m.get("plain", ""), [], set()
     for run in m.get("runs", []):
@@ -1158,6 +1271,7 @@ def draw_map(r, m):
         shaded.append((RUN_ORDER.index(state), state, run["d"]))
     shaded.sort(key=lambda t: t[0])
     row = {x["name_ja"]: n for n, x in enumerate(r["lifts"], 1)}
+    marks = lift_marks(r, m)
     drawn = set()
     lines = []
     for lift in m["lifts"]:
@@ -1166,10 +1280,16 @@ def draw_map(r, m):
             continue  # the resort no longer reports this lift
         drawn.update(nums)
         state = max((r["lifts"][n - 1]["state"] for n in nums), key=STATE_ORDER.index)
-        lines.append((STATE_ORDER.index(state), state, lift, "/".join(str(n) for n in nums)))
+        on_line = []
+        for n in nums:  # a row of the report that is several lines on the map hands out one mark to each
+            mark = marks[n][1].pop(0) if marks[n][1] else marks[n][0]
+            if mark not in on_line:
+                on_line.append(mark)
+        lines.append((STATE_ORDER.index(state), state, lift, "/".join(on_line)))
     lines.sort(key=lambda t: t[0])
     out = ['<svg class="map" viewBox="0 0 %d %d" role="img" aria-label="Map of %s: the lifts coloured by '
-           'status and numbered as in the list below, and the runs the resort says are open in bright blue">'
+           'status and marked with their own numbers, as in the list below, and the runs the resort says are '
+           'open in bright blue">'
            % (m["w"], m["h"], esc(r["name"])),
            '<path class="runs" d="%s"/>' % faint]
     for _, state, d in shaded:
@@ -1177,12 +1297,16 @@ def draw_map(r, m):
     for _, state, lift, label in lines:
         out.append('<path class="lf %s" d="%s"/><circle class="tp %s" cx="%d" cy="%d" r="%s"/>'
                    % (state, lift["d"], state, lift["top"][0], lift["top"][1], "2" if state == "closed" else "3"))
-    for _, state, lift, label in lines:  # numbers last, above every line
-        out.append('<text class="ln %s" x="%d" y="%d">%s</text>' % (state, lift["mid"][0], lift["mid"][1], label))
+    placed = []
+    for _, state, lift, label in reversed(lines):  # marks last, above every line; running lifts choose first
+        x, y = mark_place(lift, label, placed)
+        out.append('<text class="ln %s%s" x="%d" y="%d">%s</text>'
+                   % (state, " w" if len(label) > 2 else "", x, y, esc(label)))
     out.append('<g class="nth" transform="translate(%d 20)"><path transform="rotate(%d)" d="M0 -11L4.5 5L0 2L-4.5 5Z"/>'
                '<text y="19">N</text></g>' % (m["w"] - 20, m["north"]))
     out.append('</svg>')
-    return "".join(out), [n for n in range(1, len(r["lifts"]) + 1) if n not in drawn], on_map
+    return ("".join(out), {n: marks[n][0] for n in drawn},
+            [n for n in range(1, len(r["lifts"]) + 1) if n not in drawn], on_map)
 
 
 def runs_in_words(r, on_map, has_map, today):
@@ -1333,9 +1457,9 @@ def page(data, maps=None, days=None):
         if yest_inside:
             out.append('<div class="areas">%s</div>' % yest_inside)
         has_map = r["key"] in maps and r["lifts"]
-        on_map = set()
+        on_map, marks = set(), {}
         if has_map:
-            svg, missing, on_map = draw_map(r, maps[r["key"]])
+            svg, marks, missing, on_map = draw_map(r, maps[r["key"]])
             out.append(svg)
             if not r.get("runs"):
                 about = ('The faint lines are ski runs, for bearings only: %s.'
@@ -1350,17 +1474,24 @@ def page(data, maps=None, days=None):
             else:
                 about = ('The faint lines are ski runs, for bearings only: the map data does not name this '
                          'resort\'s runs, so none can be shaded. Its run list is below in words.')
-            out.append('<div class="mapnote">Each lift is in its status colour and numbered as in the list below; '
-                       'uphill is up. %s%s</div>'
-                       % (about, " Lifts not on the map: %s." % ", ".join(
-                           "%d %s" % (n, esc(r["lifts"][n - 1]["name"])) for n in missing) if missing else ""))
+            if all(mark.isdigit() for mark in marks.values()):
+                own = "its own lift number"
+            elif r["key"] in MAP_MARKS:  # some of its marks are letters chosen from the lifts' names
+                own = ("its own lift number, or with letters from its name where it has no number or shares "
+                       "one with another lift")
+            else:  # Hakuba 47: the resort's own line letters
+                own = "its own line number or letter"
+            out.append('<div class="mapnote">Each lift is in its status colour and marked with %s, shown beside '
+                       'its name in the list below; uphill is up. %s%s</div>'
+                       % (own, about, " Lifts not on the map: %s." % ", ".join(
+                           esc(r["lifts"][n - 1]["name"]) for n in missing) if missing else ""))
         if r.get("runs"):
             out.append(runs_in_words(r, on_map, has_map, today))
         out.append('<table>')
         for n, x in enumerate(r["lifts"], 1):
             ja = '<span class="ja">%s</span>' % esc(x["name_ja"]) if x["name_ja"] != x["name"] else ""
             note = '<span class="note">%s</span>' % esc(x["note"]) if x["note"] else ""
-            no = '<span class="no">%d</span>' % n if has_map else ""
+            no = '<span class="no">%s</span>' % esc(marks.get(n, "")) if has_map else ""
             out.append('<tr class="%s"><td>%s%s%s%s</td><td class="st"><i class="dot %s"></i>%s</td></tr>'
                        % (x["state"], no, esc(x["name"]), ja, note, x["state"], STATE_WORD[x["state"]]))
         out.append('</table>')
