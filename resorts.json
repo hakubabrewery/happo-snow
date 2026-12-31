@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-01 06:30",
+ "collected": "2027-01-01 06:45",
  "resorts": [
   {
    "key": "happo",
@@ -392,7 +392,7 @@
     {
      "name": "Quad Lift Line-C",
      "name_ja": "クワットリフトLine-C",
-     "state": "hours",
+     "state": "standby",
      "note": "(8:40am On time) Begin operation when the necessary checks have been completed."
     },
     {
@@ -410,8 +410,8 @@
    ],
    "counts": {
     "open": 0,
-    "standby": 3,
-    "hours": 2,
+    "standby": 4,
+    "hours": 1,
     "closed": 0
    },
    "runs": {
@@ -532,29 +532,29 @@
     {
      "name": "Alps 1st Chair Lift",
      "name_ja": "アルプス第1ペアリフト",
-     "state": "hours",
+     "state": "standby",
      "note": "",
      "own": "standby",
-     "hv": "hours",
-     "lead": "own"
+     "hv": "standby",
+     "lead": "hv"
     },
     {
      "name": "Alps 3rd Chair Lift",
      "name_ja": "アルプス第3ペアリフト",
-     "state": "hours",
+     "state": "standby",
      "note": "",
      "own": "standby",
-     "hv": "hours",
-     "lead": "own"
+     "hv": "standby",
+     "lead": "hv"
     },
     {
      "name": "Alps 2nd・4th Chair Lift",
      "name_ja": "アルプス第2・第4ペアリフト",
-     "state": "hours",
+     "state": "standby",
      "note": "Alps 2nd lift only",
      "own": "standby",
-     "hv": "hours",
-     "lead": "own"
+     "hv": "standby",
+     "lead": "hv"
     },
     {
      "name": "Toomi Sky Four Lift",
@@ -586,11 +586,11 @@
     {
      "name": "Toomi 1st Chair Lift",
      "name_ja": "とおみ第1ペアリフト",
-     "state": "hours",
+     "state": "standby",
      "note": "",
      "own": "standby",
-     "hv": "hours",
-     "lead": "own"
+     "hv": "standby",
+     "lead": "hv"
     },
     {
      "name": "Tomi 2nd Chair Lift",
@@ -649,8 +649,8 @@
    ],
    "counts": {
     "open": 0,
-    "standby": 7,
-    "hours": 6,
+    "standby": 11,
+    "hours": 2,
     "closed": 1
    },
    "runs": {
@@ -1000,8 +1000,8 @@
      "state": "open",
      "note": "サンライズ営業",
      "own": "open",
-     "hv": "standby",
-     "lead": "own"
+     "hv": "open",
+     "lead": "hv"
     },
     {
      "name": "3rd Quad Lift",
@@ -1009,17 +1009,17 @@
      "state": "open",
      "note": "サンライズ営業",
      "own": "open",
-     "hv": "standby",
-     "lead": "own"
+     "hv": "open",
+     "lead": "hv"
     },
     {
      "name": "5th Pair Lift",
      "name_ja": "第5ペアリフト",
-     "state": "hours",
+     "state": "standby",
      "note": "",
      "own": "standby",
-     "hv": "hours",
-     "lead": "own"
+     "hv": "standby",
+     "lead": "hv"
     },
     {
      "name": "6th Pair Lift",
@@ -1033,8 +1033,8 @@
    ],
    "counts": {
     "open": 2,
-    "standby": 1,
-    "hours": 1,
+    "standby": 2,
+    "hours": 0,
     "closed": 0
    },
    "runs": {
@@ -1203,11 +1203,11 @@
     {
      "name": "Maruyama No.1 Quad",
      "name_ja": "丸山第1クワッドリフト",
-     "state": "hours",
+     "state": "standby",
      "note": "",
      "own": "standby",
-     "hv": "hours",
-     "lead": "own"
+     "hv": "standby",
+     "lead": "hv"
     },
     {
      "name": "Karamatsu High Speed Pair",
@@ -1239,11 +1239,11 @@
     {
      "name": "Tsugaike Central Triple",
      "name_ja": "栂池中央トリプルチェアリフト",
-     "state": "hours",
+     "state": "standby",
      "note": "",
      "own": "standby",
-     "hv": "hours",
-     "lead": "own"
+     "hv": "standby",
+     "lead": "hv"
     },
     {
      "name": "Kane-no-naru-oka Skyliner Ⅱ",
@@ -1275,8 +1275,8 @@
    ],
    "counts": {
     "open": 0,
-    "standby": 7,
-    "hours": 4,
+    "standby": 9,
+    "hours": 2,
     "closed": 6
    },
    "runs": {
@@ -1404,7 +1404,7 @@
     {
      "name": "Alps No.1 Pair",
      "name_ja": "アルプス第1ペアリフト",
-     "state": "hours",
+     "state": "standby",
      "note": ""
     },
     {
@@ -1416,7 +1416,7 @@
     {
      "name": "Alps No.4 Pair",
      "name_ja": "アルプス第4ペアリフト",
-     "state": "hours",
+     "state": "standby",
      "note": ""
     },
     {
@@ -1428,19 +1428,19 @@
     {
      "name": "Alps No.6 Pair",
      "name_ja": "アルプス第6高速ペアリフト",
-     "state": "hours",
+     "state": "standby",
      "note": ""
     },
     {
      "name": "Alps No.8 Pair",
      "name_ja": "アルプス第8ペアリフト",
-     "state": "hours",
+     "state": "standby",
      "note": "Getting ready to open"
     },
     {
      "name": "Alps No.9 Pair",
      "name_ja": "アルプス第9ペアリフト",
-     "state": "hours",
+     "state": "standby",
      "note": "Getting ready to open"
     },
     {
@@ -1458,8 +1458,8 @@
    ],
    "counts": {
     "open": 0,
-    "standby": 1,
-    "hours": 5,
+    "standby": 6,
+    "hours": 0,
     "closed": 3
    },
    "runs": {
@@ -1571,13 +1571,13 @@
     {
      "name": "Cortina 1st Pair Lift",
      "name_ja": "コルチナ第1ペアリフト",
-     "state": "hours",
+     "state": "standby",
      "note": ""
     },
     {
      "name": "Cortina 2nd Quad Lift",
      "name_ja": "コルチナ第2クワッドリフト",
-     "state": "hours",
+     "state": "standby",
      "note": ""
     },
     {
@@ -1601,14 +1601,14 @@
     {
      "name": "Cortina 6th Pair Lift",
      "name_ja": "コルチナ第6ペアリフト",
-     "state": "hours",
+     "state": "standby",
      "note": ""
     }
    ],
    "counts": {
     "open": 0,
-    "standby": 0,
-    "hours": 6,
+    "standby": 3,
+    "hours": 3,
     "closed": 0
    },
    "runs": null
