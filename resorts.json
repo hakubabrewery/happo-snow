@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-01 08:00",
+ "collected": "2027-01-01 08:15",
  "resorts": [
   {
    "key": "happo",
@@ -84,7 +84,7 @@
     {
      "name": "Skyline 2",
      "name_ja": "スカイライン第2ペア",
-     "state": "closed",
+     "state": "open",
      "note": ""
     },
     {
@@ -96,8 +96,8 @@
     {
      "name": "Grat Quad",
      "name_ja": "グラートクワッド",
-     "state": "standby",
-     "note": "下り線14:30"
+     "state": "closed",
+     "note": "Bad weather"
     },
     {
      "name": "Usagidaira",
@@ -167,8 +167,8 @@
     }
    ],
    "counts": {
-    "open": 12,
-    "standby": 1,
+    "open": 13,
+    "standby": 0,
     "hours": 0,
     "closed": 7
    },
@@ -403,19 +403,19 @@
     {
      "name": "Gondola Line-8",
      "name_ja": "ゴンドラLine-8",
-     "state": "standby",
+     "state": "open",
      "note": "",
-     "own": "standby",
-     "hv": "standby",
+     "own": "open",
+     "hv": "open",
      "lead": "own"
     },
     {
      "name": "Pair Line-A・B",
      "name_ja": "ペアリフトLine-A.B",
-     "state": "standby",
+     "state": "open",
      "note": "(8:10am On time) Begin operation when the necessary checks have been completed.",
-     "own": "standby",
-     "hv": "standby",
+     "own": "open",
+     "hv": "open",
      "lead": "own"
     },
     {
@@ -430,10 +430,10 @@
     {
      "name": "Pair Lift LineD",
      "name_ja": "ペアリフトLine-D",
-     "state": "standby",
+     "state": "open",
      "note": "",
-     "own": "standby",
-     "hv": "standby",
+     "own": "open",
+     "hv": "open",
      "lead": "own"
     },
     {
@@ -447,8 +447,8 @@
     }
    ],
    "counts": {
-    "open": 0,
-    "standby": 5,
+    "open": 3,
+    "standby": 2,
     "hours": 0,
     "closed": 0
    },
@@ -601,19 +601,19 @@
     {
      "name": "Toomi Sky Four Lift",
      "name_ja": "とおみスカイフォーリフト",
-     "state": "standby",
+     "state": "open",
      "note": "",
-     "own": "standby",
-     "hv": "standby",
+     "own": "open",
+     "hv": "open",
      "lead": "hv"
     },
     {
      "name": "Toomi Sky Four Lift（Sunrise Ski）",
      "name_ja": "とおみスカイフォーリフト（早朝営業時）",
-     "state": "open",
+     "state": "hours",
      "note": "Sunrise Ski has ended for the 2026 season.",
-     "own": "open",
-     "hv": "open",
+     "own": "standby",
+     "hv": "hours",
      "lead": "hv"
     },
     {
@@ -655,10 +655,10 @@
     {
      "name": "Milky Four Lift",
      "name_ja": "ミルキーフォーリフト",
-     "state": "standby",
+     "state": "open",
      "note": "",
-     "own": "standby",
-     "hv": "standby",
+     "own": "open",
+     "hv": "open",
      "lead": "hv"
     },
     {
@@ -690,14 +690,14 @@
     }
    ],
    "counts": {
-    "open": 1,
-    "standby": 10,
-    "hours": 2,
+    "open": 2,
+    "standby": 8,
+    "hours": 3,
     "closed": 1
    },
    "runs": {
     "link": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
-    "stamp": "2027-01-01 07:07",
+    "stamp": "2027-01-01 08:07",
     "stamp_kind": "updated",
     "items": [
      {
@@ -833,7 +833,7 @@
     ]
    },
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
-   "own_lift_time": "2027-01-01 07:07",
+   "own_lift_time": "2027-01-01 08:07",
    "lifts_hv_only": [],
    "lifts_hv_newer": []
   },
@@ -863,47 +863,47 @@
     {
      "name": "Gondla Lift",
      "name_ja": "ゴンドラリフト",
-     "state": "hours",
+     "state": "open",
      "note": "For sightseeing only",
-     "own": "standby",
-     "hv": "hours",
+     "own": "open",
+     "hv": "open",
      "lead": "own"
     },
     {
      "name": "5sen South",
      "name_ja": "５線サウス",
-     "state": "hours",
+     "state": "open",
      "note": "For sightseeing only",
-     "own": "standby",
-     "hv": "hours",
+     "own": "open",
+     "hv": "open",
      "lead": "own"
     },
     {
      "name": "3sen North",
      "name_ja": "３線ノース",
-     "state": "hours",
+     "state": "standby",
      "note": "Beginner course",
      "own": "standby",
-     "hv": "hours",
-     "lead": "own"
+     "hv": "standby",
+     "lead": "hv"
     },
     {
      "name": "4sen East",
      "name_ja": "４線イースト",
-     "state": "hours",
-     "note": "Beginner course",
-     "own": "standby",
-     "hv": "hours",
+     "state": "open",
+     "note": "",
+     "own": "open",
+     "hv": "standby",
      "lead": "own"
     },
     {
      "name": "View2",
      "name_ja": "ビュー2",
-     "state": "hours",
+     "state": "standby",
      "note": "",
      "own": "standby",
-     "hv": "hours",
-     "lead": "own"
+     "hv": "standby",
+     "lead": "hv"
     },
     {
      "name": "Sawa",
@@ -949,9 +949,9 @@
     }
    ],
    "counts": {
-    "open": 0,
-    "standby": 0,
-    "hours": 5,
+    "open": 3,
+    "standby": 2,
+    "hours": 0,
     "closed": 5
    },
    "runs": {
@@ -1007,7 +1007,7 @@
     ]
    },
    "lifts_from": "https://iwatake-mountain-resort.com/winter/course_lift",
-   "own_lift_time": "2027-01-01 07:45",
+   "own_lift_time": "2027-01-01 08:15",
    "lifts_hv_only": [
     "Paradise Triple"
    ],
@@ -1069,8 +1069,8 @@
      "state": "open",
      "note": "",
      "own": "open",
-     "hv": "standby",
-     "lead": "own"
+     "hv": "open",
+     "lead": "hv"
     }
    ],
    "counts": {
@@ -1236,11 +1236,11 @@
     {
      "name": "Shirakaba Quad",
      "name_ja": "白樺クワッドリフト",
-     "state": "standby",
+     "state": "open",
      "note": "",
      "own": "standby",
-     "hv": "standby",
-     "lead": "own"
+     "hv": "open",
+     "lead": "hv"
     },
     {
      "name": "Maruyama No.1 Quad",
@@ -1290,20 +1290,20 @@
     {
      "name": "Kane-no-naru-oka Skyliner Ⅱ",
      "name_ja": "鐘の鳴る丘スカイライナーⅡ",
-     "state": "standby",
+     "state": "open",
      "note": "",
      "own": "shut",
-     "hv": "standby",
+     "hv": "open",
      "lead": "hv"
     },
     {
      "name": "Kane-no-naru-oka Skyliner Ⅲ",
      "name_ja": "鐘の鳴る丘スカイライナーⅢ",
-     "state": "standby",
+     "state": "open",
      "note": "",
      "own": "standby",
-     "hv": "standby",
-     "lead": "own"
+     "hv": "open",
+     "lead": "hv"
     },
     {
      "name": "Kane-no-naru-oka Romance",
@@ -1316,8 +1316,8 @@
     }
    ],
    "counts": {
-    "open": 3,
-    "standby": 8,
+    "open": 6,
+    "standby": 5,
     "hours": 0,
     "closed": 6
    },
@@ -1418,7 +1418,11 @@
    "lifts_hv_only": [
     "Tsuga No.1 Pair"
    ],
-   "lifts_hv_newer": []
+   "lifts_hv_newer": [
+    "Shirakaba Quad",
+    "Kane-no-naru-oka Skyliner Ⅱ",
+    "Kane-no-naru-oka Skyliner Ⅲ"
+   ]
   },
   {
    "key": "norikura",
@@ -1482,8 +1486,8 @@
     {
      "name": "Alps No.9 Pair",
      "name_ja": "アルプス第9ペアリフト",
-     "state": "closed",
-     "note": "点検完了次第運行開始"
+     "state": "standby",
+     "note": "Getting ready to open"
     },
     {
      "name": "Alps No.10 Pair",
@@ -1500,9 +1504,9 @@
    ],
    "counts": {
     "open": 0,
-    "standby": 4,
+    "standby": 5,
     "hours": 0,
-    "closed": 5
+    "closed": 4
    },
    "runs": {
     "link": "https://www.hakunori.com/guide/?id=gelande_info",
@@ -1637,7 +1641,7 @@
     {
      "name": "Cortina 5th Pair Lift",
      "name_ja": "コルチナ第5ペアリフト",
-     "state": "hours",
+     "state": "standby",
      "note": ""
     },
     {
@@ -1649,8 +1653,8 @@
    ],
    "counts": {
     "open": 0,
-    "standby": 5,
-    "hours": 1,
+    "standby": 6,
+    "hours": 0,
     "closed": 0
    },
    "runs": null
