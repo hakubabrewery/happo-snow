@@ -1,5 +1,5 @@
 {
- "collected": "2026-12-31 16:49",
+ "collected": "2026-12-31 18:08",
  "resorts": [
   {
    "key": "happo",
@@ -601,10 +601,10 @@
     {
      "name": "Toomi Sky Four Lift",
      "name_ja": "とおみスカイフォーリフト",
-     "state": "open",
+     "state": "hours",
      "note": "",
-     "own": "open",
-     "hv": "open",
+     "own": "standby",
+     "hv": "hours",
      "lead": "own"
     },
     {
@@ -619,10 +619,10 @@
     {
      "name": "Toomi Sky Four Lift（Night Ski）",
      "name_ja": "とおみスカイフォーリフト（ナイター営業時）",
-     "state": "standby",
+     "state": "open",
      "note": "Night Ski has ended for the 2026 season.",
-     "own": "standby",
-     "hv": "standby",
+     "own": "open",
+     "hv": "open",
      "lead": "hv"
     },
     {
@@ -691,13 +691,13 @@
    ],
    "counts": {
     "open": 1,
-    "standby": 1,
-    "hours": 11,
+    "standby": 0,
+    "hours": 12,
     "closed": 1
    },
    "runs": {
     "link": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
-    "stamp": "2026-12-31 16:07",
+    "stamp": "2026-12-31 17:07",
     "stamp_kind": "updated",
     "items": [
      {
@@ -833,7 +833,7 @@
     ]
    },
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
-   "own_lift_time": "2026-12-31 16:07",
+   "own_lift_time": "2026-12-31 17:07",
    "lifts_hv_only": [],
    "lifts_hv_newer": []
   },
@@ -1021,14 +1021,14 @@
    "site": "https://sanosaka.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_sanosaka/",
    "ok": true,
-   "weather_time": "2026-12-31 16:08",
-   "lift_time": "2026-12-31 16:08",
+   "weather_time": "2026-12-31 17:08",
+   "lift_time": "2026-12-31 17:08",
    "today": true,
    "areas": [
     {
      "area": "",
      "weather": "Snow",
-     "temp_c": -1,
+     "temp_c": -2,
      "depth_cm": 60,
      "new_cm": null,
      "season_cm": 68,
@@ -1133,14 +1133,14 @@
    "site": "https://www.tsugaike.gr.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_tsugaike/",
    "ok": true,
-   "weather_time": "2026-12-31 16:08",
-   "lift_time": "2026-12-31 16:08",
+   "weather_time": "2026-12-31 17:08",
+   "lift_time": "2026-12-31 17:08",
    "today": true,
    "areas": [
     {
      "area": "Tsuga-no-mori",
      "weather": "Snow",
-     "temp_c": 1,
+     "temp_c": null,
      "depth_cm": 120,
      "new_cm": 5,
      "season_cm": 350,
@@ -1162,27 +1162,27 @@
      "name_ja": "ゴンドラリフト２区",
      "state": "hours",
      "note": "Last ride up 15:00",
-     "own": "open",
+     "own": "shut",
      "hv": "hours",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "EVE Gondola（Sta.Shirakaba-Sta.Tsuga-no-mori）",
      "name_ja": "ゴンドラリフト１区",
      "state": "hours",
      "note": "Last ride up 15:00",
-     "own": "open",
+     "own": "shut",
      "hv": "hours",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Tsuga No.2 Pair",
      "name_ja": "つが第2ペアリフト",
      "state": "hours",
      "note": "",
-     "own": "open",
+     "own": "shut",
      "hv": "hours",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Tsuga No.1 Pair",
@@ -1193,9 +1193,9 @@
     {
      "name": "Han-no-ki High Speed Pair",
      "name_ja": "ハンの木高速ペアリフト",
-     "state": "open",
+     "state": "closed",
      "note": "",
-     "own": "open",
+     "own": "shut",
      "hv": "closed",
      "lead": "own"
     },
@@ -1222,27 +1222,27 @@
      "name_ja": "白樺クワッドリフト",
      "state": "hours",
      "note": "",
-     "own": "open",
+     "own": "shut",
      "hv": "hours",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Maruyama No.1 Quad",
      "name_ja": "丸山第1クワッドリフト",
      "state": "hours",
      "note": "",
-     "own": "open",
+     "own": "shut",
      "hv": "hours",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Karamatsu High Speed Pair",
      "name_ja": "からまつ高速ペアリフト",
      "state": "hours",
      "note": "",
-     "own": "open",
+     "own": "shut",
      "hv": "hours",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Champion Quad",
@@ -1267,47 +1267,47 @@
      "name_ja": "栂池中央トリプルチェアリフト",
      "state": "hours",
      "note": "",
-     "own": "open",
+     "own": "shut",
      "hv": "hours",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Kane-no-naru-oka Skyliner Ⅱ",
      "name_ja": "鐘の鳴る丘スカイライナーⅡ",
      "state": "hours",
      "note": "",
-     "own": "standby",
+     "own": "shut",
      "hv": "hours",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Kane-no-naru-oka Skyliner Ⅲ",
      "name_ja": "鐘の鳴る丘スカイライナーⅢ",
      "state": "hours",
      "note": "",
-     "own": "open",
+     "own": "shut",
      "hv": "hours",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Kane-no-naru-oka Romance",
      "name_ja": "鐘の鳴る丘ロマンスリフト",
      "state": "hours",
      "note": "",
-     "own": "open",
+     "own": "shut",
      "hv": "hours",
-     "lead": "hv"
+     "lead": "own"
     }
    ],
    "counts": {
-    "open": 1,
+    "open": 0,
     "standby": 0,
     "hours": 10,
-    "closed": 6
+    "closed": 7
    },
    "runs": {
     "link": "https://www.tsugaike.gr.jp/",
-    "stamp": "2026-12-31 11:11",
+    "stamp": "2026-12-31 16:59",
     "stamp_kind": "last changed",
     "items": [
      {
@@ -1398,21 +1398,11 @@
     ]
    },
    "lifts_from": "https://www.tsugaike.gr.jp/",
-   "own_lift_time": "2026-12-31 11:11",
+   "own_lift_time": "2026-12-31 16:59",
    "lifts_hv_only": [
     "Tsuga No.1 Pair"
    ],
-   "lifts_hv_newer": [
-    "EVE Gondola",
-    "EVE Gondola（Sta.Shirakaba-Sta.Tsuga-no-mori）",
-    "Tsuga No.2 Pair",
-    "Shirakaba Quad",
-    "Maruyama No.1 Quad",
-    "Karamatsu High Speed Pair",
-    "Tsugaike Central Triple",
-    "Kane-no-naru-oka Skyliner Ⅲ",
-    "Kane-no-naru-oka Romance"
-   ]
+   "lifts_hv_newer": []
   },
   {
    "key": "norikura",
@@ -1422,8 +1412,8 @@
    "site": "https://www.hakunori.com/",
    "source": "https://www.hakubavalley.com/weather/detail_norikura/",
    "ok": true,
-   "weather_time": "2026-12-31 16:08",
-   "lift_time": "2026-12-31 16:08",
+   "weather_time": "2026-12-31 17:08",
+   "lift_time": "2026-12-31 17:08",
    "today": true,
    "areas": [
     {
@@ -1556,7 +1546,7 @@
      {
       "name": "Satomi Ridge",
       "name_ja": "里見尾根コース",
-      "state": "open"
+      "state": "closed"
      },
      {
       "name": "Hakunori Cross course",
@@ -1589,8 +1579,8 @@
    "site": "https://www.hgp.co.jp/cortina/ski/",
    "source": "https://www.hakubavalley.com/weather/detail_cortina/",
    "ok": true,
-   "weather_time": "2026-12-31 16:09",
-   "lift_time": "2026-12-31 16:09",
+   "weather_time": "2026-12-31 17:09",
+   "lift_time": "2026-12-31 17:09",
    "today": true,
    "areas": [
     {
@@ -1804,8 +1794,8 @@
    "site": "http://www.jiigatake.com/",
    "source": "https://www.hakubavalley.com/weather/detail_jiigatake/",
    "ok": true,
-   "weather_time": "2026-12-31 16:08",
-   "lift_time": "2026-12-31 16:08",
+   "weather_time": "2026-12-31 17:08",
+   "lift_time": "2026-12-31 17:08",
    "today": true,
    "areas": [
     {
