@@ -1,5 +1,5 @@
 {
- "collected": "2026-12-31 09:30",
+ "collected": "2026-12-31 10:50",
  "resorts": [
   {
    "key": "happo",
@@ -176,7 +176,7 @@
    "figures_from": "https://www.happo-one.jp/",
    "runs": {
     "link": "https://www.happo-one.jp/gelande/lift/",
-    "stamp": "2026-12-31 06:37",
+    "stamp": "2026-12-31 09:36",
     "stamp_kind": "last changed",
     "items": [
      {
@@ -337,17 +337,17 @@
      {
       "name": "Usuba lower",
       "name_ja": "ウスバ下部",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "Nakiyama wall",
       "name_ja": "名木山ゲレンデ壁",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "Nakiyama front",
       "name_ja": "名木山正面",
-      "state": "closed"
+      "state": "part"
      },
      {
       "name": "Public course, upper",
@@ -637,10 +637,10 @@
     {
      "name": "Tomi 2nd Chair Lift",
      "name_ja": "とおみ第2ペアリフト",
-     "state": "standby",
+     "state": "open",
      "note": "",
-     "own": "standby",
-     "hv": "closed",
+     "own": "open",
+     "hv": "open",
      "lead": "own"
     },
     {
@@ -690,14 +690,14 @@
     }
    ],
    "counts": {
-    "open": 10,
-    "standby": 1,
+    "open": 11,
+    "standby": 0,
     "hours": 2,
     "closed": 1
    },
    "runs": {
     "link": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
-    "stamp": "2026-12-31 09:07",
+    "stamp": "2026-12-31 10:18",
     "stamp_kind": "updated",
     "items": [
      {
@@ -833,7 +833,7 @@
     ]
    },
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
-   "own_lift_time": "2026-12-31 09:07",
+   "own_lift_time": "2026-12-31 10:18",
    "lifts_hv_only": [],
    "lifts_hv_newer": []
   },
@@ -1021,14 +1021,14 @@
    "site": "https://sanosaka.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_sanosaka/",
    "ok": true,
-   "weather_time": "2026-12-31 09:08",
-   "lift_time": "2026-12-31 09:08",
+   "weather_time": "2026-12-31 10:08",
+   "lift_time": "2026-12-31 10:08",
    "today": true,
    "areas": [
     {
      "area": "",
      "weather": "Cloudy",
-     "temp_c": -4,
+     "temp_c": -3,
      "depth_cm": 60,
      "new_cm": null,
      "season_cm": 68,
@@ -1149,8 +1149,8 @@
    "site": "https://www.tsugaike.gr.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_tsugaike/",
    "ok": true,
-   "weather_time": "2026-12-31 09:08",
-   "lift_time": "2026-12-31 09:08",
+   "weather_time": "2026-12-31 10:08",
+   "lift_time": "2026-12-31 10:08",
    "today": true,
    "areas": [
     {
@@ -1254,9 +1254,9 @@
     {
      "name": "Karamatsu High Speed Pair",
      "name_ja": "からまつ高速ペアリフト",
-     "state": "open",
+     "state": "standby",
      "note": "",
-     "own": "open",
+     "own": "standby",
      "hv": "open",
      "lead": "own"
     },
@@ -1290,9 +1290,9 @@
     {
      "name": "Kane-no-naru-oka Skyliner Ⅱ",
      "name_ja": "鐘の鳴る丘スカイライナーⅡ",
-     "state": "open",
+     "state": "standby",
      "note": "",
-     "own": "open",
+     "own": "standby",
      "hv": "open",
      "lead": "own"
     },
@@ -1310,20 +1310,20 @@
      "name_ja": "鐘の鳴る丘ロマンスリフト",
      "state": "open",
      "note": "",
-     "own": "shut",
+     "own": "open",
      "hv": "open",
-     "lead": "hv"
+     "lead": "own"
     }
    ],
    "counts": {
-    "open": 11,
-    "standby": 0,
+    "open": 9,
+    "standby": 2,
     "hours": 0,
     "closed": 6
    },
    "runs": {
     "link": "https://www.tsugaike.gr.jp/",
-    "stamp": "2026-12-31 09:04",
+    "stamp": "2026-12-31 10:37",
     "stamp_kind": "last changed",
     "items": [
      {
@@ -1344,7 +1344,7 @@
      {
       "name": "Kids Park",
       "name_ja": "キッズパーク",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "Han-no-ki Slope",
@@ -1414,13 +1414,11 @@
     ]
    },
    "lifts_from": "https://www.tsugaike.gr.jp/",
-   "own_lift_time": "2026-12-31 09:04",
+   "own_lift_time": "2026-12-31 10:37",
    "lifts_hv_only": [
     "Tsuga No.1 Pair"
    ],
-   "lifts_hv_newer": [
-    "Kane-no-naru-oka Romance"
-   ]
+   "lifts_hv_newer": []
   },
   {
    "key": "norikura",
@@ -1430,8 +1428,8 @@
    "site": "https://www.hakunori.com/",
    "source": "https://www.hakubavalley.com/weather/detail_norikura/",
    "ok": true,
-   "weather_time": "2026-12-31 09:08",
-   "lift_time": "2026-12-31 09:08",
+   "weather_time": "2026-12-31 10:08",
+   "lift_time": "2026-12-31 10:08",
    "today": true,
    "areas": [
     {
@@ -1597,14 +1595,14 @@
    "site": "https://www.hgp.co.jp/cortina/ski/",
    "source": "https://www.hakubavalley.com/weather/detail_cortina/",
    "ok": true,
-   "weather_time": "2026-12-31 09:09",
-   "lift_time": "2026-12-31 09:09",
+   "weather_time": "2026-12-31 10:09",
+   "lift_time": "2026-12-31 10:09",
    "today": true,
    "areas": [
     {
      "area": "",
-     "weather": "Cloudy",
-     "temp_c": -2,
+     "weather": "Clear",
+     "temp_c": -1,
      "depth_cm": 150,
      "new_cm": null,
      "season_cm": 110,
@@ -1639,7 +1637,7 @@
     {
      "name": "Cortina 5th Pair Lift",
      "name_ja": "コルチナ第5ペアリフト",
-     "state": "standby",
+     "state": "open",
      "note": ""
     },
     {
@@ -1650,8 +1648,8 @@
     }
    ],
    "counts": {
-    "open": 5,
-    "standby": 1,
+    "open": 6,
+    "standby": 0,
     "hours": 0,
     "closed": 0
    },
@@ -1701,10 +1699,10 @@
     {
      "name": "5th Pair Lift",
      "name_ja": "第5ペアリフト",
-     "state": "standby",
+     "state": "open",
      "note": "[Weekdays]9:00~16:00",
-     "own": "standby",
-     "hv": "standby",
+     "own": "open",
+     "hv": "open",
      "lead": "own"
     },
     {
@@ -1727,8 +1725,8 @@
     }
    ],
    "counts": {
-    "open": 4,
-    "standby": 1,
+    "open": 5,
+    "standby": 0,
     "hours": 0,
     "closed": 0
    },
@@ -1760,7 +1758,7 @@
      {
       "name": "5A",
       "name_ja": "コース5-A",
-      "state": "wait"
+      "state": "open"
      },
      {
       "name": "5B",
@@ -1812,14 +1810,14 @@
    "site": "http://www.jiigatake.com/",
    "source": "https://www.hakubavalley.com/weather/detail_jiigatake/",
    "ok": true,
-   "weather_time": "2026-12-31 09:08",
-   "lift_time": "2026-12-31 09:08",
+   "weather_time": "2026-12-31 10:08",
+   "lift_time": "2026-12-31 10:08",
    "today": true,
    "areas": [
     {
      "area": "Base",
      "weather": "Cloudy",
-     "temp_c": -3,
+     "temp_c": -2,
      "depth_cm": 60,
      "new_cm": null,
      "season_cm": 30,
