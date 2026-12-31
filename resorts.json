@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-01 06:45",
+ "collected": "2027-01-01 07:00",
  "resorts": [
   {
    "key": "happo",
@@ -9,18 +9,39 @@
    "site": "https://www.happo-one.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_happo/",
    "ok": true,
-   "weather_time": "2026-12-31 12:43",
+   "weather_time": "2027-01-01 06:51",
    "lift_time": "2026-12-31 12:43",
-   "today": false,
+   "today": true,
    "areas": [
     {
-     "area": "Kurobishi",
+     "area": "Usagidaira (1,400 m)",
+     "weather": "Snow",
+     "temp_c": 0,
+     "depth_cm": 153,
+     "new_cm": 0,
+     "season_cm": null,
+     "snow": "",
+     "time": "2027-01-01 06:51"
+    },
+    {
+     "area": "Kurobishi (1,680 m)",
      "weather": "Cloudy",
      "temp_c": -1,
      "depth_cm": 200,
-     "new_cm": null,
-     "season_cm": 120,
-     "snow": "Groomed, soft"
+     "new_cm": 0,
+     "season_cm": null,
+     "snow": "",
+     "time": "2026-12-31 12:44"
+    },
+    {
+     "area": "Gondola base station (770 m)",
+     "weather": "Cloudy",
+     "temp_c": 7,
+     "depth_cm": 75,
+     "new_cm": 0,
+     "season_cm": null,
+     "snow": "",
+     "time": "2026-12-31 12:26"
     }
    ],
    "lifts": [
@@ -151,6 +172,8 @@
     "hours": 0,
     "closed": 5
    },
+   "hv_weather_time": "2026-12-31 12:43",
+   "figures_from": "https://www.happo-one.jp/",
    "runs": {
     "link": "https://www.happo-one.jp/gelande/lift/",
     "stamp": "2026-12-31 14:32",
@@ -404,14 +427,14 @@
     {
      "name": "Pair Lift LineE (High-speed)",
      "name_ja": "高速ペアリフトLine-E",
-     "state": "hours",
+     "state": "standby",
      "note": "(8:50am On time) Begin operation when the necessary checks have been completed."
     }
    ],
    "counts": {
     "open": 0,
-    "standby": 4,
-    "hours": 1,
+    "standby": 5,
+    "hours": 0,
     "closed": 0
    },
    "runs": {
@@ -1553,18 +1576,18 @@
    "site": "https://www.hgp.co.jp/cortina/ski/",
    "source": "https://www.hakubavalley.com/weather/detail_cortina/",
    "ok": true,
-   "weather_time": "2027-01-01 06:09",
-   "lift_time": "2027-01-01 06:09",
+   "weather_time": "2027-01-01 06:43",
+   "lift_time": "2027-01-01 06:43",
    "today": true,
    "areas": [
     {
      "area": "",
      "weather": "Snow",
      "temp_c": null,
-     "depth_cm": 150,
+     "depth_cm": 140,
      "new_cm": null,
      "season_cm": 110,
-     "snow": "Groomed, soft"
+     "snow": "Wet snow"
     }
    ],
    "lifts": [
