@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-01 08:30",
+ "collected": "2027-01-01 08:45",
  "resorts": [
   {
    "key": "happo",
@@ -423,9 +423,9 @@
      "name_ja": "クワットリフトLine-C",
      "state": "open",
      "note": "(8:40am On time) Begin operation when the necessary checks have been completed.",
-     "own": "standby",
+     "own": "open",
      "hv": "open",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Pair Lift LineD",
@@ -439,16 +439,16 @@
     {
      "name": "Pair Lift LineE (High-speed)",
      "name_ja": "高速ペアリフトLine-E",
-     "state": "standby",
+     "state": "open",
      "note": "(8:50am On time) Begin operation when the necessary checks have been completed.",
      "own": "standby",
-     "hv": "standby",
-     "lead": "own"
+     "hv": "open",
+     "lead": "hv"
     }
    ],
    "counts": {
-    "open": 4,
-    "standby": 1,
+    "open": 5,
+    "standby": 0,
     "hours": 0,
     "closed": 0
    },
@@ -538,7 +538,7 @@
    "own_lift_time": "2027-01-01 06:58",
    "lifts_hv_only": [],
    "lifts_hv_newer": [
-    "Quad Lift Line-C"
+    "Pair Lift LineE (High-speed)"
    ]
   },
   {
@@ -578,27 +578,27 @@
      "name_ja": "アルプス第1ペアリフト",
      "state": "open",
      "note": "",
-     "own": "standby",
+     "own": "open",
      "hv": "open",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Alps 3rd Chair Lift",
      "name_ja": "アルプス第3ペアリフト",
      "state": "open",
      "note": "",
-     "own": "standby",
+     "own": "open",
      "hv": "open",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Alps 2nd・4th Chair Lift",
      "name_ja": "アルプス第2・第4ペアリフト",
      "state": "open",
      "note": "Alps 2nd lift only",
-     "own": "standby",
+     "own": "open",
      "hv": "open",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Toomi Sky Four Lift",
@@ -632,9 +632,9 @@
      "name_ja": "とおみ第1ペアリフト",
      "state": "open",
      "note": "",
-     "own": "standby",
+     "own": "open",
      "hv": "open",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Tomi 2nd Chair Lift",
@@ -668,18 +668,18 @@
      "name_ja": "いいもり第1高速ペアリフト",
      "state": "open",
      "note": "",
-     "own": "standby",
+     "own": "open",
      "hv": "open",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Iimori 6th Pair",
      "name_ja": "いいもり第6ペアリフト",
      "state": "open",
      "note": "",
-     "own": "standby",
+     "own": "open",
      "hv": "open",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Land Rover Cosmo Four Lift",
@@ -837,14 +837,7 @@
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
    "own_lift_time": "2027-01-01 08:07",
    "lifts_hv_only": [],
-   "lifts_hv_newer": [
-    "Alps 1st Chair Lift",
-    "Alps 3rd Chair Lift",
-    "Alps 2nd・4th Chair Lift",
-    "Toomi 1st Chair Lift",
-    "Iimori 1st High-speed Pair",
-    "Iimori 6th Pair"
-   ]
+   "lifts_hv_newer": []
   },
   {
    "key": "iwatake",
@@ -890,11 +883,11 @@
     {
      "name": "3sen North",
      "name_ja": "３線ノース",
-     "state": "standby",
-     "note": "Beginner course",
-     "own": "standby",
+     "state": "open",
+     "note": "",
+     "own": "open",
      "hv": "standby",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "4sen East",
@@ -958,8 +951,8 @@
     }
    ],
    "counts": {
-    "open": 3,
-    "standby": 2,
+    "open": 4,
+    "standby": 1,
     "hours": 0,
     "closed": 5
    },
@@ -1016,7 +1009,7 @@
     ]
    },
    "lifts_from": "https://iwatake-mountain-resort.com/winter/course_lift",
-   "own_lift_time": "2027-01-01 08:15",
+   "own_lift_time": "2027-01-01 08:30",
    "lifts_hv_only": [
     "Paradise Triple"
    ],
@@ -1254,10 +1247,10 @@
     {
      "name": "Maruyama No.1 Quad",
      "name_ja": "丸山第1クワッドリフト",
-     "state": "standby",
+     "state": "open",
      "note": "",
      "own": "standby",
-     "hv": "standby",
+     "hv": "open",
      "lead": "hv"
     },
     {
@@ -1290,10 +1283,10 @@
     {
      "name": "Tsugaike Central Triple",
      "name_ja": "栂池中央トリプルチェアリフト",
-     "state": "standby",
+     "state": "open",
      "note": "",
-     "own": "standby",
-     "hv": "standby",
+     "own": "open",
+     "hv": "open",
      "lead": "hv"
     },
     {
@@ -1325,14 +1318,14 @@
     }
    ],
    "counts": {
-    "open": 6,
-    "standby": 5,
+    "open": 8,
+    "standby": 3,
     "hours": 0,
     "closed": 6
    },
    "runs": {
     "link": "https://www.tsugaike.gr.jp/",
-    "stamp": "2027-01-01 08:28",
+    "stamp": "2027-01-01 08:45",
     "stamp_kind": "last changed",
     "items": [
      {
@@ -1423,11 +1416,12 @@
     ]
    },
    "lifts_from": "https://www.tsugaike.gr.jp/",
-   "own_lift_time": "2027-01-01 08:28",
+   "own_lift_time": "2027-01-01 08:45",
    "lifts_hv_only": [
     "Tsuga No.1 Pair"
    ],
    "lifts_hv_newer": [
+    "Maruyama No.1 Quad",
     "Kane-no-naru-oka Skyliner Ⅱ"
    ]
   },
@@ -1624,13 +1618,13 @@
     {
      "name": "Cortina 1st Pair Lift",
      "name_ja": "コルチナ第1ペアリフト",
-     "state": "standby",
+     "state": "open",
      "note": ""
     },
     {
      "name": "Cortina 2nd Quad Lift",
      "name_ja": "コルチナ第2クワッドリフト",
-     "state": "standby",
+     "state": "open",
      "note": ""
     },
     {
@@ -1654,13 +1648,13 @@
     {
      "name": "Cortina 6th Pair Lift",
      "name_ja": "コルチナ第6ペアリフト",
-     "state": "standby",
+     "state": "open",
      "note": ""
     }
    ],
    "counts": {
-    "open": 0,
-    "standby": 6,
+    "open": 3,
+    "standby": 3,
     "hours": 0,
     "closed": 0
    },
