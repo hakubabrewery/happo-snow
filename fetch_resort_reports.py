@@ -668,7 +668,7 @@ def use_own_lifts(r, stamp, rows, today, link, before=None):
       - it only says not running ("shut"): the Hakuba Valley word if that is also a not-running one,
         otherwise closed;
       - it does not list the lift, or uses a word this program does not know: the Hakuba Valley state stays.
-    The newer change wins. The CEO's reason for the own site was that a resort sometimes changes a
+    The newer change wins (CEO, 2026-12-31: "Newer change wins is right."). The CEO's reason for the own site was that a resort sometimes changes a
     lift on one site and not the other, and on 31 December that was seen the other way round too
     (Iwatake's View 2: open on the Hakuba Valley site while Iwatake's own page, updated half an hour
     earlier, still said preparing). Neither site gives a time for a single lift, so each lift
