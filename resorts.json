@@ -1,5 +1,5 @@
 {
- "collected": "2026-12-31 10:50",
+ "collected": "2026-12-31 11:07",
  "resorts": [
   {
    "key": "happo",
@@ -10,7 +10,7 @@
    "source": "https://www.hakubavalley.com/weather/detail_happo/",
    "ok": true,
    "weather_time": "2026-12-31 06:26",
-   "lift_time": "2026-12-31 08:15",
+   "lift_time": "2026-12-31 10:20",
    "today": true,
    "areas": [
     {
@@ -172,7 +172,7 @@
     "hours": 0,
     "closed": 5
    },
-   "hv_weather_time": "2026-12-31 08:15",
+   "hv_weather_time": "2026-12-31 10:20",
    "figures_from": "https://www.happo-one.jp/",
    "runs": {
     "link": "https://www.happo-one.jp/gelande/lift/",
@@ -547,13 +547,13 @@
    "site": "https://www.hakubaescal.com/",
    "source": "https://www.hakubavalley.com/weather/detail_goryu/",
    "ok": true,
-   "weather_time": "2026-12-31 07:49",
-   "lift_time": "2026-12-31 07:49",
+   "weather_time": "2026-12-31 10:18",
+   "lift_time": "2026-12-31 10:18",
    "today": true,
    "areas": [
     {
      "area": "Alps-daira",
-     "weather": "Clear",
+     "weather": "Cloudy",
      "temp_c": -5,
      "depth_cm": 130,
      "new_cm": null,
