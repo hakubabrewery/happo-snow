@@ -1,5 +1,5 @@
 {
- "collected": "2026-12-31 08:54",
+ "collected": "2026-12-31 09:15",
  "resorts": [
   {
    "key": "happo",
@@ -697,7 +697,7 @@
    },
    "runs": {
     "link": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
-    "stamp": "2026-12-31 08:07",
+    "stamp": "2026-12-31 09:07",
     "stamp_kind": "updated",
     "items": [
      {
@@ -833,7 +833,7 @@
     ]
    },
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
-   "own_lift_time": "2026-12-31 08:07",
+   "own_lift_time": "2026-12-31 09:07",
    "lifts_hv_only": [],
    "lifts_hv_newer": []
   },
@@ -899,9 +899,9 @@
     {
      "name": "View2",
      "name_ja": "ビュー2",
-     "state": "standby",
+     "state": "open",
      "note": "",
-     "own": "standby",
+     "own": "open",
      "hv": "open",
      "lead": "own"
     },
@@ -949,8 +949,8 @@
     }
    ],
    "counts": {
-    "open": 4,
-    "standby": 1,
+    "open": 5,
+    "standby": 0,
     "hours": 0,
     "closed": 5
    },
@@ -1007,7 +1007,7 @@
     ]
    },
    "lifts_from": "https://iwatake-mountain-resort.com/winter/course_lift",
-   "own_lift_time": "2026-12-31 08:20",
+   "own_lift_time": "2026-12-31 09:00",
    "lifts_hv_only": [
     "Paradise Triple"
    ],
@@ -1159,7 +1159,7 @@
      "temp_c": -5,
      "depth_cm": 120,
      "new_cm": 5,
-     "season_cm": 345,
+     "season_cm": 350,
      "snow": ""
     }
    ],
@@ -1194,10 +1194,10 @@
     {
      "name": "Tsuga No.2 Pair",
      "name_ja": "つが第2ペアリフト",
-     "state": "standby",
+     "state": "open",
      "note": "",
-     "own": "shut",
-     "hv": "standby",
+     "own": "open",
+     "hv": "open",
      "lead": "own"
     },
     {
@@ -1308,22 +1308,22 @@
     {
      "name": "Kane-no-naru-oka Romance",
      "name_ja": "鐘の鳴る丘ロマンスリフト",
-     "state": "standby",
+     "state": "open",
      "note": "",
      "own": "shut",
-     "hv": "standby",
-     "lead": "own"
+     "hv": "open",
+     "lead": "hv"
     }
    ],
    "counts": {
-    "open": 9,
-    "standby": 2,
+    "open": 11,
+    "standby": 0,
     "hours": 0,
     "closed": 6
    },
    "runs": {
     "link": "https://www.tsugaike.gr.jp/",
-    "stamp": "2026-12-31 08:49",
+    "stamp": "2026-12-31 09:04",
     "stamp_kind": "last changed",
     "items": [
      {
@@ -1414,11 +1414,13 @@
     ]
    },
    "lifts_from": "https://www.tsugaike.gr.jp/",
-   "own_lift_time": "2026-12-31 08:49",
+   "own_lift_time": "2026-12-31 09:04",
    "lifts_hv_only": [
     "Tsuga No.1 Pair"
    ],
-   "lifts_hv_newer": []
+   "lifts_hv_newer": [
+    "Kane-no-naru-oka Romance"
+   ]
   },
   {
    "key": "norikura",
@@ -1625,13 +1627,13 @@
     {
      "name": "Cortina 3rd Quad Lift",
      "name_ja": "コルチナ第3クワッドリフト",
-     "state": "standby",
+     "state": "open",
      "note": ""
     },
     {
      "name": "Cortina 4th Pair Lift",
      "name_ja": "コルチナ第4ペアリフト",
-     "state": "standby",
+     "state": "open",
      "note": ""
     },
     {
@@ -1648,8 +1650,8 @@
     }
    ],
    "counts": {
-    "open": 3,
-    "standby": 3,
+    "open": 5,
+    "standby": 1,
     "hours": 0,
     "closed": 0
    },
