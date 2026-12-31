@@ -1,5 +1,5 @@
 {
- "collected": "2026-12-31 13:47",
+ "collected": "2026-12-31 15:00",
  "resorts": [
   {
    "key": "happo",
@@ -48,7 +48,7 @@
     {
      "name": "Adam Gondola",
      "name_ja": "八方尾根ゴンドラリフト「アダム」",
-     "state": "open",
+     "state": "hours",
      "note": "Last ride down 16:00"
     },
     {
@@ -96,7 +96,7 @@
     {
      "name": "Grat Quad",
      "name_ja": "グラートクワッド",
-     "state": "open",
+     "state": "hours",
      "note": "下り線14:30"
     },
     {
@@ -162,21 +162,21 @@
     {
      "name": "Bunny Area Magic Carpet",
      "name_ja": "バニーエリア マジックカーペット",
-     "state": "open",
+     "state": "hours",
      "note": ""
     }
    ],
    "counts": {
-    "open": 15,
+    "open": 12,
     "standby": 0,
-    "hours": 0,
+    "hours": 3,
     "closed": 5
    },
    "hv_weather_time": "2026-12-31 12:43",
    "figures_from": "https://www.happo-one.jp/",
    "runs": {
     "link": "https://www.happo-one.jp/gelande/lift/",
-    "stamp": "2026-12-31 09:36",
+    "stamp": "2026-12-31 14:32",
     "stamp_kind": "last changed",
     "items": [
      {
@@ -252,7 +252,7 @@
      {
       "name": "Kitaone new course",
       "name_ja": "北尾根新コース",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "馬留下林道",
@@ -697,7 +697,7 @@
    },
    "runs": {
     "link": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
-    "stamp": "2026-12-31 13:07",
+    "stamp": "2026-12-31 14:07",
     "stamp_kind": "updated",
     "items": [
      {
@@ -833,7 +833,7 @@
     ]
    },
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
-   "own_lift_time": "2026-12-31 13:07",
+   "own_lift_time": "2026-12-31 14:07",
    "lifts_hv_only": [],
    "lifts_hv_newer": []
   },
@@ -1021,14 +1021,14 @@
    "site": "https://sanosaka.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_sanosaka/",
    "ok": true,
-   "weather_time": "2026-12-31 13:08",
-   "lift_time": "2026-12-31 13:08",
+   "weather_time": "2026-12-31 14:08",
+   "lift_time": "2026-12-31 14:08",
    "today": true,
    "areas": [
     {
      "area": "",
-     "weather": "Cloudy",
-     "temp_c": -2,
+     "weather": "Snow",
+     "temp_c": -1,
      "depth_cm": 60,
      "new_cm": null,
      "season_cm": 68,
@@ -1149,14 +1149,14 @@
    "site": "https://www.tsugaike.gr.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_tsugaike/",
    "ok": true,
-   "weather_time": "2026-12-31 13:08",
-   "lift_time": "2026-12-31 13:08",
+   "weather_time": "2026-12-31 14:08",
+   "lift_time": "2026-12-31 14:08",
    "today": true,
    "areas": [
     {
      "area": "Tsuga-no-mori",
      "weather": "Cloudy",
-     "temp_c": null,
+     "temp_c": 1,
      "depth_cm": 120,
      "new_cm": 5,
      "season_cm": 350,
@@ -1428,14 +1428,14 @@
    "site": "https://www.hakunori.com/",
    "source": "https://www.hakubavalley.com/weather/detail_norikura/",
    "ok": true,
-   "weather_time": "2026-12-31 13:08",
-   "lift_time": "2026-12-31 13:08",
+   "weather_time": "2026-12-31 14:08",
+   "lift_time": "2026-12-31 14:08",
    "today": true,
    "areas": [
     {
      "area": "",
      "weather": "Cloudy",
-     "temp_c": -3,
+     "temp_c": -2,
      "depth_cm": 50,
      "new_cm": null,
      "season_cm": 145,
@@ -1595,14 +1595,14 @@
    "site": "https://www.hgp.co.jp/cortina/ski/",
    "source": "https://www.hakubavalley.com/weather/detail_cortina/",
    "ok": true,
-   "weather_time": "2026-12-31 13:09",
-   "lift_time": "2026-12-31 13:09",
+   "weather_time": "2026-12-31 14:09",
+   "lift_time": "2026-12-31 14:09",
    "today": true,
    "areas": [
     {
      "area": "",
-     "weather": "Cloudy",
-     "temp_c": 1,
+     "weather": "Snow",
+     "temp_c": 2,
      "depth_cm": 150,
      "new_cm": null,
      "season_cm": 110,
@@ -1637,7 +1637,7 @@
     {
      "name": "Cortina 5th Pair Lift",
      "name_ja": "コルチナ第5ペアリフト",
-     "state": "open",
+     "state": "hours",
      "note": ""
     },
     {
@@ -1648,9 +1648,9 @@
     }
    ],
    "counts": {
-    "open": 6,
+    "open": 5,
     "standby": 0,
-    "hours": 0,
+    "hours": 1,
     "closed": 0
    },
    "runs": null
@@ -1810,8 +1810,8 @@
    "site": "http://www.jiigatake.com/",
    "source": "https://www.hakubavalley.com/weather/detail_jiigatake/",
    "ok": true,
-   "weather_time": "2026-12-31 13:08",
-   "lift_time": "2026-12-31 13:08",
+   "weather_time": "2026-12-31 14:08",
+   "lift_time": "2026-12-31 14:08",
    "today": true,
    "areas": [
     {
