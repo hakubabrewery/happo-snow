@@ -1,5 +1,5 @@
 {
- "collected": "2026-12-31 13:00",
+ "collected": "2026-12-31 13:47",
  "resorts": [
   {
    "key": "happo",
@@ -697,7 +697,7 @@
    },
    "runs": {
     "link": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
-    "stamp": "2026-12-31 12:07",
+    "stamp": "2026-12-31 13:07",
     "stamp_kind": "updated",
     "items": [
      {
@@ -778,7 +778,7 @@
      {
       "name": "Sunny Way",
       "name_ja": "サニーウェイコース",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "DISCOVERY SPORT",
@@ -833,7 +833,7 @@
     ]
    },
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
-   "own_lift_time": "2026-12-31 12:07",
+   "own_lift_time": "2026-12-31 13:07",
    "lifts_hv_only": [],
    "lifts_hv_newer": []
   },
@@ -1021,14 +1021,14 @@
    "site": "https://sanosaka.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_sanosaka/",
    "ok": true,
-   "weather_time": "2026-12-31 12:08",
-   "lift_time": "2026-12-31 12:08",
+   "weather_time": "2026-12-31 13:08",
+   "lift_time": "2026-12-31 13:08",
    "today": true,
    "areas": [
     {
      "area": "",
      "weather": "Cloudy",
-     "temp_c": -3,
+     "temp_c": -2,
      "depth_cm": 60,
      "new_cm": null,
      "season_cm": 68,
@@ -1149,14 +1149,14 @@
    "site": "https://www.tsugaike.gr.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_tsugaike/",
    "ok": true,
-   "weather_time": "2026-12-31 12:08",
-   "lift_time": "2026-12-31 12:08",
+   "weather_time": "2026-12-31 13:08",
+   "lift_time": "2026-12-31 13:08",
    "today": true,
    "areas": [
     {
      "area": "Tsuga-no-mori",
      "weather": "Cloudy",
-     "temp_c": -1,
+     "temp_c": null,
      "depth_cm": 120,
      "new_cm": 5,
      "season_cm": 350,
@@ -1428,14 +1428,14 @@
    "site": "https://www.hakunori.com/",
    "source": "https://www.hakubavalley.com/weather/detail_norikura/",
    "ok": true,
-   "weather_time": "2026-12-31 12:08",
-   "lift_time": "2026-12-31 12:08",
+   "weather_time": "2026-12-31 13:08",
+   "lift_time": "2026-12-31 13:08",
    "today": true,
    "areas": [
     {
      "area": "",
      "weather": "Cloudy",
-     "temp_c": -4,
+     "temp_c": -3,
      "depth_cm": 50,
      "new_cm": null,
      "season_cm": 145,
@@ -1595,14 +1595,14 @@
    "site": "https://www.hgp.co.jp/cortina/ski/",
    "source": "https://www.hakubavalley.com/weather/detail_cortina/",
    "ok": true,
-   "weather_time": "2026-12-31 12:09",
-   "lift_time": "2026-12-31 12:09",
+   "weather_time": "2026-12-31 13:09",
+   "lift_time": "2026-12-31 13:09",
    "today": true,
    "areas": [
     {
      "area": "",
      "weather": "Cloudy",
-     "temp_c": null,
+     "temp_c": 1,
      "depth_cm": 150,
      "new_cm": null,
      "season_cm": 110,
@@ -1810,14 +1810,14 @@
    "site": "http://www.jiigatake.com/",
    "source": "https://www.hakubavalley.com/weather/detail_jiigatake/",
    "ok": true,
-   "weather_time": "2026-12-31 12:08",
-   "lift_time": "2026-12-31 12:08",
+   "weather_time": "2026-12-31 13:08",
+   "lift_time": "2026-12-31 13:08",
    "today": true,
    "areas": [
     {
      "area": "Base",
-     "weather": "Cloudy",
-     "temp_c": -1,
+     "weather": "Snow",
+     "temp_c": null,
      "depth_cm": 60,
      "new_cm": null,
      "season_cm": 30,
