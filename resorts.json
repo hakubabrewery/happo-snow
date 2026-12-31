@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-01 07:30",
+ "collected": "2027-01-01 07:45",
  "resorts": [
   {
    "key": "happo",
@@ -54,37 +54,37 @@
     {
      "name": "Panorama",
      "name_ja": "パノラマペア",
-     "state": "standby",
+     "state": "open",
      "note": ""
     },
     {
      "name": "Kokusai 3",
      "name_ja": "国際第3ペア",
-     "state": "standby",
+     "state": "open",
      "note": ""
     },
     {
      "name": "Alpen Quad",
      "name_ja": "アルペンクワッド",
-     "state": "standby",
+     "state": "open",
      "note": ""
     },
     {
      "name": "Kurobishi Quad",
      "name_ja": "黒菱第2クワッド",
-     "state": "standby",
+     "state": "open",
      "note": ""
     },
     {
      "name": "Kurobishi 3",
      "name_ja": "黒菱第3ペア",
-     "state": "standby",
+     "state": "open",
      "note": ""
     },
     {
      "name": "Skyline 2",
      "name_ja": "スカイライン第2ペア",
-     "state": "standby",
+     "state": "open",
      "note": ""
     },
     {
@@ -102,7 +102,7 @@
     {
      "name": "Usagidaira",
      "name_ja": "兎平ペア",
-     "state": "standby",
+     "state": "open",
      "note": ""
     },
     {
@@ -167,8 +167,8 @@
     }
    ],
    "counts": {
-    "open": 4,
-    "standby": 8,
+    "open": 11,
+    "standby": 1,
     "hours": 0,
     "closed": 8
    },
@@ -1176,20 +1176,20 @@
     {
      "name": "EVE Gondola",
      "name_ja": "ゴンドラリフト２区",
-     "state": "standby",
+     "state": "open",
      "note": "Last ride up 15:00",
      "own": "standby",
-     "hv": "standby",
-     "lead": "own"
+     "hv": "open",
+     "lead": "hv"
     },
     {
      "name": "EVE Gondola（Sta.Shirakaba-Sta.Tsuga-no-mori）",
      "name_ja": "ゴンドラリフト１区",
-     "state": "standby",
+     "state": "open",
      "note": "Last ride up 15:00",
      "own": "standby",
-     "hv": "standby",
-     "lead": "own"
+     "hv": "open",
+     "lead": "hv"
     },
     {
      "name": "Tsuga No.2 Pair",
@@ -1254,11 +1254,11 @@
     {
      "name": "Karamatsu High Speed Pair",
      "name_ja": "からまつ高速ペアリフト",
-     "state": "standby",
+     "state": "open",
      "note": "",
      "own": "standby",
-     "hv": "standby",
-     "lead": "own"
+     "hv": "open",
+     "lead": "hv"
     },
     {
      "name": "Champion Quad",
@@ -1316,8 +1316,8 @@
     }
    ],
    "counts": {
-    "open": 0,
-    "standby": 11,
+    "open": 3,
+    "standby": 8,
     "hours": 0,
     "closed": 6
    },
@@ -1418,7 +1418,11 @@
    "lifts_hv_only": [
     "Tsuga No.1 Pair"
    ],
-   "lifts_hv_newer": []
+   "lifts_hv_newer": [
+    "EVE Gondola",
+    "EVE Gondola（Sta.Shirakaba-Sta.Tsuga-no-mori）",
+    "Karamatsu High Speed Pair"
+   ]
   },
   {
    "key": "norikura",
@@ -1452,8 +1456,8 @@
     {
      "name": "Alps No.3 High speed Pair",
      "name_ja": "アルプス第3高速ペアリフト",
-     "state": "standby",
-     "note": ""
+     "state": "closed",
+     "note": "点検完了次第運行開始"
     },
     {
      "name": "Alps No.4 Pair",
@@ -1500,9 +1504,9 @@
    ],
    "counts": {
     "open": 0,
-    "standby": 6,
+    "standby": 5,
     "hours": 0,
-    "closed": 3
+    "closed": 4
    },
    "runs": {
     "link": "https://www.hakunori.com/guide/?id=gelande_info",
