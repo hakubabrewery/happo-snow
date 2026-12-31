@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-01 07:15",
+ "collected": "2027-01-01 07:30",
  "resorts": [
   {
    "key": "happo",
@@ -48,7 +48,7 @@
     {
      "name": "Adam Gondola",
      "name_ja": "八方尾根ゴンドラリフト「アダム」",
-     "state": "standby",
+     "state": "closed",
      "note": "Last ride down 16:00"
     },
     {
@@ -108,13 +108,13 @@
     {
      "name": "Kokusai 1",
      "name_ja": "国際第1ペア",
-     "state": "standby",
+     "state": "closed",
      "note": ""
     },
     {
      "name": "Nakiyama 3",
      "name_ja": "名木山第3トリプル",
-     "state": "standby",
+     "state": "open",
      "note": ""
     },
     {
@@ -138,7 +138,7 @@
     {
      "name": "Sakka Kitaone Quad",
      "name_ja": "咲花北尾根クワッド",
-     "state": "standby",
+     "state": "closed",
      "note": ""
     },
     {
@@ -150,13 +150,13 @@
     {
      "name": "Sakka 3",
      "name_ja": "咲花第3トリプル",
-     "state": "standby",
+     "state": "open",
      "note": ""
     },
     {
      "name": "Sakka 2",
      "name_ja": "咲花第2ペア",
-     "state": "standby",
+     "state": "open",
      "note": ""
     },
     {
@@ -167,10 +167,10 @@
     }
    ],
    "counts": {
-    "open": 1,
-    "standby": 14,
+    "open": 4,
+    "standby": 8,
     "hours": 0,
-    "closed": 5
+    "closed": 8
    },
    "hv_weather_time": "2026-12-31 12:43",
    "figures_from": "https://www.happo-one.jp/",
@@ -697,7 +697,7 @@
    },
    "runs": {
     "link": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
-    "stamp": "2027-01-01 06:07",
+    "stamp": "2027-01-01 07:07",
     "stamp_kind": "updated",
     "items": [
      {
@@ -833,7 +833,7 @@
     ]
    },
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
-   "own_lift_time": "2027-01-01 06:07",
+   "own_lift_time": "2027-01-01 07:07",
    "lifts_hv_only": [],
    "lifts_hv_newer": []
   },
@@ -1149,14 +1149,14 @@
    "site": "https://www.tsugaike.gr.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_tsugaike/",
    "ok": true,
-   "weather_time": "2027-01-01 06:08",
-   "lift_time": "2027-01-01 06:08",
+   "weather_time": "2027-01-01 07:08",
+   "lift_time": "2027-01-01 07:08",
    "today": true,
    "areas": [
     {
      "area": "Tsuga-no-mori",
      "weather": "Snow",
-     "temp_c": -1,
+     "temp_c": -2,
      "depth_cm": 120,
      "new_cm": 5,
      "season_cm": 350,
@@ -1428,14 +1428,14 @@
    "site": "https://www.hakunori.com/",
    "source": "https://www.hakubavalley.com/weather/detail_norikura/",
    "ok": true,
-   "weather_time": "2027-01-01 06:08",
-   "lift_time": "2027-01-01 06:08",
+   "weather_time": "2027-01-01 07:08",
+   "lift_time": "2027-01-01 07:08",
    "today": true,
    "areas": [
     {
      "area": "",
      "weather": "Cloudy",
-     "temp_c": -4,
+     "temp_c": -5,
      "depth_cm": 50,
      "new_cm": null,
      "season_cm": 145,
@@ -1595,14 +1595,14 @@
    "site": "https://www.hgp.co.jp/cortina/ski/",
    "source": "https://www.hakubavalley.com/weather/detail_cortina/",
    "ok": true,
-   "weather_time": "2027-01-01 06:43",
-   "lift_time": "2027-01-01 06:43",
+   "weather_time": "2027-01-01 07:09",
+   "lift_time": "2027-01-01 07:09",
    "today": true,
    "areas": [
     {
      "area": "",
      "weather": "Snow",
-     "temp_c": null,
+     "temp_c": -1,
      "depth_cm": 140,
      "new_cm": null,
      "season_cm": 110,
@@ -1810,18 +1810,18 @@
    "site": "http://www.jiigatake.com/",
    "source": "https://www.hakubavalley.com/weather/detail_jiigatake/",
    "ok": true,
-   "weather_time": "2027-01-01 06:08",
-   "lift_time": "2027-01-01 06:08",
+   "weather_time": "2027-01-01 07:13",
+   "lift_time": "2027-01-01 07:13",
    "today": true,
    "areas": [
     {
      "area": "Base",
      "weather": "Snow",
-     "temp_c": -2,
+     "temp_c": -3,
      "depth_cm": 60,
      "new_cm": null,
      "season_cm": 30,
-     "snow": "New snow"
+     "snow": "Wet snow"
     }
    ],
    "lifts": [
