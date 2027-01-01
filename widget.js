@@ -14,7 +14,12 @@
 // corrected from the weather agency's Hakuba village station, as the page's are; the snow figures and The Day
 // keep the models' own temperatures, as on the page. If the station cannot be read, nothing is corrected.
 //
-// Wide (medium) widget: all three heights, with The Day for mid-mountain. Small widget: one height,
+// The week after (CEO, 1 Jan 2027: "In the space below The Day rating please put a simple graphic showing the
+// forecast for the following week with total mid mountain snow falls by day and a temp line"): on the wide
+// widget, a small chart of the seven days after the three shown. Bars are mid-mountain's new snow each day,
+// with the cm beside them; the line is mid-mountain's high each day.
+//
+// Wide (medium) widget: all three heights, with The Day for mid-mountain and the chart of the week after. Small widget: one height,
 // mid-mountain unless the widget's "Parameter" says top or base, with that height's high, low and The Day.
 // The wide widget sizes its boxes to the phone: see roomy() below.
 // Lock Screen (rectangular): one height, a line of text for each day.
@@ -227,12 +232,13 @@ function stnCorrect(S, times, T) {
 
 // api: Open-Meteo's answer, one entry per height in the order of HEIGHTS. days: the three dates to show.
 // stn: the village station's readings, or null. Each day's hi and lo are the temperatures to show.
+// weekDays: the dates of the week after, for the chart (mid-mountain only); out.week holds those the models reach.
 // For each height the days run from a week back to the last day shown, as on the page, because the avalanche
 // estimate and The Day look back at the snow and weather already past.
-function compute(api, days, stn) {
-  const out = { days, heights: {} };
-  const last = days[days.length - 1];
-  // the page leaves the Japanese model out of the middle from three days ahead; the widget's days stop short of that
+function compute(api, days, stn, weekDays) {
+  const out = { days, heights: {}, week: [] };
+  const last = weekDays && weekDays.length ? weekDays[weekDays.length - 1] : days[days.length - 1];
+  // the page leaves the Japanese model out of the middle from three days ahead: that is every day of the week after
   const jmaOut = (m, d) => m === "jma_seamless" && d >= japanDay(3);
   HEIGHTS.forEach(([e], i) => {
     const h = api[i] && api[i].hourly, per = {}, ext = {}, extS = {}, prt = {}, parts = {};
@@ -271,6 +277,8 @@ function compute(api, days, stn) {
     // the three-day total: each model's own three days added up, then the middle model (the page's "Next 3 days")
     const t = MODELS.filter(m => per[m] && days.every(d => per[m][d])).map(m => days.reduce((s, d) => s + per[m][d].snow, 0));
     out.heights[e] = { daily, total: t.length >= 3 ? median(t) : null };
+    // the week after: the day's new snow, rain and high, and how many models the snow rests on (the page shows a day pale under five)
+    if (e === 1400 && weekDays) out.week = weekDays.map(d => all.find(y => y.d === d)).filter(Boolean).map(x => ({ d: x.d, med: x.med, rain: x.rain, hi: x.tmax, n: x.n }));
   });
   return out;
 }
@@ -282,8 +290,8 @@ async function loadForecast() {
   const url = "https://api.open-meteo.com/v1/forecast?latitude=" + HEIGHTS.map(() => LAT).join(",") +
     "&longitude=" + HEIGHTS.map(() => LON).join(",") + "&elevation=" + HEIGHTS.map(h => h[0]).join(",") +
     "&hourly=precipitation,temperature_2m,cloud_cover,wind_speed_10m&timezone=Asia%2FTokyo&models=" + MODELS.join(",") +
-    // a week back, for the avalanche estimate and The Day; a fourth day ahead, so the third day's night (to 4:00) is whole
-    "&past_days=7&forecast_days=4";
+    // a week back, for the avalanche estimate and The Day; ten days ahead: the three shown and the week after
+    "&past_days=7&forecast_days=10";
   try {
     const req = new Request(url);
     req.timeoutInterval = 20;
@@ -307,6 +315,7 @@ const SOFT = new Color("#ffffff", 0.72);
 const BRIGHT = new Color("#8fd8ff");
 const ORANGE = new Color("#ffb347");
 const HOT = new Color("#ffd24a");
+const TEMP_LINE = new Color("#ff8a70");
 const SYMBOL = { heavy: "snowflake", snow: "cloud.snow.fill", sleet: "cloud.sleet.fill", rain: "cloud.rain.fill", sun: "sun.max.fill", part: "cloud.sun.fill", cloud: "cloud.fill" };
 const SYMBOL_COLOUR = { heavy: BRIGHT, snow: WHITE, sleet: WHITE, rain: ORANGE, sun: HOT, part: WHITE, cloud: SOFT };
 const WORD = { heavy: "heavy snow", snow: "snow", sleet: "snow and rain", rain: "rain", sun: "sunny", part: "sunny spells", cloud: "cloudy" };
@@ -327,10 +336,26 @@ function text(stack, s, font, colour) {
   return t;
 }
 // A box of fixed width with its content in the middle, so the columns line up.
+// A spacer with no length (addSpacer()) is never thinner than about 10 points on the iPhone (measured on the
+// CEO's, 1 Jan 2027: text in a 47-point box beside one was squeezed to 37). Every box that holds one must have
+// those 10 points to give, or its text is squeezed or the row runs off the widget.
+const FLEX = 10;
 function cell(row, width) {
   const c = row.addStack();
   c.layoutHorizontally(); c.centerAlignContent();
   c.size = new Size(width, 0);
+  return c;
+}
+// A box of fixed width holding one thing against its left edge and another against its right.
+function pair(row, width, left, right) {
+  const c = cell(row, width);
+  left(c); c.addSpacer(); right(c);
+  return c;
+}
+// A box of fixed width with its content in the middle.
+function middle(row, width, fill) {
+  const c = cell(row, width);
+  c.addSpacer(); fill(c); c.addSpacer();
   return c;
 }
 function symbol(stack, kind, size) {
@@ -364,72 +389,146 @@ function frame() {
 // to 329 on the narrower iPhones still sold (screens 375 across). Its boxes have fixed widths so the columns line
 // up, so there are two sets: a roomy one, and a narrow one that is also used on an iPad or when the screen
 // cannot be read. Text that is still too long for its box shrinks (minimumScaleFactor in text()).
-function roomy() {
-  try { const z = Device.screenSize(); return !Device.isPad() && Math.min(z.width, z.height) >= 390; } catch (e) { return false; }
+// phone(): 2 for an iPhone with a tall screen (896 points or more, where the wide widget is 169 high or more),
+// 1 for the other iPhones 390 across or more (338 by 158), 0 for a narrow iPhone, an iPad or a screen not read.
+function phone() {
+  try {
+    const z = Device.screenSize(), across = Math.min(z.width, z.height), tall = Math.max(z.width, z.height);
+    if (Device.isPad() || across < 390) return 0;
+    return tall >= 896 ? 2 : 1;
+  } catch (e) { return 0; }
+}
+const roomy = () => phone() > 0;
+// How wide the wide widget is, at least, by the screen.
+function wideWidth() {
+  try { const z = Device.screenSize(), across = Math.min(z.width, z.height); if (Device.isPad()) return 321; return across >= 428 ? 364 : across >= 414 ? 360 : across >= 390 ? 338 : 321; } catch (e) { return 321; }
 }
 
-// Wide widget: three heights down, three days across, each day's box the new snow and then the high and low at
-// that height. The weather symbol and The Day are mid-mountain's.
+// The chart of the week after, as a picture W by H points. On the left, what it shows. Then a slot for each day:
+// a bar for the new snow at mid-mountain (blue from 10 cm, pale when it rests on fewer than five models, as the
+// page's pale cards do), and under it the day and the cm ("rain" for 2 mm or more of rain and no snow, a dash
+// under 1 cm). The line across the bars joins each day's high: the top of the chart is the warmest high of the
+// week and the bottom of the bars the coldest, both named on the left; a dashed line marks 0 degrees when the
+// week crosses it.
+let chartProblem = null;  // why the chart could not be drawn, for the test page
+function drawWeek(week, W, H) {
+  const c = new DrawContext();
+  c.size = new Size(W, H); c.opaque = false; c.respectScreenScale = true;
+  const LEFT = 52, ROW = 10, top = 1, bot = H - ROW, P = bot - top, slot = (W - LEFT) / week.length;
+  const temps = week.map(x => x.hi).filter(v => v != null);
+  const tHi = temps.length ? Math.max(...temps) : null, tLo = temps.length ? Math.min(...temps) : null;
+  // what it shows
+  c.setTextAlignedLeft();
+  c.setFont(Font.mediumSystemFont(8.5)); c.setTextColor(SOFT);
+  c.drawTextInRect("Mid, cm", new Rect(0, H / 2 - 11, LEFT, 11));
+  if (temps.length) {
+    c.setFont(Font.systemFont(8)); c.setTextColor(TEMP_LINE);
+    c.drawTextInRect("high " + (Math.round(tLo) === Math.round(tHi) ? deg(tHi) : deg(tLo).slice(0, -1) + "…" + deg(tHi)), new Rect(0, H / 2, LEFT, 11));
+  }
+  // the ground line
+  c.setFillColor(new Color("#ffffff", 0.25));
+  c.fillRect(new Rect(LEFT, bot - 0.5, W - LEFT, 0.5));
+  // the bars, and under each its day and cm
+  const scale = Math.max(20, ...week.map(x => x.med || 0));
+  week.forEach((x, i) => {
+    const x0 = LEFT + i * slot, thin = x.n < 5, snow = x.med >= 1, rain = !snow && x.rain >= 2;
+    const colour = rain ? ORANGE : !snow ? DIM : new Color(x.med >= 10 ? "#8fd8ff" : "#ffffff", thin ? 0.55 : 1);
+    const h = snow ? Math.max(1.5, x.med / scale * (P - 1)) : rain ? 1.5 : 0;
+    if (h) { c.setFillColor(colour); c.fillRect(new Rect(x0 + slot / 2 - 7, bot - h, 14, h)); }
+    const half = slot / 2 + (rain ? -3 : 1);  // "Mon" ends and the cm begins just right of the slot's middle
+    c.setTextAlignedRight(); c.setFont(Font.systemFont(8)); c.setTextColor(SOFT);
+    c.drawTextInRect(dayLabel(x.d).slice(0, 3), new Rect(x0, bot + 0.5, half, ROW));
+    c.setTextAlignedLeft(); c.setFont(Font.semiboldRoundedSystemFont(8.5)); c.setTextColor(colour);
+    c.drawTextInRect(snow ? String(Math.round(x.med)) : rain ? "rain" : "–", new Rect(x0 + half + 2.5, bot, slot - half - 2.5, ROW));
+  });
+  // the highs: 0 degrees when the week crosses it, then the line and a dot for each day
+  const span = temps.length ? Math.max(3, tHi - tLo) : 1, mid = temps.length ? (tHi + tLo) / 2 : 0;
+  const ty = t => top + 2 + (mid + span / 2 - t) / span * (P - 4);
+  if (temps.length && tLo < 0 && tHi > 0) {
+    c.setFillColor(new Color("#ffffff", 0.45));
+    for (let x = LEFT; x < W - 1; x += 5) c.fillRect(new Rect(x, ty(0) - 0.25, 2.5, 0.5));
+  }
+  const pts = week.map((x, i) => x.hi == null ? null : new Point(LEFT + (i + 0.5) * slot, ty(x.hi))).filter(Boolean);
+  if (pts.length > 1) {
+    const p = new Path();
+    p.move(pts[0]); pts.slice(1).forEach(q => p.addLine(q));
+    c.addPath(p); c.setStrokeColor(TEMP_LINE); c.setLineWidth(1.25); c.strokePath();
+  }
+  c.setFillColor(TEMP_LINE);
+  pts.forEach(q => c.fillEllipse(new Rect(q.x - 1.5, q.y - 1.5, 3, 3)));
+  return c.getImage();
+}
+
+// Wide widget: three heights down, three days across, each day's new snow and then the high and low at that
+// height. The weather symbol and The Day are mid-mountain's. Under The Day, the chart of the week after.
+//
+// Across: each row is the name, then for each day the snow (ending at a fixed place) and the temperatures
+// (starting 3 points after it). The name and the first snow share one box, each day's temperatures share a box
+// with the next day's snow, and the one spacer in each box is the gap between the columns. Sizes, roomy set:
+// name 24, snow 43 ("77 cm" at 15 points), temperatures 40 ("−10/−14°" at 10 points), so the row is
+// (24+10+43) + 3 + (40+10+43) + 3 + (40+10+43) + 3 + 40 = 312 points, inside a 338-point widget less 10 each
+// side. Narrow set: 40 and 38 at 14 and 9.5 points, 297 inside 321 less 8 each side. Width to spare widens the gaps.
+//
+// Down: without the chart the rows are as they were. With it they are set closer, and the chart is 28 points
+// high above the "3 days" line on the tallest iPhones; the other iPhones are 12 or more points shorter, with no
+// room for both, so there the chart (26 high, 22 on a narrow iPhone) takes the place of the "3 days" line.
+// If the chart cannot be drawn, or the kept answer has no week after, the widget is as it was without it.
 function drawMedium(D, f) {
-  const w = frame(), big = roomy();
-  w.setPadding(big ? 11 : 9, 10, big ? 9 : 8, 10);
-  // the fixed boxes add up to 316 points (roomy) or 301 (narrow), inside a widget of 338 or 321 less its padding
-  const LABEL = 34, SNOW = big ? 47 : 43, GAP = 3, TEMP = big ? 44 : 43, COL = SNOW + GAP + TEMP, NUM = big ? 15 : 14;
+  const w = frame(), size = phone(), big = size > 0;
+  const PAD = big ? 10 : 8, NUM = big ? 15 : 14, TF = big ? 10 : 9.5;
+  const NAME = 24, SNOW = big ? 43 : 40, TEMP = big ? 40 : 38, GAP = 3;
+  const inner = wideWidth() - 2 * PAD, fixed = (NAME + FLEX + SNOW) + 3 * GAP + 2 * (TEMP + FLEX + SNOW) + TEMP;
+  const more = Math.max(0, Math.floor((inner - fixed) / 3));  // width to spare, shared between the three gaps
+  const W0 = NAME + FLEX + SNOW + more, W1 = TEMP + FLEX + SNOW + more;
+  const MID = [W0 - 2, W0 - 2 + GAP + W1, W0 - 2 + 2 * (GAP + W1)];  // the middle of each day's column: just left of where its snow ends
+  let chart = null;
+  try { if (D.week && D.week.length >= 3) chart = drawWeek(D.week, inner, size === 2 ? 28 : size === 1 ? 26 : 22); } catch (e) { chart = null; chartProblem = String(e); }
+  const close = !big || !!chart;  // rows set closer: always on a narrow iPhone, and wherever the chart is shown
+  w.setPadding(chart ? 8 : close ? 9 : 11, PAD, chart ? 7 : close ? 8 : 9, PAD);
   const head = w.addStack(); head.layoutHorizontally(); head.centerAlignContent();
   text(head, "HAPPO ONE · SNOW · HIGH/LOW °C", Font.semiboldSystemFont(11), SOFT);
   head.addSpacer();
   text(head, stamp(f), Font.systemFont(10), DIM);
-  w.addSpacer(big ? 4 : 3);
+  w.addSpacer(chart ? 2 : close ? 3 : 4);
 
+  // a row of three boxes, each BOX wide with its middle at a column's middle
+  const across = (row, BOX, first, fill) => {
+    first(MID[0] - BOX / 2);
+    [0, 1, 2].forEach(i => { if (i) row.addSpacer(GAP + W1 - BOX); middle(row, BOX, c => fill(c, i)); });
+  };
   const mid = D.heights[1400].daily;
   const dayRow = w.addStack(); dayRow.layoutHorizontally(); dayRow.centerAlignContent();
-  cell(dayRow, LABEL);
-  D.days.forEach((d, i) => {
-    dayRow.addSpacer();
-    const c = cell(dayRow, COL);
-    c.addSpacer();
-    text(c, dayLabel(d), Font.semiboldSystemFont(12), WHITE);
+  across(dayRow, 76, lead => dayRow.addSpacer(lead), (c, i) => {
+    text(c, dayLabel(D.days[i]), Font.semiboldSystemFont(12), WHITE);
     c.addSpacer(4);
     symbol(c, mid[i].wx, 13);
-    c.addSpacer();
   });
-  w.addSpacer(3);
+  w.addSpacer(chart ? 2 : 3);
 
   for (const [e, name] of HEIGHTS) {
+    const X = D.heights[e].daily;
+    const snow = i => c => { const [s, colour] = amount(X[i]); text(c, s, Font.semiboldRoundedSystemFont(NUM), colour); };
+    const temp = i => c => text(c, hiLo(X[i]), Font.systemFont(TF), SOFT);
     const row = w.addStack(); row.layoutHorizontally(); row.centerAlignContent();
-    const l = cell(row, LABEL);
-    text(l, name, Font.mediumSystemFont(12), SOFT);
-    l.addSpacer();
-    D.heights[e].daily.forEach(x => {
-      row.addSpacer();
-      const [s, colour] = amount(x);
-      const sn = cell(row, SNOW);  // the snow, against the right edge of its box
-      sn.addSpacer();
-      text(sn, s, Font.semiboldRoundedSystemFont(NUM), colour);
-      row.addSpacer(GAP);
-      const tp = cell(row, TEMP);  // the high and low, against the left edge of its box
-      text(tp, hiLo(x), Font.systemFont(10), SOFT);
-      tp.addSpacer();
-    });
-    w.addSpacer(big ? 2 : 1);
+    pair(row, W0, c => text(c, name, Font.mediumSystemFont(12), SOFT), snow(0));
+    row.addSpacer(GAP);
+    pair(row, W1, temp(0), snow(1));
+    row.addSpacer(GAP);
+    pair(row, W1, temp(1), snow(2));
+    row.addSpacer(GAP);
+    temp(2)(row);
+    w.addSpacer(close ? 1 : 2);
   }
-  w.addSpacer(2);
-  // The Day: its name is wider than Top, Mid and Base, so its box takes MORE points from the first day's box,
-  // and the same again is left empty on that box's right so the figure stays in the middle of its column
-  const MORE = 12;
+  w.addSpacer(close && chart ? 1 : 2);
   const dr = w.addStack(); dr.layoutHorizontally(); dr.centerAlignContent();
-  const dl = cell(dr, LABEL + MORE);
-  text(dl, "The Day", Font.mediumSystemFont(12), SOFT);
-  dl.addSpacer();
-  mid.forEach((x, i) => {
-    dr.addSpacer();
-    const c = cell(dr, i ? COL : COL - MORE);
-    c.addSpacer();
-    dayScore(c, x, NUM);
-    c.addSpacer();
-    if (!i) c.addSpacer(MORE);
-  });
-  w.addSpacer();
+  across(dr, 52, lead => pair(dr, lead, c => text(c, "The Day", Font.mediumSystemFont(12), SOFT), c => { }), (c, i) => dayScore(c, mid[i], NUM));
+  if (chart) {
+    w.addSpacer(3);
+    const im = w.addImage(chart);  // no size given: it takes the width and what height is left, keeping its shape
+    im.centerAlignImage();
+    if (size < 2) return w;  // no room for the "3 days" line as well
+    w.addSpacer(2);
+  } else w.addSpacer();
   const tot = HEIGHTS.map(([e, name]) => { const t = D.heights[e].total; return name.toLowerCase() + " " + (t == null ? "?" : Math.round(t)); }).join(" · ");
   text(w, "3 days, cm: " + tot, Font.systemFont(10), SOFT);
   return w;
@@ -496,7 +595,7 @@ const forecast = await loadForecast();
 let widget;
 if (!forecast) widget = drawError();
 else {
-  const D = compute(forecast.api, [0, 1, 2].map(japanDay), forecast.stn);
+  const D = compute(forecast.api, [0, 1, 2].map(japanDay), forecast.stn, [3, 4, 5, 6, 7, 8, 9].map(japanDay));
   widget = family === "small" ? drawSmall(D, forecast, height)
     : family && family.startsWith("accessory") ? drawLock(D, height)
     : drawMedium(D, forecast);
