@@ -24,15 +24,17 @@
 // where 0 degrees is").
 //
 // The village now (CEO, 1 Jan 2027: "Add a live temperature from the village weather station to the widget,
-// please. Just small." and then "and add 24-hour fresh snow fallen in the village, please."): a line of small
-// letters under the title of the wide widget, "Village −2.7° at 13:40 · 14 cm of new snow in 24 h". The
+// please. Just small." and then "and add 24-hour fresh snow fallen in the village, please."): in small letters
+// on the top line of the wide widget, after "HAPPO ONE": "Village −2.7° at 13:40 · 14 cm snow in 24 h". The
 // temperature is the newest the weather agency's Hakuba village station (701 m) has measured, to a tenth of a
 // degree as on the page, with the Japan time it was measured (the station reports every 10 minutes). The snow is
 // the station's own count of snow fallen in the 24 hours to its last full hour (it counts snow once an hour).
-// The line is left out when there is no temperature under an hour old, or the forecast could not be read; the
-// snow is left out of it when the station gives none, or none under two hours old. The line takes 13 points
-// of height from the chart of the week after. (For two hours on 1 Jan 2027 the temperature stood at the top
-// right in place of "updated" and the time; with the snow added it no longer fitted there.)
+// It stands where the words "SNOW · HIGH/LOW °C" and "updated" with the time stood: for an hour on 1 Jan 2027
+// it had a line of its own, which took 13 points from the chart of the week after, and the CEO chose the chart
+// ("Yes to both the question and the suggestion", to keeping the chart at its full height and to the village
+// taking the place of those words). When there is no temperature under an hour old, or the forecast could not
+// be read, the top line is as it was: "HAPPO ONE · SNOW · HIGH/LOW °C" and "updated" or "saved" with the time.
+// The snow is left out when the station gives none, or none under two hours old.
 // So that the figure is worth calling live, the widget asks the iPhone to redraw it every 15 minutes (it was
 // every hour), and reads the station each time. The forecast, a far bigger answer, is still read once an hour
 // at most: between times the one kept on the phone is used. The iPhone has the last word on how often.
@@ -215,7 +217,7 @@ function theDay(A, e) {
 // measured hours, fading to about a third every 8 hours, and a gap is never taken as more than 4 degrees.
 // Only the base temperatures SHOWN are corrected. Readings over three hours old are not used.
 // last: the newest temperature measured, at any ten minutes, and its Japan time; snow24: the newest count of
-// snow fallen in 24 hours (cm, given on the hour) and its time. Both are for the wide widget's village line.
+// snow fallen in 24 hours (cm, given on the hour) and its time. Both are for the wide widget's top line.
 const STN = { id: "48141", alt: 701 };
 const STN_LAPSE = 0.0065 * (800 - STN.alt), STN_TAU = 8, STN_CAP = 4;
 async function loadStation() {
@@ -364,7 +366,7 @@ function amount(x) {
 const clock = ms => { const d = new Date(ms); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); };
 const stamp = f => f.stale ? "saved " + clock(f.at) + ", no signal" : "updated " + clock(f.at);
 // The village station's newest reading, if it is worth calling live: measured under an hour ago, and not shown
-// beside a forecast that could not be read. Otherwise null, and the widget has no village line.
+// beside a forecast that could not be read. Otherwise null, and the top line is the title and "updated".
 // snow: the snow fallen in 24 hours, in cm, if the station gave a count under two hours old; otherwise null.
 function village(f) {
   const L = !f.stale && f.stn && f.stn.last;
@@ -513,7 +515,7 @@ function drawWeek(week, W, H) {
 
 // Wide widget: two heights down, three days across, each day's new snow and then the high and low at that
 // height. The weather symbol and The Day are mid-mountain's. Under The Day, the chart of the week after.
-// Under the title, the village line: the station's newest temperature and its snow in 24 hours (village()).
+// The top line: "HAPPO ONE", and at its right the village station's newest temperature and its snow in 24 hours (village()).
 //
 // Across: each row is the name, then for each day the snow (ending at a fixed place) and the temperatures
 // (starting 3 points after it). The name and the first snow share one box, each day's temperatures share a box
@@ -525,7 +527,6 @@ function drawWeek(week, W, H) {
 // Down: without the chart the rows are as they were. With it they are set closer, and the chart is 46 points
 // high above the "3 days" line on the tallest iPhones; the other iPhones are 12 or more points shorter, with no
 // room for both, so there the chart (44 high, 39 on a narrow iPhone) takes the place of the "3 days" line.
-// When the village line is shown the chart is 13 points lower: 33, 31 and 26.
 // (With three heights the chart was 28, 26 and 22 high: the row the top had, 18 or 19 points, went to the chart.)
 // If the chart cannot be drawn, or the kept answer has no week after, the widget is as it was without it.
 function drawMedium(D, f) {
@@ -536,27 +537,28 @@ function drawMedium(D, f) {
   const more = Math.max(0, Math.floor((inner - fixed) / 3));  // width to spare, shared between the three gaps
   const W0 = NAME + FLEX + SNOW + more, W1 = TEMP + FLEX + SNOW + more;
   const MID = [W0 - 2, W0 - 2 + GAP + W1, W0 - 2 + 2 * (GAP + W1)];  // the middle of each day's column: just left of where its snow ends
-  const now = village(f), VILLAGE = 13;  // the village line and the point above it: 10-point letters are 12 high
   let chart = null;
-  try { if (D.week && D.week.length >= 3) chart = drawWeek(D.week, inner, (size === 2 ? 46 : size === 1 ? 44 : 39) - (now ? VILLAGE : 0)); } catch (e) { chart = null; chartProblem = String(e); }
+  try { if (D.week && D.week.length >= 3) chart = drawWeek(D.week, inner, size === 2 ? 46 : size === 1 ? 44 : 39); } catch (e) { chart = null; chartProblem = String(e); }
   const close = !big || !!chart;  // rows set closer: always on a narrow iPhone, and wherever the chart is shown
   w.setPadding(chart ? 8 : close ? 9 : 11, PAD, chart ? 7 : close ? 8 : 9, PAD);
   const head = w.addStack(); head.layoutHorizontally(); head.centerAlignContent();
-  text(head, "HAPPO ONE · SNOW · HIGH/LOW °C", Font.semiboldSystemFont(11), SOFT);
-  head.addSpacer();
-  text(head, stamp(f), Font.systemFont(10), DIM);
-  if (now) {  // "Village −2.7° at 13:40 · 14 cm of new snow in 24 h": the figures in white (snow blue from 10 cm), the words dim
-    w.addSpacer(1);
-    const v = w.addStack(); v.layoutHorizontally(); v.centerAlignContent();
-    const say = (s, bright) => text(v, s, bright ? Font.mediumSystemFont(10) : Font.systemFont(10), bright || DIM);
-    say("Village"); v.addSpacer(3);
-    say(deg1(now.temp), WHITE); v.addSpacer(3);
+  const now = village(f);
+  if (now) {  // "HAPPO ONE" and at the right "Village −2.7° at 13:40 · 14 cm snow in 24 h": the figures in white (snow blue from 10 cm), the words dim
+    text(head, "HAPPO ONE", Font.semiboldSystemFont(11), SOFT);
+    head.addSpacer();
+    const say = (s, bright) => text(head, s, bright ? Font.mediumSystemFont(10) : Font.systemFont(10), bright || DIM);
+    say("Village"); head.addSpacer(3);
+    say(deg1(now.temp), WHITE); head.addSpacer(3);
     say("at " + now.key.slice(11, 16));
     if (now.snow != null) {
-      v.addSpacer(3); say("·"); v.addSpacer(3);
-      if (now.snow >= 1) { say(Math.round(now.snow) + " cm", now.snow >= 10 ? BRIGHT : WHITE); v.addSpacer(3); say("of new snow in 24 h"); }
-      else say("no new snow in 24 h");
+      head.addSpacer(3); say("·"); head.addSpacer(3);
+      if (now.snow >= 1) { say(Math.round(now.snow) + " cm", now.snow >= 10 ? BRIGHT : WHITE); head.addSpacer(3); say("snow in 24 h"); }
+      else say("no snow in 24 h");
     }
+  } else {
+    text(head, "HAPPO ONE · SNOW · HIGH/LOW °C", Font.semiboldSystemFont(11), SOFT);
+    head.addSpacer();
+    text(head, stamp(f), Font.systemFont(10), DIM);
   }
   w.addSpacer(chart ? 2 : close ? 3 : 4);
 
