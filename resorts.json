@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-02 02:46",
+ "collected": "2027-01-02 05:37",
  "resorts": [
   {
    "key": "happo",
@@ -27,19 +27,19 @@
     {
      "name": "Adam Gondola",
      "name_ja": "八方尾根ゴンドラリフト「アダム」",
-     "state": "hours",
+     "state": "standby",
      "note": ""
     },
     {
      "name": "Panorama",
      "name_ja": "パノラマペア",
-     "state": "hours",
+     "state": "standby",
      "note": ""
     },
     {
      "name": "Kokusai 3",
      "name_ja": "国際第3ペア",
-     "state": "hours",
+     "state": "standby",
      "note": ""
     },
     {
@@ -63,7 +63,7 @@
     {
      "name": "Skyline 2",
      "name_ja": "スカイライン第2ペア",
-     "state": "hours",
+     "state": "standby",
      "note": ""
     },
     {
@@ -87,13 +87,13 @@
     {
      "name": "Kokusai 1",
      "name_ja": "国際第1ペア",
-     "state": "hours",
+     "state": "standby",
      "note": ""
     },
     {
      "name": "Nakiyama 3",
      "name_ja": "名木山第3トリプル",
-     "state": "hours",
+     "state": "standby",
      "note": ""
     },
     {
@@ -105,7 +105,7 @@
     {
      "name": "Shirakaba 1",
      "name_ja": "白樺第1ペア",
-     "state": "hours",
+     "state": "standby",
      "note": ""
     },
     {
@@ -117,7 +117,7 @@
     {
      "name": "Sakka Kitaone Quad",
      "name_ja": "咲花北尾根クワッド",
-     "state": "hours",
+     "state": "standby",
      "note": ""
     },
     {
@@ -129,13 +129,13 @@
     {
      "name": "Sakka 3",
      "name_ja": "咲花第3トリプル",
-     "state": "hours",
+     "state": "standby",
      "note": ""
     },
     {
      "name": "Sakka 2",
      "name_ja": "咲花第2ペア",
-     "state": "hours",
+     "state": "standby",
      "note": ""
     },
     {
@@ -147,9 +147,9 @@
    ],
    "counts": {
     "open": 1,
-    "standby": 0,
+    "standby": 10,
     "hold": 0,
-    "hours": 14,
+    "hours": 4,
     "closed": 5
    },
    "runs": {
@@ -570,10 +570,10 @@
     {
      "name": "Toomi Sky Four Lift（Sunrise Ski）",
      "name_ja": "とおみスカイフォーリフト（早朝営業時）",
-     "state": "hours",
+     "state": "standby",
      "note": "Sunrise Ski has ended for the 2026 season.",
      "own": "standby",
-     "hv": "hours",
+     "hv": "standby",
      "lead": "hv"
     },
     {
@@ -651,14 +651,14 @@
    ],
    "counts": {
     "open": 0,
-    "standby": 0,
+    "standby": 1,
     "hold": 0,
-    "hours": 11,
+    "hours": 10,
     "closed": 0
    },
    "runs": {
     "link": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
-    "stamp": "2027-01-02 02:07",
+    "stamp": "2027-01-02 05:07",
     "stamp_kind": "updated",
     "items": [
      {
@@ -794,7 +794,7 @@
     ]
    },
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
-   "own_lift_time": "2027-01-02 02:07",
+   "own_lift_time": "2027-01-02 05:07",
    "lifts_hv_only": [],
    "lifts_hv_newer": []
   },
@@ -983,14 +983,14 @@
    "site": "https://sanosaka.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_sanosaka/",
    "ok": true,
-   "weather_time": "2027-01-02 02:08",
-   "lift_time": "2027-01-02 02:08",
+   "weather_time": "2027-01-02 05:08",
+   "lift_time": "2027-01-02 05:08",
    "today": true,
    "areas": [
     {
      "area": "",
-     "weather": "Cloudy",
-     "temp_c": -12,
+     "weather": "Snow",
+     "temp_c": -11,
      "depth_cm": 60,
      "new_cm": null,
      "season_cm": 68,
@@ -1001,19 +1001,19 @@
     {
      "name": "2nd Quad Lift",
      "name_ja": "第2クワッドリフト",
-     "state": "hours",
+     "state": "standby",
      "note": "サンライズ営業",
-     "own": "hours",
-     "hv": "hours",
+     "own": "standby",
+     "hv": "standby",
      "lead": "own"
     },
     {
      "name": "3rd Quad Lift",
      "name_ja": "第3クワッドリフト",
-     "state": "hours",
+     "state": "standby",
      "note": "サンライズ営業",
-     "own": "hours",
-     "hv": "hours",
+     "own": "standby",
+     "hv": "standby",
      "lead": "own"
     },
     {
@@ -1037,9 +1037,9 @@
    ],
    "counts": {
     "open": 0,
-    "standby": 0,
+    "standby": 2,
     "hold": 0,
-    "hours": 4,
+    "hours": 2,
     "closed": 0
    },
    "runs": {
@@ -1112,8 +1112,8 @@
    "site": "https://www.tsugaike.gr.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_tsugaike/",
    "ok": true,
-   "weather_time": "2027-01-02 02:08",
-   "lift_time": "2027-01-02 02:08",
+   "weather_time": "2027-01-02 05:08",
+   "lift_time": "2027-01-02 05:08",
    "today": true,
    "areas": [
     {
@@ -1392,8 +1392,8 @@
    "site": "https://www.hakunori.com/",
    "source": "https://www.hakubavalley.com/weather/detail_norikura/",
    "ok": true,
-   "weather_time": "2027-01-02 02:08",
-   "lift_time": "2027-01-02 02:08",
+   "weather_time": "2027-01-02 05:08",
+   "lift_time": "2027-01-02 05:08",
    "today": true,
    "areas": [
     {
@@ -1560,8 +1560,8 @@
    "site": "https://www.hgp.co.jp/cortina/ski/",
    "source": "https://www.hakubavalley.com/weather/detail_cortina/",
    "ok": true,
-   "weather_time": "2027-01-02 02:09",
-   "lift_time": "2027-01-02 02:09",
+   "weather_time": "2027-01-02 05:09",
+   "lift_time": "2027-01-02 05:09",
    "today": true,
    "areas": [
     {
@@ -1777,13 +1777,13 @@
    "site": "http://www.jiigatake.com/",
    "source": "https://www.hakubavalley.com/weather/detail_jiigatake/",
    "ok": true,
-   "weather_time": "2027-01-02 02:08",
-   "lift_time": "2027-01-02 02:08",
+   "weather_time": "2027-01-02 05:08",
+   "lift_time": "2027-01-02 05:08",
    "today": true,
    "areas": [
     {
      "area": "Base",
-     "weather": "Cloudy",
+     "weather": "Snow",
      "temp_c": -10,
      "depth_cm": 60,
      "new_cm": null,

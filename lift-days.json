@@ -577,22 +577,28 @@
   },
   "2027-01-02": {
    "happo": [
-    ["02:46", {"Alpen": "hours", "Skyline": "hours"}]
+    ["02:46", {"Alpen": "hours", "Skyline": "hours"}],
+    ["05:37", {"Alpen": "hours", "Skyline": "standby"}]
    ],
    "hakuba47": [
-    ["02:46", {"Line C": "hours"}]
+    ["02:46", {"Line C": "hours"}],
+    ["05:37", {"Line C": "hours"}]
    ],
    "goryu": [
-    ["02:46", {"Gondola": "hours"}]
+    ["02:46", {"Gondola": "hours"}],
+    ["05:37", {"Gondola": "hours"}]
    ],
    "tsugaike": [
-    ["02:46", {"Tsuga 2": "hours"}]
+    ["02:46", {"Tsuga 2": "hours"}],
+    ["05:37", {"Tsuga 2": "hours"}]
    ],
    "norikura": [
-    ["02:46", {"Lift 10": "closed", "Lift 11": "closed"}, {"Lift 10": "Getting ready to open", "Lift 11": "Getting ready to open"}]
+    ["02:46", {"Lift 10": "closed", "Lift 11": "closed"}, {"Lift 10": "Getting ready to open", "Lift 11": "Getting ready to open"}],
+    ["05:37", {"Lift 10": "closed", "Lift 11": "closed"}, {"Lift 10": "Getting ready to open", "Lift 11": "Getting ready to open"}]
    ],
    "cortina": [
-    ["02:46", {"Lift 4": "hours", "Lift 5": "hours"}]
+    ["02:46", {"Lift 4": "hours", "Lift 5": "hours"}],
+    ["05:37", {"Lift 4": "hours", "Lift 5": "hours"}]
    ]
   }
  }
