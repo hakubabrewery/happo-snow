@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-02 07:30",
+ "collected": "2027-01-02 07:45",
  "resorts": [
   {
    "key": "happo",
@@ -25,23 +25,23 @@
     },
     {
      "area": "Kurobishi (1,680 m)",
-     "weather": "Cloudy",
-     "temp_c": -1,
-     "depth_cm": 200,
-     "new_cm": 0,
+     "weather": "Snow",
+     "temp_c": -10,
+     "depth_cm": 230,
+     "new_cm": 30,
      "season_cm": null,
      "snow": "",
-     "time": "2026-12-31 12:44"
+     "time": "2027-01-02 07:29"
     },
     {
      "area": "Gondola base station (770 m)",
      "weather": "Snow",
-     "temp_c": -5,
-     "depth_cm": 70,
-     "new_cm": 0,
+     "temp_c": -6,
+     "depth_cm": 90,
+     "new_cm": 20,
      "season_cm": null,
      "snow": "",
-     "time": "2027-01-01 12:48"
+     "time": "2027-01-02 07:36"
     }
    ],
    "lifts": [
@@ -60,8 +60,8 @@
     {
      "name": "Kokusai 3",
      "name_ja": "国際第3ペア",
-     "state": "hold",
-     "note": "Snow clearing"
+     "state": "open",
+     "note": ""
     },
     {
      "name": "Alpen Quad",
@@ -138,8 +138,8 @@
     {
      "name": "Sakka Kitaone Quad",
      "name_ja": "咲花北尾根クワッド",
-     "state": "hold",
-     "note": "除雪作業のため ７：３０営業開始予定"
+     "state": "open",
+     "note": ""
     },
     {
      "name": "Kitaone 3",
@@ -167,9 +167,9 @@
     }
    ],
    "counts": {
-    "open": 6,
+    "open": 8,
     "standby": 4,
-    "hold": 5,
+    "hold": 3,
     "hours": 0,
     "closed": 5
    },
@@ -1011,7 +1011,7 @@
     ]
    },
    "lifts_from": "https://iwatake-mountain-resort.com/winter/course_lift",
-   "own_lift_time": "2027-01-01 16:00",
+   "own_lift_time": "2027-01-02 07:45",
    "lifts_hv_only": [
     "Paradise Triple"
    ],
@@ -1898,7 +1898,7 @@
    },
    "runs": {
     "link": "https://jiigatake.com/gelande/",
-    "stamp": "2027-01-02 07:18",
+    "stamp": "2027-01-02 07:33",
     "stamp_kind": "updated",
     "items": [
      {
@@ -1939,7 +1939,7 @@
     ]
    },
    "lifts_from": "https://jiigatake.com/gelande/",
-   "own_lift_time": "2027-01-02 07:18",
+   "own_lift_time": "2027-01-02 07:33",
    "lifts_hv_only": [],
    "lifts_hv_newer": []
   }
