@@ -1,8 +1,10 @@
 // Happo One snow, the next three days: a Home Screen widget for the free Scriptable app (iPhone and iPad).
 // How to install it: https://hakubabrewery.github.io/happo-snow/widget.html
 //
-// What it shows: new snow in cm for today and the two days after (Japan dates) at the top (1,830 m),
-// mid-mountain (1,400 m) and the base (800 m) of Happo One, Hakuba. Each figure is the middle of nine weather
+// What it shows: new snow in cm for today and the two days after (Japan dates) at mid-mountain (1,400 m) and
+// the base (800 m) of Happo One, Hakuba. (Until 1 Jan 2027 the top, 1,830 m, was shown as well. CEO, 1 Jan
+// 2027: "Let's just do mid and base snow forecasts on the widget, please." The full page still has the top.)
+// Each figure is the middle of nine weather
 // models, worked out the same way as the full page, https://hakubabrewery.github.io/happo-snow/ : each hour's
 // precipitation becomes snow or rain by that hour's temperature, the hours are added up by day for each model,
 // and the middle model is shown. A tap on the widget opens the full page.
@@ -17,10 +19,12 @@
 // The week after (CEO, 1 Jan 2027: "In the space below The Day rating please put a simple graphic showing the
 // forecast for the following week with total mid mountain snow falls by day and a temp line"): on the wide
 // widget, a small chart of the seven days after the three shown. Bars are mid-mountain's new snow each day,
-// with the cm beside them; the line is mid-mountain's high each day.
+// with the cm beside them; the line is mid-mountain's high each day, and a dashed line named "0°" marks where
+// 0 degrees is (CEO, 1 Jan 2027: "on the widget's temperature line for the week ahead forecast, please mark
+// where 0 degrees is").
 //
-// Wide (medium) widget: all three heights, with The Day for mid-mountain and the chart of the week after. Small widget: one height,
-// mid-mountain unless the widget's "Parameter" says top or base, with that height's high, low and The Day.
+// Wide (medium) widget: both heights, with The Day for mid-mountain and the chart of the week after. Small widget: one height,
+// mid-mountain unless the widget's "Parameter" says base, with that height's high, low and The Day.
 // The wide widget sizes its boxes to the phone: see roomy() below.
 // Lock Screen (rectangular): one height, a line of text for each day.
 //
@@ -37,7 +41,7 @@
 
 const PAGE = "https://hakubabrewery.github.io/happo-snow/";
 const LAT = 36.697, LON = 137.815;
-const HEIGHTS = [[1830, "Top", "top"], [1400, "Mid", "mid"], [800, "Base", "base"]];
+const HEIGHTS = [[1400, "Mid", "mid"], [800, "Base", "base"]];
 const MODELS = ["jma_seamless", "ecmwf_ifs025", "gfs_seamless", "icon_seamless", "gem_seamless",
   "meteofrance_seamless", "ukmo_seamless", "cma_grapes_global", "ecmwf_aifs025_single"];
 const REFRESH_MIN = 60;
@@ -286,7 +290,7 @@ function compute(api, days, stn, weekDays) {
 // ---- reading the forecast --------------------------------------------------------------------------------------
 async function loadForecast() {
   const fm = FileManager.local();
-  const file = fm.joinPath(fm.cacheDirectory(), "happo-snow-widget-2.json");  // -2: the answer kept by the first version lacks the week back
+  const file = fm.joinPath(fm.cacheDirectory(), "happo-snow-widget-3.json");  // -3: the answers kept by earlier versions have three heights, the top first
   const url = "https://api.open-meteo.com/v1/forecast?latitude=" + HEIGHTS.map(() => LAT).join(",") +
     "&longitude=" + HEIGHTS.map(() => LON).join(",") + "&elevation=" + HEIGHTS.map(h => h[0]).join(",") +
     "&hourly=precipitation,temperature_2m,cloud_cover,wind_speed_10m&timezone=Asia%2FTokyo&models=" + MODELS.join(",") +
@@ -407,9 +411,10 @@ function wideWidth() {
 // The chart of the week after, as a picture W by H points. On the left, what it shows. Then a slot for each day:
 // a bar for the new snow at mid-mountain (blue from 10 cm, pale when it rests on fewer than five models, as the
 // page's pale cards do), and under it the day and the cm ("rain" for 2 mm or more of rain and no snow, a dash
-// under 1 cm). The line across the bars joins each day's high: the top of the chart is the warmest high of the
-// week and the bottom of the bars the coldest, both named on the left; a dashed line marks 0 degrees when the
-// week crosses it.
+// under 1 cm). The line across the bars joins each day's high. Its scale runs from the coldest high of the week
+// to the warmest, both named on the left, and always takes in 0 degrees: a dashed line across the chart marks
+// 0, with "0°" at its right-hand end, in the gap after the last day's bar. So in a week that stays below
+// freezing the dashed line is at the top and the highs run under it.
 let chartProblem = null;  // why the chart could not be drawn, for the test page
 function drawWeek(week, W, H) {
   const c = new DrawContext();
@@ -441,12 +446,16 @@ function drawWeek(week, W, H) {
     c.setTextAlignedLeft(); c.setFont(Font.semiboldRoundedSystemFont(8.5)); c.setTextColor(colour);
     c.drawTextInRect(snow ? String(Math.round(x.med)) : rain ? "rain" : "–", new Rect(x0 + half + 2.5, bot, slot - half - 2.5, ROW));
   });
-  // the highs: 0 degrees when the week crosses it, then the line and a dot for each day
-  const span = temps.length ? Math.max(3, tHi - tLo) : 1, mid = temps.length ? (tHi + tLo) / 2 : 0;
+  // the highs: where 0 degrees is, then the line and a dot for each day
+  const lo0 = temps.length ? Math.min(tLo, 0) : 0, hi0 = temps.length ? Math.max(tHi, 0) : 0;
+  const span = Math.max(3, hi0 - lo0), mid = (hi0 + lo0) / 2;
   const ty = t => top + 2 + (mid + span / 2 - t) / span * (P - 4);
-  if (temps.length && tLo < 0 && tHi > 0) {
-    c.setFillColor(new Color("#ffffff", 0.45));
-    for (let x = LEFT; x < W - 1; x += 5) c.fillRect(new Rect(x, ty(0) - 0.25, 2.5, 0.5));
+  if (temps.length) {
+    const y0 = ty(0), LAB = 11;  // "0°" takes the last 11 points; the last bar ends 11 or more short of the edge
+    c.setFillColor(new Color("#ffffff", 0.6));
+    for (let x = LEFT; x < W - LAB - 2; x += 5) c.fillRect(new Rect(x, y0 - 0.4, 2.5, 0.8));
+    c.setTextAlignedRight(); c.setFont(Font.mediumSystemFont(8)); c.setTextColor(WHITE);
+    c.drawTextInRect("0°", new Rect(W - LAB, Math.max(0, Math.min(bot - 10, y0 - 5)), LAB, 10));
   }
   const pts = week.map((x, i) => x.hi == null ? null : new Point(LEFT + (i + 0.5) * slot, ty(x.hi))).filter(Boolean);
   if (pts.length > 1) {
@@ -459,7 +468,7 @@ function drawWeek(week, W, H) {
   return c.getImage();
 }
 
-// Wide widget: three heights down, three days across, each day's new snow and then the high and low at that
+// Wide widget: two heights down, three days across, each day's new snow and then the high and low at that
 // height. The weather symbol and The Day are mid-mountain's. Under The Day, the chart of the week after.
 //
 // Across: each row is the name, then for each day the snow (ending at a fixed place) and the temperatures
@@ -469,9 +478,10 @@ function drawWeek(week, W, H) {
 // (24+10+43) + 3 + (40+10+43) + 3 + (40+10+43) + 3 + 40 = 312 points, inside a 338-point widget less 10 each
 // side. Narrow set: 40 and 38 at 14 and 9.5 points, 297 inside 321 less 8 each side. Width to spare widens the gaps.
 //
-// Down: without the chart the rows are as they were. With it they are set closer, and the chart is 28 points
+// Down: without the chart the rows are as they were. With it they are set closer, and the chart is 46 points
 // high above the "3 days" line on the tallest iPhones; the other iPhones are 12 or more points shorter, with no
-// room for both, so there the chart (26 high, 22 on a narrow iPhone) takes the place of the "3 days" line.
+// room for both, so there the chart (44 high, 39 on a narrow iPhone) takes the place of the "3 days" line.
+// (With three heights the chart was 28, 26 and 22 high: the row the top had, 18 or 19 points, went to the chart.)
 // If the chart cannot be drawn, or the kept answer has no week after, the widget is as it was without it.
 function drawMedium(D, f) {
   const w = frame(), size = phone(), big = size > 0;
@@ -482,7 +492,7 @@ function drawMedium(D, f) {
   const W0 = NAME + FLEX + SNOW + more, W1 = TEMP + FLEX + SNOW + more;
   const MID = [W0 - 2, W0 - 2 + GAP + W1, W0 - 2 + 2 * (GAP + W1)];  // the middle of each day's column: just left of where its snow ends
   let chart = null;
-  try { if (D.week && D.week.length >= 3) chart = drawWeek(D.week, inner, size === 2 ? 28 : size === 1 ? 26 : 22); } catch (e) { chart = null; chartProblem = String(e); }
+  try { if (D.week && D.week.length >= 3) chart = drawWeek(D.week, inner, size === 2 ? 46 : size === 1 ? 44 : 39); } catch (e) { chart = null; chartProblem = String(e); }
   const close = !big || !!chart;  // rows set closer: always on a narrow iPhone, and wherever the chart is shown
   w.setPadding(chart ? 8 : close ? 9 : 11, PAD, chart ? 7 : close ? 8 : 9, PAD);
   const head = w.addStack(); head.layoutHorizontally(); head.centerAlignContent();
@@ -590,7 +600,7 @@ function drawError() {
 // ---- run -------------------------------------------------------------------------------------------------------
 const family = config.widgetFamily;  // null when the script is run inside the Scriptable app
 const wanted = String(args.widgetParameter || "").toLowerCase();
-const height = (HEIGHTS.find(h => wanted.includes(h[2])) || HEIGHTS[1])[0];
+const height = (HEIGHTS.find(h => wanted.includes(h[2])) || HEIGHTS[0])[0];  // "top", from before 1 Jan 2027, now shows mid-mountain
 const forecast = await loadForecast();
 let widget;
 if (!forecast) widget = drawError();
