@@ -23,14 +23,24 @@
 // 0 degrees is (CEO, 1 Jan 2027: "on the widget's temperature line for the week ahead forecast, please mark
 // where 0 degrees is").
 //
+// The village now (CEO, 1 Jan 2027: "Add a live temperature from the village weather station to the widget,
+// please. Just small."): at the top right of the wide widget, in small letters, the newest temperature the
+// weather agency's Hakuba village station (701 m) has measured, to a tenth of a degree as on the page, and the
+// Japan time it was measured (the station reports every 10 minutes). It stands where "updated" and the time
+// stood, which come back whenever there is no reading under an hour old to show. When the forecast cannot be
+// read the widget says "saved" and the time as before, and shows no village temperature.
+// So that the figure is worth calling live, the widget asks the iPhone to redraw it every 15 minutes (it was
+// every hour), and reads the station each time. The forecast, a far bigger answer, is still read once an hour
+// at most: between times the one kept on the phone is used. The iPhone has the last word on how often.
+//
 // Wide (medium) widget: both heights, with The Day for mid-mountain and the chart of the week after. Small widget: one height,
 // mid-mountain unless the widget's "Parameter" says base, with that height's high, low and The Day.
 // The wide widget sizes its boxes to the phone: see roomy() below.
 // Lock Screen (rectangular): one height, a line of text for each day.
 //
-// It reads two addresses about once an hour, api.open-meteo.com (the forecast) and www.jma.go.jp (the village
-// station's readings), and keeps the last answer on the phone so it still shows something with no signal. It
-// sends nothing else anywhere and reads nothing from the phone.
+// It reads two addresses: www.jma.go.jp (the village station's readings) each time the iPhone redraws it, and
+// api.open-meteo.com (the forecast) once an hour at most. It keeps the last answer on the phone so it still
+// shows something with no signal. It sends nothing else anywhere and reads nothing from the phone.
 // Weather data by Open-Meteo.com (CC BY 4.0), free for non-commercial use; station readings from the Japan
 // Meteorological Agency. A forecast, not a promise.
 //
@@ -44,7 +54,8 @@ const LAT = 36.697, LON = 137.815;
 const HEIGHTS = [[1400, "Mid", "mid"], [800, "Base", "base"]];
 const MODELS = ["jma_seamless", "ecmwf_ifs025", "gfs_seamless", "icon_seamless", "gem_seamless",
   "meteofrance_seamless", "ukmo_seamless", "cma_grapes_global", "ecmwf_aifs025_single"];
-const REFRESH_MIN = 60;
+const REFRESH_MIN = 15;   // how often the widget asks the iPhone to redraw it: the village station is read each time
+const FORECAST_MIN = 60;  // the forecast is read again only when the one kept on the phone is this many minutes old
 
 // ---- the sums, as on the snow page -----------------------------------------------------------------------------
 // All snow up to +1 degree, half up to +2, none above; colder snow is lighter and deeper.
@@ -199,6 +210,7 @@ function theDay(A, e) {
 // temperature brought up to 800 m; an hour to come is shifted by the model's average gap over the last three
 // measured hours, fading to about a third every 8 hours, and a gap is never taken as more than 4 degrees.
 // Only the base temperatures SHOWN are corrected. Readings over three hours old are not used.
+// last: the newest temperature measured, at any ten minutes, and its Japan time, for the wide widget's top line.
 const STN = { id: "48141", alt: 701 };
 const STN_LAPSE = 0.0065 * (800 - STN.alt), STN_TAU = 8, STN_CAP = 4;
 async function loadStation() {
@@ -211,12 +223,15 @@ async function loadStation() {
     for (let k = 0; k < 9; k++) { const x = jst(t0 - k * 3 * 3600e3); blocks.add(x.slice(0, 10).replace(/-/g, "") + "_" + String(Math.floor(+x.slice(11, 13) / 3) * 3).padStart(2, "0")); }
     const files = await Promise.all([...blocks].map(b => ask("https://www.jma.go.jp/bosai/amedas/data/point/" + STN.id + "/" + b + ".json").loadJSON().catch(() => null)));
     const obs = {}, val = a => a && a[0] != null && a[1] === 0 ? a[0] : null;  // [value, quality flag]; 0 is a normal reading
+    let last = null;
     for (const f of files) if (f && typeof f === "object") for (const k in f) {
-      const t = val(f[k] && f[k].temp); if (t == null || k.slice(10, 12) !== "00") continue;  // the readings on the hour
-      obs[k.slice(0, 4) + "-" + k.slice(4, 6) + "-" + k.slice(6, 8) + "T" + k.slice(8, 10) + ":" + k.slice(10, 12)] = t;
+      const t = val(f[k] && f[k].temp); if (t == null) continue;
+      const key = k.slice(0, 4) + "-" + k.slice(4, 6) + "-" + k.slice(6, 8) + "T" + k.slice(8, 10) + ":" + k.slice(10, 12);
+      if (k.slice(10, 12) === "00") obs[key] = t;  // the correction uses the readings on the hour
+      if (!last || key > last.key) last = { key, temp: t };
     }
     const hrs = Object.keys(obs).sort(); if (hrs.length < 2) throw new Error("too few readings");
-    return { t0: hrs[hrs.length - 1], recent: hrs.slice(-3), obs };
+    return { t0: hrs[hrs.length - 1], recent: hrs.slice(-3), obs, last };
   } catch (e) { return null; }
 }
 // One model's base temperatures corrected by its gap to the station. T: the model's hourly temperatures at 800 m.
@@ -296,6 +311,18 @@ async function loadForecast() {
     "&hourly=precipitation,temperature_2m,cloud_cover,wind_speed_10m&timezone=Asia%2FTokyo&models=" + MODELS.join(",") +
     // a week back, for the avalanche estimate and The Day; ten days ahead: the three shown and the week after
     "&past_days=7&forecast_days=10";
+  let kept = null;  // the last answer kept on the phone: { at: when the forecast was read, api, stn }
+  if (fm.fileExists(file)) {
+    try { const c = JSON.parse(fm.readString(file)); if (c && Array.isArray(c.api) && c.api.length === HEIGHTS.length && c.api[0].hourly) kept = c; } catch (e) { }
+  }
+  // the kept forecast is under an hour old: only the village station is read again. If it cannot be read, the
+  // kept readings still correct the base (they are at most an hour old), and village() decides what the top line says.
+  const age = kept ? Date.now() - kept.at : -1;
+  if (kept && age >= 0 && age < FORECAST_MIN * 60e3) {
+    const stn = await loadStation();
+    if (stn) { try { fm.writeString(file, JSON.stringify({ at: kept.at, api: kept.api, stn })); } catch (e) { } }
+    return { at: kept.at, api: kept.api, stn: stn || kept.stn || null, stale: false };
+  }
   try {
     const req = new Request(url);
     req.timeoutInterval = 20;
@@ -305,10 +332,7 @@ async function loadForecast() {
     return { at: Date.now(), api, stn, stale: false };
   } catch (e) {
     // no signal or the service is down: show the last answer kept on the phone, and say how old it is
-    if (fm.fileExists(file)) {
-      try { const c = JSON.parse(fm.readString(file)); if (c && c.api) return { at: c.at, api: c.api, stn: c.stn || null, stale: true }; } catch (e2) { }
-    }
-    return null;
+    return kept ? { at: kept.at, api: kept.api, stn: kept.stn || null, stale: true } : null;
   }
 }
 
@@ -333,6 +357,16 @@ function amount(x) {
 }
 const clock = ms => { const d = new Date(ms); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); };
 const stamp = f => f.stale ? "saved " + clock(f.at) + ", no signal" : "updated " + clock(f.at);
+// The village station's newest reading, if it is worth calling live: measured under an hour ago, and not shown
+// beside a forecast that could not be read. Otherwise null, and the top line says "updated" or "saved" and when.
+function village(f) {
+  const L = !f.stale && f.stn && f.stn.last;
+  if (!L || typeof L.temp !== "number") return null;
+  const age = Date.now() - Date.parse(L.key + ":00+09:00");
+  return age >= -10 * 60e3 && age < 60 * 60e3 ? L : null;
+}
+// A measured temperature to a tenth of a degree: −1.0°, 0.3°.
+const deg1 = v => { const r = Math.round(v * 10) / 10; return (r < 0 ? "−" : "") + Math.abs(r).toFixed(1) + "°"; };
 
 function text(stack, s, font, colour) {
   const t = stack.addText(s);
@@ -470,6 +504,7 @@ function drawWeek(week, W, H) {
 
 // Wide widget: two heights down, three days across, each day's new snow and then the high and low at that
 // height. The weather symbol and The Day are mid-mountain's. Under The Day, the chart of the week after.
+// The top line: what the widget shows, and at its right the village station's newest temperature (village()).
 //
 // Across: each row is the name, then for each day the snow (ending at a fixed place) and the temperatures
 // (starting 3 points after it). The name and the first snow share one box, each day's temperatures share a box
@@ -498,7 +533,14 @@ function drawMedium(D, f) {
   const head = w.addStack(); head.layoutHorizontally(); head.centerAlignContent();
   text(head, "HAPPO ONE · SNOW · HIGH/LOW °C", Font.semiboldSystemFont(11), SOFT);
   head.addSpacer();
-  text(head, stamp(f), Font.systemFont(10), DIM);
+  const now = village(f);
+  if (now) {  // "Village −1.0° at 13:40": the figure in white, the words dim
+    text(head, "Village", Font.systemFont(10), DIM);
+    head.addSpacer(3);
+    text(head, deg1(now.temp), Font.mediumSystemFont(10), WHITE);
+    head.addSpacer(3);
+    text(head, "at " + now.key.slice(11, 16), Font.systemFont(10), DIM);
+  } else text(head, stamp(f), Font.systemFont(10), DIM);
   w.addSpacer(chart ? 2 : close ? 3 : 4);
 
   // a row of three boxes, each BOX wide with its middle at a column's middle
