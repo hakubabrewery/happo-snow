@@ -1,8 +1,8 @@
 {
- "fetched_at": "2027-01-01T06:30+09:00",
- "issued": "2027-01-01T06:00",
- "url": "https://data.nadare.jp/avalanche_informations/11894",
- "alpine": "Moderate",
- "treeline": "Moderate",
- "below_treeline": "Low"
+ "fetched_at": "2027-01-02T06:30+09:00",
+ "issued": "2027-01-02T06:00",
+ "url": "https://data.nadare.jp/avalanche_informations/11926",
+ "alpine": "High",
+ "treeline": "High",
+ "below_treeline": "Considerable"
 }
