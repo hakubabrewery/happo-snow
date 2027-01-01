@@ -8,13 +8,15 @@
 // and the middle model is shown. A tap on the widget opens the full page.
 //
 // Temperatures and The Day (CEO, 1 Jan 2027: "add temperatures into it ... Also, a powder the day number"):
-// beside each snow figure is that height's high for the day (the middle of the models' highs, as on the page's
-// day cards), and "The Day" is the page's powder rating out of 10. At the base the temperatures shown are
+// beside each snow figure are that height's high and low for the day (the middle of the models' highs and lows,
+// as on the page's day cards; CEO, 1 Jan 2027: "high and low please, keep The Day mid-mountain"), and "The Day"
+// is the page's powder rating out of 10. At the base the temperatures shown are
 // corrected from the weather agency's Hakuba village station, as the page's are; the snow figures and The Day
 // keep the models' own temperatures, as on the page. If the station cannot be read, nothing is corrected.
 //
 // Wide (medium) widget: all three heights, with The Day for mid-mountain. Small widget: one height,
 // mid-mountain unless the widget's "Parameter" says top or base, with that height's high, low and The Day.
+// The wide widget sizes its boxes to the phone: see roomy() below.
 // Lock Screen (rectangular): one height, a line of text for each day.
 //
 // It reads two addresses about once an hour, api.open-meteo.com (the forecast) and www.jma.go.jp (the village
@@ -49,6 +51,8 @@ const dayLabel = s => { const [y, m, d] = s.split("-").map(Number); return DOW[n
 const prevDay = s => { const [y, m, d] = s.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d - 1)).toISOString().slice(0, 10); };
 // A temperature as the page writes it: −6°, 0°, 3°.
 const deg = v => v == null ? "–" : (Math.round(v) === 0 ? "0" : (v < 0 ? "−" : "") + Math.abs(Math.round(v))) + "°";
+// A day's high and low in little room: −2/−14° (the page writes −2° / −14°).
+const hiLo = x => x.hi == null ? "" : x.lo == null ? deg(x.hi) : deg(x.hi).slice(0, -1) + "/" + deg(x.lo);
 
 // One model at one height: snow and rain by day (a day counts only with 20 or more of its hours).
 function sumDaily(times, P, T) {
@@ -356,17 +360,26 @@ function frame() {
   return w;
 }
 
-// Wide widget: three heights down, three days across, each day's box the new snow and then the high at that
-// height. The weather symbol and The Day are mid-mountain's.
+// The wide widget is 338 points across or more on an iPhone whose screen is 390 points across or more, and 321
+// to 329 on the narrower iPhones still sold (screens 375 across). Its boxes have fixed widths so the columns line
+// up, so there are two sets: a roomy one, and a narrow one that is also used on an iPad or when the screen
+// cannot be read. Text that is still too long for its box shrinks (minimumScaleFactor in text()).
+function roomy() {
+  try { const z = Device.screenSize(); return !Device.isPad() && Math.min(z.width, z.height) >= 390; } catch (e) { return false; }
+}
+
+// Wide widget: three heights down, three days across, each day's box the new snow and then the high and low at
+// that height. The weather symbol and The Day are mid-mountain's.
 function drawMedium(D, f) {
-  const w = frame();
-  w.setPadding(11, 14, 9, 14);
-  const LABEL = 44, SNOW = 50, GAP = 4, TEMP = 26, COL = SNOW + GAP + TEMP;
+  const w = frame(), big = roomy();
+  w.setPadding(big ? 11 : 9, 10, big ? 9 : 8, 10);
+  // the fixed boxes add up to 316 points (roomy) or 301 (narrow), inside a widget of 338 or 321 less its padding
+  const LABEL = 34, SNOW = big ? 47 : 43, GAP = 3, TEMP = big ? 44 : 43, COL = SNOW + GAP + TEMP, NUM = big ? 15 : 14;
   const head = w.addStack(); head.layoutHorizontally(); head.centerAlignContent();
-  text(head, "HAPPO ONE · NEW SNOW · HIGH °C", Font.semiboldSystemFont(11), SOFT);
+  text(head, "HAPPO ONE · SNOW · HIGH/LOW °C", Font.semiboldSystemFont(11), SOFT);
   head.addSpacer();
   text(head, stamp(f), Font.systemFont(10), DIM);
-  w.addSpacer(4);
+  w.addSpacer(big ? 4 : 3);
 
   const mid = D.heights[1400].daily;
   const dayRow = w.addStack(); dayRow.layoutHorizontally(); dayRow.centerAlignContent();
@@ -392,25 +405,29 @@ function drawMedium(D, f) {
       const [s, colour] = amount(x);
       const sn = cell(row, SNOW);  // the snow, against the right edge of its box
       sn.addSpacer();
-      text(sn, s, Font.semiboldRoundedSystemFont(15), colour);
+      text(sn, s, Font.semiboldRoundedSystemFont(NUM), colour);
       row.addSpacer(GAP);
-      const tp = cell(row, TEMP);  // the high, against the left edge of its box
-      text(tp, x.hi == null ? "" : deg(x.hi), Font.systemFont(11), SOFT);
+      const tp = cell(row, TEMP);  // the high and low, against the left edge of its box
+      text(tp, hiLo(x), Font.systemFont(10), SOFT);
       tp.addSpacer();
     });
-    w.addSpacer(2);
+    w.addSpacer(big ? 2 : 1);
   }
   w.addSpacer(2);
+  // The Day: its name is wider than Top, Mid and Base, so its box takes MORE points from the first day's box,
+  // and the same again is left empty on that box's right so the figure stays in the middle of its column
+  const MORE = 12;
   const dr = w.addStack(); dr.layoutHorizontally(); dr.centerAlignContent();
-  const dl = cell(dr, LABEL);
+  const dl = cell(dr, LABEL + MORE);
   text(dl, "The Day", Font.mediumSystemFont(12), SOFT);
   dl.addSpacer();
-  mid.forEach(x => {
+  mid.forEach((x, i) => {
     dr.addSpacer();
-    const c = cell(dr, COL);
+    const c = cell(dr, i ? COL : COL - MORE);
     c.addSpacer();
-    dayScore(c, x, 15);
+    dayScore(c, x, NUM);
     c.addSpacer();
+    if (!i) c.addSpacer(MORE);
   });
   w.addSpacer();
   const tot = HEIGHTS.map(([e, name]) => { const t = D.heights[e].total; return name.toLowerCase() + " " + (t == null ? "?" : Math.round(t)); }).join(" · ");
@@ -420,26 +437,26 @@ function drawMedium(D, f) {
 
 // Small widget: one height. For each day a line with the new snow, and under it the high and low and The Day.
 function drawSmall(D, f, e) {
-  const w = frame();
-  w.setPadding(10, 12, 8, 12);
+  const w = frame(), big = roomy();  // the small widget is 158 points square or more on a roomy iPhone, 148 on a narrow one
+  w.setPadding(big ? 10 : 9, 12, 8, 12);
   const H = HEIGHTS.find(h => h[0] === e), X = D.heights[e];
   text(w, "HAPPO ONE · " + H[1].toUpperCase(), Font.semiboldSystemFont(11), SOFT);
-  w.addSpacer(3);
+  w.addSpacer(big ? 3 : 1);
   X.daily.forEach(x => {
     const row = w.addStack(); row.layoutHorizontally(); row.centerAlignContent();
-    text(row, dayLabel(x.d), Font.semiboldSystemFont(13), WHITE);
+    text(row, dayLabel(x.d), Font.semiboldSystemFont(big ? 13 : 12), WHITE);
     row.addSpacer(4);
     symbol(row, x.wx, 13);
     row.addSpacer();
     const [s, colour] = amount(x);
-    text(row, s, Font.semiboldRoundedSystemFont(15), colour);
+    text(row, s, Font.semiboldRoundedSystemFont(big ? 15 : 14), colour);
     const sub = w.addStack(); sub.layoutHorizontally(); sub.centerAlignContent();
     text(sub, x.hi == null ? "–" : deg(x.hi) + " / " + deg(x.lo), Font.systemFont(10), SOFT);
     sub.addSpacer();
     text(sub, "The Day", Font.systemFont(10), DIM);
     sub.addSpacer(3);
     dayScore(sub, x, 11);
-    w.addSpacer(2);
+    w.addSpacer(big ? 2 : 1);
   });
   w.addSpacer();
   const foot = w.addStack(); foot.layoutHorizontally(); foot.centerAlignContent();
@@ -449,13 +466,14 @@ function drawSmall(D, f, e) {
   return w;
 }
 
-// Lock Screen (rectangular): mid-mountain or the chosen height, a line for each day: new snow, high, The Day.
+// Lock Screen (rectangular): mid-mountain or the chosen height, a line for each day: new snow, high and low, The Day
+// (out of 10, written short: "Day 8").
 function drawLock(D, e) {
   const w = new ListWidget();
   w.url = PAGE;
   w.refreshAfterDate = new Date(Date.now() + REFRESH_MIN * 60e3);
   D.heights[e].daily.forEach(x => {
-    const t = w.addText(dayLabel(x.d).slice(0, 3) + " " + amount(x)[0] + (x.hi == null ? "" : " · " + deg(x.hi)) + (x.day == null ? "" : " · Day " + x.day + "/10"));
+    const t = w.addText(dayLabel(x.d).slice(0, 3) + " " + amount(x)[0] + (x.hi == null ? "" : " · " + hiLo(x)) + (x.day == null ? "" : " · Day " + x.day));
     t.font = Font.systemFont(12); t.minimumScaleFactor = 0.7; t.lineLimit = 1;
   });
   return w;
