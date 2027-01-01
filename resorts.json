@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-01 19:32",
+ "collected": "2027-01-01 20:00",
  "resorts": [
   {
    "key": "happo",
@@ -695,7 +695,7 @@
     "open": 1,
     "standby": 0,
     "hold": 0,
-    "hours": 13,
+    "hours": 10,
     "closed": 0
    },
    "runs": {
