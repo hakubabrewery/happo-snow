@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-01 11:35",
+ "collected": "2027-01-01 12:00",
  "resorts": [
   {
    "key": "happo",
@@ -748,7 +748,7 @@
      {
       "name": "Toomi slope, night",
       "name_ja": "とおみゲレンデ（ナイター営業）",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "Toomi slope, upper",
@@ -1007,7 +1007,7 @@
     ]
    },
    "lifts_from": "https://iwatake-mountain-resort.com/winter/course_lift",
-   "own_lift_time": "2027-01-01 11:26",
+   "own_lift_time": "2027-01-01 11:54",
    "lifts_hv_only": [
     "Paradise Triple"
    ],
