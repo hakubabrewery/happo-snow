@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-01 13:45",
+ "collected": "2027-01-01 14:00",
  "resorts": [
   {
    "key": "happo",
@@ -1634,7 +1634,7 @@
     {
      "name": "Cortina 3rd Quad Lift",
      "name_ja": "コルチナ第3クワッドリフト",
-     "state": "open",
+     "state": "hours",
      "note": ""
     },
     {
@@ -1657,10 +1657,10 @@
     }
    ],
    "counts": {
-    "open": 5,
+    "open": 4,
     "standby": 0,
     "hold": 0,
-    "hours": 1,
+    "hours": 2,
     "closed": 0
    },
    "runs": null
