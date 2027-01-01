@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-02 06:45",
+ "collected": "2027-01-02 07:00",
  "resorts": [
   {
    "key": "happo",
@@ -60,8 +60,8 @@
     {
      "name": "Kokusai 3",
      "name_ja": "国際第3ペア",
-     "state": "standby",
-     "note": ""
+     "state": "hold",
+     "note": "Snow clearing"
     },
     {
      "name": "Alpen Quad",
@@ -168,8 +168,8 @@
    ],
    "counts": {
     "open": 1,
-    "standby": 14,
-    "hold": 0,
+    "standby": 13,
+    "hold": 1,
     "hours": 0,
     "closed": 5
    },
@@ -405,43 +405,58 @@
      "name": "Gondola Line-8",
      "name_ja": "ゴンドラLine-8",
      "state": "standby",
-     "note": ""
+     "note": "",
+     "own": "standby",
+     "hv": "standby",
+     "lead": "own"
     },
     {
      "name": "Pair Line-A・B",
      "name_ja": "ペアリフトLine-A.B",
      "state": "standby",
-     "note": "(8:10am On time) Begin operation when the necessary checks have been completed."
+     "note": "(8:10am On time) Begin operation when the necessary checks have been completed.",
+     "own": "standby",
+     "hv": "standby",
+     "lead": "own"
     },
     {
      "name": "Quad Lift Line-C",
      "name_ja": "クワットリフトLine-C",
      "state": "standby",
-     "note": "(8:40am On time) Begin operation when the necessary checks have been completed."
+     "note": "(8:40am On time) Begin operation when the necessary checks have been completed.",
+     "own": "standby",
+     "hv": "standby",
+     "lead": "own"
     },
     {
      "name": "Pair Lift LineD",
      "name_ja": "ペアリフトLine-D",
      "state": "standby",
-     "note": ""
+     "note": "",
+     "own": "standby",
+     "hv": "standby",
+     "lead": "own"
     },
     {
      "name": "Pair Lift LineE (High-speed)",
      "name_ja": "高速ペアリフトLine-E",
-     "state": "hours",
-     "note": "(8:50am On time) Begin operation when the necessary checks have been completed."
+     "state": "standby",
+     "note": "(8:50am On time) Begin operation when the necessary checks have been completed.",
+     "own": "standby",
+     "hv": "standby",
+     "lead": "own"
     }
    ],
    "counts": {
     "open": 0,
-    "standby": 4,
+    "standby": 5,
     "hold": 0,
-    "hours": 1,
+    "hours": 0,
     "closed": 0
    },
    "runs": {
     "link": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
-    "stamp": "2027-01-01 08:54",
+    "stamp": "2027-01-02 06:50",
     "stamp_kind": "updated",
     "items": [
      {
@@ -520,7 +535,11 @@
       "state": "closed"
      }
     ]
-   }
+   },
+   "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
+   "own_lift_time": "2027-01-02 06:50",
+   "lifts_hv_only": [],
+   "lifts_hv_newer": []
   },
   {
    "key": "goryu",
@@ -530,16 +549,16 @@
    "site": "https://www.hakubaescal.com/",
    "source": "https://www.hakubavalley.com/weather/detail_goryu/",
    "ok": true,
-   "weather_time": "2027-01-01 09:51",
-   "lift_time": "2027-01-01 09:51",
-   "today": false,
+   "weather_time": "2027-01-02 06:18",
+   "lift_time": "2027-01-02 06:18",
+   "today": true,
    "areas": [
     {
      "area": "Alps-daira",
      "weather": "Snow",
-     "temp_c": null,
-     "depth_cm": 130,
-     "new_cm": 5,
+     "temp_c": -11,
+     "depth_cm": 170,
+     "new_cm": 25,
      "season_cm": 174,
      "snow": "Powder"
     }
@@ -594,7 +613,7 @@
      "name": "Toomi Sky Four Lift（Sunrise Ski）",
      "name_ja": "とおみスカイフォーリフト（早朝営業時）",
      "state": "standby",
-     "note": "Sunrise Ski has ended for the 2026 season.",
+     "note": "",
      "own": "standby",
      "hv": "standby",
      "lead": "hv"
@@ -1583,18 +1602,18 @@
    "site": "https://www.hgp.co.jp/cortina/ski/",
    "source": "https://www.hakubavalley.com/weather/detail_cortina/",
    "ok": true,
-   "weather_time": "2027-01-02 06:09",
-   "lift_time": "2027-01-02 06:09",
+   "weather_time": "2027-01-02 06:40",
+   "lift_time": "2027-01-02 06:40",
    "today": true,
    "areas": [
     {
      "area": "",
      "weather": "Snow",
      "temp_c": -9,
-     "depth_cm": 140,
-     "new_cm": null,
+     "depth_cm": 180,
+     "new_cm": 40,
      "season_cm": 110,
-     "snow": "Wet snow"
+     "snow": "New snow"
     }
    ],
    "lifts": [
@@ -1613,7 +1632,7 @@
     {
      "name": "Cortina 3rd Quad Lift",
      "name_ja": "コルチナ第3クワッドリフト",
-     "state": "hours",
+     "state": "standby",
      "note": ""
     },
     {
@@ -1637,9 +1656,9 @@
    ],
    "counts": {
     "open": 0,
-    "standby": 3,
+    "standby": 4,
     "hold": 2,
-    "hours": 1,
+    "hours": 0,
     "closed": 0
    },
    "runs": null
