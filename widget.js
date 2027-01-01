@@ -24,8 +24,11 @@
 // where 0 degrees is").
 //
 // The village now (CEO, 1 Jan 2027: "Add a live temperature from the village weather station to the widget,
-// please. Just small." and then "and add 24-hour fresh snow fallen in the village, please."): in small letters
-// on the top line of the wide widget, after "HAPPO ONE": "Village −2.7° at 13:40 · 14 cm snow in 24 h". The
+// please. Just small." and then "and add 24-hour fresh snow fallen in the village, please."): on the top line
+// of the wide widget, after "HAPPO ONE": "Village −2.7° at 13:40 · 14 cm snow in 24 h". The two figures are in
+// large letters and the words between them small (CEO, 1 Jan 2027: "remove the bottom line, which says how
+// much snow is falling in the next 3 days or whatever, and instead use that space to enlarge the text at the
+// top line, including the new snowfall and temperature right now"). The
 // temperature is the newest the weather agency's Hakuba village station (701 m) has measured, to a tenth of a
 // degree as on the page, with the Japan time it was measured (the station reports every 10 minutes). The snow is
 // the station's own count of snow fallen in the 24 hours to its last full hour (it counts snow once an hour).
@@ -525,9 +528,13 @@ function drawWeek(week, W, H) {
 // side. Narrow set: 40 and 38 at 14 and 9.5 points, 297 inside 321 less 8 each side. Width to spare widens the gaps.
 //
 // Down: without the chart the rows are as they were. With it they are set closer, and the chart is 46 points
-// high above the "3 days" line on the tallest iPhones; the other iPhones are 12 or more points shorter, with no
-// room for both, so there the chart (44 high, 39 on a narrow iPhone) takes the place of the "3 days" line.
+// high on the tallest iPhones, 44 on the others 390 across or more and 39 on a narrow iPhone.
 // (With three heights the chart was 28, 26 and 22 high: the row the top had, 18 or 19 points, went to the chart.)
+// There is no "3 days, cm" line at the foot any more (CEO, 1 Jan 2027, quoted at the top). Only the tallest
+// iPhones had room for it, and there its 14 points went to the top line, which is 8 points higher: the title
+// at 14 points and the village's two figures at 18. The other iPhones never had the line, so they have little
+// to give: there the top line is 4 or 5 points higher (title 13, figures 15; on a narrow iPhone 12 and 14) and
+// the chart gives up 2 points while the village reading is shown.
 // If the chart cannot be drawn, or the kept answer has no week after, the widget is as it was without it.
 function drawMedium(D, f) {
   const w = frame(), size = phone(), big = size > 0;
@@ -538,22 +545,24 @@ function drawMedium(D, f) {
   const W0 = NAME + FLEX + SNOW + more, W1 = TEMP + FLEX + SNOW + more;
   const MID = [W0 - 2, W0 - 2 + GAP + W1, W0 - 2 + 2 * (GAP + W1)];  // the middle of each day's column: just left of where its snow ends
   let chart = null;
-  try { if (D.week && D.week.length >= 3) chart = drawWeek(D.week, inner, size === 2 ? 46 : size === 1 ? 44 : 39); } catch (e) { chart = null; chartProblem = String(e); }
+  const now = village(f);
+  try { if (D.week && D.week.length >= 3) chart = drawWeek(D.week, inner, size === 2 ? 46 : (size === 1 ? 44 : 39) - (now ? 2 : 0)); } catch (e) { chart = null; chartProblem = String(e); }
   const close = !big || !!chart;  // rows set closer: always on a narrow iPhone, and wherever the chart is shown
   w.setPadding(chart ? 8 : close ? 9 : 11, PAD, chart ? 7 : close ? 8 : 9, PAD);
   const head = w.addStack(); head.layoutHorizontally(); head.centerAlignContent();
-  const now = village(f);
-  if (now) {  // "HAPPO ONE" and at the right "Village −2.7° at 13:40 · 14 cm snow in 24 h": the figures in white (snow blue from 10 cm), the words dim
-    text(head, "HAPPO ONE", Font.semiboldSystemFont(11), SOFT);
+  if (now) {  // "HAPPO ONE" and at the right "Village −2.7° at 13:40 · 14 cm snow in 24 h": the two figures large and white (snow blue from 10 cm), the words small and dim
+    const TITLE = size === 2 ? 14 : size === 1 ? 13 : 12, WORD = size === 2 ? 11 : size === 1 ? 10 : 9.5, FIG = size === 2 ? 18 : size === 1 ? 15 : 14;
+    text(head, "HAPPO ONE", Font.semiboldSystemFont(TITLE), SOFT);
     head.addSpacer();
-    const say = (s, bright) => text(head, s, bright ? Font.mediumSystemFont(10) : Font.systemFont(10), bright || DIM);
-    say("Village"); head.addSpacer(3);
-    say(deg1(now.temp), WHITE); head.addSpacer(3);
-    say("at " + now.key.slice(11, 16));
+    const word = s => text(head, s, Font.systemFont(WORD), DIM);
+    const fig = (s, colour) => text(head, s, Font.semiboldRoundedSystemFont(FIG), colour);
+    word("Village"); head.addSpacer(4);
+    fig(deg1(now.temp), WHITE); head.addSpacer(3);
+    word("at " + now.key.slice(11, 16));
     if (now.snow != null) {
-      head.addSpacer(3); say("·"); head.addSpacer(3);
-      if (now.snow >= 1) { say(Math.round(now.snow) + " cm", now.snow >= 10 ? BRIGHT : WHITE); head.addSpacer(3); say("snow in 24 h"); }
-      else say("no snow in 24 h");
+      head.addSpacer(4); word("·"); head.addSpacer(4);
+      if (now.snow >= 1) { fig(Math.round(now.snow) + " cm", now.snow >= 10 ? BRIGHT : WHITE); head.addSpacer(3); word("snow in 24 h"); }
+      else word("no snow in 24 h");
     }
   } else {
     text(head, "HAPPO ONE · SNOW · HIGH/LOW °C", Font.semiboldSystemFont(11), SOFT);
@@ -597,11 +606,7 @@ function drawMedium(D, f) {
     w.addSpacer(3);
     const im = w.addImage(chart);  // no size given: it takes the width and what height is left, keeping its shape
     im.centerAlignImage();
-    if (size < 2) return w;  // no room for the "3 days" line as well
-    w.addSpacer(2);
   } else w.addSpacer();
-  const tot = HEIGHTS.map(([e, name]) => { const t = D.heights[e].total; return name.toLowerCase() + " " + (t == null ? "?" : Math.round(t)); }).join(" · ");
-  text(w, "3 days, cm: " + tot, Font.systemFont(10), SOFT);
   return w;
 }
 
