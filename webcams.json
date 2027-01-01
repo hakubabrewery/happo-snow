@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-01 18:37",
+ "collected": "2027-01-01 21:00",
  "resorts": [
   {
    "key": "happo",
@@ -68,7 +68,7 @@
      "id": "nzJj0EZxMqg"
     }
    ],
-   "kept": false
+   "kept": true
   },
   {
    "key": "goryu",
@@ -137,13 +137,6 @@
      "kind": "panorama",
      "url": "https://iwatake.panomax.com/",
      "picture": "https://panodata.panomax.com/cams/7033/preview_og.jpg"
-    },
-    {
-     "name": "Live camera",
-     "name_ja": "白馬村ライブチャンネル",
-     "height": null,
-     "kind": "youtube",
-     "id": "e3EliJKC6z8"
     }
    ],
    "kept": false
