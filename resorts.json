@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-01 12:00",
+ "collected": "2027-01-01 12:03",
  "resorts": [
   {
    "key": "happo",
@@ -48,44 +48,44 @@
     {
      "name": "Adam Gondola",
      "name_ja": "八方尾根ゴンドラリフト「アダム」",
-     "state": "closed",
-     "note": "On hold: strong wind"
+     "state": "hold",
+     "note": "Strong wind"
     },
     {
      "name": "Panorama",
      "name_ja": "パノラマペア",
-     "state": "closed",
-     "note": "On hold: strong wind"
+     "state": "hold",
+     "note": "Strong wind"
     },
     {
      "name": "Kokusai 3",
      "name_ja": "国際第3ペア",
-     "state": "closed",
-     "note": "On hold: strong wind"
+     "state": "hold",
+     "note": "Strong wind"
     },
     {
      "name": "Alpen Quad",
      "name_ja": "アルペンクワッド",
-     "state": "closed",
-     "note": "On hold: strong wind"
+     "state": "hold",
+     "note": "Strong wind"
     },
     {
      "name": "Kurobishi Quad",
      "name_ja": "黒菱第2クワッド",
-     "state": "closed",
-     "note": "On hold: strong wind"
+     "state": "hold",
+     "note": "Strong wind"
     },
     {
      "name": "Kurobishi 3",
      "name_ja": "黒菱第3ペア",
-     "state": "closed",
-     "note": "On hold: strong wind"
+     "state": "hold",
+     "note": "Strong wind"
     },
     {
      "name": "Skyline 2",
      "name_ja": "スカイライン第2ペア",
-     "state": "closed",
-     "note": "On hold: strong wind"
+     "state": "hold",
+     "note": "Strong wind"
     },
     {
      "name": "Happo Riesen Quad",
@@ -102,14 +102,14 @@
     {
      "name": "Usagidaira",
      "name_ja": "兎平ペア",
-     "state": "closed",
-     "note": "On hold: snow clearing"
+     "state": "hold",
+     "note": "Snow clearing"
     },
     {
      "name": "Kokusai 1",
      "name_ja": "国際第1ペア",
-     "state": "closed",
-     "note": "On hold: strong wind"
+     "state": "hold",
+     "note": "Strong wind"
     },
     {
      "name": "Nakiyama 3",
@@ -138,8 +138,8 @@
     {
      "name": "Sakka Kitaone Quad",
      "name_ja": "咲花北尾根クワッド",
-     "state": "closed",
-     "note": "On hold: strong wind"
+     "state": "hold",
+     "note": "Strong wind"
     },
     {
      "name": "Kitaone 3",
@@ -162,15 +162,16 @@
     {
      "name": "Bunny Area Magic Carpet",
      "name_ja": "バニーエリア マジックカーペット",
-     "state": "closed",
-     "note": "On hold: strong wind"
+     "state": "hold",
+     "note": "Strong wind"
     }
    ],
    "counts": {
     "open": 4,
     "standby": 0,
+    "hold": 11,
     "hours": 0,
-    "closed": 16
+    "closed": 5
    },
    "hv_weather_time": "2027-01-01 07:25",
    "figures_from": "https://www.happo-one.jp/",
@@ -449,6 +450,7 @@
    "counts": {
     "open": 5,
     "standby": 0,
+    "hold": 0,
     "hours": 0,
     "closed": 0
    },
@@ -692,6 +694,7 @@
    "counts": {
     "open": 10,
     "standby": 0,
+    "hold": 0,
     "hours": 3,
     "closed": 1
    },
@@ -951,6 +954,7 @@
    "counts": {
     "open": 5,
     "standby": 0,
+    "hold": 0,
     "hours": 0,
     "closed": 5
    },
@@ -1076,6 +1080,7 @@
    "counts": {
     "open": 4,
     "standby": 0,
+    "hold": 0,
     "hours": 0,
     "closed": 0
    },
@@ -1318,6 +1323,7 @@
    "counts": {
     "open": 10,
     "standby": 1,
+    "hold": 0,
     "hours": 0,
     "closed": 6
    },
@@ -1503,6 +1509,7 @@
    "counts": {
     "open": 5,
     "standby": 1,
+    "hold": 0,
     "hours": 0,
     "closed": 3
    },
@@ -1652,6 +1659,7 @@
    "counts": {
     "open": 6,
     "standby": 0,
+    "hold": 0,
     "hours": 0,
     "closed": 0
    },
@@ -1729,6 +1737,7 @@
    "counts": {
     "open": 5,
     "standby": 0,
+    "hold": 0,
     "hours": 0,
     "closed": 0
    },
@@ -1885,6 +1894,7 @@
    "counts": {
     "open": 4,
     "standby": 0,
+    "hold": 0,
     "hours": 0,
     "closed": 2
    },

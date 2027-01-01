@@ -60,9 +60,10 @@ resort whose page cannot be read on one run keeps its last report, and the same 
     python fetch_resort_reports.py <output folder> --from <folder of saved pages>   (for testing)
 
 Installed in the public GitHub repository hakubabrewery/happo-snow, where .github/workflows/resorts.yml
-runs it every 15 minutes from 06:30 to 10:30 Japan time, 1 December to 7 May (CEO, 2026-12-28), and then
-on the hour from 11:00 to 16:00, so the key lifts are seen through the day (CEO, 2026-12-30: "Yes add
-the hourly checks 10:00 to 16:00"; 10:00 was already one of the morning checks). The page
+runs it every 15 minutes from 06:30 to 16:00 Japan time, 1 December to 7 May. (CEO, 2026-12-28: every 15
+minutes from 06:30 to 10:30. CEO, 2026-12-30: "Yes add the hourly checks 10:00 to 16:00", so the key lifts
+are seen through the day. CEO, 2027-01-01, asked whether to check every 15 minutes all day in place of
+hourly after 10:30, after wind stopped Happo's upper lifts between two hourly checks: "Yes to all".) The page
 is hakubabrewery.github.io/happo-snow/resorts.html. This file in the factory is the original: change it
 here, then copy it to the repository.
 """
@@ -98,14 +99,15 @@ RESORTS = [
 ]
 
 STATE = {"運行中": "open", "準備中": "standby", "営業時間外": "hours", "運休中": "closed", "運休": "closed",
-         "待機調査中": "closed"}
+         "待機調査中": "hold"}
 STATE_CLASS = {"status_open": "open", "status_standby": "standby", "status_closed": "closed",
-               "status_hold": "closed"}
+               "status_hold": "hold"}
 # "待機調査中" (row class status_hold) is a lift stopped for now and being watched, usually for wind: the
-# orange mark on Happo's own lift map. It is not running, so it counts as closed here, and its note says
-# it is on hold so that it can be told from a lift closed for the day (seen at Happo on 2027-01-01).
-HOLD_WORD, HOLD_CLASS = "待機調査中", "status_hold"
-STATE_WORD = {"open": "Running", "standby": "Preparing", "hours": "Outside hours", "closed": "Closed"}
+# orange mark on Happo's own lift map (seen at Happo on 2027-01-01). It is a state of its own, "On hold",
+# in orange (CEO, 2027-01-01, asked whether he wanted "On hold" as its own orange state, as on Happo's
+# map, rather than counted as closed with a note: "Yes to all").
+STATE_WORD = {"open": "Running", "standby": "Preparing", "hold": "On hold", "hours": "Outside hours",
+              "closed": "Closed"}
 
 WEATHER = {
     "晴れ": "Clear", "晴": "Clear", "快晴": "Clear", "曇": "Cloudy", "曇り": "Cloudy", "くもり": "Cloudy",
@@ -245,15 +247,11 @@ def build(key, name, name_ja, town, site, ja_page, en_page, today):
     for n, (cls, lname, status, note) in enumerate(ja["lifts"]):
         e = en["lifts"][n] if same else ("", "", "", "")
         en_name = re.sub(r"\s+", " ", e[1]).strip()
-        said = note_text(note, e[3] if e[0] == cls else "")
-        if status == HOLD_WORD or cls == HOLD_CLASS:
-            why = said if JAPANESE.search(said) else said[:1].lower() + said[1:]
-            said = "On hold: " + why if why else "On hold"
         r["lifts"].append({
             "name": en_name if en_name and not JAPANESE.search(en_name) else LIFT.get(lname, lname),
             "name_ja": lname,
             "state": STATE.get(status, STATE_CLASS.get(cls, "closed")),
-            "note": said,
+            "note": note_text(note, e[3] if e[0] == cls else ""),
         })
     r["counts"] = {s: sum(1 for x in r["lifts"] if x["state"] == s) for s in STATE_WORD}
     return r
@@ -554,6 +552,7 @@ RUN_SOURCES = {
 OWN_WORD = {
     "運行中": "open", "営業中": "open", "○": "open", "◯": "open", "〇": "open", "open": "open",
     "準備中": "standby", "△": "standby", "standby": "standby",
+    "待機調査中": "hold", "hold": "hold",
     "運休中": "closed", "運休": "closed", "停止中": "closed", "×": "closed", "✕": "closed", "✖": "closed",
     "営業終了": "hours", "運行終了": "hours", "営業時間外": "hours", "終了": "hours",
     "shut": "shut",
@@ -969,7 +968,7 @@ def record_key_lifts(folder, data, live, stamp):
     """Add this check to lift-days.json: for each resort read on this run, each key lift's status.
 
     A check is [time, {lift: status}] or [time, {lift: status}, {lift: note}] (the resort's note on a lift
-    that is closed or preparing).
+    that is closed, on hold or preparing).
     A resort whose page could not be read on this run adds nothing. The last ten days are kept."""
     days = load_days(folder)
     day, at = stamp[:10], stamp[11:16]
@@ -986,7 +985,7 @@ def record_key_lifts(folder, data, live, stamp):
         if checks and checks[-1][0] >= at:
             continue  # this minute is already written down
         check = [at, {label: state for label, (state, _) in seen.items()}]
-        notes = {label: note for label, (state, note) in seen.items() if note and state in ("closed", "standby")}
+        notes = {label: note for label, (state, note) in seen.items() if note and state in ("closed", "hold", "standby")}
         if notes:
             check.append(notes)
         checks.append(check)
@@ -1126,7 +1125,7 @@ CSS = """
   --page:#060b16; --surface:#0d1626; --ink:#eef4ff; --ink-2:#93a3bd; --ink-3:#647592;
   --grid:#18243a; --axis:#2e3d58; --line:#1a2740;
   --s1:#5cc8ff; --s2:#ff9150; --link:#7fd4ff;
-  --open:#4fd08a; --standby:#f5b83d; --hours:#7f9cc4; --closed:#44536e;
+  --open:#4fd08a; --standby:#f5b83d; --hold:#ff7d3b; --hours:#7f9cc4; --closed:#44536e;
   --font:system-ui,-apple-system,"SF Pro Display","Segoe UI","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;
   --r-card:24px; --r-small:9px;
 }
@@ -1153,6 +1152,7 @@ header p{margin:0;color:#e3ebf8;font-size:16px;font-weight:500;line-height:1.4}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:-1px}
 .dot.open,.bar .open{background:var(--open)} .dot.standby,.bar .standby{background:var(--standby)}
 .dot.hours,.bar .hours{background:var(--hours)} .dot.closed,.bar .closed{background:var(--closed)}
+.dot.hold,.bar .hold{background:var(--hold)}
 h2{text-transform:uppercase;letter-spacing:.1em;font-size:11px;font-weight:700;color:var(--ink-2);margin:8px 2px -6px}
 .list{display:grid;grid-template-columns:1fr;gap:10px;align-items:start}
 @media(min-width:760px){.list{grid-template-columns:1fr 1fr}}
@@ -1204,6 +1204,7 @@ tr.closed td:first-child{color:var(--ink-2)}
 .map .lf{fill:none;stroke-linecap:round;stroke-width:3.6}
 .map .lf.open{stroke:var(--open)} .map .lf.standby{stroke:var(--standby)} .map .lf.hours{stroke:var(--hours)}
 .map .lf.closed{stroke:#61728f;stroke-width:2;stroke-dasharray:.1 5}
+.map .lf.hold{stroke:var(--hold);stroke-width:3;stroke-dasharray:5 7} .map .tp.hold{fill:var(--hold)}
 .map .tp.open{fill:var(--open)} .map .tp.standby{fill:var(--standby)} .map .tp.hours{fill:var(--hours)}
 .map .tp.closed{fill:#61728f}
 .map text{font-family:var(--font);font-variant-numeric:tabular-nums}
@@ -1629,7 +1630,7 @@ def stations_chart():
     return "".join(out)
 
 
-STATE_ORDER = ["closed", "hours", "standby", "open"]  # drawn in this order, so running lifts sit on top
+STATE_ORDER = ["closed", "hours", "hold", "standby", "open"]  # drawn in this order, so running lifts sit on top
 
 # What each lift is marked with on its resort's map and beside its name in the list. CEO, 2026-12-30:
 # "the numbers on this image should line up much more closely across all of the resorts with the actual
@@ -1878,6 +1879,7 @@ def page(data, maps=None, days=None):
            stations_chart(),
            '<div class="key">'
            '<span><i class="dot open"></i>Running</span><span><i class="dot standby"></i>Preparing to open</span>'
+           '<span><i class="dot hold"></i>On hold (stopped for now, usually wind)</span>'
            '<span><i class="dot hours"></i>Outside its hours</span><span><i class="dot closed"></i>Closed</span></div>']
     town = None
     for r in data["resorts"]:
@@ -1896,7 +1898,7 @@ def page(data, maps=None, days=None):
                        % (esc(r["name"]), esc(r["name_ja"]), esc(r["source"]), esc(r["site"])))
             continue
         a = r["areas"][0] if r["areas"] else {}
-        c = r["counts"]
+        c = {s: r["counts"].get(s, 0) for s in STATE_WORD}  # a record kept from before 2027-01-01 has no "hold"
         total = len(r["lifts"]) or 1
         stamp = r["weather_time"] or r["lift_time"]
         out.append('<details class="%s" data-rep="%s">' % ("" if r["today"] else "old", esc(stamp or "")))
@@ -2047,11 +2049,11 @@ def page(data, maps=None, days=None):
                'Hakuba, with the day and time it was issued.</span>'
                '<span>The resorts\' morning posts on Facebook and Instagram are not included: those cannot be '
                'read by a program. Lift notes the program has no English for are shown in Japanese.</span>'
-               '<span>The reports are checked every 15 minutes from 06:30 to 10:30 Japan time and then every '
-               'hour until 16:00, 1 December to '
+               '<span>The reports are checked every 15 minutes from 06:30 to 16:00 Japan time, 1 December to '
                '7 May, and this page is rebuilt whenever one has changed. A page left open looks for a newer '
-               'check every three minutes and reloads itself when the reports have changed. A lift that is '
-               '"on hold" (stopped for now, usually for wind) is counted as closed and its note says so.</span>'
+               'check every three minutes and reloads itself when the reports have changed. A lift "on hold" '
+               'is stopped for now and being watched, usually for wind; it may run again later in the '
+               'day.</span>'
                '<span>Map lines: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> '
                'contributors.</span></footer>' % MIDDAY)
     out += ['</main>', '<script>%s</script>' % TIME_SCRIPT, '<script>%s</script>' % STATION_SCRIPT,
