@@ -51,7 +51,13 @@ snow each hour at both (CEO, 2027-01-01: "when it's snowing On the live resorts 
 have a chart going across near the top where we say the 6, 12, 24 hour, 48 hour, whatever it is,
 snowfall for" Hakuba and Otari. "Just have a chart going across on top showing how much is falling per
 hour for the last 12, 24 hours or something. Just small and simple."). It is the agency's own hourly
-snowfall (snow1h), read by the page like the bars; with no snow in 24 hours it is not shown.
+snowfall (snow1h), read by the page like the other figures; with no snow in 24 hours it is not shown.
+
+The 6, 12, 24 and 48 hour figures were eight bars, four for each station, each station with its own
+heading lines: about a screen of a phone. (CEO, 2027-01-01, with a picture of them: "these charts take
+up too much space on the page, please make a way to make them smaller.") They are now one small table
+of figures, a row for each station and a column for each period, with the snow lying on the ground
+("Depth") as a last column and Hakuba's temperature on one line above. The bars added nothing the figures do not say.
 
 Little text (CEO, 2027-01-01, with a picture of an open card full of paragraphs: "there is way too
 much text all over this page. Please reduce it by a lot."). A card says what was measured and where
@@ -1245,19 +1251,19 @@ tr.closed td:first-child{color:var(--ink-2)}
 .stations{background:linear-gradient(180deg,rgba(23,38,64,.9),rgba(13,22,38,.95));border-radius:var(--r-card);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.06);padding:16px 18px 14px;display:flex;flex-direction:column;gap:12px}
 .stations h2{margin:0;color:var(--ink-2)}
-.stgrid{display:grid;grid-template-columns:1fr;gap:16px 28px}
-@media(min-width:760px){.stgrid{grid-template-columns:1fr 1fr}}
-.stn{display:flex;flex-direction:column;gap:5px}
-.stn .sname{font-size:17px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
-.stn .sname small{font-weight:400;font-size:11.5px;color:var(--ink-2);margin-left:8px;letter-spacing:0}
-.stn .snow{font-size:12.5px;color:#c3d0e6;font-variant-numeric:tabular-nums}
-.stn .snow b{font-size:22px;font-weight:800;color:#fff;letter-spacing:-.02em;margin-right:3px}
-.srow{display:grid;grid-template-columns:34px 1fr 62px;gap:8px;align-items:center;font-size:12.5px;
-  font-variant-numeric:tabular-nums}
-.srow .sl{color:var(--ink-2);text-align:right;white-space:nowrap}
-.srow .strack{display:block;height:10px;border-left:1px solid var(--axis)}
-.srow .strack i{display:block;height:100%;width:0;background:var(--s1);border-radius:0 4px 4px 0}
-.srow b{font-weight:700;color:var(--ink);white-space:nowrap}
+.sttemp{font-size:12.5px;color:#c3d0e6;font-variant-numeric:tabular-nums}
+.sttemp b{font-size:20px;font-weight:800;color:#fff;letter-spacing:-.02em;margin:0 3px 0 5px}
+/* a row for each station, a column for each period: figures only */
+.sttab{display:flex;flex-direction:column;gap:3px;max-width:520px;font-variant-numeric:tabular-nums}
+.sth,.stn{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,32px) 44px;gap:0 4px;align-items:baseline}
+.sth{font-size:11.5px;color:var(--ink-2)}
+.sth span,.stn b{text-align:right;white-space:nowrap}
+.sth .sto{text-align:left;overflow:hidden;text-overflow:ellipsis}
+.stn .sname{font-size:15px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stn .sname small{font-weight:400;font-size:11.5px;color:var(--ink-2);margin-left:6px;letter-spacing:0}
+.stn b{font-size:15px;font-weight:700;color:var(--ink)}
+.stn.off b{color:var(--ink-3)}
+@media(max-width:380px){.stn .sname small{display:none}}
 .stnote{font-size:12px;line-height:1.5;color:var(--ink-2)}
 /* snow each hour at the two stations: a row of thin columns for each station, both on one scale */
 .sthours{display:flex;flex-direction:column;gap:4px}
@@ -1621,8 +1627,10 @@ STATION_SCRIPT = r"""
       ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getUTCMonth()];
   }
   function cm(x) { return x ? (x.short ? 'at least ' : '') + x.n + ' cm' : '\u2013'; }
-  function failed(el) {
-    el.querySelector('.snow').textContent = 'Could not be read just now.';
+  var temp = document.getElementById('sttemp');
+  function failed(el) {  // its figures stay as dashes
+    el.className = 'stn off';
+    el.title = 'This station could not be read just now.';
   }
 
   // ---- snow each hour
@@ -1719,30 +1727,32 @@ STATION_SCRIPT = r"""
     return Promise.all(cards.map(function (el) {
       return station(el.getAttribute('data-code'), latest).then(null, function () { return null; });
     })).then(function (all) {
-      var top = 20;  // the bars' full length in cm: the largest figure showing, and never less than 20
       var end = null;  // the newest snow reading at either station: the chart of each hour runs up to it
+      var read_any = false, said = '';
       all.forEach(function (s) {
-        if (s) { [6, 12, 24, 48].forEach(function (h) { if (s.v[h]) { top = Math.max(top, s.v[h].n); } }); }
         if (s && s.snow && (!end || s.snow.at > end)) { end = s.snow.at; }
       });
       cards.forEach(function (el, i) {
         var s = all[i];
         if (!s || !s.snow) { failed(el); return; }
-        var bits = [];
+        read_any = true;
         if (el.getAttribute('data-temp')) {
-          bits.push(s.temp ? '<b>' + s.temp.entry.temp[0].toFixed(1).replace('-', '\u2212') + '\u00b0C</b> at ' +
-            clock(s.temp.at) : 'No temperature just now');
+          said = el.getAttribute('data-name') + (s.temp ? ' <b>' + s.temp.entry.temp[0].toFixed(1).replace('-', '\u2212') +
+            '\u00b0C</b> at ' + clock(s.temp.at) : ': no temperature just now');
         }
-        if (s.depth) { bits.push(s.depth.n + ' cm on the ground'); }
-        el.querySelector('.snow').innerHTML = bits.join(' \u00b7 ');
         [6, 12, 24, 48].forEach(function (h) {
-          var row = el.querySelector('[data-h="' + h + '"]'), x = s.v[h];
-          row.querySelector('i').style.width = (x ? Math.min(100, 100 * x.n / top) : 0) + '%';
-          row.querySelector('b').textContent = cm(x);
-          row.title = 'Fresh snow in the ' + h + ' hours to ' + clock(s.snow.at) + ': ' + cm(x);
+          var cell = el.querySelector('[data-h="' + h + '"]'), x = s.v[h];
+          cell.textContent = x ? x.n + (x.short ? '+' : '') : '\u2013';
+          cell.title = 'Fresh snow in the ' + h + ' hours to ' + clock(s.snow.at) + ': ' + cm(x);
         });
-        el.querySelector('.sto').textContent = 'Fresh snow to ' + clock(s.snow.at);
+        el.querySelector('.sd').textContent = s.depth ? s.depth.n : '\u2013';
+        el.querySelector('.sd').title = 'Snow lying on the ground: ' + cm(s.depth);
+        if (s.snow.at.getTime() !== end.getTime()) {  // this station's newest snow reading is an earlier hour
+          el.querySelector('.sname small').textContent = 'to ' + clock(s.snow.at);
+        }
       });
+      if (temp) { temp.innerHTML = read_any ? said : 'The agency\u2019s figures could not be read just now.'; }
+      if (end) { box.querySelector('.sto').textContent = 'cm to ' + clock(end); }
       if (end && hours) {
         Promise.all(cards.map(function (el) {
           return hourly(el.getAttribute('data-code'), end).then(null, function () { return null; });
@@ -1753,29 +1763,29 @@ STATION_SCRIPT = r"""
     });
   }).then(null, function () {
     [].forEach.call(box.querySelectorAll('.stn'), failed);
+    if (temp) { temp.textContent = 'The agency\u2019s figures could not be read just now.'; }
   });
 })();
 """
 
 
 def stations_chart():
-    """The chart's frame, as the page is written: names, empty bars and where the figures will go. The
-    chart of snow each hour is an empty, hidden box that STATION_SCRIPT fills and shows when it has snowed."""
+    """The frame, as the page is written: the hidden box for the chart of snow each hour, a line for
+    Hakuba's temperature, and a small table with a row for each station and dashes where STATION_SCRIPT
+    will put the figures."""
     out = ['<section class="stations" id="stations">',
            '<h2>Fresh snow at the weather stations</h2>',
            '<div class="sthours" id="sthours" hidden><div class="stnote hcap"></div><div class="hplot"></div>'
            '<div class="hread" aria-live="polite"></div></div>',
-           '<div class="stgrid">']
+           '<div class="sttemp" id="sttemp">Reading…</div>',
+           '<div class="sttab">',
+           '<div class="sth"><span class="sto">cm</span><span>6 h</span><span>12 h</span>'
+           '<span>24 h</span><span>48 h</span><span>Depth</span></div>']
     for code, name, name_ja, height, thermometer in STATIONS:
-        out.append('<div class="stn" data-code="%s" data-name="%s"%s>'
-                   % (code, esc(name), ' data-temp="1"' if thermometer else ""))
-        out.append('<div class="sname">%s<small>%d m</small></div>' % (name, height))
-        out.append('<div class="snow">Reading…</div>')
-        out.append('<div class="stnote sto">Fresh snow</div>')
-        for hours in (6, 12, 24, 48):
-            out.append('<div class="srow" data-h="%d"><span class="sl">%d h</span>'
-                       '<span class="strack"><i></i></span><b>–</b></div>' % (hours, hours))
-        out.append('</div>')
+        out.append('<div class="stn" data-code="%s" data-name="%s"%s><span class="sname">%s<small>%d m</small></span>'
+                   '%s<b class="sd">–</b></div>'
+                   % (code, esc(name), ' data-temp="1"' if thermometer else "", esc(name), height,
+                      "".join('<b data-h="%d">–</b>' % hours for hours in (6, 12, 24, 48))))
     out.append('</div>')
     out.append('<div class="stnote">Japan Meteorological Agency: %s.'
                '<noscript> These figures need scripts switched on; the links show the same.</noscript></div>'
@@ -2177,8 +2187,9 @@ def page(data, maps=None, days=None):
                'were.</span>'
                '<span>The weather stations are the Japan Meteorological Agency\'s, read from it each time this '
                'page is opened. Both are in the valley, far below the ski slopes, so the resorts\' own figures '
-               'differ. The bars share one scale; 48 h is the agency\'s 24-hour figure added to its 24-hour figure '
-               'of the day before. The chart of snow each hour is shown when either station has measured snow '
+               'differ. 48 h is the agency\'s 24-hour figure added to its 24-hour figure of the day before; a '
+               'figure with a plus sign had hours missing, so at least that much fell. "Depth" is the snow '
+               'lying at the station, in cm. The chart of snow each hour is shown when either station has measured snow '
                'in the last 24 hours; tap a column for its hour. Otari has no thermometer.</span>'
                '<span>The avalanche rating under the title is the Japan Avalanche Network\'s most recent one for '
                'Hakuba, with the day and time it was issued.</span>'

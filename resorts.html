@@ -122,19 +122,19 @@ tr.closed td:first-child{color:var(--ink-2)}
 .stations{background:linear-gradient(180deg,rgba(23,38,64,.9),rgba(13,22,38,.95));border-radius:var(--r-card);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.06);padding:16px 18px 14px;display:flex;flex-direction:column;gap:12px}
 .stations h2{margin:0;color:var(--ink-2)}
-.stgrid{display:grid;grid-template-columns:1fr;gap:16px 28px}
-@media(min-width:760px){.stgrid{grid-template-columns:1fr 1fr}}
-.stn{display:flex;flex-direction:column;gap:5px}
-.stn .sname{font-size:17px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
-.stn .sname small{font-weight:400;font-size:11.5px;color:var(--ink-2);margin-left:8px;letter-spacing:0}
-.stn .snow{font-size:12.5px;color:#c3d0e6;font-variant-numeric:tabular-nums}
-.stn .snow b{font-size:22px;font-weight:800;color:#fff;letter-spacing:-.02em;margin-right:3px}
-.srow{display:grid;grid-template-columns:34px 1fr 62px;gap:8px;align-items:center;font-size:12.5px;
-  font-variant-numeric:tabular-nums}
-.srow .sl{color:var(--ink-2);text-align:right;white-space:nowrap}
-.srow .strack{display:block;height:10px;border-left:1px solid var(--axis)}
-.srow .strack i{display:block;height:100%;width:0;background:var(--s1);border-radius:0 4px 4px 0}
-.srow b{font-weight:700;color:var(--ink);white-space:nowrap}
+.sttemp{font-size:12.5px;color:#c3d0e6;font-variant-numeric:tabular-nums}
+.sttemp b{font-size:20px;font-weight:800;color:#fff;letter-spacing:-.02em;margin:0 3px 0 5px}
+/* a row for each station, a column for each period: figures only */
+.sttab{display:flex;flex-direction:column;gap:3px;max-width:520px;font-variant-numeric:tabular-nums}
+.sth,.stn{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,32px) 44px;gap:0 4px;align-items:baseline}
+.sth{font-size:11.5px;color:var(--ink-2)}
+.sth span,.stn b{text-align:right;white-space:nowrap}
+.sth .sto{text-align:left;overflow:hidden;text-overflow:ellipsis}
+.stn .sname{font-size:15px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stn .sname small{font-weight:400;font-size:11.5px;color:var(--ink-2);margin-left:6px;letter-spacing:0}
+.stn b{font-size:15px;font-weight:700;color:var(--ink)}
+.stn.off b{color:var(--ink-3)}
+@media(max-width:380px){.stn .sname small{display:none}}
 .stnote{font-size:12px;line-height:1.5;color:var(--ink-2)}
 /* snow each hour at the two stations: a row of thin columns for each station, both on one scale */
 .sthours{display:flex;flex-direction:column;gap:4px}
@@ -200,7 +200,7 @@ footer{font-size:12.5px;line-height:1.55;color:var(--ink-2);display:flex;flex-di
 <p id="asof" data-collected="2027-01-01 16:00" data-total="10">Checked Fri 1 Jan 2027 at 16:00 Japan time · 10 of 10 resorts had reported that day</p>
 </header>
 <section class="jan" id="jan" aria-label="Avalanche rating"><div class="jh"><h2>Japan Avalanche Network, Hakuba</h2><a href="https://nadare.jp/" target="_blank" rel="noopener" aria-label="Read the bulletin at nadare.jp">Bulletin ›</a></div><div class="jw m">The most recent rating could not be read just now.</div></section>
-<section class="stations" id="stations"><h2>Fresh snow at the weather stations</h2><div class="sthours" id="sthours" hidden><div class="stnote hcap"></div><div class="hplot"></div><div class="hread" aria-live="polite"></div></div><div class="stgrid"><div class="stn" data-code="48141" data-name="Hakuba" data-temp="1"><div class="sname">Hakuba<small>701 m</small></div><div class="snow">Reading…</div><div class="stnote sto">Fresh snow</div><div class="srow" data-h="6"><span class="sl">6 h</span><span class="strack"><i></i></span><b>–</b></div><div class="srow" data-h="12"><span class="sl">12 h</span><span class="strack"><i></i></span><b>–</b></div><div class="srow" data-h="24"><span class="sl">24 h</span><span class="strack"><i></i></span><b>–</b></div><div class="srow" data-h="48"><span class="sl">48 h</span><span class="strack"><i></i></span><b>–</b></div></div><div class="stn" data-code="48097" data-name="Otari"><div class="sname">Otari<small>553 m</small></div><div class="snow">Reading…</div><div class="stnote sto">Fresh snow</div><div class="srow" data-h="6"><span class="sl">6 h</span><span class="strack"><i></i></span><b>–</b></div><div class="srow" data-h="12"><span class="sl">12 h</span><span class="strack"><i></i></span><b>–</b></div><div class="srow" data-h="24"><span class="sl">24 h</span><span class="strack"><i></i></span><b>–</b></div><div class="srow" data-h="48"><span class="sl">48 h</span><span class="strack"><i></i></span><b>–</b></div></div></div><div class="stnote">Japan Meteorological Agency: <a href="https://www.jma.go.jp/bosai/amedas/#amdno=48141&format=table1h&elems=53414">Hakuba</a>, <a href="https://www.jma.go.jp/bosai/amedas/#amdno=48097&format=table1h&elems=53414">Otari</a>.<noscript> These figures need scripts switched on; the links show the same.</noscript></div></section>
+<section class="stations" id="stations"><h2>Fresh snow at the weather stations</h2><div class="sthours" id="sthours" hidden><div class="stnote hcap"></div><div class="hplot"></div><div class="hread" aria-live="polite"></div></div><div class="sttemp" id="sttemp">Reading…</div><div class="sttab"><div class="sth"><span class="sto">cm</span><span>6 h</span><span>12 h</span><span>24 h</span><span>48 h</span><span>Depth</span></div><div class="stn" data-code="48141" data-name="Hakuba" data-temp="1"><span class="sname">Hakuba<small>701 m</small></span><b data-h="6">–</b><b data-h="12">–</b><b data-h="24">–</b><b data-h="48">–</b><b class="sd">–</b></div><div class="stn" data-code="48097" data-name="Otari"><span class="sname">Otari<small>553 m</small></span><b data-h="6">–</b><b data-h="12">–</b><b data-h="24">–</b><b data-h="48">–</b><b class="sd">–</b></div></div><div class="stnote">Japan Meteorological Agency: <a href="https://www.jma.go.jp/bosai/amedas/#amdno=48141&format=table1h&elems=53414">Hakuba</a>, <a href="https://www.jma.go.jp/bosai/amedas/#amdno=48097&format=table1h&elems=53414">Otari</a>.<noscript> These figures need scripts switched on; the links show the same.</noscript></div></section>
 <div class="key"><span><i class="dot open"></i>Running</span><span><i class="dot standby"></i>Preparing</span><span><i class="dot hold"></i>On hold</span><span><i class="dot hours"></i>Outside hours</span><span><i class="dot closed"></i>Closed</span></div>
 <h2>Hakuba Village</h2>
 <div class="list">
@@ -516,7 +516,7 @@ footer{font-size:12.5px;line-height:1.55;color:var(--ink-2);display:flex;flex-di
 <div class="links"><a href="https://www.hakubavalley.com/weather/detail_jiigatake/">Hakuba Valley report</a><a href="https://jiigatake.com/gelande/">Run list</a><a href="http://www.jiigatake.com/">Resort site</a></div>
 </div></details>
 </div>
-<footer><span>Sources: the <a href="https://www.hakubavalley.com/weather/">Hakuba Valley site</a> and the resorts' own sites, checked every 15 minutes from 06:30 to 16:00 Japan time. Map lines: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</span><details class="about"><summary>About these figures ›</summary><div class="ab"><span>Every figure in a resort's card is the resort's own report on the Hakuba Valley site, read by a program. Snow figures are in centimetres at the point each resort measures. A dash means the resort gave no figure. Happo-One's snow, temperature and weather are read from its own website (happo-one.jp) when it has updated them today, and otherwise from whichever report is newer; the figures at the top of its card are the first point listed inside it.</span><span>Whether a lift is running is read from the resort's own website first, for the seven resorts that publish it in a form a program can read (Hakuba 47, Goryu, Iwatake, Sanosaka, Tsugaike, Kashimayari and Jiigatake), because a resort sometimes changes a lift there and not on the Hakuba Valley site. If the Hakuba Valley site changes a lift after the resort's own site last did, that newer change is shown. Happo-One, Norikura and Cortina lifts are from the Hakuba Valley site, which for Happo-One carries the same live lift feed as the map on the resort's own lift page; a lift can change between two checks.</span><span>"Report" on a card is the time the resort posted that report, with its snow, weather and lift figures, on the Hakuba Valley site. It is not the time this page was last refreshed: the line under the title says when this page last checked the reports. A report from an earlier day is written in orange and its figures are dimmed.</span><span>Which runs are open comes from each resort's own website (linked in its card as "Run list"), with the time the resort gives for it. A run is shown open only because that list says so; nothing is worked out from the lifts. Closed runs are counted, not named. Cortina publishes no run list a program can read.</span><span>On a map each lift is in its status colour and marked with its own number, or with letters from its name where it has no number or shares one; uphill is up. A run is drawn bright only where the resort's list says it is open and the map's line could be matched to that name, so an open run can be missing from the map: the list under the map is the resort's word. Faint lines are runs that are closed, or that the map does not name. At Goryu and Hakuba 47 the lines were matched to their names by eye.</span><span>"Not seen running yesterday" is about each resort's key lifts (Happo's Alpen and Skyline, Hakuba 47's Line C, Goryu's gondola, Tsugaike's Tsuga 2, Norikura's lifts 10 and 11, Cortina's lifts 4 and 5). No resort publishes yesterday's record, so this page keeps its own: each time it checks the reports it writes down whether each key lift is running. A lift is named only if no check that day found it running and at least one check fell between 10:00 and 15:00. A lift that ran only between two checks would be missed; open the card to see how many checks there were.</span><span>The weather stations are the Japan Meteorological Agency's, read from it each time this page is opened. Both are in the valley, far below the ski slopes, so the resorts' own figures differ. The bars share one scale; 48 h is the agency's 24-hour figure added to its 24-hour figure of the day before. The chart of snow each hour is shown when either station has measured snow in the last 24 hours; tap a column for its hour. Otari has no thermometer.</span><span>The avalanche rating under the title is the Japan Avalanche Network's most recent one for Hakuba, with the day and time it was issued.</span><span>The resorts' morning posts on Facebook and Instagram are not included: those cannot be read by a program. Lift notes the program has no English for are shown in Japanese.</span><span>The reports are checked from 1 December to 7 May, and this page is rebuilt whenever one has changed. A page left open looks for a newer check every three minutes and reloads itself when the reports have changed. A lift "on hold" is stopped for now and being watched, usually for wind; it may run again later in the day.</span></div></details></footer>
+<footer><span>Sources: the <a href="https://www.hakubavalley.com/weather/">Hakuba Valley site</a> and the resorts' own sites, checked every 15 minutes from 06:30 to 16:00 Japan time. Map lines: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</span><details class="about"><summary>About these figures ›</summary><div class="ab"><span>Every figure in a resort's card is the resort's own report on the Hakuba Valley site, read by a program. Snow figures are in centimetres at the point each resort measures. A dash means the resort gave no figure. Happo-One's snow, temperature and weather are read from its own website (happo-one.jp) when it has updated them today, and otherwise from whichever report is newer; the figures at the top of its card are the first point listed inside it.</span><span>Whether a lift is running is read from the resort's own website first, for the seven resorts that publish it in a form a program can read (Hakuba 47, Goryu, Iwatake, Sanosaka, Tsugaike, Kashimayari and Jiigatake), because a resort sometimes changes a lift there and not on the Hakuba Valley site. If the Hakuba Valley site changes a lift after the resort's own site last did, that newer change is shown. Happo-One, Norikura and Cortina lifts are from the Hakuba Valley site, which for Happo-One carries the same live lift feed as the map on the resort's own lift page; a lift can change between two checks.</span><span>"Report" on a card is the time the resort posted that report, with its snow, weather and lift figures, on the Hakuba Valley site. It is not the time this page was last refreshed: the line under the title says when this page last checked the reports. A report from an earlier day is written in orange and its figures are dimmed.</span><span>Which runs are open comes from each resort's own website (linked in its card as "Run list"), with the time the resort gives for it. A run is shown open only because that list says so; nothing is worked out from the lifts. Closed runs are counted, not named. Cortina publishes no run list a program can read.</span><span>On a map each lift is in its status colour and marked with its own number, or with letters from its name where it has no number or shares one; uphill is up. A run is drawn bright only where the resort's list says it is open and the map's line could be matched to that name, so an open run can be missing from the map: the list under the map is the resort's word. Faint lines are runs that are closed, or that the map does not name. At Goryu and Hakuba 47 the lines were matched to their names by eye.</span><span>"Not seen running yesterday" is about each resort's key lifts (Happo's Alpen and Skyline, Hakuba 47's Line C, Goryu's gondola, Tsugaike's Tsuga 2, Norikura's lifts 10 and 11, Cortina's lifts 4 and 5). No resort publishes yesterday's record, so this page keeps its own: each time it checks the reports it writes down whether each key lift is running. A lift is named only if no check that day found it running and at least one check fell between 10:00 and 15:00. A lift that ran only between two checks would be missed; open the card to see how many checks there were.</span><span>The weather stations are the Japan Meteorological Agency's, read from it each time this page is opened. Both are in the valley, far below the ski slopes, so the resorts' own figures differ. 48 h is the agency's 24-hour figure added to its 24-hour figure of the day before; a figure with a plus sign had hours missing, so at least that much fell. "Depth" is the snow lying at the station, in cm. The chart of snow each hour is shown when either station has measured snow in the last 24 hours; tap a column for its hour. Otari has no thermometer.</span><span>The avalanche rating under the title is the Japan Avalanche Network's most recent one for Hakuba, with the day and time it was issued.</span><span>The resorts' morning posts on Facebook and Instagram are not included: those cannot be read by a program. Lift notes the program has no English for are shown in Japanese.</span><span>The reports are checked from 1 December to 7 May, and this page is rebuilt whenever one has changed. A page left open looks for a newer check every three minutes and reloads itself when the reports have changed. A lift "on hold" is stopped for now and being watched, usually for wind; it may run again later in the day.</span></div></details></footer>
 </main>
 <script>
 (function () {
@@ -729,8 +729,10 @@ footer{font-size:12.5px;line-height:1.55;color:var(--ink-2);display:flex;flex-di
       ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getUTCMonth()];
   }
   function cm(x) { return x ? (x.short ? 'at least ' : '') + x.n + ' cm' : '\u2013'; }
-  function failed(el) {
-    el.querySelector('.snow').textContent = 'Could not be read just now.';
+  var temp = document.getElementById('sttemp');
+  function failed(el) {  // its figures stay as dashes
+    el.className = 'stn off';
+    el.title = 'This station could not be read just now.';
   }
 
   // ---- snow each hour
@@ -827,30 +829,32 @@ footer{font-size:12.5px;line-height:1.55;color:var(--ink-2);display:flex;flex-di
     return Promise.all(cards.map(function (el) {
       return station(el.getAttribute('data-code'), latest).then(null, function () { return null; });
     })).then(function (all) {
-      var top = 20;  // the bars' full length in cm: the largest figure showing, and never less than 20
       var end = null;  // the newest snow reading at either station: the chart of each hour runs up to it
+      var read_any = false, said = '';
       all.forEach(function (s) {
-        if (s) { [6, 12, 24, 48].forEach(function (h) { if (s.v[h]) { top = Math.max(top, s.v[h].n); } }); }
         if (s && s.snow && (!end || s.snow.at > end)) { end = s.snow.at; }
       });
       cards.forEach(function (el, i) {
         var s = all[i];
         if (!s || !s.snow) { failed(el); return; }
-        var bits = [];
+        read_any = true;
         if (el.getAttribute('data-temp')) {
-          bits.push(s.temp ? '<b>' + s.temp.entry.temp[0].toFixed(1).replace('-', '\u2212') + '\u00b0C</b> at ' +
-            clock(s.temp.at) : 'No temperature just now');
+          said = el.getAttribute('data-name') + (s.temp ? ' <b>' + s.temp.entry.temp[0].toFixed(1).replace('-', '\u2212') +
+            '\u00b0C</b> at ' + clock(s.temp.at) : ': no temperature just now');
         }
-        if (s.depth) { bits.push(s.depth.n + ' cm on the ground'); }
-        el.querySelector('.snow').innerHTML = bits.join(' \u00b7 ');
         [6, 12, 24, 48].forEach(function (h) {
-          var row = el.querySelector('[data-h="' + h + '"]'), x = s.v[h];
-          row.querySelector('i').style.width = (x ? Math.min(100, 100 * x.n / top) : 0) + '%';
-          row.querySelector('b').textContent = cm(x);
-          row.title = 'Fresh snow in the ' + h + ' hours to ' + clock(s.snow.at) + ': ' + cm(x);
+          var cell = el.querySelector('[data-h="' + h + '"]'), x = s.v[h];
+          cell.textContent = x ? x.n + (x.short ? '+' : '') : '\u2013';
+          cell.title = 'Fresh snow in the ' + h + ' hours to ' + clock(s.snow.at) + ': ' + cm(x);
         });
-        el.querySelector('.sto').textContent = 'Fresh snow to ' + clock(s.snow.at);
+        el.querySelector('.sd').textContent = s.depth ? s.depth.n : '\u2013';
+        el.querySelector('.sd').title = 'Snow lying on the ground: ' + cm(s.depth);
+        if (s.snow.at.getTime() !== end.getTime()) {  // this station's newest snow reading is an earlier hour
+          el.querySelector('.sname small').textContent = 'to ' + clock(s.snow.at);
+        }
       });
+      if (temp) { temp.innerHTML = read_any ? said : 'The agency\u2019s figures could not be read just now.'; }
+      if (end) { box.querySelector('.sto').textContent = 'cm to ' + clock(end); }
       if (end && hours) {
         Promise.all(cards.map(function (el) {
           return hourly(el.getAttribute('data-code'), end).then(null, function () { return null; });
@@ -861,6 +865,7 @@ footer{font-size:12.5px;line-height:1.55;color:var(--ink-2);display:flex;flex-di
     });
   }).then(null, function () {
     [].forEach.call(box.querySelectorAll('.stn'), failed);
+    if (temp) { temp.textContent = 'The agency\u2019s figures could not be read just now.'; }
   });
 })();
 </script>
