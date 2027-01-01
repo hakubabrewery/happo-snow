@@ -46,6 +46,20 @@ before, which matches the agency's own 48-hour table. Otari has no thermometer, 
 is Hakuba's alone. Without scripts, or if the agency cannot be reached, the chart says so and
 links to the agency's pages; the rest of the page needs no scripts.
 
+Above those bars, when either station has measured snow in the last 24 hours, is a small chart of the
+snow each hour at both (CEO, 2027-01-01: "when it's snowing On the live resorts page, please can we
+have a chart going across near the top where we say the 6, 12, 24 hour, 48 hour, whatever it is,
+snowfall for" Hakuba and Otari. "Just have a chart going across on top showing how much is falling per
+hour for the last 12, 24 hours or something. Just small and simple."). It is the agency's own hourly
+snowfall (snow1h), read by the page like the bars; with no snow in 24 hours it is not shown.
+
+Little text (CEO, 2027-01-01, with a picture of an open card full of paragraphs: "there is way too
+much text all over this page. Please reduce it by a lot."). A card says what was measured and where
+each thing is from in a few words; how the page is made, and what its figures do and do not mean, is
+kept in one closed "About these figures" line at the foot, so nothing said before is lost. Left out
+of the cards since that day: the lifts' Japanese names, the names of closed runs (their number is
+given), the stars for runs with no line on the map, and the key lifts' line when every one of them ran.
+
 Two pages are read per resort from the Hakuba Valley site: the Japanese one (figures, statuses and
 notes) and the official English one (lift names and notes), 20 requests, one for Happo's own home page (its snow and weather, see use_happo_own), one for Goryu's lift page
 (lift status comes from the resorts' own sites first, see use_own_lifts), and 9 more for the run
@@ -1041,8 +1055,9 @@ def and_list(items):
 
 
 def yesterday_lines(days, today, key):
-    """(the line for the front of the card or "", the fuller line for inside it or "") about the key
-    lifts on the day before `today`."""
+    """(the line for the front of the card or "", the line for inside it or "") about the key lifts on
+    the day before `today`. Inside the card there is a line only when there is something to say: a key
+    lift not seen running or not in the report, or too few checks to tell."""
     day = (datetime.strptime(today, "%Y-%m-%d") - timedelta(days=1))
     k = key_lift_day(days, day.strftime("%Y-%m-%d"), key)
     if not k:
@@ -1050,29 +1065,27 @@ def yesterday_lines(days, today, key):
     name = "%s %d %s" % (day.strftime("%a"), day.day, day.strftime("%b"))
     lifts = "lift" if len(k["labels"]) == 1 else "lifts"
     if not k["checks"]:
-        return "", ('Key %s (%s): no check was made on %s, so the page cannot say whether %s ran.'
-                    % (lifts, esc(and_list(k["labels"])), name, "it" if len(k["labels"]) == 1 else "they"))
+        return "", "Key %s (%s) on %s: no check was made, so not known." % (lifts, esc(and_list(k["labels"])), name)
     n = len(k["checks"])
-    span = ("%d checks between %s and %s" % (n, k["checks"][0], k["checks"][-1]) if n > 1
-            else "one check at %s" % k["checks"][0])
     if not k["midday"]:
-        return "", ('Key %s (%s) on %s: %s, none between %s and %s, so the page cannot say whether %s ran.'
-                    % (lifts, esc(and_list(k["labels"])), name, span, MIDDAY[0], MIDDAY[1],
-                       "it" if len(k["labels"]) == 1 else "they"))
+        return "", ("Key %s (%s) on %s: no check between %s and %s, so not known."
+                    % (lifts, esc(and_list(k["labels"])), name, MIDDAY[0], MIDDAY[1]))
     not_seen = [label for label, ran, seen, _ in k["lifts"] if seen and not ran]
     bits = []
     for label, ran, seen, note in k["lifts"]:
         if not seen:
-            bits.append("%s was not in the report" % esc(label))
+            bits.append("%s not in the report" % esc(label))
         elif ran:
-            bits.append("%s was running at the %s check" % (esc(label), ran))
+            bits.append("%s ran" % esc(label))
         else:
-            bits.append("%s was not running at any check%s" % (esc(label), " (the resort's note: %s)" % esc(note) if note else ""))
-    inside = "Key %s on %s, from %s: %s." % (lifts, name, span, "; ".join(bits))
+            bits.append("%s not seen running%s" % (esc(label), " (%s)" % esc(note) if note else ""))
+    inside = ""
+    if any(not (seen and ran) for _, ran, seen, _ in k["lifts"]):
+        inside = "Key %s on %s, %s: %s." % (lifts, name, "%d checks" % n if n > 1 else "one check", " · ".join(bits))
     front = ""
     if not_seen:
-        front = ('<span class="yest">Not seen running <span class="yd" data-day="%s">on %s</span>: <b>%s</b> (%s)</span>'
-                 % (day.strftime("%Y-%m-%d"), name, esc(and_list(not_seen)), "%d checks" % n if n > 1 else "one check"))
+        front = ('<span class="yest">Not seen running <span class="yd" data-day="%s">on %s</span>: <b>%s</b></span>'
+                 % (day.strftime("%Y-%m-%d"), name, esc(and_list(not_seen))))
     return front, inside
 
 
@@ -1246,6 +1259,25 @@ tr.closed td:first-child{color:var(--ink-2)}
 .srow .strack i{display:block;height:100%;width:0;background:var(--s1);border-radius:0 4px 4px 0}
 .srow b{font-weight:700;color:var(--ink);white-space:nowrap}
 .stnote{font-size:12px;line-height:1.5;color:var(--ink-2)}
+/* snow each hour at the two stations: a row of thin columns for each station, both on one scale */
+.sthours{display:flex;flex-direction:column;gap:4px}
+.sthours[hidden]{display:none}
+.sthours svg{display:block;overflow:visible}
+.sthours text{font-family:var(--font);font-variant-numeric:tabular-nums}
+.sthours .hn{font-size:12px;font-weight:700;fill:var(--ink)}
+.sthours .ht{font-size:10px;fill:var(--ink-2)}
+.sthours .hv{font-size:10.5px;font-weight:700;fill:var(--ink)}
+.sthours .hg{stroke:rgba(255,255,255,.09);stroke-width:1}
+.sthours .hb{stroke:var(--axis);stroke-width:1}
+.sthours .hbar{fill:var(--s1)}
+.sthours .hsel{fill:rgba(255,255,255,.08)}
+.sthours .hh{cursor:pointer}
+.sthours .hread{font-size:12.5px;color:#c3d0e6;font-variant-numeric:tabular-nums;min-height:19px}
+.sthours .hread b{color:#fff;font-weight:700}
+/* the notes at the foot, closed until asked for */
+footer details{background:none;box-shadow:none;border-radius:0;overflow:visible}
+footer summary{display:block;padding:0;color:var(--link)}
+footer .ab{display:flex;flex-direction:column;gap:8px;margin-top:8px}
 /* the key lifts the day before, and the avalanche network's rating */
 .yest{grid-column:1/-1;font-size:13px;color:#ffcf8a}
 .yest b{color:#fff;font-weight:700}
@@ -1337,7 +1369,7 @@ JAN_SCRIPT = r"""
 # The page is built when a report changes, but it is read later, sometimes the next morning before the
 # first check of the day. So the page is written with full dates, and this script, run in the reader's
 # browser, words every time for the day it is read on (Japan time, whatever the phone is set to):
-#   - each card: "Resort's report: today 07:02", or in orange "yesterday 19:08", and the card is marked
+#   - each card: "Report: today 07:02", or in orange "yesterday 19:08", and the card is marked
 #     old (its figures dimmed) when the report is not today's;
 #   - the line under the title: when this page last checked the reports. Every check is written to
 #     lift-days.json, changed report or not, so the newest check is read from there; if that fails the
@@ -1358,10 +1390,7 @@ JAN_SCRIPT = r"""
 TIME_SCRIPT = r"""
 (function () {
   var DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  var DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  var MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September',
-    'October', 'November', 'December'];
   var lastCheck = null;  // the newest check in lift-days.json, once it has been read
   function parse(s) {  // '2026-12-30 07:02' or '2026-12-30' -> the day's number, its date and the time
     var m = /^(\d{4})-(\d\d)-(\d\d)(?: (\d\d:\d\d))?/.exec(s || '');
@@ -1393,7 +1422,7 @@ TIME_SCRIPT = r"""
       if (now) { fresh++; }
       el.className = now ? '' : 'old';
       w.className = now ? 'when' : 'when stale';
-      w.textContent = 'Resort’s report: ' + words(p, t) + (now || !checked ? '' : '. Nothing posted yet today.');
+      w.textContent = 'Report: ' + words(p, t);
     }
     var times = document.querySelectorAll('.tm[data-t]');
     for (i = 0; i < times.length; i++) {
@@ -1417,16 +1446,14 @@ TIME_SCRIPT = r"""
     }
     if (head && seen) {
       var d = new Date(t * 864e5);
-      var date = DAY[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MONTH[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+      var date = DOW[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MON[d.getUTCMonth()];
       if (checked) {
         head.className = '';
-        head.textContent = date + '. Resorts’ reports last checked today at ' + seen.at + ' Japan time. ' + fresh +
-          ' of ' + head.getAttribute('data-total') + ' resorts have posted today’s report.';
+        head.textContent = date + ' · checked ' + seen.at + ' · ' + fresh + ' of ' +
+          head.getAttribute('data-total') + ' resorts have reported today';
       } else {
         head.className = 'late';
-        head.textContent = 'Not checked yet today (' + date + '). The resorts’ reports were last checked ' +
-          words({ n: seen.n, d: seen.d, at: '' }, t) + ' at ' + seen.at +
-          ' Japan time, so everything below is from then or earlier.';
+        head.textContent = 'Not checked yet today (' + date + '). Last check: ' + words(seen, t) + '.';
       }
     }
   }
@@ -1500,6 +1527,16 @@ STATION_PAGE = "https://www.jma.go.jp/bosai/amedas/#amdno=%s&format=table1h&elem
 # for 24 hours before the newest snow reading, then fills in the chart. Each reading comes with a
 # quality mark: 0 and 1 are good, 4 means some hours were missing (shown as "at least"), anything
 # else is treated as no reading. Times are kept as Japan clock time whatever the phone is set to.
+#
+# Snow each hour (CEO, 2027-01-01: "a chart going across on top showing how much is falling per hour for
+# the last 12, 24 hours or something. Just small and simple"). For the 24 hours to the newest snow
+# reading the script reads each station's hourly snowfall (snow1h, whole cm, marks 0 and 1 only) from
+# the nine three-hour files that cover them; a file is asked for once however many parts of the script
+# want it. If neither station has measured any snow in those hours the chart stays hidden ("when it's
+# snowing"). Drawn as two rows of thin columns, one row for each station, on one scale, at the width of
+# the page: the hour under a column is the hour its snow fell up to. Only two columns in a row carry
+# their figure, the newest hour and the heaviest hour; the line under the chart gives the newest hour
+# in words, and the hour of any column that is tapped or pointed at.
 STATION_SCRIPT = r"""
 (function () {
   var BASE = 'https://www.jma.go.jp/bosai/amedas/data/';
@@ -1514,11 +1551,15 @@ STATION_SCRIPT = r"""
     return '' + d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + pad(d.getUTCHours()) +
       pad(d.getUTCMinutes()) + '00';
   }
+  var asked = {};  // each address is asked for once
   function get(url, text) {
-    return fetch(url, { cache: 'no-store' }).then(function (r) {
-      if (!r.ok) { throw new Error(url); }
-      return text ? r.text() : r.json();
-    });
+    if (!asked[url]) {
+      asked[url] = fetch(url, { cache: 'no-store' }).then(function (r) {
+        if (!r.ok) { throw new Error(url); }
+        return text ? r.text() : r.json();
+      });
+    }
+    return asked[url];
   }
   function block(code, d) {
     return get(BASE + 'point/' + code + '/' + key(d).slice(0, 8) + '_' + pad(Math.floor(d.getUTCHours() / 3) * 3) + '.json');
@@ -1555,8 +1596,25 @@ STATION_SCRIPT = r"""
       }, function () { return out; });
     });
   }
+  // The snow in each of the 24 hours to `end`, oldest first: whole cm, or null where there is no good reading.
+  function hourly(code, end) {
+    var jobs = [], k;
+    for (k = 0; k < 9; k++) {
+      jobs.push(block(code, new Date(end.getTime() - k * 3 * 3600e3)).then(null, function () { return null; }));
+    }
+    return Promise.all(jobs).then(function (files) {
+      var all = {}, out = [], h, name, x;
+      files.forEach(function (f) { if (f) { for (name in f) { all[name] = f[name]; } } });
+      for (h = 23; h >= 0; h--) {
+        x = read(all[key(new Date(end.getTime() - h * 3600e3))], 'snow1h');
+        out.push(x && !x.short ? x.n : null);
+      }
+      return out;
+    });
+  }
+  function hhmm(d) { return pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()); }
   function clock(d) {
-    var now = new Date(Date.now() + 9 * 3600e3), t = pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes());
+    var now = new Date(Date.now() + 9 * 3600e3), t = hhmm(d);
     if (now.getUTCFullYear() === d.getUTCFullYear() && now.getUTCMonth() === d.getUTCMonth() &&
         now.getUTCDate() === d.getUTCDate()) { return t; }
     return t + ' on ' + d.getUTCDate() + ' ' +
@@ -1564,8 +1622,96 @@ STATION_SCRIPT = r"""
   }
   function cm(x) { return x ? (x.short ? 'at least ' : '') + x.n + ' cm' : '\u2013'; }
   function failed(el) {
-    el.querySelector('.snow').textContent = 'The agency\u2019s figures could not be read just now.';
+    el.querySelector('.snow').textContent = 'Could not be read just now.';
   }
+
+  // ---- snow each hour
+  var hours = document.getElementById('sthours'), shown = null, N = 24;
+  function say(j) {  // under the chart: the hour of column j, in words
+    var to = new Date(shown.end.getTime() - (N - 1 - j) * 3600e3), from = new Date(to.getTime() - 3600e3);
+    hours.querySelector('.hread').innerHTML = hhmm(from) + ' to ' + clock(to) + ': ' + shown.rows.map(function (r) {
+      var n = r.hours ? r.hours[j] : null;
+      return r.name + ' ' + (n === null ? 'no reading' : '<b>' + n + ' cm</b>');
+    }).join(' \u00b7 ');
+  }
+  function drawHours() {
+    var plot = hours.querySelector('.hplot');
+    var W = Math.max(220, Math.floor(plot.clientWidth || 300)), L = 48, R = 30, RH = 38, PAD = 13, AX = 14;
+    var slot = (W - L - R) / N, bw = Math.max(2, Math.min(24, slot - 2)), ph = RH - PAD;
+    var cap = shown.top <= 2 ? 2 : shown.top < 10 ? Math.ceil(shown.top / 2) * 2 : Math.ceil(shown.top / 5) * 5;
+    var H = shown.rows.length * RH + AX, every = slot * 3 >= 20 ? 3 : 6, s = [], said = [], j, t;
+    function f(v) { return (Math.round(v * 10) / 10).toString(); }
+    s.push('<rect class="hsel" x="0" y="0" width="' + f(slot) + '" height="' + (H - AX) + '" visibility="hidden"></rect>');
+    shown.rows.forEach(function (r, i) {
+      var yt = i * RH + PAD, yb = yt + ph, last = null, peak = null, sum = 0;
+      s.push('<text class="hn" x="0" y="' + f(yt + ph / 2 + 4) + '">' + r.name + '</text>');
+      s.push('<line class="hg" x1="' + L + '" x2="' + (W - R) + '" y1="' + (yt + 0.5) + '" y2="' + (yt + 0.5) + '"></line>');
+      s.push('<text class="ht" x="' + W + '" y="' + (yt + 4) + '" text-anchor="end">' + cap + ' cm</text>');
+      s.push('<line class="hb" x1="' + L + '" x2="' + (W - R) + '" y1="' + (yb + 0.5) + '" y2="' + (yb + 0.5) + '"></line>');
+      (r.hours || []).forEach(function (n, j) {
+        if (!(n > 0)) { return; }
+        var h = Math.max(2, n / cap * ph), x0 = L + j * slot + (slot - bw) / 2, c = Math.min(2, bw / 2, h);
+        s.push('<path class="hbar" d="M' + f(x0) + ' ' + yb + 'V' + f(yb - h + c) + 'Q' + f(x0) + ' ' + f(yb - h) + ' ' +
+          f(x0 + c) + ' ' + f(yb - h) + 'H' + f(x0 + bw - c) + 'Q' + f(x0 + bw) + ' ' + f(yb - h) + ' ' + f(x0 + bw) + ' ' +
+          f(yb - h + c) + 'V' + yb + 'Z"></path>');
+        sum += n;
+        if (j === N - 1) { last = j; }
+        if (peak === null || n > r.hours[peak]) { peak = j; }
+      });
+      // the figure on two columns only: the newest hour, and the heaviest hour unless it would touch the newest
+      [last, peak].forEach(function (j, k) {
+        if (j === null || (k === 1 && (j === last || (last !== null && (last - j) * slot < 14)))) { return; }
+        var h = Math.max(2, r.hours[j] / cap * ph);
+        s.push('<text class="hv" x="' + f(L + (j + 0.5) * slot) + '" y="' + f(yb - h - 3) + '" text-anchor="middle">' +
+          r.hours[j] + '</text>');
+      });
+      said.push(r.name + ': ' + (peak === null ? 'none' : sum + ' cm in all, most ' + r.hours[peak] + ' cm in the hour to ' +
+        hhmm(new Date(shown.end.getTime() - (N - 1 - peak) * 3600e3))));
+    });
+    for (j = 0; j < N; j++) {
+      t = new Date(shown.end.getTime() - (N - 1 - j) * 3600e3);
+      if (t.getUTCHours() % every === 0) {
+        s.push('<text class="ht" x="' + f(L + (j + 0.5) * slot) + '" y="' + (H - 3) + '" text-anchor="middle">' +
+          pad(t.getUTCHours()) + '</text>');
+      }
+    }
+    for (j = 0; j < N; j++) {
+      s.push('<rect class="hh" data-j="' + j + '" data-v="' + shown.rows.map(function (r) {
+        return r.hours && r.hours[j] !== null ? r.hours[j] : '';
+      }).join(',') + '" x="' + f(L + j * slot) + '" y="0" width="' + f(slot) + '" height="' + (H - AX) +
+        '" fill="transparent"></rect>');
+    }
+    plot.innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' +
+      'Snow each hour over the 24 hours to ' + clock(shown.end) + ', in centimetres. ' + said.join('. ') + '.">' +
+      s.join('') + '</svg>';
+  }
+  function pick(e) {
+    var j = e.target && e.target.getAttribute ? e.target.getAttribute('data-j') : null, sel;
+    if (j === null || !shown) { return; }
+    sel = hours.querySelector('.hsel');
+    sel.setAttribute('x', e.target.getAttribute('x'));
+    sel.setAttribute('visibility', 'visible');
+    say(+j);
+  }
+  function showHours(rows, end) {
+    var top = 0;
+    rows.forEach(function (r) { (r.hours || []).forEach(function (n) { if (n > top) { top = n; } }); });
+    if (!hours || top <= 0) { return; }  // no snow in the 24 hours: no chart
+    shown = { rows: rows, end: end, top: top };
+    hours.hidden = false;
+    hours.querySelector('.hcap').textContent = 'Snow each hour, last 24 hours';
+    drawHours();
+    say(N - 1);
+  }
+  if (hours) {
+    hours.addEventListener('mouseover', pick);
+    hours.addEventListener('click', pick);
+    hours.addEventListener('mouseleave', function () {
+      if (shown) { hours.querySelector('.hsel').setAttribute('visibility', 'hidden'); say(N - 1); }
+    });
+    window.addEventListener('resize', function () { if (shown) { drawHours(); say(N - 1); } });
+  }
+
   get(BASE + 'latest_time.txt', true).then(function (t) {
     var latest = parse(t);
     if (!latest) { throw new Error('time'); }
@@ -1574,8 +1720,10 @@ STATION_SCRIPT = r"""
       return station(el.getAttribute('data-code'), latest).then(null, function () { return null; });
     })).then(function (all) {
       var top = 20;  // the bars' full length in cm: the largest figure showing, and never less than 20
+      var end = null;  // the newest snow reading at either station: the chart of each hour runs up to it
       all.forEach(function (s) {
         if (s) { [6, 12, 24, 48].forEach(function (h) { if (s.v[h]) { top = Math.max(top, s.v[h].n); } }); }
+        if (s && s.snow && (!end || s.snow.at > end)) { end = s.snow.at; }
       });
       cards.forEach(function (el, i) {
         var s = all[i];
@@ -1583,11 +1731,9 @@ STATION_SCRIPT = r"""
         var bits = [];
         if (el.getAttribute('data-temp')) {
           bits.push(s.temp ? '<b>' + s.temp.entry.temp[0].toFixed(1).replace('-', '\u2212') + '\u00b0C</b> at ' +
-            clock(s.temp.at) : 'No temperature reading just now');
-        } else {
-          bits.push('No thermometer at this station');
+            clock(s.temp.at) : 'No temperature just now');
         }
-        if (s.depth) { bits.push(s.depth.n + ' cm lying on the ground'); }
+        if (s.depth) { bits.push(s.depth.n + ' cm on the ground'); }
         el.querySelector('.snow').innerHTML = bits.join(' \u00b7 ');
         [6, 12, 24, 48].forEach(function (h) {
           var row = el.querySelector('[data-h="' + h + '"]'), x = s.v[h];
@@ -1595,8 +1741,15 @@ STATION_SCRIPT = r"""
           row.querySelector('b').textContent = cm(x);
           row.title = 'Fresh snow in the ' + h + ' hours to ' + clock(s.snow.at) + ': ' + cm(x);
         });
-        el.querySelector('.sto').textContent = 'Fresh snow up to ' + clock(s.snow.at) + ', over the last:';
+        el.querySelector('.sto').textContent = 'Fresh snow to ' + clock(s.snow.at);
       });
+      if (end && hours) {
+        Promise.all(cards.map(function (el) {
+          return hourly(el.getAttribute('data-code'), end).then(null, function () { return null; });
+        })).then(function (rows) {
+          showHours(rows.map(function (h, i) { return { name: cards[i].getAttribute('data-name'), hours: h }; }), end);
+        }).then(null, function () {});
+      }
     });
   }).then(null, function () {
     [].forEach.call(box.querySelectorAll('.stn'), failed);
@@ -1606,26 +1759,27 @@ STATION_SCRIPT = r"""
 
 
 def stations_chart():
-    """The chart's frame, as the page is written: names, empty bars and where the figures will go."""
+    """The chart's frame, as the page is written: names, empty bars and where the figures will go. The
+    chart of snow each hour is an empty, hidden box that STATION_SCRIPT fills and shows when it has snowed."""
     out = ['<section class="stations" id="stations">',
-           '<h2>Fresh snow at the weather stations</h2>', '<div class="stgrid">']
+           '<h2>Fresh snow at the weather stations</h2>',
+           '<div class="sthours" id="sthours" hidden><div class="stnote hcap"></div><div class="hplot"></div>'
+           '<div class="hread" aria-live="polite"></div></div>',
+           '<div class="stgrid">']
     for code, name, name_ja, height, thermometer in STATIONS:
-        out.append('<div class="stn" data-code="%s"%s>' % (code, ' data-temp="1"' if thermometer else ""))
-        out.append('<div class="sname">%s<small>%s, weather station at %d m</small></div>' % (name, name_ja, height))
-        out.append('<div class="snow">Reading the weather agency\'s figures…</div>')
-        out.append('<div class="stnote sto">Fresh snow, over the last:</div>')
+        out.append('<div class="stn" data-code="%s" data-name="%s"%s>'
+                   % (code, esc(name), ' data-temp="1"' if thermometer else ""))
+        out.append('<div class="sname">%s<small>%d m</small></div>' % (name, height))
+        out.append('<div class="snow">Reading…</div>')
+        out.append('<div class="stnote sto">Fresh snow</div>')
         for hours in (6, 12, 24, 48):
             out.append('<div class="srow" data-h="%d"><span class="sl">%d h</span>'
                        '<span class="strack"><i></i></span><b>–</b></div>' % (hours, hours))
         out.append('</div>')
     out.append('</div>')
-    out.append('<div class="stnote">Measured by the Japan Meteorological Agency and read from it each time this '
-               'page is opened: %s. Both stations are in the valley, far below the ski slopes, so the resorts\' '
-               'own figures below will differ. The bars share one scale. 48 h is the agency\'s 24-hour figure '
-               'added to its 24-hour figure of the day before.'
-               '<noscript> This chart needs scripts switched on; the links show the same figures.</noscript></div>'
-               % " and ".join('<a href="%s">%s readings</a>' % (STATION_PAGE % code, name)
-                              for code, name, _, _, _ in STATIONS))
+    out.append('<div class="stnote">Japan Meteorological Agency: %s.'
+               '<noscript> These figures need scripts switched on; the links show the same.</noscript></div>'
+               % ", ".join('<a href="%s">%s</a>' % (STATION_PAGE % code, name) for code, name, _, _, _ in STATIONS))
     out.append('</section>')
     return "".join(out)
 
@@ -1803,27 +1957,18 @@ def draw_map(r, m):
             [n for n in range(1, len(r["lifts"]) + 1) if n not in drawn], on_map)
 
 
-def runs_in_words(r, on_map, has_map, today):
-    """The resort's own run list under the map: whose list it is and its time, then the runs by state.
-    A run with no line on the map carries a star, unless none of the resort's runs has a line."""
+def runs_in_words(r):
+    """The resort's own run list under the map: its time, then the runs by state. Closed runs are
+    counted, not named."""
     runs = r["runs"]
     stamp = runs.get("stamp")
-    when = tm(stamp, runs.get("stamp_kind") or "updated") if stamp else "the resort gives no time for it"
-    out = ['<div class="runsaid">', '<div class="head"><b>Runs, from the resort\'s own list</b> (%s)</div>' % when]
-    star = has_map and bool(on_map)
-    starred = False
+    when = tm(stamp, runs.get("stamp_kind") or "updated") if stamp else "no time given"
+    out = ['<div class="runsaid">', '<div class="head"><b>Runs</b> (%s)</div>' % when]
     for state in ("open", "part", "wait", "closed"):
-        names = []
-        for x in runs["items"]:
-            if x["state"] == state:
-                off = star and norm(x["name_ja"]) not in on_map
-                starred = starred or off
-                names.append(esc(x["name"]) + ("*" if off else ""))
+        names = [esc(x["name"]) for x in runs["items"] if x["state"] == state]
         if names:
             out.append('<p class="%s"><span class="rs %s">%s (%d)</span>%s</p>'
-                       % (state, state, RUN_WORD[state], len(names), ", ".join(names)))
-    if starred:
-        out.append('<div class="head">* on the resort\'s list, but with no line of its own on the map.</div>')
+                       % (state, state, RUN_WORD[state], len(names), "" if state == "closed" else ", ".join(names)))
     out.append('</div>')
     return "".join(out)
 
@@ -1834,12 +1979,11 @@ def runs_tally(r, today):
     if not runs:
         return ""
     n = {s: sum(1 for x in runs["items"] if x["state"] == s) for s in RUN_WORD}
-    said = "%d open" % n["open"] + (" and %d part open" % n["part"] if n["part"] else "")
     old = ""
     if runs.get("stamp"):  # shown only when the list is not from the day the page is read on
         old = " " + tm(runs["stamp"], "list from", hide_today=True)
-    return ('<span class="tally"><span class="runs">Runs: <b>%s</b> of %d listed%s</span></span>'
-            % (said, len(runs["items"]), old))
+    return ('<span class="tally"><span class="runs">Runs: <b>%d</b> of %d open%s%s</span></span>'
+            % (n["open"], len(runs["items"]), ", %d part open" % n["part"] if n["part"] else "", old))
 
 
 def page(data, maps=None, days=None):
@@ -1856,7 +2000,8 @@ def page(data, maps=None, days=None):
            'Nagano, Japan. For each resort it shows new snow, snow depth, temperature, weather and how many lifts '
            'are running, preparing or closed, with the time the resort last updated its report. Tap a resort to '
            'see every lift on a map, and which ski runs the resort says are open. At the top, fresh snow over '
-           'the last 6, 12, 24 and 48 hours at the Hakuba and Otari weather stations, with the live temperature '
+           'the last 6, 12, 24 and 48 hours at the Hakuba and Otari weather stations, a chart of the snow each '
+           'hour when it has snowed, the live temperature '
            'at Hakuba, from the Japan Meteorological Agency, and the Japan Avalanche Network\'s most recent '
            'Hakuba rating with its date. Each card also says which of its key lifts were not seen running '
            'the day before. A ski conditions, lift status and open runs summary, built from the Hakuba '
@@ -1867,9 +2012,9 @@ def page(data, maps=None, days=None):
            '<h1>Hakuba resorts live</h1>',
            # TIME_SCRIPT rewrites this line for the day the page is read on, and says so if the reports
            # have not been checked that day.
-           '<p id="asof" data-collected="%s" data-total="%d">The resorts\' reports as read on %s %d %s at %s '
-           'Japan time. %d of %d resorts had posted a report that day.</p>'
-           % (esc(data["collected"]), len(data["resorts"]), d.strftime("%A"), d.day, d.strftime("%B %Y"),
+           '<p id="asof" data-collected="%s" data-total="%d">Checked %s %d %s at %s Japan time · %d of %d '
+           'resorts had reported that day</p>'
+           % (esc(data["collected"]), len(data["resorts"]), d.strftime("%a"), d.day, d.strftime("%b %Y"),
               d.strftime("%H:%M"), fresh, len(data["resorts"])),
            '</header>',
            '<section class="jan" id="jan" aria-label="Avalanche rating"><div class="jh"><h2>Japan Avalanche Network, '
@@ -1878,9 +2023,9 @@ def page(data, maps=None, days=None):
            '<div class="jw m">The most recent rating could not be read just now.</div></section>',
            stations_chart(),
            '<div class="key">'
-           '<span><i class="dot open"></i>Running</span><span><i class="dot standby"></i>Preparing to open</span>'
-           '<span><i class="dot hold"></i>On hold (stopped for now, usually wind)</span>'
-           '<span><i class="dot hours"></i>Outside its hours</span><span><i class="dot closed"></i>Closed</span></div>']
+           '<span><i class="dot open"></i>Running</span><span><i class="dot standby"></i>Preparing</span>'
+           '<span><i class="dot hold"></i>On hold</span>'
+           '<span><i class="dot hours"></i>Outside hours</span><span><i class="dot closed"></i>Closed</span></div>']
     town = None
     for r in data["resorts"]:
         if r["town"] != town:
@@ -1892,9 +2037,9 @@ def page(data, maps=None, days=None):
         if not r["ok"]:
             out.append('<details class="old"><summary><span class="name">%s<small>%s</small></span>'
                        '<span class="when stale">not read</span>'
-                       '<span class="tally">The report page could not be read on this run.</span></summary>'
-                       '<div class="body"><div class="links"><a href="%s">Report on the Hakuba Valley site</a>'
-                       '<a href="%s">Resort\'s own site</a></div></div></details>'
+                       '<span class="tally">Could not be read at the last check.</span></summary>'
+                       '<div class="body"><div class="links"><a href="%s">Hakuba Valley report</a>'
+                       '<a href="%s">Resort site</a></div></div></details>'
                        % (esc(r["name"]), esc(r["name_ja"]), esc(r["source"]), esc(r["site"])))
             continue
         a = r["areas"][0] if r["areas"] else {}
@@ -1904,8 +2049,7 @@ def page(data, maps=None, days=None):
         out.append('<details class="%s" data-rep="%s">' % ("" if r["today"] else "old", esc(stamp or "")))
         out.append('<summary>')
         out.append('<span class="name">%s<small>%s</small></span>' % (esc(r["name"]), esc(r["name_ja"])))
-        out.append('<span class="when%s">Resort\'s report: %s</span>' % ("" if r["today"] else " stale",
-                                                                         esc(full_time(stamp))))
+        out.append('<span class="when%s">Report: %s</span>' % ("" if r["today"] else " stale", esc(full_time(stamp))))
         if a:
             out.append('<span class="figs">'
                        '<span class="fig new"><b>%s</b><span>cm new</span></span>'
@@ -1921,44 +2065,37 @@ def page(data, maps=None, days=None):
         out.append(runs_tally(r, today))
         yest_front, yest_inside = yesterday_lines(days, today, r["key"])
         out.append(yest_front)
-        out.append('<span class="more">Show the %s all %d lifts%s</span>'
-                   % ("map and" if r["key"] in maps else "list of", len(r["lifts"]),
-                      " and the run list" if r.get("runs") else ""))
+        out.append('<span class="more">%s ›</span>' % ", ".join(
+            (["Map"] if r["key"] in maps else []) + ["%d lifts" % len(r["lifts"])] + (["runs"] if r.get("runs") else [])))
         out.append('</summary>')
         out.append('<div class="body">')
+        # Inside the card: a line for each place the resort measures at, one line saying where the lift
+        # status is from and when, the key lifts' line when there is something to say, then the map, the
+        # runs and the lifts. How each of these is made is in the notes at the foot, not here.
         if r["areas"]:
             lines = []
+            several = len(r["areas"]) > 1
             for x in r["areas"]:
                 bits = []
-                if x.get("season_cm") is not None:
-                    bits.append("%d cm fallen this season" % x["season_cm"])
-                if len(r["areas"]) > 1:
+                if several:
                     bits = ["%s cm new" % show(x["new_cm"]), "%s cm deep" % show(x["depth_cm"]),
-                            "%s°C" % show(x["temp_c"]), x["weather"]] + bits
-                label = "Measured at %s" % x["area"] if x["area"] else ""
-                if label or bits:
-                    lines.append(esc(". ".join(p for p in [label, ", ".join(b for b in bits if b)] if p))
-                                 + (" (%s)" % tm(x["time"], "updated") if x.get("time") else "") + ".")
+                            "%s°C" % show(x["temp_c"]), x["weather"]]
+                if x.get("season_cm") is not None:
+                    bits.append("%d cm this season" % x["season_cm"])
+                said = " · ".join(b for b in bits if b)
+                label = x["area"] if several or not x["area"] else "Measured at %s" % x["area"]
+                if label or said:
+                    lines.append(esc((": " if several else " · ").join(p for p in [label, said] if p))
+                                 + (" · %s" % tm(x["time"]) if x.get("time") else ""))
             if lines:
                 out.append('<div class="areas">%s</div>' % "<br>".join(lines))
-        if r.get("figures_from"):  # Happo: see use_happo_own
-            out.append('<div class="areas">Snow, temperature and weather are from <a href="%s">the resort\'s own '
-                       'website</a>; the figures at the top of this card are the first point listed. Its report '
-                       'on the Hakuba Valley site is from %s. Lifts are from the Hakuba Valley site, which '
-                       'carries the same live lift feed as the map on the resort\'s own lift page.</div>'
-                       % (esc(r["figures_from"]), tm(r.get("hv_weather_time"))))
         if r.get("lifts_from"):  # see use_own_lifts
-            rest, newer = r.get("lifts_hv_only") or [], r.get("lifts_hv_newer") or []
-            out.append('<div class="areas">Lift status is from <a href="%s">the resort\'s own website</a>%s.%s%s</div>'
+            out.append('<div class="areas">Lifts: <a href="%s">resort\'s own site</a>%s</div>'
                        % (esc(r["lifts_from"]),
-                          " (%s)" % tm(r["own_lift_time"], "updated") if r.get("own_lift_time") else "",
-                          " The Hakuba Valley site has changed these more recently, so its word is shown: %s."
-                          % esc(", ".join(newer)) if newer else "",
-                          " Not listed there, so from the Hakuba Valley site: %s." % esc(", ".join(rest))
-                          if rest else ""))
+                          ", " + tm(r["own_lift_time"], "updated") if r.get("own_lift_time") else ""))
         elif r.get("kept"):  # its page could not be read on the last run: see collect()
-            out.append('<div class="areas">This resort\'s page on the Hakuba Valley site could not be read at the '
-                       'last check, so its lift status is from an earlier one.</div>')
+            out.append('<div class="areas">Lifts: from an earlier check; the last one could not read this '
+                       'resort.</div>')
         elif r["lifts"]:
             # CEO, 2027-01-01, with a screenshot of this card beside Happo's own lift map: "Look at the
             # difference between what our weather widget is showing and Hapo's actual open lifts.
@@ -1966,96 +2103,92 @@ def page(data, maps=None, days=None):
             # Hakuba Valley site prints above its lift table. That is the morning report's time: the
             # table itself changes through the day. What a reader needs is when this page last read it,
             # so that is what is said; TIME_SCRIPT writes the time of the newest check into .chk.
-            out.append('<div class="areas">Lift status is as the Hakuba Valley site showed it when this page last '
-                       'checked: <span class="chk">%s</span>. A lift can change between checks.</div>'
+            out.append('<div class="areas">Lifts checked <span class="chk">%s</span></div>'
                        % esc(full_time(data["collected"])))
         if yest_inside:
             out.append('<div class="areas">%s</div>' % yest_inside)
         has_map = r["key"] in maps and r["lifts"]
-        on_map, marks = set(), {}
+        marks = {}
         if has_map:
             svg, marks, missing, on_map = draw_map(r, maps[r["key"]])
             out.append(svg)
-            if not r.get("runs"):
-                about = ('The faint lines are ski runs, for bearings only: %s.'
-                         % ("this resort publishes no run list a program can read" if r["key"] not in RUN_SOURCES
-                            else "this resort's run list could not be read"))
-            elif on_map:
-                about = ('<i class="sw"></i>a run the resort\'s own list says is open, <i class="sw part"></i>part '
-                         'open. Faint lines are runs that are closed, or that the map does not name.')
-                if maps[r["key"]].get("by_eye"):  # Goryu and Hakuba 47: see RUN_LINES in build_resort_maps.py
-                    about += (' The map data does not name this resort\'s runs: each line was matched to its '
-                              'name by eye, from the resort\'s piste map.')
-                if maps[r["key"]].get("tie_note"):  # Tsugaike and Happo: TIE_NOTES in build_resort_maps.py
-                    about += " " + esc(maps[r["key"]]["tie_note"])
-            else:
-                about = ('The faint lines are ski runs, for bearings only: the map data does not name this '
-                         'resort\'s runs, so none can be shaded. Its run list is below in words.')
-            if all(mark.isdigit() for mark in marks.values()):
-                own = "its own lift number"
-            elif r["key"] in MAP_MARKS:  # some of its marks are letters chosen from the lifts' names
-                own = ("its own lift number, or with letters from its name where it has no number or shares "
-                       "one with another lift")
-            else:  # Hakuba 47: the resort's own line letters
-                own = "its own line number or letter"
-            out.append('<div class="mapnote">Each lift is in its status colour and marked with %s, shown beside '
-                       'its name in the list below; uphill is up. %s%s</div>'
-                       % (own, about, " Lifts not on the map: %s." % ", ".join(
-                           esc(r["lifts"][n - 1]["name"]) for n in missing) if missing else ""))
+            # under the map: what the bright lines are, where the resort's run list could be put on the
+            # map, and any lift the map has no line for
+            under = []
+            if r.get("runs") and on_map:
+                under.append('<i class="sw"></i>open run <i class="sw part"></i>part open')
+            if missing:
+                under.append("Not on the map: %s" % ", ".join(esc(r["lifts"][n - 1]["name"]) for n in missing))
+            if under:
+                out.append('<div class="mapnote">%s</div>' % " · ".join(under))
         if r.get("runs"):
-            out.append(runs_in_words(r, on_map, has_map, today))
+            out.append(runs_in_words(r))
         out.append('<table>')
         for n, x in enumerate(r["lifts"], 1):
-            ja = '<span class="ja">%s</span>' % esc(x["name_ja"]) if x["name_ja"] != x["name"] else ""
             note = '<span class="note">%s</span>' % esc(x["note"]) if x["note"] else ""
             no = '<span class="no">%s</span>' % esc(marks.get(n, "")) if has_map else ""
-            out.append('<tr class="%s"><td>%s%s%s%s</td><td class="st"><i class="dot %s"></i>%s</td></tr>'
-                       % (x["state"], no, esc(x["name"]), ja, note, x["state"], STATE_WORD[x["state"]]))
+            out.append('<tr class="%s"><td>%s%s%s</td><td class="st"><i class="dot %s"></i>%s</td></tr>'
+                       % (x["state"], no, esc(x["name"]), note, x["state"], STATE_WORD[x["state"]]))
         out.append('</table>')
-        out.append('<div class="links"><a href="%s">Report on the Hakuba Valley site</a>%s'
-                   '<a href="%s">Resort\'s own site</a></div>'
+        out.append('<div class="links"><a href="%s">Hakuba Valley report</a>%s<a href="%s">Resort site</a></div>'
                    % (esc(r["source"]),
-                      '<a href="%s">Resort\'s run list</a>' % esc(r["runs"]["link"]) if r.get("runs") else "",
+                      '<a href="%s">Run list</a>' % esc(r["runs"]["link"]) if r.get("runs") else "",
                       esc(r["site"])))
         out.append('</div></details>')
     out.append('</div>')
-    out.append('<footer><span>Every figure in a resort\'s card is the resort\'s own report on the Hakuba Valley site '
-               '(<a href="https://www.hakubavalley.com/weather/">hakubavalley.com/weather</a>), read by a '
-               'program. Snow figures are in centimetres at the point each resort measures. A dash means the '
+    # The foot: one line of sources, then everything the page used to say in full about how it is made,
+    # closed until a reader asks for it (CEO, 2027-01-01: "way too much text all over this page").
+    out.append('<footer><span>Sources: the <a href="https://www.hakubavalley.com/weather/">Hakuba Valley site</a> '
+               'and the resorts\' own sites, checked every 15 minutes from 06:30 to 16:00 Japan time. Map lines: '
+               '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</span>'
+               '<details class="about"><summary>About these figures ›</summary><div class="ab">'
+               '<span>Every figure in a resort\'s card is the resort\'s own report on the Hakuba Valley site, read '
+               'by a program. Snow figures are in centimetres at the point each resort measures. A dash means the '
                'resort gave no figure. Happo-One\'s snow, temperature and weather are read from its own website '
-               '(happo-one.jp) when it has updated them today, and otherwise from whichever report is newer.</span>'
+               '(happo-one.jp) when it has updated them today, and otherwise from whichever report is newer; the '
+               'figures at the top of its card are the first point listed inside it.</span>'
                '<span>Whether a lift is running is read from the resort\'s own website first, for the seven '
                'resorts that publish it in a form a program can read (Hakuba 47, Goryu, Iwatake, Sanosaka, '
                'Tsugaike, Kashimayari and Jiigatake), because a resort sometimes changes a lift there and not '
                'on the Hakuba Valley site. If the Hakuba Valley site changes a lift after the resort\'s own '
-               'site last did, that newer change is shown and the card says so. Happo-One, Norikura and '
-               'Cortina lifts are from the Hakuba Valley site.</span>'
-               '<span>"Resort\'s report" on a card is the time the resort posted that report, with its snow, '
-               'weather and lift figures, on the Hakuba Valley site. It is not the time this page was last '
-               'refreshed: the line under the title says when this page last checked the reports. A report '
-               'from an earlier day is written in orange and its figures are dimmed.</span>'
-               '<span>Which runs are open comes from each resort\'s own website (linked in its card as '
-               '"Resort\'s run list"), with the time the resort gives for it. A run is shown open only because '
-               'that list says so; nothing is worked out from the lifts. Cortina publishes no run list a '
-               'program can read.</span>'
+               'site last did, that newer change is shown. Happo-One, Norikura and Cortina lifts are from the '
+               'Hakuba Valley site, which for Happo-One carries the same live lift feed as the map on the '
+               'resort\'s own lift page; a lift can change between two checks.</span>'
+               '<span>"Report" on a card is the time the resort posted that report, with its snow, weather and '
+               'lift figures, on the Hakuba Valley site. It is not the time this page was last refreshed: the '
+               'line under the title says when this page last checked the reports. A report from an earlier '
+               'day is written in orange and its figures are dimmed.</span>'
+               '<span>Which runs are open comes from each resort\'s own website (linked in its card as "Run '
+               'list"), with the time the resort gives for it. A run is shown open only because that list says '
+               'so; nothing is worked out from the lifts. Closed runs are counted, not named. Cortina publishes '
+               'no run list a program can read.</span>'
+               '<span>On a map each lift is in its status colour and marked with its own number, or with letters '
+               'from its name where it has no number or shares one; uphill is up. A run is drawn bright only '
+               'where the resort\'s list says it is open and the map\'s line could be matched to that name, so an '
+               'open run can be missing from the map: the list under the map is the resort\'s word. Faint lines '
+               'are runs that are closed, or that the map does not name. At Goryu and Hakuba 47 the lines were '
+               'matched to their names by eye.</span>'
                '<span>"Not seen running yesterday" is about each resort\'s key lifts (Happo\'s Alpen and Skyline, '
                'Hakuba 47\'s Line C, Goryu\'s gondola, Tsugaike\'s Tsuga 2, Norikura\'s lifts 10 and 11, '
                'Cortina\'s lifts 4 and 5). No resort publishes yesterday\'s record, so this page keeps its own: '
                'each time it checks the reports it writes down whether each key lift is running. A lift is named '
                'only if no check that day found it running and at least one check fell between %s and %s. A lift '
-               'that ran only between two checks would be missed; open a card to see how many checks there '
-               'were and when.</span>'
+               'that ran only between two checks would be missed; open the card to see how many checks there '
+               'were.</span>'
+               '<span>The weather stations are the Japan Meteorological Agency\'s, read from it each time this '
+               'page is opened. Both are in the valley, far below the ski slopes, so the resorts\' own figures '
+               'differ. The bars share one scale; 48 h is the agency\'s 24-hour figure added to its 24-hour figure '
+               'of the day before. The chart of snow each hour is shown when either station has measured snow '
+               'in the last 24 hours; tap a column for its hour. Otari has no thermometer.</span>'
                '<span>The avalanche rating under the title is the Japan Avalanche Network\'s most recent one for '
                'Hakuba, with the day and time it was issued.</span>'
                '<span>The resorts\' morning posts on Facebook and Instagram are not included: those cannot be '
                'read by a program. Lift notes the program has no English for are shown in Japanese.</span>'
-               '<span>The reports are checked every 15 minutes from 06:30 to 16:00 Japan time, 1 December to '
-               '7 May, and this page is rebuilt whenever one has changed. A page left open looks for a newer '
-               'check every three minutes and reloads itself when the reports have changed. A lift "on hold" '
-               'is stopped for now and being watched, usually for wind; it may run again later in the '
-               'day.</span>'
-               '<span>Map lines: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> '
-               'contributors.</span></footer>' % MIDDAY)
+               '<span>The reports are checked from 1 December to 7 May, and this page is rebuilt whenever one has '
+               'changed. A page left open looks for a newer check every three minutes and reloads itself when '
+               'the reports have changed. A lift "on hold" is stopped for now and being watched, usually for '
+               'wind; it may run again later in the day.</span>'
+               '</div></details></footer>' % MIDDAY)
     out += ['</main>', '<script>%s</script>' % TIME_SCRIPT, '<script>%s</script>' % STATION_SCRIPT,
             '<script>%s</script>' % JAN_SCRIPT, '</body>', '</html>']
     return "\n".join(out) + "\n"
