@@ -239,6 +239,28 @@ def number(text):
     return int(text) if re.fullmatch(r"-?\d+", text) else None
 
 
+# A lift that the report gives several rows: Goryu lists its Toomi Sky Four lift three times (the day, the
+# early morning, the night) and its Toomi 2nd twice. CEO, 2027-01-01, asked "Should Goryu's count be of
+# lifts (11) instead of report rows (14)?": "yes". A row whose name is another row's name with a bracketed
+# word after it is that row's lift, and a lift counts once, in the most active state of its rows, as its
+# line on the map is drawn. The list inside the card still shows every row.
+def lift_groups(lifts):
+    """The rows of a lift report gathered into lifts, in the report's order: a list of lists of rows."""
+    names = {norm(x["name_ja"]) for x in lifts}
+    base = lambda x: re.fullmatch(r"(.+?)\([^()]*\)", norm(x["name_ja"]))  # norm() makes （ ） into ( )
+    extra = [x for x in lifts if base(x) and base(x).group(1) in names]
+    groups = [[x] for x in lifts if not any(x is e for e in extra)]
+    for x in extra:
+        next(g for g in groups if norm(g[0]["name_ja"]) == base(x).group(1)).append(x)
+    return groups
+
+
+def lift_counts(lifts):
+    """How many lifts are in each state, a lift with several rows counted once (lift_groups)."""
+    states = [max((x["state"] for x in g), key=STATE_ORDER.index) for g in lift_groups(lifts)]
+    return {s: states.count(s) for s in STATE_WORD}
+
+
 def note_text(ja, en):
     if en and not JAPANESE.search(en):
         return en
@@ -285,7 +307,7 @@ def build(key, name, name_ja, town, site, ja_page, en_page, today):
             "state": STATE.get(status, STATE_CLASS.get(cls, "closed")),
             "note": note_text(note, e[3] if e[0] == cls else ""),
         })
-    r["counts"] = {s: sum(1 for x in r["lifts"] if x["state"] == s) for s in STATE_WORD}
+    r["counts"] = lift_counts(r["lifts"])
     return r
 
 
@@ -812,7 +834,7 @@ def use_own_lifts(r, stamp, rows, today, link, before=None, at=None):
             past.append(x["name"])
     if len(rest) == len(r["lifts"]):
         raise ValueError("none of its own lift names matches the Hakuba Valley list")
-    r["counts"] = {s: sum(1 for x in r["lifts"] if x["state"] == s) for s in STATE_WORD}
+    r["counts"] = lift_counts(r["lifts"])
     r["lifts_from"], r["own_lift_time"], r["lifts_hv_only"], r["lifts_hv_newer"] = link, stamp, rest, newer
     return "lifts from its own site (%s), %d matched%s%s%s%s" % (
         stamp or "no time given", len(r["lifts"]) - len(rest),
@@ -2192,8 +2214,8 @@ def page(data, maps=None, days=None):
                        % (esc(r["name"]), esc(r["name_ja"]), esc(r["source"]), esc(r["site"])))
             continue
         a = r["areas"][0] if r["areas"] else {}
-        c = {s: r["counts"].get(s, 0) for s in STATE_WORD}  # a record kept from before 2027-01-01 has no "hold"
-        total = len(r["lifts"]) or 1
+        c = lift_counts(r["lifts"])  # lifts, not rows of the report: see lift_groups
+        total = sum(c.values()) or 1
         stamp = r["weather_time"] or r["lift_time"]
         out.append('<details class="%s" data-rep="%s">' % ("" if r["today"] else "old", esc(stamp or "")))
         out.append('<summary>')
@@ -2215,7 +2237,7 @@ def page(data, maps=None, days=None):
         yest_front, yest_inside = yesterday_lines(days, today, r["key"])
         out.append(yest_front)
         out.append('<span class="more">%s ›</span>' % ", ".join(
-            (["Map"] if r["key"] in maps else []) + ["%d lifts" % len(r["lifts"])] + (["runs"] if r.get("runs") else [])))
+            (["Map"] if r["key"] in maps else []) + ["%d lifts" % len(lift_groups(r["lifts"]))] + (["runs"] if r.get("runs") else [])))
         out.append('</summary>')
         out.append('<div class="body">')
         # Inside the card: a line for each place the resort measures at, one line saying where the lift
@@ -2274,7 +2296,12 @@ def page(data, maps=None, days=None):
             out.append(runs_in_words(r))
         out.append('<table>')
         for n, x in enumerate(r["lifts"], 1):
-            note = '<span class="note">%s</span>' % esc(x["note"]) if x["note"] else ""
+            # A resort's note left over from last season on a row that is running is not shown (CEO,
+            # 2027-01-01, asked "Should the page hide Goryu's 'has ended for the 2026 season' note on a row
+            # that is running?": "yes"; its night row read "Night Ski has ended for the 2026 season." while
+            # it ran).
+            stale = x["state"] == "open" and re.search(r"has ended for the \d{4} season", x["note"] or "")
+            note = '<span class="note">%s</span>' % esc(x["note"]) if x["note"] and not stale else ""
             no = '<span class="no">%s</span>' % esc(marks.get(n, "")) if has_map else ""
             out.append('<tr class="%s"><td>%s%s%s</td><td class="st"><i class="dot %s"></i>%s</td></tr>'
                        % (x["state"], no, esc(x["name"]), note, x["state"], STATE_WORD[x["state"]]))
