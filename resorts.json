@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-01 12:15",
+ "collected": "2027-01-01 12:30",
  "resorts": [
   {
    "key": "happo",
@@ -66,25 +66,25 @@
     {
      "name": "Alpen Quad",
      "name_ja": "アルペンクワッド",
-     "state": "hold",
+     "state": "hours",
      "note": "Strong wind"
     },
     {
      "name": "Kurobishi Quad",
      "name_ja": "黒菱第2クワッド",
-     "state": "hold",
+     "state": "hours",
      "note": "Strong wind"
     },
     {
      "name": "Kurobishi 3",
      "name_ja": "黒菱第3ペア",
-     "state": "hold",
+     "state": "hours",
      "note": "Strong wind"
     },
     {
      "name": "Skyline 2",
      "name_ja": "スカイライン第2ペア",
-     "state": "hold",
+     "state": "hours",
      "note": "Strong wind"
     },
     {
@@ -102,7 +102,7 @@
     {
      "name": "Usagidaira",
      "name_ja": "兎平ペア",
-     "state": "hold",
+     "state": "hours",
      "note": "Snow clearing"
     },
     {
@@ -162,15 +162,15 @@
     {
      "name": "Bunny Area Magic Carpet",
      "name_ja": "バニーエリア マジックカーペット",
-     "state": "hold",
+     "state": "hours",
      "note": "Strong wind"
     }
    ],
    "counts": {
     "open": 4,
     "standby": 0,
-    "hold": 11,
-    "hours": 0,
+    "hold": 5,
+    "hours": 6,
     "closed": 5
    },
    "hv_weather_time": "2027-01-01 07:25",
@@ -700,7 +700,7 @@
    },
    "runs": {
     "link": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
-    "stamp": "2027-01-01 11:07",
+    "stamp": "2027-01-01 12:07",
     "stamp_kind": "updated",
     "items": [
      {
@@ -836,7 +836,7 @@
     ]
    },
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
-   "own_lift_time": "2027-01-01 11:07",
+   "own_lift_time": "2027-01-01 12:07",
    "lifts_hv_only": [],
    "lifts_hv_newer": []
   },
@@ -1025,14 +1025,14 @@
    "site": "https://sanosaka.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_sanosaka/",
    "ok": true,
-   "weather_time": "2027-01-01 11:08",
-   "lift_time": "2027-01-01 11:08",
+   "weather_time": "2027-01-01 12:08",
+   "lift_time": "2027-01-01 12:08",
    "today": true,
    "areas": [
     {
      "area": "",
      "weather": "Snow",
-     "temp_c": -3,
+     "temp_c": -5,
      "depth_cm": 60,
      "new_cm": null,
      "season_cm": 68,
@@ -1154,14 +1154,14 @@
    "site": "https://www.tsugaike.gr.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_tsugaike/",
    "ok": true,
-   "weather_time": "2027-01-01 11:08",
-   "lift_time": "2027-01-01 11:08",
+   "weather_time": "2027-01-01 12:08",
+   "lift_time": "2027-01-01 12:08",
    "today": true,
    "areas": [
     {
      "area": "Tsuga-no-mori",
      "weather": "Snow",
-     "temp_c": -2,
+     "temp_c": -3,
      "depth_cm": 120,
      "new_cm": 5,
      "season_cm": 355,
@@ -1436,14 +1436,14 @@
    "site": "https://www.hakunori.com/",
    "source": "https://www.hakubavalley.com/weather/detail_norikura/",
    "ok": true,
-   "weather_time": "2027-01-01 11:08",
-   "lift_time": "2027-01-01 11:08",
+   "weather_time": "2027-01-01 12:08",
+   "lift_time": "2027-01-01 12:08",
    "today": true,
    "areas": [
     {
      "area": "",
      "weather": "Snow",
-     "temp_c": -5,
+     "temp_c": -6,
      "depth_cm": 60,
      "new_cm": 10,
      "season_cm": 155,
@@ -1604,14 +1604,14 @@
    "site": "https://www.hgp.co.jp/cortina/ski/",
    "source": "https://www.hakubavalley.com/weather/detail_cortina/",
    "ok": true,
-   "weather_time": "2027-01-01 11:09",
-   "lift_time": "2027-01-01 11:09",
+   "weather_time": "2027-01-01 12:09",
+   "lift_time": "2027-01-01 12:09",
    "today": true,
    "areas": [
     {
      "area": "",
      "weather": "Snow",
-     "temp_c": -1,
+     "temp_c": -2,
      "depth_cm": 140,
      "new_cm": null,
      "season_cm": 110,
