@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-01 10:00",
+ "collected": "2027-01-01 10:15",
  "resorts": [
   {
    "key": "happo",
@@ -593,7 +593,7 @@
      "name": "Alps 2nd・4th Chair Lift",
      "name_ja": "アルプス第2・第4ペアリフト",
      "state": "closed",
-     "note": "Alps 2nd lift only",
+     "note": "強風のため運休中",
      "own": "closed",
      "hv": "closed",
      "lead": "own"
@@ -697,7 +697,7 @@
    },
    "runs": {
     "link": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
-    "stamp": "2027-01-01 09:07",
+    "stamp": "2027-01-01 09:51",
     "stamp_kind": "updated",
     "items": [
      {
@@ -833,7 +833,7 @@
     ]
    },
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
-   "own_lift_time": "2027-01-01 09:07",
+   "own_lift_time": "2027-01-01 09:51",
    "lifts_hv_only": [],
    "lifts_hv_newer": []
   },
@@ -1194,11 +1194,11 @@
     {
      "name": "Tsuga No.2 Pair",
      "name_ja": "つが第2ペアリフト",
-     "state": "open",
+     "state": "closed",
      "note": "",
-     "own": "open",
+     "own": "shut",
      "hv": "open",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Tsuga No.1 Pair",
@@ -1316,14 +1316,14 @@
     }
    ],
    "counts": {
-    "open": 11,
+    "open": 10,
     "standby": 0,
     "hours": 0,
-    "closed": 6
+    "closed": 7
    },
    "runs": {
     "link": "https://www.tsugaike.gr.jp/",
-    "stamp": "2027-01-01 09:04",
+    "stamp": "2027-01-01 10:12",
     "stamp_kind": "last changed",
     "items": [
      {
@@ -1414,7 +1414,7 @@
     ]
    },
    "lifts_from": "https://www.tsugaike.gr.jp/",
-   "own_lift_time": "2027-01-01 09:04",
+   "own_lift_time": "2027-01-01 10:12",
    "lifts_hv_only": [
     "Tsuga No.1 Pair"
    ],
@@ -1640,7 +1640,7 @@
     {
      "name": "Cortina 5th Pair Lift",
      "name_ja": "コルチナ第5ペアリフト",
-     "state": "standby",
+     "state": "open",
      "note": ""
     },
     {
@@ -1651,8 +1651,8 @@
     }
    ],
    "counts": {
-    "open": 5,
-    "standby": 1,
+    "open": 6,
+    "standby": 0,
     "hours": 0,
     "closed": 0
    },
