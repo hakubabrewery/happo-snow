@@ -574,6 +574,26 @@
     ["21:45", {"Lift 4": "hours", "Lift 5": "hours"}],
     ["22:00", {"Lift 4": "hours", "Lift 5": "hours"}]
    ]
+  },
+  "2027-01-02": {
+   "happo": [
+    ["02:46", {"Alpen": "hours", "Skyline": "hours"}]
+   ],
+   "hakuba47": [
+    ["02:46", {"Line C": "hours"}]
+   ],
+   "goryu": [
+    ["02:46", {"Gondola": "hours"}]
+   ],
+   "tsugaike": [
+    ["02:46", {"Tsuga 2": "hours"}]
+   ],
+   "norikura": [
+    ["02:46", {"Lift 10": "closed", "Lift 11": "closed"}, {"Lift 10": "Getting ready to open", "Lift 11": "Getting ready to open"}]
+   ],
+   "cortina": [
+    ["02:46", {"Lift 4": "hours", "Lift 5": "hours"}]
+   ]
   }
  }
 }

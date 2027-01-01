@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-01 22:00",
+ "collected": "2027-01-02 02:46",
  "resorts": [
   {
    "key": "happo",
@@ -9,39 +9,18 @@
    "site": "https://www.happo-one.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_happo/",
    "ok": true,
-   "weather_time": "2027-01-01 06:51",
+   "weather_time": "2027-01-01 07:25",
    "lift_time": "2027-01-01 07:25",
-   "today": true,
+   "today": false,
    "areas": [
     {
-     "area": "Usagidaira (1,400 m)",
+     "area": "Kurobishi",
      "weather": "Snow",
-     "temp_c": 0,
-     "depth_cm": 153,
-     "new_cm": 0,
-     "season_cm": null,
-     "snow": "",
-     "time": "2027-01-01 06:51"
-    },
-    {
-     "area": "Kurobishi (1,680 m)",
-     "weather": "Cloudy",
-     "temp_c": -1,
-     "depth_cm": 200,
-     "new_cm": 0,
-     "season_cm": null,
-     "snow": "",
-     "time": "2026-12-31 12:44"
-    },
-    {
-     "area": "Gondola base station (770 m)",
-     "weather": "Snow",
-     "temp_c": -5,
-     "depth_cm": 70,
-     "new_cm": 0,
-     "season_cm": null,
-     "snow": "",
-     "time": "2027-01-01 12:48"
+     "temp_c": -2,
+     "depth_cm": 180,
+     "new_cm": null,
+     "season_cm": 120,
+     "snow": "Groomed, soft"
     }
    ],
    "lifts": [
@@ -162,19 +141,17 @@
     {
      "name": "Bunny Area Magic Carpet",
      "name_ja": "バニーエリア マジックカーペット",
-     "state": "hours",
+     "state": "open",
      "note": ""
     }
    ],
    "counts": {
-    "open": 0,
+    "open": 1,
     "standby": 0,
     "hold": 0,
-    "hours": 15,
+    "hours": 14,
     "closed": 5
    },
-   "hv_weather_time": "2027-01-01 07:25",
-   "figures_from": "https://www.happo-one.jp/",
    "runs": {
     "link": "https://www.happo-one.jp/gelande/lift/",
     "stamp": "2026-12-31 14:32",
@@ -388,7 +365,7 @@
    "ok": true,
    "weather_time": "2027-01-01 08:54",
    "lift_time": "2027-01-01 08:54",
-   "today": true,
+   "today": false,
    "areas": [
     {
      "area": "Top(1450)",
@@ -405,46 +382,31 @@
      "name": "Gondola Line-8",
      "name_ja": "ゴンドラLine-8",
      "state": "hours",
-     "note": "",
-     "own": "standby",
-     "hv": "hours",
-     "lead": "own"
+     "note": ""
     },
     {
      "name": "Pair Line-A・B",
      "name_ja": "ペアリフトLine-A.B",
      "state": "hours",
-     "note": "(8:10am On time) Begin operation when the necessary checks have been completed.",
-     "own": "standby",
-     "hv": "hours",
-     "lead": "own"
+     "note": "(8:10am On time) Begin operation when the necessary checks have been completed."
     },
     {
      "name": "Quad Lift Line-C",
      "name_ja": "クワットリフトLine-C",
      "state": "hours",
-     "note": "(8:40am On time) Begin operation when the necessary checks have been completed.",
-     "own": "standby",
-     "hv": "hours",
-     "lead": "own"
+     "note": "(8:40am On time) Begin operation when the necessary checks have been completed."
     },
     {
      "name": "Pair Lift LineD",
      "name_ja": "ペアリフトLine-D",
      "state": "hours",
-     "note": "",
-     "own": "standby",
-     "hv": "hours",
-     "lead": "own"
+     "note": ""
     },
     {
      "name": "Pair Lift LineE (High-speed)",
      "name_ja": "高速ペアリフトLine-E",
      "state": "hours",
-     "note": "(8:50am On time) Begin operation when the necessary checks have been completed.",
-     "own": "standby",
-     "hv": "hours",
-     "lead": "own"
+     "note": "(8:50am On time) Begin operation when the necessary checks have been completed."
     }
    ],
    "counts": {
@@ -535,11 +497,7 @@
       "state": "closed"
      }
     ]
-   },
-   "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
-   "own_lift_time": "2027-01-01 08:54",
-   "lifts_hv_only": [],
-   "lifts_hv_newer": []
+   }
   },
   {
    "key": "goryu",
@@ -551,7 +509,7 @@
    "ok": true,
    "weather_time": "2027-01-01 09:51",
    "lift_time": "2027-01-01 09:51",
-   "today": true,
+   "today": false,
    "areas": [
     {
      "area": "Alps-daira",
@@ -700,7 +658,7 @@
    },
    "runs": {
     "link": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
-    "stamp": "2027-01-01 21:07",
+    "stamp": "2027-01-02 02:07",
     "stamp_kind": "updated",
     "items": [
      {
@@ -836,7 +794,7 @@
     ]
    },
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
-   "own_lift_time": "2027-01-01 21:07",
+   "own_lift_time": "2027-01-02 02:07",
    "lifts_hv_only": [],
    "lifts_hv_newer": []
   },
@@ -850,7 +808,7 @@
    "ok": true,
    "weather_time": "2027-01-01 08:00",
    "lift_time": "2027-01-01 08:00",
-   "today": true,
+   "today": false,
    "areas": [
     {
      "area": "Summit",
@@ -1025,14 +983,14 @@
    "site": "https://sanosaka.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_sanosaka/",
    "ok": true,
-   "weather_time": "2027-01-01 21:08",
-   "lift_time": "2027-01-01 21:08",
+   "weather_time": "2027-01-02 02:08",
+   "lift_time": "2027-01-02 02:08",
    "today": true,
    "areas": [
     {
      "area": "",
-     "weather": "Snow",
-     "temp_c": -10,
+     "weather": "Cloudy",
+     "temp_c": -12,
      "depth_cm": 60,
      "new_cm": null,
      "season_cm": 68,
@@ -1154,14 +1112,14 @@
    "site": "https://www.tsugaike.gr.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_tsugaike/",
    "ok": true,
-   "weather_time": "2027-01-01 21:08",
-   "lift_time": "2027-01-01 21:08",
+   "weather_time": "2027-01-02 02:08",
+   "lift_time": "2027-01-02 02:08",
    "today": true,
    "areas": [
     {
      "area": "Tsuga-no-mori",
      "weather": "Snow",
-     "temp_c": -8,
+     "temp_c": -10,
      "depth_cm": 120,
      "new_cm": 5,
      "season_cm": 355,
@@ -1183,7 +1141,7 @@
      "name_ja": "ゴンドラリフト２区",
      "state": "hours",
      "note": "Last ride up 15:00",
-     "own": "shut",
+     "own": "standby",
      "hv": "hours",
      "lead": "own"
     },
@@ -1192,7 +1150,7 @@
      "name_ja": "ゴンドラリフト１区",
      "state": "hours",
      "note": "Last ride up 15:00",
-     "own": "shut",
+     "own": "standby",
      "hv": "hours",
      "lead": "own"
     },
@@ -1201,7 +1159,7 @@
      "name_ja": "つが第2ペアリフト",
      "state": "hours",
      "note": "",
-     "own": "shut",
+     "own": "standby",
      "hv": "hours",
      "lead": "own"
     },
@@ -1214,9 +1172,9 @@
     {
      "name": "Han-no-ki High Speed Pair",
      "name_ja": "ハンの木高速ペアリフト",
-     "state": "closed",
+     "state": "standby",
      "note": "",
-     "own": "shut",
+     "own": "standby",
      "hv": "closed",
      "lead": "own"
     },
@@ -1243,7 +1201,7 @@
      "name_ja": "白樺クワッドリフト",
      "state": "hours",
      "note": "",
-     "own": "shut",
+     "own": "standby",
      "hv": "hours",
      "lead": "own"
     },
@@ -1252,7 +1210,7 @@
      "name_ja": "丸山第1クワッドリフト",
      "state": "hours",
      "note": "",
-     "own": "shut",
+     "own": "standby",
      "hv": "hours",
      "lead": "own"
     },
@@ -1261,7 +1219,7 @@
      "name_ja": "からまつ高速ペアリフト",
      "state": "hours",
      "note": "",
-     "own": "shut",
+     "own": "standby",
      "hv": "hours",
      "lead": "own"
     },
@@ -1288,7 +1246,7 @@
      "name_ja": "栂池中央トリプルチェアリフト",
      "state": "hours",
      "note": "",
-     "own": "shut",
+     "own": "standby",
      "hv": "hours",
      "lead": "own"
     },
@@ -1306,7 +1264,7 @@
      "name_ja": "鐘の鳴る丘スカイライナーⅢ",
      "state": "hours",
      "note": "",
-     "own": "shut",
+     "own": "standby",
      "hv": "hours",
      "lead": "own"
     },
@@ -1315,21 +1273,21 @@
      "name_ja": "鐘の鳴る丘ロマンスリフト",
      "state": "hours",
      "note": "",
-     "own": "shut",
+     "own": "standby",
      "hv": "hours",
      "lead": "own"
     }
    ],
    "counts": {
     "open": 0,
-    "standby": 0,
+    "standby": 1,
     "hold": 0,
     "hours": 10,
-    "closed": 7
+    "closed": 6
    },
    "runs": {
     "link": "https://www.tsugaike.gr.jp/",
-    "stamp": "2027-01-01 17:13",
+    "stamp": "2027-01-02 00:00",
     "stamp_kind": "last changed",
     "items": [
      {
@@ -1420,7 +1378,7 @@
     ]
    },
    "lifts_from": "https://www.tsugaike.gr.jp/",
-   "own_lift_time": "2027-01-01 17:13",
+   "own_lift_time": "2027-01-02 00:00",
    "lifts_hv_only": [
     "Tsuga No.1 Pair"
    ],
@@ -1434,14 +1392,14 @@
    "site": "https://www.hakunori.com/",
    "source": "https://www.hakubavalley.com/weather/detail_norikura/",
    "ok": true,
-   "weather_time": "2027-01-01 21:08",
-   "lift_time": "2027-01-01 21:08",
+   "weather_time": "2027-01-02 02:08",
+   "lift_time": "2027-01-02 02:08",
    "today": true,
    "areas": [
     {
      "area": "",
      "weather": "Snow",
-     "temp_c": -11,
+     "temp_c": -13,
      "depth_cm": 60,
      "new_cm": 10,
      "season_cm": 155,
@@ -1602,14 +1560,14 @@
    "site": "https://www.hgp.co.jp/cortina/ski/",
    "source": "https://www.hakubavalley.com/weather/detail_cortina/",
    "ok": true,
-   "weather_time": "2027-01-01 21:09",
-   "lift_time": "2027-01-01 21:09",
+   "weather_time": "2027-01-02 02:09",
+   "lift_time": "2027-01-02 02:09",
    "today": true,
    "areas": [
     {
      "area": "",
      "weather": "Snow",
-     "temp_c": -7,
+     "temp_c": -9,
      "depth_cm": 140,
      "new_cm": null,
      "season_cm": 110,
@@ -1673,7 +1631,7 @@
    "ok": true,
    "weather_time": "2027-01-01 06:57",
    "lift_time": "2027-01-01 06:57",
-   "today": true,
+   "today": false,
    "areas": [
     {
      "area": "",
@@ -1689,59 +1647,54 @@
     {
      "name": "1st Quad Lift",
      "name_ja": "第1クワッドリフト",
-     "state": "hours",
-     "note": "Hours ended 16:00 (its sites still say running)",
+     "state": "open",
+     "note": "[Weekdays] 9:00~16:00",
      "own": "open",
      "hv": "open",
-     "lead": "own",
-     "past": "16:00"
+     "lead": "own"
     },
     {
      "name": "2nd Pair Lift",
      "name_ja": "第2ペアリフト",
-     "state": "hours",
-     "note": "Hours ended 16:00 (its sites still say running)",
+     "state": "open",
+     "note": "[Weekdays] 8:30~16:00",
      "own": "open",
      "hv": "open",
-     "lead": "own",
-     "past": "16:00"
+     "lead": "own"
     },
     {
      "name": "5th Pair Lift",
      "name_ja": "第5ペアリフト",
-     "state": "hours",
-     "note": "Hours ended 16:00 (its sites still say running)",
+     "state": "open",
+     "note": "[Weekdays]9:00~16:00",
      "own": "open",
      "hv": "open",
-     "lead": "own",
-     "past": "16:00"
+     "lead": "own"
     },
     {
      "name": "6th Quad Lift",
      "name_ja": "第6クワッドリフト",
-     "state": "hours",
-     "note": "Hours ended 16:00 (its sites still say running)",
+     "state": "open",
+     "note": "[Weekday] 8:30~16:00",
      "own": "open",
      "hv": "open",
-     "lead": "own",
-     "past": "16:00"
+     "lead": "own"
     },
     {
      "name": "7th Pair Lift",
      "name_ja": "第7ペアリフト",
-     "state": "hours",
-     "note": "Hours ended 16:00 (its sites still say running)",
+     "state": "open",
+     "note": "[Weekdays] 9:00~15:30",
      "own": "open",
      "hv": "open",
-     "lead": "own",
-     "past": "16:00"
+     "lead": "own"
     }
    ],
    "counts": {
-    "open": 0,
+    "open": 5,
     "standby": 0,
     "hold": 0,
-    "hours": 5,
+    "hours": 0,
     "closed": 0
    },
    "runs": {
@@ -1824,14 +1777,14 @@
    "site": "http://www.jiigatake.com/",
    "source": "https://www.hakubavalley.com/weather/detail_jiigatake/",
    "ok": true,
-   "weather_time": "2027-01-01 21:08",
-   "lift_time": "2027-01-01 21:08",
+   "weather_time": "2027-01-02 02:08",
+   "lift_time": "2027-01-02 02:08",
    "today": true,
    "areas": [
     {
      "area": "Base",
-     "weather": "Snow",
-     "temp_c": -9,
+     "weather": "Cloudy",
+     "temp_c": -10,
      "depth_cm": 60,
      "new_cm": null,
      "season_cm": 30,
@@ -1842,67 +1795,45 @@
     {
      "name": "1st Pair Lift",
      "name_ja": "第1ペアリフト",
-     "state": "hours",
-     "note": "Hours ended 16:00 (its sites still say running)",
-     "own": "open",
-     "hv": "open",
-     "lead": "own",
-     "past": "16:00"
+     "state": "open",
+     "note": ""
     },
     {
      "name": "2nd Pair Lift",
      "name_ja": "第2ペアリフト",
-     "state": "hours",
-     "note": "Hours ended 16:00 (its sites still say running)",
-     "own": "open",
-     "hv": "open",
-     "lead": "own",
-     "past": "16:00"
+     "state": "open",
+     "note": ""
     },
     {
      "name": "3rd Pair Lift",
      "name_ja": "第3ペアリフト",
-     "state": "hours",
-     "note": "Hours ended 15:50 (its sites still say running)",
-     "own": "open",
-     "hv": "open",
-     "lead": "own",
-     "past": "15:50"
+     "state": "open",
+     "note": ""
     },
     {
      "name": "4th Pair Lift",
      "name_ja": "第4ペアリフト",
      "state": "closed",
-     "note": "Out of service.",
-     "own": "closed",
-     "hv": "closed",
-     "lead": "own"
+     "note": "Out of service."
     },
     {
      "name": "TOROIKA",
      "name_ja": "ちびっこトロイカ",
      "state": "closed",
-     "note": "No service on weekdays",
-     "own": "closed",
-     "hv": "closed",
-     "lead": "own"
+     "note": "No service on weekdays"
     },
     {
      "name": "Snow escalator",
      "name_ja": "スノーエスカレーター",
-     "state": "hours",
-     "note": "Hours ended 16:00 (its sites still say running)",
-     "own": "open",
-     "hv": "open",
-     "lead": "own",
-     "past": "16:00"
+     "state": "open",
+     "note": ""
     }
    ],
    "counts": {
-    "open": 0,
+    "open": 4,
     "standby": 0,
     "hold": 0,
-    "hours": 4,
+    "hours": 0,
     "closed": 2
    },
    "runs": {
@@ -1946,11 +1877,7 @@
       "state": "closed"
      }
     ]
-   },
-   "lifts_from": "https://jiigatake.com/gelande/",
-   "own_lift_time": "2027-01-01 07:12",
-   "lifts_hv_only": [],
-   "lifts_hv_newer": []
+   }
   }
  ]
 }
