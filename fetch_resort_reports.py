@@ -1778,7 +1778,7 @@ def page(data, maps=None, days=None):
     out = ['<!DOCTYPE html>', '<html lang="en">', '<head>', '<meta charset="utf-8">',
            '<meta name="viewport" content="width=device-width, initial-scale=1">',
            '<meta name="robots" content="noindex, nofollow">',
-           '<title>Hakuba resorts this morning</title>',
+           '<title>Hakuba resorts live</title>',
            '<meta name="claude:search" content="A one-page morning report for the ten Hakuba Valley ski resorts in '
            'Nagano, Japan. For each resort it shows new snow, snow depth, temperature, weather and how many lifts '
            'are running, preparing or closed, with the time the resort last updated its report. Tap a resort to '
@@ -1791,7 +1791,7 @@ def page(data, maps=None, days=None):
            '<style>%s</style>' % CSS, '</head>', '<body>', '<main>',
            nav("resorts.html"),  # the same switch sits at the top of the snow forecast page (index.html)
            '<header>',
-           '<h1>Hakuba resorts this morning</h1>',
+           '<h1>Hakuba resorts live</h1>',
            # TIME_SCRIPT rewrites this line for the day the page is read on, and says so if the reports
            # have not been checked that day.
            '<p id="asof" data-collected="%s" data-total="%d">The resorts\' reports as read on %s %d %s at %s '
