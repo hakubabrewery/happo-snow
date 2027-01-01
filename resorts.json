@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-01 21:30",
+ "collected": "2027-01-01 21:45",
  "resorts": [
   {
    "key": "happo",
@@ -622,7 +622,7 @@
      "name": "Toomi Sky Four Lift（Night Ski）",
      "name_ja": "とおみスカイフォーリフト（ナイター営業時）",
      "state": "hours",
-     "note": "",
+     "note": "Night Ski has ended for the 2026 season.",
      "own": "open",
      "hv": "hours",
      "lead": "hv"
