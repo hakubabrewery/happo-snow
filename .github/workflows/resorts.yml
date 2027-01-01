@@ -1,9 +1,10 @@
 name: Hakuba resorts morning page
 # Reads the ten Hakuba Valley resorts' own morning reports (hakubavalley.com) into resorts.html.
-# Every 15 minutes from 06:30 to 16:00 Japan time, from 1 December to 7 May only. (Until 1 January 2027
-# it was hourly after 10:30; that day wind stopped Happo's upper lifts between two hourly checks.)
+# Every 15 minutes from 06:30 to 22:00 Japan time, from 1 December to 7 May only. (Until 1 January 2027
+# it was hourly after 10:30; that day wind stopped Happo's upper lifts between two hourly checks. Until
+# the same day it stopped at 16:00, so all evening the page showed lifts running that had stopped.)
 # GitHub's clock is UTC, nine hours behind Japan: 06:30 to 08:45 in Japan is 21:30 to 23:45 UTC on
-# the day before, and 09:00 to 16:00 is 00:00 to 07:00 UTC on the same day. The lines below cover
+# the day before, and 09:00 to 22:00 is 00:00 to 13:00 UTC on the same day. The lines below cover
 # exactly 1 December to 7 May in Japan time, and the program checks the season again itself (--season).
 # 29 small page requests per run for the reports and run lists. Each run also writes down what it saw of
 # the key lifts (lift-days.json, so the next day's page can say which were not seen running), rebuilds
@@ -19,11 +20,11 @@ on:
     - cron: "*/15 22-23 * 12,1,2,3,4 *"
     - cron: "30,45 21 1-6 5 *"
     - cron: "*/15 22-23 1-6 5 *"
-    # 09:00 to 16:00 Japan time (the same UTC day: 1 December to 7 May)
-    - cron: "*/15 0-6 * 12,1,2,3,4 *"
-    - cron: "0 7 * 12,1,2,3,4 *"
-    - cron: "*/15 0-6 1-7 5 *"
-    - cron: "0 7 1-7 5 *"
+    # 09:00 to 22:00 Japan time (the same UTC day: 1 December to 7 May)
+    - cron: "*/15 0-12 * 12,1,2,3,4 *"
+    - cron: "0 13 * 12,1,2,3,4 *"
+    - cron: "*/15 0-12 1-7 5 *"
+    - cron: "0 13 1-7 5 *"
   workflow_dispatch:
 permissions:
   contents: write

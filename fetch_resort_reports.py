@@ -85,10 +85,16 @@ resort whose page cannot be read on one run keeps its last report, and the same 
     python fetch_resort_reports.py <output folder> --from <folder of saved pages>   (for testing)
 
 Installed in the public GitHub repository hakubabrewery/happo-snow, where .github/workflows/resorts.yml
-runs it every 15 minutes from 06:30 to 16:00 Japan time, 1 December to 7 May. (CEO, 2026-12-28: every 15
+runs it every 15 minutes from 06:30 to 22:00 Japan time, 1 December to 7 May. (CEO, 2026-12-28: every 15
 minutes from 06:30 to 10:30. CEO, 2026-12-30: "Yes add the hourly checks 10:00 to 16:00", so the key lifts
 are seen through the day. CEO, 2027-01-01, asked whether to check every 15 minutes all day in place of
-hourly after 10:30, after wind stopped Happo's upper lifts between two hourly checks: "Yes to all".) The page
+hourly after 10:30, after wind stopped Happo's upper lifts between two hourly checks: "Yes to all".
+CEO, 2027-01-01, in the evening, with the page still showing the 16:00 check: "we need to add more checks
+to the lift and operating or running, according to their sites, because presently our site shows all the
+lifts as open, whereas they would have stopped by now." So the checks go on to 22:00, past the last night
+lift: the resorts' sites mark a lift outside its hours once it stops, and the page then shows that.
+Kashimayari and Jiigatake do not: both their own sites and the Hakuba Valley site go on saying "running"
+all evening, so their cards still do, with the time of their lift report beside it.) The page
 is hakubabrewery.github.io/happo-snow/resorts.html. This file in the factory is the original: change it
 here, then copy it to the repository.
 """
@@ -580,6 +586,7 @@ OWN_WORD = {
     "待機調査中": "hold", "hold": "hold",
     "運休中": "closed", "運休": "closed", "停止中": "closed", "×": "closed", "✕": "closed", "✖": "closed",
     "営業終了": "hours", "運行終了": "hours", "営業時間外": "hours", "終了": "hours",
+    "本日営業終了": "hours", "本日運行終了": "hours",  # "finished for today": Sanosaka in the evening (seen 2027-01-01)
     "shut": "shut",
 }
 # A lift the resort's own site names differently from the Hakuba Valley site: own name -> Hakuba Valley name.
@@ -2234,7 +2241,7 @@ def page(data, maps=None, days=None):
     # The foot: one line of sources, then everything the page used to say in full about how it is made,
     # closed until a reader asks for it (CEO, 2027-01-01: "way too much text all over this page").
     out.append('<footer><span>Sources: the <a href="https://www.hakubavalley.com/weather/">Hakuba Valley site</a> '
-               'and the resorts\' own sites, checked every 15 minutes from 06:30 to 16:00 Japan time. Map lines: '
+               'and the resorts\' own sites, checked every 15 minutes from 06:30 to 22:00 Japan time. Map lines: '
                '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</span>'
                '<details class="about"><summary>About these figures ›</summary><div class="ab">'
                '<span>Every figure in a resort\'s card is the resort\'s own report on the Hakuba Valley site, read '
