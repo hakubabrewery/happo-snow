@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-01 15:45",
+ "collected": "2027-01-01 16:00",
  "resorts": [
   {
    "key": "happo",
@@ -576,10 +576,10 @@
     {
      "name": "Alps 1st Chair Lift",
      "name_ja": "アルプス第1ペアリフト",
-     "state": "open",
+     "state": "hours",
      "note": "",
-     "own": "open",
-     "hv": "open",
+     "own": "standby",
+     "hv": "hours",
      "lead": "own"
     },
     {
@@ -622,7 +622,7 @@
      "name": "Toomi Sky Four Lift（Night Ski）",
      "name_ja": "とおみスカイフォーリフト（ナイター営業時）",
      "state": "hours",
-     "note": "Night Ski has ended for the 2026 season.",
+     "note": "",
      "own": "standby",
      "hv": "hours",
      "lead": "hv"
@@ -630,10 +630,10 @@
     {
      "name": "Toomi 1st Chair Lift",
      "name_ja": "とおみ第1ペアリフト",
-     "state": "open",
+     "state": "hours",
      "note": "",
-     "own": "open",
-     "hv": "open",
+     "own": "standby",
+     "hv": "hours",
      "lead": "own"
     },
     {
@@ -692,10 +692,10 @@
     }
    ],
    "counts": {
-    "open": 8,
+    "open": 6,
     "standby": 0,
     "hold": 0,
-    "hours": 5,
+    "hours": 7,
     "closed": 1
    },
    "runs": {
@@ -866,47 +866,47 @@
     {
      "name": "Gondla Lift",
      "name_ja": "ゴンドラリフト",
-     "state": "closed",
-     "note": "15:30現在、強風の為",
+     "state": "hours",
+     "note": "For sightseeing only",
      "own": "closed",
-     "hv": "open",
-     "lead": "own"
+     "hv": "hours",
+     "lead": "hv"
     },
     {
      "name": "5sen South",
      "name_ja": "５線サウス",
-     "state": "closed",
-     "note": "強風のため、観光目的のご乗車を見合わせております。",
-     "own": "closed",
-     "hv": "open",
+     "state": "hours",
+     "note": "For sightseeing only",
+     "own": "standby",
+     "hv": "hours",
      "lead": "own"
     },
     {
      "name": "3sen North",
      "name_ja": "３線ノース",
-     "state": "standby",
-     "note": "",
+     "state": "hours",
+     "note": "Beginner course",
      "own": "standby",
-     "hv": "open",
-     "lead": "own"
+     "hv": "hours",
+     "lead": "hv"
     },
     {
      "name": "4sen East",
      "name_ja": "４線イースト",
-     "state": "open",
+     "state": "hours",
      "note": "Beginner course",
-     "own": "open",
-     "hv": "open",
+     "own": "standby",
+     "hv": "hours",
      "lead": "hv"
     },
     {
      "name": "View2",
      "name_ja": "ビュー2",
-     "state": "standby",
+     "state": "hours",
      "note": "",
      "own": "standby",
-     "hv": "open",
-     "lead": "own"
+     "hv": "hours",
+     "lead": "hv"
     },
     {
      "name": "Sawa",
@@ -952,11 +952,11 @@
     }
    ],
    "counts": {
-    "open": 1,
-    "standby": 2,
+    "open": 0,
+    "standby": 0,
     "hold": 0,
-    "hours": 0,
-    "closed": 7
+    "hours": 5,
+    "closed": 5
    },
    "runs": {
     "link": "https://iwatake-mountain-resort.com/winter/course_lift",
@@ -1011,11 +1011,13 @@
     ]
    },
    "lifts_from": "https://iwatake-mountain-resort.com/winter/course_lift",
-   "own_lift_time": "2027-01-01 15:30",
+   "own_lift_time": "2027-01-01 15:50",
    "lifts_hv_only": [
     "Paradise Triple"
    ],
-   "lifts_hv_newer": []
+   "lifts_hv_newer": [
+    "Gondla Lift"
+   ]
   },
   {
    "key": "sanosaka",
@@ -1044,38 +1046,32 @@
      "name": "2nd Quad Lift",
      "name_ja": "第2クワッドリフト",
      "state": "open",
-     "note": "サンライズ営業",
-     "own": "open",
-     "hv": "open",
-     "lead": "hv"
+     "note": "サンライズ営業"
     },
     {
      "name": "3rd Quad Lift",
      "name_ja": "第3クワッドリフト",
-     "state": "open",
+     "state": "hours",
      "note": "サンライズ営業"
     },
     {
      "name": "5th Pair Lift",
      "name_ja": "第5ペアリフト",
-     "state": "open",
+     "state": "hours",
      "note": ""
     },
     {
      "name": "6th Pair Lift",
      "name_ja": "第6ペアリフト",
      "state": "open",
-     "note": "",
-     "own": "open",
-     "hv": "open",
-     "lead": "hv"
+     "note": ""
     }
    ],
    "counts": {
-    "open": 4,
+    "open": 2,
     "standby": 0,
     "hold": 0,
-    "hours": 0,
+    "hours": 2,
     "closed": 0
    },
    "runs": {
@@ -1134,14 +1130,7 @@
       "state": "open"
      }
     ]
-   },
-   "lifts_from": "https://sanosaka.jp/",
-   "own_lift_time": null,
-   "lifts_hv_only": [
-    "3rd Quad Lift",
-    "5th Pair Lift"
-   ],
-   "lifts_hv_newer": []
+   }
   },
   {
    "key": "tsugaike",
