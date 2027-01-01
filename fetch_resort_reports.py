@@ -94,7 +94,8 @@ to the lift and operating or running, according to their sites, because presentl
 lifts as open, whereas they would have stopped by now." So the checks go on to 22:00, past the last night
 lift: the resorts' sites mark a lift outside its hours once it stops, and the page then shows that.
 Kashimayari and Jiigatake do not: both their own sites and the Hakuba Valley site go on saying "running"
-all evening, so their cards still do, with the time of their lift report beside it.) The page
+all evening. Asked the same evening "should the page show their lifts as 'Outside hours' after closing
+time even though their sites still say running?", the CEO said "Yes": see PAST_HOURS.) The page
 is hakubabrewery.github.io/happo-snow/resorts.html. This file in the factory is the original: change it
 here, then copy it to the repository.
 """
@@ -565,7 +566,8 @@ RUN_SOURCES = {
 # their site first? Sometimes resorts will update their own site with a lift opening or closing, but
 # not Hackaba Valley site."
 # Each reader below takes one resort's own page and returns (the list's time or None, rows), a row being
-# (the lift's name as the resort writes it, the resort's word or mark for its state, the resort's note).
+# (the lift's name as the resort writes it, the resort's word or mark for its state, the resort's note),
+# and for the two resorts in PAST_HOURS a fourth item, what the site prints beside the lift (its hours).
 # The Hakuba Valley list stays the frame, because its lifts, names and order are what the maps, the
 # marks and the key lifts are tied to: use_own_lifts() gives each lift on it the own site's state.
 # Not read: Happo, Norikura and Cortina (no lift status found on the last two's sites). Those stay on
@@ -596,6 +598,29 @@ LIFT_ALIAS = {
     "jiigatake": {"トロイカ": "ちびっこトロイカ"},
 }
 GORYU_LIFTS = "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/"
+
+# Resorts that leave a lift marked "running" after it has stopped for the day, on their own site and on
+# the Hakuba Valley site alike (seen 2027-01-01 at 18:36: Kashimayari's five lifts and four of
+# Jiigatake's, with every other resort's day lifts marked outside their hours). CEO, 2027-01-01, asked
+# "for Kashimayari and Jiigatake, should the page show their lifts as 'Outside hours' after closing time
+# even though their sites still say running? Kashimayari's site gives each lift's hours (for example 9:00
+# to 16:00), so I could use those; Jiigatake gives none, so it would need a fixed time such as 17:00":
+# "Yes". Jiigatake's own page was then found to print each lift's hours too ("8:30~16:00"), so no fixed
+# time is used: for both, a lift shown running is shown outside its hours from the minute the hours
+# printed beside it on the resort's own site end, and its note says so. This is the one state the page
+# works out and does not read. Nothing is done before the hours begin (the sites' "running" in the early
+# morning says the lift is to run that day), nor for a lift with no hours beside it.
+# Not yet seen: what either site prints on an evening with night skiing (Jiigatake's first of the season
+# is 2 January 2027). If the hours beside the lift stay the day's, its night lift will be shown outside
+# hours while it runs.
+PAST_HOURS = ("kashimayari", "jiigatake")
+HOURS_SPAN = re.compile(r"(\d{1,2})[:：](\d\d)\s*[~〜～\-－–―]\s*(\d{1,2})[:：](\d\d)")
+
+
+def hours_end(text):
+    """'16:00' from '9:00～16:00' (the end of the first span of hours in the text), or None."""
+    m = HOURS_SPAN.search(unicodedata.normalize("NFKC", text or ""))
+    return "%02d:%s" % (int(m.group(3)), m.group(4)) if m else None
 
 
 def table_rows(part):
@@ -675,8 +700,9 @@ def lifts_kashimayari(fetch):
     for piece in part.split('fields-course-lift-info_table-no">')[1:]:
         name = re.search(r'fields-course-lift-info_table-course">(.*?)</div>', piece, re.S)
         mark = re.search(r'fields-course-lift-info_table-status_\d+">(.*?)</div>', piece, re.S)
+        hours = re.search(r'fields-course-lift-info_table-status">(.*?)</div>', piece, re.S)  # "9:00～16:00"
         if name and mark:
-            rows.append((plain(name.group(1)), plain(mark.group(1)), ""))
+            rows.append((plain(name.group(1)), plain(mark.group(1)), "", plain(hours.group(1)) if hours else ""))
     m = re.search(r'fields-course-lift-info_update-time">([^<]*)', part)
     return stamp_in(m.group(1)) if m else None, rows
 
@@ -686,8 +712,10 @@ def lifts_jiigatake(fetch):
     i = page.find("リフト一覧")
     rows = []
     if i >= 0:
-        rows = [(plain(name), plain(state), "") for name, state in re.findall(
-            r'm-operation-card__name">(.*?)</p>\s*<p class="m-operation-card__status">(.*?)</p>',
+        # the third line of a lift's card is its hours ("8:30~16:00") or, for a stopped lift, the reason
+        rows = [(plain(name), plain(state), "", plain(beside)) for name, state, beside in re.findall(
+            r'm-operation-card__name">(.*?)</p>\s*<p class="m-operation-card__status">(.*?)</p>'
+            r'(?:\s*<p class="m-operation-card__note">(.*?)</p>)?',
             page[i:page.find("</ul>", i)], re.S)]
     m = re.search(r'<time datetime="([^"]*)"', page)
     return stamp_in(m.group(1)) if m else None, rows
@@ -705,9 +733,10 @@ OWN_LIFTS = {
 }
 
 
-def use_own_lifts(r, stamp, rows, today, link, before=None):
+def use_own_lifts(r, stamp, rows, today, link, before=None, at=None):
     """Give each lift on the resort's Hakuba Valley list the state its own site shows. Returns what was
-    done, in words. `before` is the resort's record from the last check, if there was one.
+    done, in words. `before` is the resort's record from the last check, if there was one; `at` is the
+    time of this check ("18:36"), for the resorts in PAST_HOURS.
 
     The own site comes first (CEO, 2026-12-31). It is set aside altogether only if it carries a time
     that is not today's and the Hakuba Valley lift report is no older. Lift by lift:
@@ -725,13 +754,17 @@ def use_own_lifts(r, stamp, rows, today, link, before=None):
     ("lead"). If only one site has changed its word since then, that site is followed from now on;
     if both or neither have, nothing changes. A lift seen for the first time follows the own site.
     The resort's note replaces the Hakuba Valley note when the own site's state is the one shown and
-    differs from the Hakuba Valley one."""
+    differs from the Hakuba Valley one.
+    Last, for a resort in PAST_HOURS only: a lift left shown as running, whose hours on the own site
+    ended at or before `at`, is shown outside its hours ("past": the time they ended), with a note."""
     if stamp and stamp[:10] != today and (r.get("lift_time") or "") >= stamp:
         return ("its own lift list is not today's (%s) and the Hakuba Valley one (%s) is no older: the "
                 "Hakuba Valley list is kept" % (stamp, r.get("lift_time")))
     alias = {norm(k): norm(v) for k, v in LIFT_ALIAS.get(r["key"], {}).items()}
     own = {}
-    for name, word, note in rows:
+    ends = {}
+    for row in rows:
+        name, word, note = row[:3]
         if norm(name) == "リフト名":  # a heading row
             continue
         state = OWN_WORD.get(norm(word))
@@ -739,8 +772,10 @@ def use_own_lifts(r, stamp, rows, today, link, before=None):
             print("  %s: its own site uses a lift word this program does not know: %s (%s)" % (r["key"], word, name))
             continue
         own[alias.get(norm(name), norm(name))] = (state, note)
+        if len(row) > 3 and r["key"] in PAST_HOURS:
+            ends[alias.get(norm(name), norm(name))] = hours_end(row[3])
     earlier = {norm(x["name_ja"]): x for x in (before or {}).get("lifts", [])}
-    differ, newer, rest = [], [], []
+    differ, newer, rest, past = [], [], [], []
     for x in r["lifts"]:
         hit = own.get(norm(x["name_ja"]))
         if not hit:
@@ -770,12 +805,18 @@ def use_own_lifts(r, stamp, rows, today, link, before=None):
             x["note"] = note_text(note, "") if note else ""
         else:
             newer.append(x["name"])
+        end = ends.get(norm(x["name_ja"]))
+        if end and at and at >= end and x["state"] == "open":
+            x["state"], x["past"] = "hours", end
+            x["note"] = "Hours ended %s (its sites still say running)" % end
+            past.append(x["name"])
     if len(rest) == len(r["lifts"]):
         raise ValueError("none of its own lift names matches the Hakuba Valley list")
     r["counts"] = {s: sum(1 for x in r["lifts"] if x["state"] == s) for s in STATE_WORD}
     r["lifts_from"], r["own_lift_time"], r["lifts_hv_only"], r["lifts_hv_newer"] = link, stamp, rest, newer
-    return "lifts from its own site (%s), %d matched%s%s%s" % (
+    return "lifts from its own site (%s), %d matched%s%s%s%s" % (
         stamp or "no time given", len(r["lifts"]) - len(rest),
+        ", past the hours on its own site, so shown outside hours: %s" % ", ".join(past) if past else "",
         ", shown differently from the Hakuba Valley list: %s" % "; ".join(differ) if differ else "",
         ", the Hakuba Valley site's newer change kept for: %s" % ", ".join(newer) if newer else "",
         ", not on its own list: %s" % ", ".join(rest) if rest else "")
@@ -949,7 +990,8 @@ def collect(saved=None, previous=None):
         link, reader = OWN_LIFTS[r["key"]]
         try:
             stamp, rows = reader(fetch)
-            print("  %s: %s" % (r["key"], use_own_lifts(r, stamp, rows, today, link, previous.get(r["key"]))))
+            print("  %s: %s" % (r["key"], use_own_lifts(r, stamp, rows, today, link, previous.get(r["key"]),
+                                                          now.strftime("%H:%M"))))
         except Exception as e:
             print("  %s: its own lift list was not used (%s: %s)" % (r["key"], type(e).__name__, e))
     return {"collected": now.strftime("%Y-%m-%d %H:%M"), "resorts": resorts}, live
@@ -2288,6 +2330,8 @@ def page(data, maps=None, days=None):
                'Hakuba, with the day and time it was issued.</span>'
                '<span>The resorts\' morning posts on Facebook and Instagram are not included: those cannot be '
                'read by a program. Lift notes the program has no English for are shown in Japanese.</span>'
+               '<span>Kashimayari and Jiigatake leave their lifts marked running after they close. Here a lift of '
+               'theirs is shown outside hours once the hours printed beside it on the resort\'s own site have ended.</span>'
                '<span>The reports are checked from 1 December to 7 May, and this page is rebuilt whenever one has '
                'changed. A page left open looks for a newer check every three minutes and reloads itself when '
                'the reports have changed. A lift "on hold" is stopped for now and being watched, usually for '
