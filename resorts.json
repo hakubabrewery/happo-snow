@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-02 07:15",
+ "collected": "2027-01-02 07:30",
  "resorts": [
   {
    "key": "happo",
@@ -54,8 +54,8 @@
     {
      "name": "Panorama",
      "name_ja": "パノラマペア",
-     "state": "standby",
-     "note": ""
+     "state": "hold",
+     "note": "Snow clearing"
     },
     {
      "name": "Kokusai 3",
@@ -108,13 +108,13 @@
     {
      "name": "Kokusai 1",
      "name_ja": "国際第1ペア",
-     "state": "hold",
-     "note": "Snow clearing"
+     "state": "open",
+     "note": ""
     },
     {
      "name": "Nakiyama 3",
      "name_ja": "名木山第3トリプル",
-     "state": "standby",
+     "state": "open",
      "note": ""
     },
     {
@@ -126,7 +126,7 @@
     {
      "name": "Shirakaba 1",
      "name_ja": "白樺第1ペア",
-     "state": "standby",
+     "state": "open",
      "note": ""
     },
     {
@@ -150,14 +150,14 @@
     {
      "name": "Sakka 3",
      "name_ja": "咲花第3トリプル",
-     "state": "standby",
+     "state": "open",
      "note": ""
     },
     {
      "name": "Sakka 2",
      "name_ja": "咲花第2ペア",
-     "state": "hold",
-     "note": "Snow clearing"
+     "state": "open",
+     "note": ""
     },
     {
      "name": "Bunny Area Magic Carpet",
@@ -167,9 +167,9 @@
     }
    ],
    "counts": {
-    "open": 1,
-    "standby": 8,
-    "hold": 6,
+    "open": 6,
+    "standby": 4,
+    "hold": 5,
     "hours": 0,
     "closed": 5
    },
@@ -700,7 +700,7 @@
    },
    "runs": {
     "link": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
-    "stamp": "2027-01-02 06:18",
+    "stamp": "2027-01-02 07:22",
     "stamp_kind": "updated",
     "items": [
      {
@@ -836,7 +836,7 @@
     ]
    },
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
-   "own_lift_time": "2027-01-02 06:18",
+   "own_lift_time": "2027-01-02 07:22",
    "lifts_hv_only": [],
    "lifts_hv_newer": []
   },
@@ -1025,8 +1025,8 @@
    "site": "https://sanosaka.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_sanosaka/",
    "ok": true,
-   "weather_time": "2027-01-02 06:08",
-   "lift_time": "2027-01-02 06:08",
+   "weather_time": "2027-01-02 07:08",
+   "lift_time": "2027-01-02 07:08",
    "today": true,
    "areas": [
     {
@@ -1154,8 +1154,8 @@
    "site": "https://www.tsugaike.gr.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_tsugaike/",
    "ok": true,
-   "weather_time": "2027-01-02 06:08",
-   "lift_time": "2027-01-02 06:08",
+   "weather_time": "2027-01-02 07:08",
+   "lift_time": "2027-01-02 07:08",
    "today": true,
    "areas": [
     {
@@ -1329,7 +1329,7 @@
    },
    "runs": {
     "link": "https://www.tsugaike.gr.jp/",
-    "stamp": "2027-01-02 00:00",
+    "stamp": "2027-01-02 07:16",
     "stamp_kind": "last changed",
     "items": [
      {
@@ -1350,7 +1350,7 @@
      {
       "name": "Kids Park",
       "name_ja": "キッズパーク",
-      "state": "open"
+      "state": "closed"
      },
      {
       "name": "Han-no-ki Slope",
@@ -1420,7 +1420,7 @@
     ]
    },
    "lifts_from": "https://www.tsugaike.gr.jp/",
-   "own_lift_time": "2027-01-02 00:00",
+   "own_lift_time": "2027-01-02 07:16",
    "lifts_hv_only": [
     "Tsuga No.1 Pair"
    ],
@@ -1434,8 +1434,8 @@
    "site": "https://www.hakunori.com/",
    "source": "https://www.hakubavalley.com/weather/detail_norikura/",
    "ok": true,
-   "weather_time": "2027-01-02 06:08",
-   "lift_time": "2027-01-02 06:08",
+   "weather_time": "2027-01-02 07:08",
+   "lift_time": "2027-01-02 07:08",
    "today": true,
    "areas": [
     {
@@ -1602,14 +1602,14 @@
    "site": "https://www.hgp.co.jp/cortina/ski/",
    "source": "https://www.hakubavalley.com/weather/detail_cortina/",
    "ok": true,
-   "weather_time": "2027-01-02 06:40",
-   "lift_time": "2027-01-02 06:40",
+   "weather_time": "2027-01-02 07:09",
+   "lift_time": "2027-01-02 07:09",
    "today": true,
    "areas": [
     {
      "area": "",
      "weather": "Snow",
-     "temp_c": -9,
+     "temp_c": -8,
      "depth_cm": 180,
      "new_cm": 40,
      "season_cm": 110,
@@ -1638,7 +1638,7 @@
     {
      "name": "Cortina 4th Pair Lift",
      "name_ja": "コルチナ第4ペアリフト",
-     "state": "hold",
+     "state": "standby",
      "note": ""
     },
     {
@@ -1656,8 +1656,8 @@
    ],
    "counts": {
     "open": 0,
-    "standby": 4,
-    "hold": 2,
+    "standby": 5,
+    "hold": 1,
     "hours": 0,
     "closed": 0
    },
@@ -1741,7 +1741,7 @@
    },
    "runs": {
     "link": "https://www.kashimayari.net/snow/fields/#course",
-    "stamp": "2026-01-01 07:00",
+    "stamp": "2026-01-02 07:25",
     "stamp_kind": "updated",
     "items": [
      {
@@ -1807,7 +1807,7 @@
     ]
    },
    "lifts_from": "https://www.kashimayari.net/snow/fields/#lift",
-   "own_lift_time": "2027-01-01 07:00",
+   "own_lift_time": "2027-01-02 07:25",
    "lifts_hv_only": [],
    "lifts_hv_newer": []
   },
@@ -1819,8 +1819,8 @@
    "site": "http://www.jiigatake.com/",
    "source": "https://www.hakubavalley.com/weather/detail_jiigatake/",
    "ok": true,
-   "weather_time": "2027-01-02 06:08",
-   "lift_time": "2027-01-02 06:08",
+   "weather_time": "2027-01-02 07:08",
+   "lift_time": "2027-01-02 07:08",
    "today": true,
    "areas": [
     {
@@ -1838,37 +1838,55 @@
      "name": "1st Pair Lift",
      "name_ja": "第1ペアリフト",
      "state": "open",
-     "note": ""
+     "note": "",
+     "own": "open",
+     "hv": "open",
+     "lead": "own"
     },
     {
      "name": "2nd Pair Lift",
      "name_ja": "第2ペアリフト",
      "state": "open",
-     "note": ""
+     "note": "",
+     "own": "open",
+     "hv": "open",
+     "lead": "own"
     },
     {
      "name": "3rd Pair Lift",
      "name_ja": "第3ペアリフト",
      "state": "open",
-     "note": ""
+     "note": "",
+     "own": "open",
+     "hv": "open",
+     "lead": "own"
     },
     {
      "name": "4th Pair Lift",
      "name_ja": "第4ペアリフト",
      "state": "closed",
-     "note": "Out of service."
+     "note": "Out of service.",
+     "own": "closed",
+     "hv": "closed",
+     "lead": "own"
     },
     {
      "name": "TOROIKA",
      "name_ja": "ちびっこトロイカ",
      "state": "closed",
-     "note": "No service on weekdays"
+     "note": "No service on weekdays",
+     "own": "closed",
+     "hv": "closed",
+     "lead": "own"
     },
     {
      "name": "Snow escalator",
      "name_ja": "スノーエスカレーター",
      "state": "open",
-     "note": ""
+     "note": "",
+     "own": "open",
+     "hv": "open",
+     "lead": "own"
     }
    ],
    "counts": {
@@ -1880,7 +1898,7 @@
    },
    "runs": {
     "link": "https://jiigatake.com/gelande/",
-    "stamp": "2027-01-01 07:12",
+    "stamp": "2027-01-02 07:18",
     "stamp_kind": "updated",
     "items": [
      {
@@ -1896,12 +1914,12 @@
      {
       "name": "Kamoshika",
       "name_ja": "かもしかコース",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "Forest course (snow dog run)",
       "name_ja": "林間 （スノードッグラン） コース",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "Raicho",
@@ -1919,7 +1937,11 @@
       "state": "closed"
      }
     ]
-   }
+   },
+   "lifts_from": "https://jiigatake.com/gelande/",
+   "own_lift_time": "2027-01-02 07:18",
+   "lifts_hv_only": [],
+   "lifts_hv_newer": []
   }
  ]
 }
