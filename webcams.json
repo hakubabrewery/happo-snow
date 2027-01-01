@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-01 15:00",
+ "collected": "2027-01-01 18:37",
  "resorts": [
   {
    "key": "happo",
@@ -84,6 +84,13 @@
      "kind": "panorama",
      "url": "https://goryu.panomax.com/",
      "picture": "https://panodata.panomax.com/cams/14339/preview_og.jpg"
+    },
+    {
+     "name": "ALPS360 テラス",
+     "name_ja": "",
+     "height": null,
+     "kind": "youtube",
+     "id": "lvfE6qyfQeM"
     },
     {
      "name": "Car park 2",
