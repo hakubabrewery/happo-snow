@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-02 08:30",
+ "collected": "2027-01-02 08:45",
  "resorts": [
   {
    "key": "happo",
@@ -424,17 +424,17 @@
      "name_ja": "クワットリフトLine-C",
      "state": "open",
      "note": "(8:40am On time) Begin operation when the necessary checks have been completed.",
-     "own": "standby",
+     "own": "open",
      "hv": "open",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Pair Lift LineD",
      "name_ja": "ペアリフトLine-D",
-     "state": "standby",
+     "state": "open",
      "note": "",
-     "own": "standby",
-     "hv": "standby",
+     "own": "open",
+     "hv": "open",
      "lead": "own"
     },
     {
@@ -448,8 +448,8 @@
     }
    ],
    "counts": {
-    "open": 3,
-    "standby": 2,
+    "open": 4,
+    "standby": 1,
     "hold": 0,
     "hours": 0,
     "closed": 0
@@ -539,9 +539,7 @@
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
    "own_lift_time": "2027-01-02 06:50",
    "lifts_hv_only": [],
-   "lifts_hv_newer": [
-    "Quad Lift Line-C"
-   ]
+   "lifts_hv_newer": []
   },
   {
    "key": "goryu",
@@ -578,19 +576,19 @@
     {
      "name": "Alps 1st Chair Lift",
      "name_ja": "アルプス第1ペアリフト",
-     "state": "standby",
+     "state": "open",
      "note": "",
-     "own": "standby",
-     "hv": "standby",
+     "own": "open",
+     "hv": "open",
      "lead": "hv"
     },
     {
      "name": "Alps 3rd Chair Lift",
      "name_ja": "アルプス第3ペアリフト",
-     "state": "standby",
+     "state": "open",
      "note": "",
-     "own": "standby",
-     "hv": "standby",
+     "own": "open",
+     "hv": "open",
      "lead": "hv"
     },
     {
@@ -632,10 +630,10 @@
     {
      "name": "Toomi 1st Chair Lift",
      "name_ja": "とおみ第1ペアリフト",
-     "state": "standby",
+     "state": "open",
      "note": "",
-     "own": "standby",
-     "hv": "standby",
+     "own": "open",
+     "hv": "open",
      "lead": "hv"
     },
     {
@@ -679,9 +677,9 @@
      "name_ja": "いいもり第6ペアリフト",
      "state": "open",
      "note": "",
-     "own": "standby",
+     "own": "open",
      "hv": "open",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Land Rover Cosmo Four Lift",
@@ -694,8 +692,8 @@
     }
    ],
    "counts": {
-    "open": 6,
-    "standby": 3,
+    "open": 9,
+    "standby": 0,
     "hold": 2,
     "hours": 0,
     "closed": 0
@@ -842,8 +840,7 @@
    "lifts_hv_only": [],
    "lifts_hv_newer": [
     "Alps 2nd・4th Chair Lift",
-    "Iimori 1st High-speed Pair",
-    "Iimori 6th Pair"
+    "Iimori 1st High-speed Pair"
    ]
   },
   {
@@ -1070,8 +1067,8 @@
      "state": "open",
      "note": "",
      "own": "open",
-     "hv": "standby",
-     "lead": "own"
+     "hv": "open",
+     "lead": "hv"
     },
     {
      "name": "6th Pair Lift",
@@ -1256,10 +1253,10 @@
     {
      "name": "Maruyama No.1 Quad",
      "name_ja": "丸山第1クワッドリフト",
-     "state": "standby",
+     "state": "open",
      "note": "",
      "own": "standby",
-     "hv": "standby",
+     "hv": "open",
      "lead": "hv"
     },
     {
@@ -1292,10 +1289,10 @@
     {
      "name": "Tsugaike Central Triple",
      "name_ja": "栂池中央トリプルチェアリフト",
-     "state": "standby",
+     "state": "open",
      "note": "",
      "own": "standby",
-     "hv": "standby",
+     "hv": "open",
      "lead": "hv"
     },
     {
@@ -1312,9 +1309,9 @@
      "name_ja": "鐘の鳴る丘スカイライナーⅢ",
      "state": "open",
      "note": "",
-     "own": "standby",
+     "own": "open",
      "hv": "open",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Kane-no-naru-oka Romance",
@@ -1327,15 +1324,15 @@
     }
    ],
    "counts": {
-    "open": 7,
-    "standby": 4,
+    "open": 9,
+    "standby": 2,
     "hold": 0,
     "hours": 0,
     "closed": 6
    },
    "runs": {
     "link": "https://www.tsugaike.gr.jp/",
-    "stamp": "2027-01-02 08:24",
+    "stamp": "2027-01-02 08:36",
     "stamp_kind": "last changed",
     "items": [
      {
@@ -1426,14 +1423,15 @@
     ]
    },
    "lifts_from": "https://www.tsugaike.gr.jp/",
-   "own_lift_time": "2027-01-02 08:24",
+   "own_lift_time": "2027-01-02 08:36",
    "lifts_hv_only": [
     "Tsuga No.1 Pair"
    ],
    "lifts_hv_newer": [
     "Shirakaba Quad",
-    "Kane-no-naru-oka Skyliner Ⅱ",
-    "Kane-no-naru-oka Skyliner Ⅲ"
+    "Maruyama No.1 Quad",
+    "Tsugaike Central Triple",
+    "Kane-no-naru-oka Skyliner Ⅱ"
    ]
   },
   {
