@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-01 10:30",
+ "collected": "2027-01-01 10:58",
  "resorts": [
   {
    "key": "happo",
@@ -48,14 +48,14 @@
     {
      "name": "Adam Gondola",
      "name_ja": "八方尾根ゴンドラリフト「アダム」",
-     "state": "open",
-     "note": "Last ride down 16:00"
+     "state": "closed",
+     "note": "強風の為"
     },
     {
      "name": "Panorama",
      "name_ja": "パノラマペア",
-     "state": "open",
-     "note": ""
+     "state": "closed",
+     "note": "強風の為"
     },
     {
      "name": "Kokusai 3",
@@ -72,8 +72,8 @@
     {
      "name": "Kurobishi Quad",
      "name_ja": "黒菱第2クワッド",
-     "state": "open",
-     "note": ""
+     "state": "closed",
+     "note": "Strong wind"
     },
     {
      "name": "Kurobishi 3",
@@ -84,8 +84,8 @@
     {
      "name": "Skyline 2",
      "name_ja": "スカイライン第2ペア",
-     "state": "open",
-     "note": ""
+     "state": "closed",
+     "note": "Strong wind"
     },
     {
      "name": "Happo Riesen Quad",
@@ -162,15 +162,15 @@
     {
      "name": "Bunny Area Magic Carpet",
      "name_ja": "バニーエリア マジックカーペット",
-     "state": "open",
-     "note": ""
+     "state": "closed",
+     "note": "強風の為"
     }
    ],
    "counts": {
-    "open": 12,
+    "open": 7,
     "standby": 0,
     "hours": 0,
-    "closed": 8
+    "closed": 13
    },
    "hv_weather_time": "2027-01-01 07:25",
    "figures_from": "https://www.happo-one.jp/",
@@ -440,7 +440,7 @@
      "name": "Pair Lift LineE (High-speed)",
      "name_ja": "高速ペアリフトLine-E",
      "state": "open",
-     "note": "Due to strong winds, only guests returning to Hakuba Goryu may use this lift.",
+     "note": "(8:50am On time) Begin operation when the necessary checks have been completed.",
      "own": "open",
      "hv": "open",
      "lead": "own"
@@ -594,9 +594,9 @@
      "name_ja": "アルプス第2・第4ペアリフト",
      "state": "open",
      "note": "アルプス第2の営業",
-     "own": "closed",
+     "own": "open",
      "hv": "open",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Toomi Sky Four Lift",
@@ -835,9 +835,7 @@
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
    "own_lift_time": "2027-01-01 10:07",
    "lifts_hv_only": [],
-   "lifts_hv_newer": [
-    "Alps 2nd・4th Chair Lift"
-   ]
+   "lifts_hv_newer": []
   },
   {
    "key": "iwatake",
@@ -1196,9 +1194,9 @@
     {
      "name": "Tsuga No.2 Pair",
      "name_ja": "つが第2ペアリフト",
-     "state": "closed",
+     "state": "standby",
      "note": "",
-     "own": "shut",
+     "own": "standby",
      "hv": "open",
      "lead": "own"
     },
@@ -1319,13 +1317,13 @@
    ],
    "counts": {
     "open": 10,
-    "standby": 0,
+    "standby": 1,
     "hours": 0,
-    "closed": 7
+    "closed": 6
    },
    "runs": {
     "link": "https://www.tsugaike.gr.jp/",
-    "stamp": "2027-01-01 10:12",
+    "stamp": "2027-01-01 10:50",
     "stamp_kind": "last changed",
     "items": [
      {
@@ -1416,7 +1414,7 @@
     ]
    },
    "lifts_from": "https://www.tsugaike.gr.jp/",
-   "own_lift_time": "2027-01-01 10:12",
+   "own_lift_time": "2027-01-01 10:50",
    "lifts_hv_only": [
     "Tsuga No.1 Pair"
    ],
@@ -1458,7 +1456,7 @@
      "name": "Alps No.3 High speed Pair",
      "name_ja": "アルプス第3高速ペアリフト",
      "state": "open",
-     "note": "点検完了次第運行開始"
+     "note": ""
     },
     {
      "name": "Alps No.4 Pair",
@@ -1482,13 +1480,13 @@
      "name": "Alps No.8 Pair",
      "name_ja": "アルプス第8ペアリフト",
      "state": "open",
-     "note": "Getting ready to open"
+     "note": ""
     },
     {
      "name": "Alps No.9 Pair",
      "name_ja": "アルプス第9ペアリフト",
      "state": "open",
-     "note": "Getting ready to open"
+     "note": ""
     },
     {
      "name": "Alps No.10 Pair",
