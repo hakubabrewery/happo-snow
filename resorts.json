@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-02 08:00",
+ "collected": "2027-01-02 08:15",
  "resorts": [
   {
    "key": "happo",
@@ -84,8 +84,8 @@
     {
      "name": "Skyline 2",
      "name_ja": "スカイライン第2ペア",
-     "state": "hold",
-     "note": "Snow clearing"
+     "state": "open",
+     "note": ""
     },
     {
      "name": "Happo Riesen Quad",
@@ -167,9 +167,9 @@
     }
    ],
    "counts": {
-    "open": 9,
+    "open": 10,
     "standby": 0,
-    "hold": 6,
+    "hold": 5,
     "hours": 0,
     "closed": 5
    },
@@ -404,36 +404,36 @@
     {
      "name": "Gondola Line-8",
      "name_ja": "ゴンドラLine-8",
-     "state": "standby",
+     "state": "open",
      "note": "",
-     "own": "standby",
-     "hv": "standby",
+     "own": "open",
+     "hv": "open",
      "lead": "own"
     },
     {
      "name": "Pair Line-A・B",
      "name_ja": "ペアリフトLine-A.B",
-     "state": "standby",
+     "state": "open",
      "note": "(8:10am On time) Begin operation when the necessary checks have been completed.",
      "own": "standby",
-     "hv": "standby",
-     "lead": "own"
+     "hv": "open",
+     "lead": "hv"
     },
     {
      "name": "Quad Lift Line-C",
      "name_ja": "クワットリフトLine-C",
-     "state": "standby",
-     "note": "(8:40am On time) Begin operation when the necessary checks have been completed.",
+     "state": "open",
+     "note": "(定刻8:40)準備ができ次第、運行いたします",
      "own": "standby",
-     "hv": "standby",
-     "lead": "own"
+     "hv": "open",
+     "lead": "hv"
     },
     {
      "name": "Pair Lift LineD",
      "name_ja": "ペアリフトLine-D",
-     "state": "standby",
+     "state": "open",
      "note": "",
-     "own": "standby",
+     "own": "open",
      "hv": "standby",
      "lead": "own"
     },
@@ -448,8 +448,8 @@
     }
    ],
    "counts": {
-    "open": 0,
-    "standby": 5,
+    "open": 4,
+    "standby": 1,
     "hold": 0,
     "hours": 0,
     "closed": 0
@@ -539,7 +539,10 @@
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
    "own_lift_time": "2027-01-02 06:50",
    "lifts_hv_only": [],
-   "lifts_hv_newer": []
+   "lifts_hv_newer": [
+    "Pair Line-A・B",
+    "Quad Lift Line-C"
+   ]
   },
   {
    "key": "goryu",
@@ -594,10 +597,10 @@
     {
      "name": "Alps 2nd・4th Chair Lift",
      "name_ja": "アルプス第2・第4ペアリフト",
-     "state": "standby",
-     "note": "アルプス第2の営業",
+     "state": "hold",
+     "note": "アルプス第4の営業",
      "own": "standby",
-     "hv": "standby",
+     "hv": "hold",
      "lead": "hv"
     },
     {
@@ -657,10 +660,10 @@
     {
      "name": "Milky Four Lift",
      "name_ja": "ミルキーフォーリフト",
-     "state": "standby",
+     "state": "open",
      "note": "",
-     "own": "standby",
-     "hv": "standby",
+     "own": "open",
+     "hv": "open",
      "lead": "hv"
     },
     {
@@ -675,32 +678,32 @@
     {
      "name": "Iimori 6th Pair",
      "name_ja": "いいもり第6ペアリフト",
-     "state": "standby",
+     "state": "open",
      "note": "",
      "own": "standby",
-     "hv": "standby",
+     "hv": "open",
      "lead": "hv"
     },
     {
      "name": "Land Rover Cosmo Four Lift",
      "name_ja": "LAND ROVER コスモフォーリフト",
-     "state": "standby",
+     "state": "open",
      "note": "",
-     "own": "standby",
-     "hv": "standby",
+     "own": "open",
+     "hv": "open",
      "lead": "hv"
     }
    ],
    "counts": {
-    "open": 1,
-    "standby": 9,
-    "hold": 1,
+    "open": 4,
+    "standby": 5,
+    "hold": 2,
     "hours": 0,
     "closed": 0
    },
    "runs": {
     "link": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
-    "stamp": "2027-01-02 07:22",
+    "stamp": "2027-01-02 08:07",
     "stamp_kind": "updated",
     "items": [
      {
@@ -836,12 +839,14 @@
     ]
    },
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
-   "own_lift_time": "2027-01-02 07:22",
+   "own_lift_time": "2027-01-02 08:07",
    "lifts_hv_only": [],
    "lifts_hv_newer": [
+    "Alps 2nd・4th Chair Lift",
     "Toomi Sky Four Lift",
     "Toomi Sky Four Lift（Sunrise Ski）",
-    "Iimori 1st High-speed Pair"
+    "Iimori 1st High-speed Pair",
+    "Iimori 6th Pair"
    ]
   },
   {
@@ -872,9 +877,9 @@
      "name_ja": "ゴンドラリフト",
      "state": "open",
      "note": "For sightseeing only",
-     "own": "standby",
+     "own": "open",
      "hv": "open",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "5sen South",
@@ -1015,13 +1020,11 @@
     ]
    },
    "lifts_from": "https://iwatake-mountain-resort.com/winter/course_lift",
-   "own_lift_time": "2027-01-02 07:45",
+   "own_lift_time": "2027-01-02 08:00",
    "lifts_hv_only": [
     "Paradise Triple"
    ],
-   "lifts_hv_newer": [
-    "Gondla Lift"
-   ]
+   "lifts_hv_newer": []
   },
   {
    "key": "sanosaka",
@@ -1079,8 +1082,8 @@
      "state": "open",
      "note": "",
      "own": "open",
-     "hv": "standby",
-     "lead": "own"
+     "hv": "open",
+     "lead": "hv"
     }
    ],
    "counts": {
@@ -1189,18 +1192,18 @@
      "name_ja": "ゴンドラリフト２区",
      "state": "open",
      "note": "Last ride up 15:00",
-     "own": "standby",
+     "own": "open",
      "hv": "open",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "EVE Gondola（Sta.Shirakaba-Sta.Tsuga-no-mori）",
      "name_ja": "ゴンドラリフト１区",
      "state": "open",
      "note": "Last ride up 15:00",
-     "own": "standby",
+     "own": "open",
      "hv": "open",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Tsuga No.2 Pair",
@@ -1247,10 +1250,10 @@
     {
      "name": "Shirakaba Quad",
      "name_ja": "白樺クワッドリフト",
-     "state": "standby",
+     "state": "open",
      "note": "",
      "own": "standby",
-     "hv": "standby",
+     "hv": "open",
      "lead": "hv"
     },
     {
@@ -1301,19 +1304,19 @@
     {
      "name": "Kane-no-naru-oka Skyliner Ⅱ",
      "name_ja": "鐘の鳴る丘スカイライナーⅡ",
-     "state": "standby",
+     "state": "open",
      "note": "",
      "own": "shut",
-     "hv": "standby",
+     "hv": "open",
      "lead": "hv"
     },
     {
      "name": "Kane-no-naru-oka Skyliner Ⅲ",
      "name_ja": "鐘の鳴る丘スカイライナーⅢ",
-     "state": "standby",
+     "state": "open",
      "note": "",
      "own": "standby",
-     "hv": "standby",
+     "hv": "open",
      "lead": "hv"
     },
     {
@@ -1327,15 +1330,15 @@
     }
    ],
    "counts": {
-    "open": 3,
-    "standby": 8,
+    "open": 6,
+    "standby": 5,
     "hold": 0,
     "hours": 0,
     "closed": 6
    },
    "runs": {
     "link": "https://www.tsugaike.gr.jp/",
-    "stamp": "2027-01-02 07:16",
+    "stamp": "2027-01-02 08:08",
     "stamp_kind": "last changed",
     "items": [
      {
@@ -1426,14 +1429,15 @@
     ]
    },
    "lifts_from": "https://www.tsugaike.gr.jp/",
-   "own_lift_time": "2027-01-02 07:16",
+   "own_lift_time": "2027-01-02 08:08",
    "lifts_hv_only": [
     "Tsuga No.1 Pair"
    ],
    "lifts_hv_newer": [
-    "EVE Gondola",
-    "EVE Gondola（Sta.Shirakaba-Sta.Tsuga-no-mori）",
-    "Karamatsu High Speed Pair"
+    "Shirakaba Quad",
+    "Karamatsu High Speed Pair",
+    "Kane-no-naru-oka Skyliner Ⅱ",
+    "Kane-no-naru-oka Skyliner Ⅲ"
    ]
   },
   {
@@ -1468,7 +1472,7 @@
     {
      "name": "Alps No.3 High speed Pair",
      "name_ja": "アルプス第3高速ペアリフト",
-     "state": "standby",
+     "state": "open",
      "note": ""
     },
     {
@@ -1515,8 +1519,8 @@
     }
    ],
    "counts": {
-    "open": 0,
-    "standby": 6,
+    "open": 1,
+    "standby": 5,
     "hold": 0,
     "hours": 0,
     "closed": 3
@@ -1654,7 +1658,7 @@
     {
      "name": "Cortina 5th Pair Lift",
      "name_ja": "コルチナ第5ペアリフト",
-     "state": "hours",
+     "state": "standby",
      "note": ""
     },
     {
@@ -1666,9 +1670,9 @@
    ],
    "counts": {
     "open": 0,
-    "standby": 5,
+    "standby": 6,
     "hold": 0,
-    "hours": 1,
+    "hours": 0,
     "closed": 0
    },
    "runs": null
@@ -1829,14 +1833,14 @@
    "site": "http://www.jiigatake.com/",
    "source": "https://www.hakubavalley.com/weather/detail_jiigatake/",
    "ok": true,
-   "weather_time": "2027-01-02 07:22",
-   "lift_time": "2027-01-02 07:22",
+   "weather_time": "2027-01-02 08:08",
+   "lift_time": "2027-01-02 08:08",
    "today": true,
    "areas": [
     {
      "area": "Base",
      "weather": "Snow",
-     "temp_c": -9,
+     "temp_c": -8,
      "depth_cm": 80,
      "new_cm": 20,
      "season_cm": 30,
