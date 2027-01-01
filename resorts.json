@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-01 15:30",
+ "collected": "2027-01-01 15:45",
  "resorts": [
   {
    "key": "happo",
@@ -404,54 +404,54 @@
     {
      "name": "Gondola Line-8",
      "name_ja": "ゴンドラLine-8",
-     "state": "open",
+     "state": "hours",
      "note": "",
-     "own": "open",
-     "hv": "open",
+     "own": "standby",
+     "hv": "hours",
      "lead": "own"
     },
     {
      "name": "Pair Line-A・B",
      "name_ja": "ペアリフトLine-A.B",
-     "state": "open",
+     "state": "hours",
      "note": "(8:10am On time) Begin operation when the necessary checks have been completed.",
-     "own": "open",
-     "hv": "open",
+     "own": "standby",
+     "hv": "hours",
      "lead": "own"
     },
     {
      "name": "Quad Lift Line-C",
      "name_ja": "クワットリフトLine-C",
-     "state": "open",
+     "state": "hours",
      "note": "(8:40am On time) Begin operation when the necessary checks have been completed.",
-     "own": "open",
-     "hv": "open",
+     "own": "standby",
+     "hv": "hours",
      "lead": "own"
     },
     {
      "name": "Pair Lift LineD",
      "name_ja": "ペアリフトLine-D",
-     "state": "open",
+     "state": "hours",
      "note": "",
-     "own": "open",
-     "hv": "open",
+     "own": "standby",
+     "hv": "hours",
      "lead": "own"
     },
     {
      "name": "Pair Lift LineE (High-speed)",
      "name_ja": "高速ペアリフトLine-E",
-     "state": "open",
+     "state": "hours",
      "note": "(8:50am On time) Begin operation when the necessary checks have been completed.",
-     "own": "open",
-     "hv": "open",
+     "own": "standby",
+     "hv": "hours",
      "lead": "own"
     }
    ],
    "counts": {
-    "open": 5,
+    "open": 0,
     "standby": 0,
     "hold": 0,
-    "hours": 0,
+    "hours": 5,
     "closed": 0
    },
    "runs": {
@@ -587,18 +587,18 @@
      "name_ja": "アルプス第3ペアリフト",
      "state": "hours",
      "note": "",
-     "own": "open",
+     "own": "standby",
      "hv": "hours",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Alps 2nd・4th Chair Lift",
      "name_ja": "アルプス第2・第4ペアリフト",
      "state": "hours",
      "note": "アルプス第2の営業",
-     "own": "open",
+     "own": "standby",
      "hv": "hours",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Toomi Sky Four Lift",
@@ -838,10 +838,7 @@
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
    "own_lift_time": "2027-01-01 15:07",
    "lifts_hv_only": [],
-   "lifts_hv_newer": [
-    "Alps 3rd Chair Lift",
-    "Alps 2nd・4th Chair Lift"
-   ]
+   "lifts_hv_newer": []
   },
   {
    "key": "iwatake",
@@ -887,11 +884,11 @@
     {
      "name": "3sen North",
      "name_ja": "３線ノース",
-     "state": "open",
-     "note": "Beginner course",
-     "own": "open",
+     "state": "standby",
+     "note": "",
+     "own": "standby",
      "hv": "open",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "4sen East",
@@ -905,11 +902,11 @@
     {
      "name": "View2",
      "name_ja": "ビュー2",
-     "state": "open",
+     "state": "standby",
      "note": "",
-     "own": "open",
+     "own": "standby",
      "hv": "open",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Sawa",
@@ -955,8 +952,8 @@
     }
    ],
    "counts": {
-    "open": 3,
-    "standby": 0,
+    "open": 1,
+    "standby": 2,
     "hold": 0,
     "hours": 0,
     "closed": 7
@@ -1014,7 +1011,7 @@
     ]
    },
    "lifts_from": "https://iwatake-mountain-resort.com/winter/course_lift",
-   "own_lift_time": "2027-01-01 15:00",
+   "own_lift_time": "2027-01-01 15:30",
    "lifts_hv_only": [
     "Paradise Triple"
    ],
@@ -1056,19 +1053,13 @@
      "name": "3rd Quad Lift",
      "name_ja": "第3クワッドリフト",
      "state": "open",
-     "note": "サンライズ営業",
-     "own": "open",
-     "hv": "open",
-     "lead": "hv"
+     "note": "サンライズ営業"
     },
     {
      "name": "5th Pair Lift",
      "name_ja": "第5ペアリフト",
      "state": "open",
-     "note": "",
-     "own": "open",
-     "hv": "open",
-     "lead": "hv"
+     "note": ""
     },
     {
      "name": "6th Pair Lift",
@@ -1146,7 +1137,10 @@
    },
    "lifts_from": "https://sanosaka.jp/",
    "own_lift_time": null,
-   "lifts_hv_only": [],
+   "lifts_hv_only": [
+    "3rd Quad Lift",
+    "5th Pair Lift"
+   ],
    "lifts_hv_newer": []
   },
   {
@@ -1202,10 +1196,10 @@
     {
      "name": "Tsuga No.2 Pair",
      "name_ja": "つが第2ペアリフト",
-     "state": "standby",
+     "state": "hours",
      "note": "",
-     "own": "standby",
-     "hv": "open",
+     "own": "shut",
+     "hv": "hours",
      "lead": "own"
     },
     {
@@ -1217,9 +1211,9 @@
     {
      "name": "Han-no-ki High Speed Pair",
      "name_ja": "ハンの木高速ペアリフト",
-     "state": "open",
+     "state": "closed",
      "note": "",
-     "own": "open",
+     "own": "shut",
      "hv": "closed",
      "lead": "own"
     },
@@ -1324,15 +1318,15 @@
     }
    ],
    "counts": {
-    "open": 10,
-    "standby": 1,
+    "open": 9,
+    "standby": 0,
     "hold": 0,
-    "hours": 0,
-    "closed": 6
+    "hours": 1,
+    "closed": 7
    },
    "runs": {
     "link": "https://www.tsugaike.gr.jp/",
-    "stamp": "2027-01-01 14:02",
+    "stamp": "2027-01-01 15:39",
     "stamp_kind": "last changed",
     "items": [
      {
@@ -1423,7 +1417,7 @@
     ]
    },
    "lifts_from": "https://www.tsugaike.gr.jp/",
-   "own_lift_time": "2027-01-01 14:02",
+   "own_lift_time": "2027-01-01 15:39",
    "lifts_hv_only": [
     "Tsuga No.1 Pair"
    ],
