@@ -110,9 +110,13 @@ td.why{text-align:left;white-space:normal;min-width:240px}
    Resorts Live chart of snow each hour */
 #hourly .hcap{font-size:12px;line-height:1.5;color:var(--ink-2);margin:-2px 0 8px}
 #hourly .hcap i{display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--s2);margin:0 4px 0 8px;font-style:normal}
-#hours{outline-offset:4px;border-radius:6px}
+#hours{position:relative;outline-offset:4px;border-radius:6px}
+#hsc{overflow-x:auto;overflow-y:hidden;margin-right:30px;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent;
+  -webkit-mask-image:linear-gradient(to right,rgba(0,0,0,var(--hl,1)) 0,#000 18px,#000 calc(100% - 18px),rgba(0,0,0,var(--hr,1)) 100%);
+  mask-image:linear-gradient(to right,rgba(0,0,0,var(--hl,1)) 0,#000 18px,#000 calc(100% - 18px),rgba(0,0,0,var(--hr,1)) 100%)}
+#hax{position:absolute;right:0;top:0;pointer-events:none}
 #hours:focus-visible{outline:2px solid var(--s1)}
-#hours svg{display:block;overflow:visible;touch-action:pan-y;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+#hours svg{display:block;overflow:visible;touch-action:pan-x pan-y;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 #hours text{font-family:var(--font);font-variant-numeric:tabular-nums}
 #hours .hdl{font-size:10px;font-weight:700;letter-spacing:.05em;fill:#c3d0e6}
 #hours .htk{font-size:10px;fill:var(--ink-2)}
@@ -276,7 +280,7 @@ a.toggle{display:flex;align-items:center;justify-content:center;text-decoration:
 <section class="card" id="hourly" hidden>
   <h2 id="htitle">Hour by hour</h2>
   <div class="hcap" id="hcap"></div>
-  <div id="hours" tabindex="0" aria-label="Hourly weather: the arrow keys move from hour to hour"></div>
+  <div id="hours" tabindex="0" aria-label="Hourly weather: the arrow keys move from hour to hour"><div id="hsc"></div><svg id="hax" aria-hidden="true"></svg></div>
   <div id="hread" aria-live="polite"></div>
 </section>
 
@@ -697,13 +701,16 @@ function warnings(A){
   });
 }
 
-// Hour by hour for the next 72 hours: the middle of the counted models for each hour (snow and rain worked out
-// per model with the same temperature rule as the daily figures, then the middle taken).
+// Hour by hour for the next week (CEO, 1 Jan 2027: "Could we extend that by, say, up to a week instead of just 72
+// hours? Scrollable to the right"): the middle of the counted models for each hour (snow and rain worked out per
+// model with the same temperature rule as the daily figures, then the middle taken). An hour fewer than three
+// models reach is left out, so the chart stops where the models do.
+const HWEEK=168,HVIEW=72;  // hours drawn; hours across one screen of the chart when the week does not fit
 function hourly(h,TC){  // TC = each model's base temperatures corrected from the village station, or null
   const nowH=new Date(Date.now()+9*3600e3).toISOString().slice(0,13)+":00";  // this hour, Japan time
   let i0=h.time.findIndex(t=>t>=nowH);if(i0<0)return [];
   const out=[];
-  for(let i=i0;i<h.time.length&&out.length<72;i++){
+  for(let i=i0;i<h.time.length&&out.length<HWEEK;i++){
     const sn=[],rn=[],tt=[],tc=[],ww=[],cc=[];let day=null;
     for(const[m]of OM){
       const at=k=>{const a=h[k+"_"+m];return a?a[i]:null};
@@ -738,6 +745,14 @@ const f1=v=>v>=9.95?String(Math.round(v)):v.toFixed(1);
 // Under the temperature, the wind as a second line (CEO, 1 Jan 2027, asked "Do you want a wind line added under the
 // temperature, so wind shows for all 72 hours?": "yes"): the figure shown on the page (the models' times WX), from
 // calm at the strip's foot, its strongest hour carrying its figure, the page's wind symbol at the right.
+// A week, scrolled sideways (CEO, 1 Jan 2027, as above). The first screen is as it was, 72 hours across; the rest
+// of the week is a swipe (or the scroll bar, or the arrow keys) to the right, and where the whole week fits at
+// five points an hour or more (a wide screen) it is all drawn with nothing to scroll. The scale at the right
+// (cm, 0 degrees, the wind symbol) is a drawing of its own that stays put. So that every screen of it has figures
+// to read, each day carries its own: its heaviest hour (from half a centimetre), its highest and lowest
+// temperature, its strongest wind. The week's own are always written; a day's figure that would sit on another
+// figure, on a taller column or on its own line is left out (the line under the chart still says it). A finger
+// dragged sideways now scrolls, so on a touch screen an hour is picked with a tap, not a drag.
 let hpick=null,hgeo=null;  // the hour picked on the chart (null: none, so the first hour is said); where its columns are
 const hfall=x=>x.snow>=0.15?x.snow:x.rain>=0.15?x.rain:0, hwet=x=>x.snow<0.15&&x.rain>=0.15;
 function sayHour(D){
@@ -760,16 +775,28 @@ function pickHour(i){
   hpick=i==null?null:Math.max(0,Math.min(hgeo.N-1,i));
   markHour();sayHour(current);
 }
+function hourEdges(){  // fade the edge of the chart that has more beyond it
+  const sc=document.getElementById("hsc");
+  sc.style.setProperty("--hl",sc.scrollLeft>2?"0.2":"1");
+  sc.style.setProperty("--hr",sc.scrollLeft<sc.scrollWidth-sc.clientWidth-2?"0.2":"1");
+}
+function hourInView(){  // bring the picked hour onto the screen (the arrow keys)
+  const sc=document.getElementById("hsc");if(hpick==null||!hgeo)return;
+  const x=hgeo.L+hpick*hgeo.slot;
+  if(x<sc.scrollLeft)sc.scrollLeft=Math.max(0,x-6*hgeo.slot);
+  else if(x+hgeo.slot>sc.scrollLeft+sc.clientWidth)sc.scrollLeft=x+7*hgeo.slot-sc.clientWidth;
+}
 function drawHours(D){
   const sec=document.getElementById("hourly"),H=D.hours||[];
   sec.hidden=!H.length;if(!H.length)return;
-  document.getElementById("htitle").textContent=`Hour by hour at ${el.toLocaleString()} m, next ${H.length} hours`;
-  const box=document.getElementById("hours"),N=H.length;
+  const box=document.getElementById("hours"),sc=document.getElementById("hsc"),ax=document.getElementById("hax"),N=H.length;
+  document.getElementById("htitle").textContent=`Hour by hour at ${el.toLocaleString()} m, next ${N>=48&&N%24===0?N/24+" days":N+" hours"}`;
   const W=Math.max(240,Math.floor(box.clientWidth||300)),L=0,R=30,DH=15,PAD=13,PH=34,TP=14,TH=22,TB=12,WP=13,WH=16,AX=14;
-  const slot=(W-L-R)/N,bw=Math.max(1.5,Math.min(24,slot-(slot>=6?2:1))),f=v=>(Math.round(v*10)/10).toString();
+  const VW=W-L-R,slot=VW/N>=5?VW/N:VW/Math.min(N,HVIEW),PW=Math.round((L+N*slot)*10)/10,scrolls=PW>W-R+0.5;  // PW: the whole drawing; W-R of it in view
+  const bw=Math.max(1.5,Math.min(24,slot-(slot>=6?2:1))),f=v=>(Math.round(v*10)/10).toString();
   const top=Math.max(0,...H.map(hfall)),cap=top<=1?1:top<=2?2:top<10?Math.ceil(top/2)*2:Math.ceil(top/5)*5;
   const yt=DH+PAD,yb=yt+PH,ty0=yb+TP,wy0=ty0+TH+TB+WP,HH=wy0+WH,when=x=>dlab(x.t.slice(0,10))+" "+x.t.slice(11,16);
-  let s="",peak=null,rain=false;
+  let s="",peak=null,rain=false;const keep=sc.scrollLeft;
   for(let i=0;i<N;i++)if(!H[i].day){  // nights
     let j=i;while(j+1<N&&!H[j+1].day)j++;
     s+=`<rect class="hnight" x="${f(L+i*slot)}" y="${DH}" width="${f((j-i+1)*slot)}" height="${HH-DH}"></rect>`;i=j;
@@ -781,9 +808,15 @@ function drawHours(D){
     if(i>0)s+=`<line class="hday" x1="${f(L+i*slot)}" x2="${f(L+i*slot)}" y1="2" y2="${HH}"></line>`;
     if((j-i)*slot>=36)s+=`<text class="hdl" x="${f(L+i*slot+(i>0?4:0))}" y="10">${dlab(x.t.slice(0,10)).toUpperCase()}</text>`;
   });
-  s+=`<line class="hg" x1="${L}" x2="${W-R}" y1="${yt+0.5}" y2="${yt+0.5}"></line>`+
-    `<text class="htk" x="${W}" y="${yt+4}" text-anchor="end">${cap} cm</text>`+
-    `<line class="hb" x1="${L}" x2="${W-R}" y1="${yb+0.5}" y2="${yb+0.5}"></line>`;
+  let a=`<text class="htk" x="${R}" y="${yt+4}" text-anchor="end">${cap} cm</text>`;  // the scale at the right, which does not scroll
+  s+=`<line class="hg" x1="${L}" x2="${PW}" y1="${yt+0.5}" y2="${yt+0.5}"></line>`+
+    `<line class="hb" x1="${L}" x2="${PW}" y1="${yb+0.5}" y2="${yb+0.5}"></line>`;
+  // the figures written on the chart: [always written, class, hour, x, baseline, text, what would be in its way]
+  const jobs=[],dkey=H.map(x=>x.t.slice(0,10)),spans=[...new Set(dkey)].map(d=>[dkey.indexOf(d),dkey.lastIndexOf(d)]).filter(([a,b])=>b-a>=5);
+  const dayBest=(V,sign,all)=>spans.map(([a,b])=>{let m=-1;for(let i=a;i<=b;i++)if(V[i]!=null&&(m<0||sign*V[i]>sign*V[m]))m=i;return m}).filter(i=>i>=0&&i!==all);
+  const lineAt=(V,yf)=>px=>{const q=Math.max(0,Math.min(N-1,(px-L)/slot-0.5)),i=Math.floor(q),j=Math.min(N-1,i+1);
+    return V[i]==null||V[j]==null?null:yf(V[i]+(V[j]-V[i])*(q-i))};
+  const onLine=at=>(px,b)=>{const v=at(px);return v!=null&&v>b[1]-2&&v<b[3]+1.5};
   H.forEach((x,i)=>{  // snow (or rain) each hour
     const v=hfall(x);if(!(v>0))return;
     const h=Math.max(2,Math.min(1,v/cap)*PH),x0=L+i*slot+(slot-bw)/2,c=Math.min(2,bw/2,h);
@@ -791,9 +824,10 @@ function drawHours(D){
     if(hwet(x))rain=true;
     if(peak==null||v>hfall(H[peak]))peak=i;
   });
-  if(peak!=null){  // the figure on the heaviest hour only
-    const v=hfall(H[peak]),h=Math.max(2,Math.min(1,v/cap)*PH);
-    s+=`<text class="hv" x="${f(Math.max(L+12,Math.min(W-R-12,L+(peak+0.5)*slot)))}" y="${f(yb-h-3)}" text-anchor="middle">${f1(v)}</text>`;
+  if(peak!=null){  // the figure on the heaviest hour, and on each day's heaviest from half a centimetre (or mm)
+    const F=H.map(hfall),hh=v=>v>0?Math.max(2,Math.min(1,v/cap)*PH):0;
+    const tall=(px,b)=>{const i=Math.floor((px-L)/slot);return i>=0&&i<N&&yb-hh(F[i])<b[3]+1.5};
+    [peak,...dayBest(F,1,peak).filter(i=>F[i]>=0.5)].forEach((i,k)=>jobs.push([!k,"hsv",i,L+(i+0.5)*slot,yb-hh(F[i])-3,f1(F[i]),tall]));
   }
   // the temperature: its own scale, the highest and lowest hours at the top and bottom of the strip (never less
   // than four degrees apart, so a steady night is not drawn as a swing)
@@ -801,12 +835,19 @@ function drawHours(D){
   T.forEach((v,i)=>{if(v>=T[hi])hi=i;if(v<=T[lo])lo=i});
   let tmax=T[hi],tmin=T[lo];if(tmax-tmin<4){tmax=(T[hi]+T[lo])/2+2;tmin=tmax-4}
   const ty=v=>ty0+(tmax-v)/(tmax-tmin)*TH,tx=i=>L+(i+0.5)*slot;
-  if(T[lo]<=0&&T[hi]>=0)s+=`<line class="hz" x1="${L}" x2="${W-R}" y1="${f(ty(0))}" y2="${f(ty(0))}"></line>`+
-    `<text class="htk" x="${W-R+5}" y="${f(ty(0)+3.5)}">0°</text>`;
+  if(T[lo]<=0&&T[hi]>=0){s+=`<line class="hz" x1="${L}" x2="${PW}" y1="${f(ty(0))}" y2="${f(ty(0))}"></line>`;
+    a+=`<text class="htk" x="5" y="${f(ty(0)+3.5)}">0°</text>`}
   s+=`<path class="htl" d="${T.map((v,i)=>(i?"L":"M")+f(tx(i))+" "+f(ty(v))).join("")}"></path>`;
+  const zero=T[lo]<=0&&T[hi]>=0?ty(0):null,over=onLine(lineAt(T,ty));  // a day's figure keeps off the line and off the 0 degrees rule
+  const tline=(px,b)=>over(px,b)||(zero!=null&&zero>b[1]-1&&zero<b[3]+1);
   [hi,lo].forEach((i,k)=>{  // above the highest, below the lowest: never on the line
     if(k&&deg(T[lo])===deg(T[hi]))return;
-    s+=`<text class="hv htv" x="${f(Math.max(L+14,Math.min(W-R-14,tx(i))))}" y="${f(ty(T[i])+(k?11:-4))}" text-anchor="middle">${deg(T[i])}</text>`;
+    jobs.push([true,"htv",i,tx(i),ty(T[i])+(k?11:-4),deg(T[i]),tline]);
+  });
+  spans.forEach(([a,b])=>{  // and each day's own highest and lowest
+    let u=a,d=a;for(let i=a;i<=b;i++){if(T[i]>T[u])u=i;if(T[i]<T[d])d=i}
+    if(u!==hi)jobs.push([false,"htv",u,tx(u),ty(T[u])-4,deg(T[u]),tline]);
+    if(d!==lo&&deg(T[d])!==deg(T[u]))jobs.push([false,"htv",d,tx(d),ty(T[d])+11,deg(T[d]),tline]);
   });
   // the wind: from calm at the foot of its strip to the strongest hour at the top (the top never less than 10 on
   // the models' figure, so a still spell is not drawn as a gale); an hour with no wind figure is a gap
@@ -815,19 +856,31 @@ function drawHours(D){
   if(wi>=0){
     const wtop=Math.max(10,Wd[wi]),wy=v=>wy0+(1-v/wtop)*WH;let pen=false,d="";
     Wd.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?"L":"M")+f(tx(i))+" "+f(wy(v));pen=true});
-    s+=`<line class="hb" x1="${L}" x2="${W-R}" y1="${HH+0.5}" y2="${HH+0.5}"></line><path class="hwl" d="${d}"></path>`+
-      `<text class="hv hwv" x="${f(Math.max(L+12,Math.min(W-R-12,tx(wi))))}" y="${f(wy(Wd[wi])-4)}" text-anchor="middle">${wkm(Wd[wi])}</text>`+
-      WIND.replace("<svg ",`<svg class="hwi" x="${W-R+6}" y="${wy0+2}" width="12" height="12" `);
+    s+=`<line class="hb" x1="${L}" x2="${PW}" y1="${HH+0.5}" y2="${HH+0.5}"></line><path class="hwl" d="${d}"></path>`;
+    a+=WIND.replace("<svg ",`<svg class="hwi" x="6" y="${wy0+2}" width="12" height="12" `);
+    const wline=onLine(lineAt(Wd,wy));
+    [wi,...dayBest(Wd,1,wi)].forEach((i,k)=>jobs.push([!k,"hwv",i,tx(i),wy(Wd[i])-4,wkm(Wd[i]),wline]));
   }
+  const put=[];  // the week's own figures first, then the days'
+  jobs.filter(j=>j[0]).concat(jobs.filter(j=>!j[0])).forEach(([must,cls,i,x,y,text,inWay])=>{
+    const w=String(text).length*6.3+3,cx=Math.max(L+w/2+1,Math.min(PW-w/2-1,x)),b=[cx-w/2,y-9,cx+w/2,y+1];
+    if(!must){
+      if(put.some(p=>b[0]<p[2]+3&&p[0]<b[2]+3&&b[1]<p[3]+1&&p[1]<b[3]+1))return;
+      for(let px=b[0];px<=b[2];px+=1)if(inWay(px,b))return;
+    }
+    put.push(b);s+=`<text class="hv ${cls}" data-i="${i}" x="${f(cx)}" y="${f(y)}" text-anchor="middle">${text}</text>`;
+  });
   const every=slot*6>=22?6:12;
   H.forEach((x,i)=>{if(x.hr%every===0&&tx(i)>=L+7)s+=`<text class="htk" x="${f(tx(i))}" y="${HH+AX-3}" text-anchor="middle">${String(x.hr).padStart(2,"0")}</text>`});
   const said=`Forecast for each of the next ${N} hours at ${el.toLocaleString()} metres: a column for each hour's snow, a line for the temperature and a line for the wind. `+
     (peak==null?"No snow or rain. ":`Most in one hour: ${f1(hfall(H[peak]))} ${hwet(H[peak])?"mm of rain":"cm of snow"} at ${when(H[peak])}. `)+
     `Temperature: highest ${deg(T[hi])} at ${when(H[hi])}, lowest ${deg(T[lo])} at ${when(H[lo])}.`+
     (wi>=0?` Wind: strongest ${wkm(Wd[wi])} at ${when(H[wi])}.`:"");
-  box.innerHTML=`<svg width="${W}" height="${HH+AX}" viewBox="0 0 ${W} ${HH+AX}" role="img" aria-label="${said}">${s}</svg>`;
-  document.getElementById("hcap").innerHTML="Snow, temperature and wind · tap an hour"+(rain?` <i></i>rain, mm`:"");
+  sc.innerHTML=`<svg width="${PW}" height="${HH+AX}" viewBox="0 0 ${PW} ${HH+AX}" role="img" aria-label="${said}">${s}</svg>`;
+  ax.setAttribute("width",R);ax.setAttribute("height",HH+AX);ax.setAttribute("viewBox",`0 0 ${R} ${HH+AX}`);ax.innerHTML=a;
+  document.getElementById("hcap").innerHTML="Snow, temperature and wind · tap an hour"+(scrolls?" · scroll right":"")+(rain?` <i></i>rain, mm`:"");
   hgeo={L,slot,N};if(hpick!=null&&hpick>=N)hpick=null;
+  sc.scrollLeft=keep;hourEdges();
   markHour();sayHour(D);
 }
 
@@ -1390,14 +1443,21 @@ document.querySelectorAll(".toggle[data-mode]").forEach(b=>b.addEventListener("c
   if(current)drawDays(current);
 }));
 {
-  const box=document.getElementById("hours");
-  const at=ev=>{const g=box.querySelector("svg");if(!g||!hgeo)return;pickHour(Math.floor((ev.clientX-g.getBoundingClientRect().left-hgeo.L)/hgeo.slot))};
-  box.addEventListener("pointerdown",at);
-  box.addEventListener("pointermove",at);
+  const box=document.getElementById("hours"),sc=document.getElementById("hsc");
+  // a tap or a click picks the hour under it, and so does a mouse moved over the chart; a finger dragged scrolls
+  const at=ev=>{
+    const g=sc.querySelector("svg");if(!g||!hgeo)return;
+    const v=sc.getBoundingClientRect(),r=g.getBoundingClientRect();
+    if(ev.clientX<v.left||ev.clientX>v.right||ev.clientY>r.bottom)return;
+    pickHour(Math.floor((ev.clientX-r.left-hgeo.L)/hgeo.slot));
+  };
+  sc.addEventListener("click",at);
+  sc.addEventListener("pointermove",ev=>{if(ev.pointerType==="mouse")at(ev)});
+  sc.addEventListener("scroll",hourEdges,{passive:true});
   box.addEventListener("pointerleave",ev=>{if(ev.pointerType==="mouse")pickHour(null)});
   box.addEventListener("keydown",ev=>{
-    if(ev.key==="ArrowRight"){pickHour((hpick??-1)+1);ev.preventDefault()}
-    if(ev.key==="ArrowLeft"){pickHour((hpick??1)-1);ev.preventDefault()}
+    if(ev.key==="ArrowRight"){pickHour((hpick??-1)+1);hourInView();ev.preventDefault()}
+    if(ev.key==="ArrowLeft"){pickHour((hpick??1)-1);hourInView();ev.preventDefault()}
     if(ev.key==="Escape")pickHour(null);
   });
 }
