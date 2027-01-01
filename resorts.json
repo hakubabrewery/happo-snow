@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-01 13:30",
+ "collected": "2027-01-01 13:45",
  "resorts": [
   {
    "key": "happo",
@@ -700,7 +700,7 @@
    },
    "runs": {
     "link": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
-    "stamp": "2027-01-01 12:07",
+    "stamp": "2027-01-01 13:07",
     "stamp_kind": "updated",
     "items": [
      {
@@ -836,7 +836,7 @@
     ]
    },
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
-   "own_lift_time": "2027-01-01 12:07",
+   "own_lift_time": "2027-01-01 13:07",
    "lifts_hv_only": [],
    "lifts_hv_newer": []
   },
