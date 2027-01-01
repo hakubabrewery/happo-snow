@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-01 19:30",
+ "collected": "2027-01-01 19:32",
  "resorts": [
   {
    "key": "happo",
@@ -700,7 +700,7 @@
    },
    "runs": {
     "link": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
-    "stamp": "2027-01-01 18:07",
+    "stamp": "2027-01-01 19:07",
     "stamp_kind": "updated",
     "items": [
      {
@@ -836,7 +836,7 @@
     ]
    },
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
-   "own_lift_time": "2027-01-01 18:07",
+   "own_lift_time": "2027-01-01 19:07",
    "lifts_hv_only": [],
    "lifts_hv_newer": []
   },
@@ -1689,54 +1689,59 @@
     {
      "name": "1st Quad Lift",
      "name_ja": "第1クワッドリフト",
-     "state": "open",
-     "note": "[Weekdays] 9:00~16:00",
+     "state": "hours",
+     "note": "Hours ended 16:00 (its sites still say running)",
      "own": "open",
      "hv": "open",
-     "lead": "own"
+     "lead": "own",
+     "past": "16:00"
     },
     {
      "name": "2nd Pair Lift",
      "name_ja": "第2ペアリフト",
-     "state": "open",
-     "note": "[Weekdays] 8:30~16:00",
+     "state": "hours",
+     "note": "Hours ended 16:00 (its sites still say running)",
      "own": "open",
      "hv": "open",
-     "lead": "own"
+     "lead": "own",
+     "past": "16:00"
     },
     {
      "name": "5th Pair Lift",
      "name_ja": "第5ペアリフト",
-     "state": "open",
-     "note": "[Weekdays]9:00~16:00",
+     "state": "hours",
+     "note": "Hours ended 16:00 (its sites still say running)",
      "own": "open",
      "hv": "open",
-     "lead": "own"
+     "lead": "own",
+     "past": "16:00"
     },
     {
      "name": "6th Quad Lift",
      "name_ja": "第6クワッドリフト",
-     "state": "open",
-     "note": "[Weekday] 8:30~16:00",
+     "state": "hours",
+     "note": "Hours ended 16:00 (its sites still say running)",
      "own": "open",
      "hv": "open",
-     "lead": "own"
+     "lead": "own",
+     "past": "16:00"
     },
     {
      "name": "7th Pair Lift",
      "name_ja": "第7ペアリフト",
-     "state": "open",
-     "note": "[Weekdays] 9:00~15:30",
+     "state": "hours",
+     "note": "Hours ended 16:00 (its sites still say running)",
      "own": "open",
      "hv": "open",
-     "lead": "own"
+     "lead": "own",
+     "past": "16:00"
     }
    ],
    "counts": {
-    "open": 5,
+    "open": 0,
     "standby": 0,
     "hold": 0,
-    "hours": 0,
+    "hours": 5,
     "closed": 0
    },
    "runs": {
@@ -1837,29 +1842,32 @@
     {
      "name": "1st Pair Lift",
      "name_ja": "第1ペアリフト",
-     "state": "open",
-     "note": "",
+     "state": "hours",
+     "note": "Hours ended 16:00 (its sites still say running)",
      "own": "open",
      "hv": "open",
-     "lead": "own"
+     "lead": "own",
+     "past": "16:00"
     },
     {
      "name": "2nd Pair Lift",
      "name_ja": "第2ペアリフト",
-     "state": "open",
-     "note": "",
+     "state": "hours",
+     "note": "Hours ended 16:00 (its sites still say running)",
      "own": "open",
      "hv": "open",
-     "lead": "own"
+     "lead": "own",
+     "past": "16:00"
     },
     {
      "name": "3rd Pair Lift",
      "name_ja": "第3ペアリフト",
-     "state": "open",
-     "note": "",
+     "state": "hours",
+     "note": "Hours ended 15:50 (its sites still say running)",
      "own": "open",
      "hv": "open",
-     "lead": "own"
+     "lead": "own",
+     "past": "15:50"
     },
     {
      "name": "4th Pair Lift",
@@ -1882,18 +1890,19 @@
     {
      "name": "Snow escalator",
      "name_ja": "スノーエスカレーター",
-     "state": "open",
-     "note": "",
+     "state": "hours",
+     "note": "Hours ended 16:00 (its sites still say running)",
      "own": "open",
      "hv": "open",
-     "lead": "own"
+     "lead": "own",
+     "past": "16:00"
     }
    ],
    "counts": {
-    "open": 4,
+    "open": 0,
     "standby": 0,
     "hold": 0,
-    "hours": 0,
+    "hours": 4,
     "closed": 2
    },
    "runs": {
