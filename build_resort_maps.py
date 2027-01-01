@@ -82,7 +82,13 @@ LIFTS = {
         "ペアリフトLine-D": [383933117], "高速ペアリフトLine-E": [309911069],
     },
     "goryu": {
-        # The early-morning and night rows of the Toomi lifts are the same lines; only the daytime row is drawn.
+        # The early-morning and night rows of the Toomi lifts are the same lines as the daytime rows, so all of
+        # a lift's rows are tied to its line and the page draws the line in the state of whichever is running.
+        # (Until 1 January 2027 only the daytime row was tied; that evening the card said "1 running", the night
+        # row, with no running lift on the map. CEO: "Why does it say that one lift is running and the map
+        # shows none?")
+        "とおみスカイフォーリフト（早朝営業時）": [309911074], "とおみスカイフォーリフト（ナイター営業時）": [309911074],
+        "とおみ第2ペアリフト（ナイター営業時）": [309911073],
         "五竜テレキャビン": [309911071], "アルプス第1ペアリフト": [309911070], "アルプス第3ペアリフト": [309911081],
         "アルプス第2・第4ペアリフト": [309911080, 309911079], "とおみスカイフォーリフト": [309911074],
         "とおみ第1ペアリフト": [309911072], "とおみ第2ペアリフト": [309911073], "ミルキーフォーリフト": [309911076],

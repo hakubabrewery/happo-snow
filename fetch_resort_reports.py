@@ -1955,6 +1955,11 @@ MAP_MARKS = {
         # one row in the report, two lines on the map: way 309911080 is Alps No.2, way 309911079 is No.4
         "アルプス第2・第4ペアリフト": ("A2·4", "A2", "A4"),
         "とおみスカイフォーリフト": "SF", "とおみ第1ペアリフト": "T1", "とおみ第2ペアリフト": "T2",
+        # the early-morning and night rows of those two lifts: the same lines, so the same marks (the line is
+        # drawn in the state of whichever of its rows is running; CEO, 2027-01-01, in the evening with the
+        # night row running: "Why does it say that one lift is running and the map shows none?")
+        "とおみスカイフォーリフト（早朝営業時）": "SF", "とおみスカイフォーリフト（ナイター営業時）": "SF",
+        "とおみ第2ペアリフト（ナイター営業時）": "T2",
         "ミルキーフォーリフト": "M", "いいもり第1高速ペアリフト": "I1", "いいもり第6ペアリフト": "I6",
         "LAND ROVER コスモフォーリフト": "C",
     },
