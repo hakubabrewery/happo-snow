@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-01 09:30",
+ "collected": "2027-01-01 09:45",
  "resorts": [
   {
    "key": "happo",
@@ -97,7 +97,7 @@
      "name": "Grat Quad",
      "name_ja": "グラートクワッド",
      "state": "closed",
-     "note": "Bad weather"
+     "note": "悪天候のため終日運休"
     },
     {
      "name": "Usagidaira",
@@ -126,8 +126,8 @@
     {
      "name": "Shirakaba 1",
      "name_ja": "白樺第1ペア",
-     "state": "closed",
-     "note": "Not in its operating season"
+     "state": "open",
+     "note": ""
     },
     {
      "name": "Shirakaba 2",
@@ -167,10 +167,10 @@
     }
    ],
    "counts": {
-    "open": 13,
+    "open": 14,
     "standby": 0,
     "hours": 0,
-    "closed": 7
+    "closed": 6
    },
    "hv_weather_time": "2027-01-01 07:25",
    "figures_from": "https://www.happo-one.jp/",
@@ -440,7 +440,7 @@
      "name": "Pair Lift LineE (High-speed)",
      "name_ja": "高速ペアリフトLine-E",
      "state": "open",
-     "note": "(8:50am On time) Begin operation when the necessary checks have been completed.",
+     "note": "Due to strong winds, only guests returning to Hakuba Goryu may use this lift.",
      "own": "open",
      "hv": "open",
      "lead": "own"
@@ -592,11 +592,11 @@
     {
      "name": "Alps 2nd・4th Chair Lift",
      "name_ja": "アルプス第2・第4ペアリフト",
-     "state": "open",
+     "state": "closed",
      "note": "Alps 2nd lift only",
      "own": "open",
-     "hv": "open",
-     "lead": "own"
+     "hv": "closed",
+     "lead": "hv"
     },
     {
      "name": "Toomi Sky Four Lift",
@@ -690,10 +690,10 @@
     }
    ],
    "counts": {
-    "open": 10,
+    "open": 9,
     "standby": 0,
     "hours": 3,
-    "closed": 1
+    "closed": 2
    },
    "runs": {
     "link": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
@@ -835,7 +835,9 @@
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
    "own_lift_time": "2027-01-01 09:07",
    "lifts_hv_only": [],
-   "lifts_hv_newer": []
+   "lifts_hv_newer": [
+    "Alps 2nd・4th Chair Lift"
+   ]
   },
   {
    "key": "iwatake",
