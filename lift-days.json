@@ -296,7 +296,8 @@
     ["19:32", {"Alpen": "hours", "Skyline": "hours"}],
     ["20:00", {"Alpen": "hours", "Skyline": "hours"}],
     ["20:15", {"Alpen": "hours", "Skyline": "hours"}],
-    ["20:30", {"Alpen": "hours", "Skyline": "hours"}]
+    ["20:30", {"Alpen": "hours", "Skyline": "hours"}],
+    ["20:45", {"Alpen": "hours", "Skyline": "hours"}]
    ],
    "hakuba47": [
     ["06:30", {"Line C": "hours"}],
@@ -344,7 +345,8 @@
     ["19:32", {"Line C": "hours"}],
     ["20:00", {"Line C": "hours"}],
     ["20:15", {"Line C": "hours"}],
-    ["20:30", {"Line C": "hours"}]
+    ["20:30", {"Line C": "hours"}],
+    ["20:45", {"Line C": "hours"}]
    ],
    "goryu": [
     ["06:30", {"Gondola": "standby"}],
@@ -392,7 +394,8 @@
     ["19:32", {"Gondola": "hours"}],
     ["20:00", {"Gondola": "hours"}],
     ["20:15", {"Gondola": "hours"}],
-    ["20:30", {"Gondola": "hours"}]
+    ["20:30", {"Gondola": "hours"}],
+    ["20:45", {"Gondola": "hours"}]
    ],
    "tsugaike": [
     ["06:30", {"Tsuga 2": "hours"}],
@@ -440,7 +443,8 @@
     ["19:32", {"Tsuga 2": "hours"}],
     ["20:00", {"Tsuga 2": "hours"}],
     ["20:15", {"Tsuga 2": "hours"}],
-    ["20:30", {"Tsuga 2": "hours"}]
+    ["20:30", {"Tsuga 2": "hours"}],
+    ["20:45", {"Tsuga 2": "hours"}]
    ],
    "norikura": [
     ["06:30", {"Lift 10": "closed", "Lift 11": "closed"}, {"Lift 10": "Getting ready to open", "Lift 11": "Getting ready to open"}],
@@ -488,7 +492,8 @@
     ["19:32", {"Lift 10": "closed", "Lift 11": "closed"}, {"Lift 10": "Getting ready to open", "Lift 11": "Getting ready to open"}],
     ["20:00", {"Lift 10": "closed", "Lift 11": "closed"}, {"Lift 10": "Getting ready to open", "Lift 11": "Getting ready to open"}],
     ["20:15", {"Lift 10": "closed", "Lift 11": "closed"}, {"Lift 10": "Getting ready to open", "Lift 11": "Getting ready to open"}],
-    ["20:30", {"Lift 10": "closed", "Lift 11": "closed"}, {"Lift 10": "Getting ready to open", "Lift 11": "Getting ready to open"}]
+    ["20:30", {"Lift 10": "closed", "Lift 11": "closed"}, {"Lift 10": "Getting ready to open", "Lift 11": "Getting ready to open"}],
+    ["20:45", {"Lift 10": "closed", "Lift 11": "closed"}, {"Lift 10": "Getting ready to open", "Lift 11": "Getting ready to open"}]
    ],
    "cortina": [
     ["06:30", {"Lift 4": "hours", "Lift 5": "hours"}],
@@ -536,7 +541,8 @@
     ["19:32", {"Lift 4": "hours", "Lift 5": "hours"}],
     ["20:00", {"Lift 4": "hours", "Lift 5": "hours"}],
     ["20:15", {"Lift 4": "hours", "Lift 5": "hours"}],
-    ["20:30", {"Lift 4": "hours", "Lift 5": "hours"}]
+    ["20:30", {"Lift 4": "hours", "Lift 5": "hours"}],
+    ["20:45", {"Lift 4": "hours", "Lift 5": "hours"}]
    ]
   }
  }
