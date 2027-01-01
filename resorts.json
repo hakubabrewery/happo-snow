@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-01 12:30",
+ "collected": "2027-01-01 13:00",
  "resorts": [
   {
    "key": "happo",
@@ -35,13 +35,13 @@
     },
     {
      "area": "Gondola base station (770 m)",
-     "weather": "Cloudy",
-     "temp_c": 0,
-     "depth_cm": 65,
+     "weather": "Snow",
+     "temp_c": -5,
+     "depth_cm": 70,
      "new_cm": 0,
      "season_cm": null,
      "snow": "",
-     "time": "2027-01-01 07:11"
+     "time": "2027-01-01 12:48"
     }
    ],
    "lifts": [
@@ -1646,8 +1646,8 @@
     {
      "name": "Cortina 5th Pair Lift",
      "name_ja": "コルチナ第5ペアリフト",
-     "state": "open",
-     "note": ""
+     "state": "hours",
+     "note": "Bad weather"
     },
     {
      "name": "Cortina 6th Pair Lift",
@@ -1657,10 +1657,10 @@
     }
    ],
    "counts": {
-    "open": 6,
+    "open": 5,
     "standby": 0,
     "hold": 0,
-    "hours": 0,
+    "hours": 1,
     "closed": 0
    },
    "runs": null
