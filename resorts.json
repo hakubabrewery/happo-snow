@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-01 20:30",
+ "collected": "2027-01-01 21:15",
  "resorts": [
   {
    "key": "happo",
@@ -700,7 +700,7 @@
    },
    "runs": {
     "link": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
-    "stamp": "2027-01-01 20:07",
+    "stamp": "2027-01-01 21:07",
     "stamp_kind": "updated",
     "items": [
      {
@@ -836,7 +836,7 @@
     ]
    },
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
-   "own_lift_time": "2027-01-01 20:07",
+   "own_lift_time": "2027-01-01 21:07",
    "lifts_hv_only": [],
    "lifts_hv_newer": []
   },
@@ -1620,7 +1620,7 @@
     {
      "name": "Cortina 1st Pair Lift",
      "name_ja": "コルチナ第1ペアリフト",
-     "state": "open",
+     "state": "hours",
      "note": ""
     },
     {
@@ -1655,10 +1655,10 @@
     }
    ],
    "counts": {
-    "open": 1,
+    "open": 0,
     "standby": 0,
     "hold": 0,
-    "hours": 5,
+    "hours": 6,
     "closed": 0
    },
    "runs": null
