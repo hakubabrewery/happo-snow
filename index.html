@@ -68,7 +68,7 @@ header #stn{margin-top:8px;font-size:13.5px;line-height:1.45;color:var(--ink-2)}
 #stn b{color:var(--ink)}
 @media (prefers-reduced-motion:no-preference){.plot rect{transition:height .2s,y .2s}}
 .days{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;scrollbar-width:none}
-.days::-webkit-scrollbar,.hours::-webkit-scrollbar{display:none}
+.days::-webkit-scrollbar{display:none}
 .dc{flex:0 0 86px;scroll-snap-align:start;border-radius:var(--r-dc);padding:10px 3px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1px;font-variant-numeric:tabular-nums}
 .dc.thin{opacity:.62}
 .dc .dd{font-size:12.5px;font-weight:650}
@@ -106,36 +106,46 @@ header #stn{margin-top:8px;font-size:13.5px;line-height:1.45;color:var(--ink-2)}
 .avnote b{color:var(--ink);font-weight:600}
 .avnote a{color:var(--link,var(--s1))}
 td.why{text-align:left;white-space:normal;min-width:240px}
-.hours{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 8px;scrollbar-width:none}
-.hc{flex:0 0 46px;scroll-snap-align:start;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 0 6px;font-variant-numeric:tabular-nums;border-left:1px solid transparent;white-space:nowrap}
-.hc.nd{border-left-color:var(--axis)}
-.hc.night{background:var(--night,color-mix(in srgb,var(--ink) 4%,transparent))}
-.hc .hd{font-size:11px;font-weight:700;height:17px}
-.hc .hd.rs{visibility:hidden}
-.hc .hh{font-size:11px;color:var(--ink-2)}
-.hc svg.ic{width:22px;height:22px;margin:2px 0}
-.hc .ht{font-size:12.5px;font-weight:650}
-.hc .hs{font-size:11px;font-weight:700;color:var(--s1-text,var(--s1))}
-.hc .hs.rn{color:var(--s2-text,var(--s2))}
-.hc .hs.no{color:var(--ink-3,var(--ink-2));font-weight:400}
-.hc .hw{font-size:11px;color:var(--ink-2);display:flex;align-items:center;gap:2px}
-.hc .hw svg{width:11px;height:11px}
-.hc .hw.strong{color:var(--ink);font-weight:650}
+/* hour by hour: a column of snow for each hour and a line of the temperature under them, the format of the
+   Resorts Live chart of snow each hour */
+#hourly .hcap{font-size:12px;line-height:1.5;color:var(--ink-2);margin:-2px 0 8px}
+#hourly .hcap i{display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--s2);margin:0 4px 0 8px;font-style:normal}
+#hours{outline-offset:4px;border-radius:6px}
+#hours:focus-visible{outline:2px solid var(--s1)}
+#hours svg{display:block;overflow:visible;touch-action:pan-y;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+#hours text{font-family:var(--font);font-variant-numeric:tabular-nums}
+#hours .hdl{font-size:10px;font-weight:700;letter-spacing:.05em;fill:#c3d0e6}
+#hours .htk{font-size:10px;fill:var(--ink-2)}
+#hours .hv{font-size:10.5px;font-weight:700;fill:var(--ink)}
+#hours .hg{stroke:rgba(255,255,255,.09);stroke-width:1}
+#hours .hb{stroke:var(--axis);stroke-width:1}
+#hours .hday{stroke:#26344e;stroke-width:1}
+#hours .hnight{fill:var(--night,rgba(120,160,255,.05))}
+#hours .hbar{fill:var(--s1)}
+#hours .hbar.rn{fill:var(--s2)}
+#hours .hsel{fill:rgba(255,255,255,.1)}
+#hours .htl{fill:none;stroke:#ff8a70;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#hours .hz{stroke:rgba(255,255,255,.4);stroke-width:1;stroke-dasharray:3 3}
+#hread{display:flex;align-items:center;gap:8px;min-height:24px;margin-top:4px;font-size:12.5px;color:#c3d0e6;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+#hread b{color:#fff;font-weight:700}
+#hread svg.ic{width:20px;height:20px;flex:none;margin-right:-3px}
+#hread .hw{display:flex;align-items:center;gap:2px}
+#hread .hw svg{width:11px;height:11px}
+#hread .hw.strong{color:#fff;font-weight:650}
 /* the level-5 (Extreme) pill is near-black: give it an edge wherever it sits */
 [style*="#231f20"]{box-shadow:inset 0 0 0 1px var(--x5edge,rgba(255,255,255,.55))}
-@media(min-width:900px){.hours{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));row-gap:12px;overflow:visible;padding:0}.hc .hd.rs{visibility:visible}}
 @media(min-width:900px){.days{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));overflow:visible;padding:0;row-gap:8px;column-gap:6px}.navs{display:none}}
 [hidden]{display:none!important}
 @media(max-width:899px){
-  #weather,#hourly{position:relative}
-  #weather h2,#hourly h2{padding-right:92px}
-  #weather .navs,#hourly .navs{position:absolute;top:14px;right:12px;margin:0}
+  #weather{position:relative}
+  #weather h2{padding-right:92px}
+  #weather .navs{position:absolute;top:14px;right:12px;margin:0}
   .navs button{width:38px;height:38px}
 }
 @media(max-width:560px){#wsvg text.day{font-size:10px}}
 @media(max-width:899px){
-  #weather h2,#hourly h2{min-height:42px;padding-top:6px}
-  #weather .navs,#hourly .navs{top:14px}
+  #weather h2{min-height:42px;padding-top:6px}
+  #weather .navs{top:14px}
 }
 .card h2{text-wrap:balance}
 #hourly h2{text-wrap:wrap}
@@ -185,8 +195,6 @@ header p{color:#e3ebf8;font-size:16px;font-weight:500;line-height:1.4}
 .dc .td.hot .tk,.dc .td.hot .tv,.dc .td.hot .tv b{color:#041226}
 .navs button{background:rgba(255,255,255,.07);border:0;color:#eef4ff}
 .navs button:hover{background:rgba(255,255,255,.12)}
-.hc.nd{border-left-color:#26344e}
-.hc .hd{text-transform:uppercase;letter-spacing:.05em;font-size:10px;color:#c3d0e6}
 .legend{color:#a9b7cf}
 .note b{color:#dfe8f7}
 summary::marker{color:#647592}
@@ -265,8 +273,9 @@ a.toggle{display:flex;align-items:center;justify-content:center;text-decoration:
 
 <section class="card" id="hourly" hidden>
   <h2 id="htitle">Hour by hour</h2>
-  <div class="navs"><button id="hprev" aria-label="Earlier hours">‹</button><button id="hnext" aria-label="Later hours">›</button></div>
-  <div class="hours" id="hours" tabindex="0" aria-label="Hourly weather, scroll sideways"></div>
+  <div class="hcap" id="hcap"></div>
+  <div id="hours" tabindex="0" aria-label="Hourly weather: the arrow keys move from hour to hour"></div>
+  <div id="hread" aria-live="polite"></div>
 </section>
 
 <section class="card" id="daily">
@@ -716,22 +725,93 @@ function hwx(x){
   return x.day?["part","Sunny spells"]:["partn","Clear spells"];
 }
 const f1=v=>v>=9.95?String(Math.round(v)):v.toFixed(1);
+// Drawn as a chart, not a strip of 72 cards to scroll through (CEO, 1 Jan 2027, with a picture of the cards: "I think
+// this should be the same format as the previous piece we worked on", which was the Resorts Live chart of snow each
+// hour with a line of Hakuba's temperature). So: a thin column for each hour's snow (orange, and in mm, for an hour of
+// rain with no snow, as on the day cards), the heaviest hour carrying its figure; under them the temperature as a
+// line on a scale of its own, its highest and lowest hours carrying theirs and 0 degrees dashed when it is crossed;
+// nights shaded and days ruled off. Everything a card said (the symbol, the weather in words, snow or rain, the
+// temperature, the wind) is on the line under the chart: for the first hour, or for the hour tapped, pointed at,
+// dragged to, or reached with the arrow keys. The figures and the rules for them are the cards' own.
+let hpick=null,hgeo=null;  // the hour picked on the chart (null: none, so the first hour is said); where its columns are
+const hfall=x=>x.snow>=0.15?x.snow:x.rain>=0.15?x.rain:0, hwet=x=>x.snow<0.15&&x.rain>=0.15;
+function sayHour(D){
+  const H=D.hours||[],x=H[hpick??0],out=document.getElementById("hread");
+  if(!x){out.innerHTML="";return}
+  const[k,label]=hwx(x),strong=x.wind!=null&&x.wind>=18;
+  const fall=x.snow>=0.15?` <b>${f1(x.snow)} cm</b>`:x.rain>=0.15?` <b>${f1(x.rain)} mm</b>`:"";
+  out.innerHTML=`<span>${dlab(x.t.slice(0,10))} <b>${x.t.slice(11,16)}</b></span>`+
+    `<svg class="ic" viewBox="0 0 32 32" aria-hidden="true">${ICON[k]}</svg><span>${label}${fall}</span>`+
+    `<span><b>${deg(x.tempS??x.temp)}</b></span>`+
+    `<span class="hw${strong?" strong":""}">${WIND}${x.wind==null?"–":wkm(x.wind)}</span>`;
+}
+function markHour(){
+  const g=document.querySelector("#hours .hsel");if(!g||!hgeo)return;
+  if(hpick==null)g.setAttribute("visibility","hidden");
+  else{g.setAttribute("x",(hgeo.L+hpick*hgeo.slot).toFixed(1));g.setAttribute("visibility","visible")}
+}
+function pickHour(i){
+  if(!current||!hgeo)return;
+  hpick=i==null?null:Math.max(0,Math.min(hgeo.N-1,i));
+  markHour();sayHour(current);
+}
 function drawHours(D){
   const sec=document.getElementById("hourly"),H=D.hours||[];
   sec.hidden=!H.length;if(!H.length)return;
   document.getElementById("htitle").textContent=`Hour by hour at ${el.toLocaleString()} m, next ${H.length} hours`;
-  document.getElementById("hours").innerHTML=H.map((x,i)=>{
-    const[k,label]=hwx(x),d=x.t.slice(0,10),strong=x.wind!=null&&x.wind>=18;
-    const newDay=x.hr===0&&i>0,showDay=i===0||x.hr===0,rowStart=!showDay&&i%24===0;
-    const fall=x.snow>=0.15?`<div class="hs">${f1(x.snow)} cm</div>`:x.rain>=0.15?`<div class="hs rn">${f1(x.rain)} mm</div>`:`<div class="hs no">–</div>`;
-    return `<div class="hc${newDay?" nd":""}${x.day?"":" night"}" title="${dlong(d)} ${x.t.slice(11,16)}: ${label}">`+
-      `<div class="hd${rowStart?" rs":""}">${showDay||rowStart?dlab(d):""}</div>`+
-      `<div class="hh">${x.t.slice(11,16)}</div>`+
-      `<svg class="ic" viewBox="0 0 32 32" role="img" aria-label="${label}">${ICON[k]}</svg>`+
-      `<div class="ht">${deg(x.tempS??x.temp)}</div>`+fall+
-      `<div class="hw${strong?" strong":""}">${WIND}${x.wind==null?"–":wkm(x.wind)}</div>`+
-      `</div>`;
-  }).join("");
+  const box=document.getElementById("hours"),N=H.length;
+  const W=Math.max(240,Math.floor(box.clientWidth||300)),L=0,R=30,DH=15,PAD=13,PH=34,TP=14,TH=22,TB=12,AX=14;
+  const slot=(W-L-R)/N,bw=Math.max(1.5,Math.min(24,slot-(slot>=6?2:1))),f=v=>(Math.round(v*10)/10).toString();
+  const top=Math.max(0,...H.map(hfall)),cap=top<=1?1:top<=2?2:top<10?Math.ceil(top/2)*2:Math.ceil(top/5)*5;
+  const yt=DH+PAD,yb=yt+PH,ty0=yb+TP,HH=ty0+TH+TB,when=x=>dlab(x.t.slice(0,10))+" "+x.t.slice(11,16);
+  let s="",peak=null,rain=false;
+  for(let i=0;i<N;i++)if(!H[i].day){  // nights
+    let j=i;while(j+1<N&&!H[j+1].day)j++;
+    s+=`<rect class="hnight" x="${f(L+i*slot)}" y="${DH}" width="${f((j-i+1)*slot)}" height="${HH-DH}"></rect>`;i=j;
+  }
+  s+=`<rect class="hsel" x="0" y="${DH}" width="${f(slot)}" height="${HH-DH}" visibility="hidden"></rect>`;
+  H.forEach((x,i)=>{  // days
+    if(i>0&&x.hr!==0)return;
+    let j=i+1;while(j<N&&H[j].hr!==0)j++;
+    if(i>0)s+=`<line class="hday" x1="${f(L+i*slot)}" x2="${f(L+i*slot)}" y1="2" y2="${HH}"></line>`;
+    if((j-i)*slot>=36)s+=`<text class="hdl" x="${f(L+i*slot+(i>0?4:0))}" y="10">${dlab(x.t.slice(0,10)).toUpperCase()}</text>`;
+  });
+  s+=`<line class="hg" x1="${L}" x2="${W-R}" y1="${yt+0.5}" y2="${yt+0.5}"></line>`+
+    `<text class="htk" x="${W}" y="${yt+4}" text-anchor="end">${cap} cm</text>`+
+    `<line class="hb" x1="${L}" x2="${W-R}" y1="${yb+0.5}" y2="${yb+0.5}"></line>`;
+  H.forEach((x,i)=>{  // snow (or rain) each hour
+    const v=hfall(x);if(!(v>0))return;
+    const h=Math.max(2,Math.min(1,v/cap)*PH),x0=L+i*slot+(slot-bw)/2,c=Math.min(2,bw/2,h);
+    s+=`<path class="hbar${hwet(x)?" rn":""}" data-i="${i}" d="M${f(x0)} ${yb}V${f(yb-h+c)}Q${f(x0)} ${f(yb-h)} ${f(x0+c)} ${f(yb-h)}H${f(x0+bw-c)}Q${f(x0+bw)} ${f(yb-h)} ${f(x0+bw)} ${f(yb-h+c)}V${yb}Z"></path>`;
+    if(hwet(x))rain=true;
+    if(peak==null||v>hfall(H[peak]))peak=i;
+  });
+  if(peak!=null){  // the figure on the heaviest hour only
+    const v=hfall(H[peak]),h=Math.max(2,Math.min(1,v/cap)*PH);
+    s+=`<text class="hv" x="${f(Math.max(L+12,Math.min(W-R-12,L+(peak+0.5)*slot)))}" y="${f(yb-h-3)}" text-anchor="middle">${f1(v)}</text>`;
+  }
+  // the temperature: its own scale, the highest and lowest hours at the top and bottom of the strip (never less
+  // than four degrees apart, so a steady night is not drawn as a swing)
+  const T=H.map(x=>x.tempS??x.temp);let hi=0,lo=0;
+  T.forEach((v,i)=>{if(v>=T[hi])hi=i;if(v<=T[lo])lo=i});
+  let tmax=T[hi],tmin=T[lo];if(tmax-tmin<4){tmax=(T[hi]+T[lo])/2+2;tmin=tmax-4}
+  const ty=v=>ty0+(tmax-v)/(tmax-tmin)*TH,tx=i=>L+(i+0.5)*slot;
+  if(T[lo]<=0&&T[hi]>=0)s+=`<line class="hz" x1="${L}" x2="${W-R}" y1="${f(ty(0))}" y2="${f(ty(0))}"></line>`+
+    `<text class="htk" x="${W-R+5}" y="${f(ty(0)+3.5)}">0°</text>`;
+  s+=`<path class="htl" d="${T.map((v,i)=>(i?"L":"M")+f(tx(i))+" "+f(ty(v))).join("")}"></path>`;
+  [hi,lo].forEach((i,k)=>{  // above the highest, below the lowest: never on the line
+    if(k&&deg(T[lo])===deg(T[hi]))return;
+    s+=`<text class="hv htv" x="${f(Math.max(L+14,Math.min(W-R-14,tx(i))))}" y="${f(ty(T[i])+(k?11:-4))}" text-anchor="middle">${deg(T[i])}</text>`;
+  });
+  const every=slot*6>=22?6:12;
+  H.forEach((x,i)=>{if(x.hr%every===0&&tx(i)>=L+7)s+=`<text class="htk" x="${f(tx(i))}" y="${HH+AX-3}" text-anchor="middle">${String(x.hr).padStart(2,"0")}</text>`});
+  const said=`Forecast for each of the next ${N} hours at ${el.toLocaleString()} metres: a column for each hour's snow and a line for the temperature. `+
+    (peak==null?"No snow or rain. ":`Most in one hour: ${f1(hfall(H[peak]))} ${hwet(H[peak])?"mm of rain":"cm of snow"} at ${when(H[peak])}. `)+
+    `Temperature: highest ${deg(T[hi])} at ${when(H[hi])}, lowest ${deg(T[lo])} at ${when(H[lo])}.`;
+  box.innerHTML=`<svg width="${W}" height="${HH+AX}" viewBox="0 0 ${W} ${HH+AX}" role="img" aria-label="${said}">${s}</svg>`;
+  document.getElementById("hcap").innerHTML="Snow and temperature · tap an hour"+(rain?` <i></i>rain, mm`:"");
+  hgeo={L,slot,N};if(hpick!=null&&hpick>=N)hpick=null;
+  markHour();sayHour(D);
 }
 
 function partBars(x,top){
@@ -1292,7 +1372,19 @@ document.querySelectorAll(".toggle[data-mode]").forEach(b=>b.addEventListener("c
   document.querySelectorAll(".toggle[data-mode]").forEach(c=>c.setAttribute("aria-pressed",String(c===b)));
   if(current)drawDays(current);
 }));
-for(const[id,prev,next]of[["days","dprev","dnext"],["hours","hprev","hnext"]]){
+{
+  const box=document.getElementById("hours");
+  const at=ev=>{const g=box.querySelector("svg");if(!g||!hgeo)return;pickHour(Math.floor((ev.clientX-g.getBoundingClientRect().left-hgeo.L)/hgeo.slot))};
+  box.addEventListener("pointerdown",at);
+  box.addEventListener("pointermove",at);
+  box.addEventListener("pointerleave",ev=>{if(ev.pointerType==="mouse")pickHour(null)});
+  box.addEventListener("keydown",ev=>{
+    if(ev.key==="ArrowRight"){pickHour((hpick??-1)+1);ev.preventDefault()}
+    if(ev.key==="ArrowLeft"){pickHour((hpick??1)-1);ev.preventDefault()}
+    if(ev.key==="Escape")pickHour(null);
+  });
+}
+for(const[id,prev,next]of[["days","dprev","dnext"]]){
   const box=document.getElementById(id),stepBy=dir=>box.scrollBy({left:dir*Math.max(112,box.clientWidth-112),behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
   document.getElementById(prev).addEventListener("click",()=>stepBy(-1));
   document.getElementById(next).addEventListener("click",()=>stepBy(1));
