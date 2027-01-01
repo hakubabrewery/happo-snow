@@ -21,7 +21,12 @@
 // widget, a small chart of the seven days after the three shown. Bars are mid-mountain's new snow each day,
 // with the cm beside them; the line is mid-mountain's high each day, and a dashed line named "0°" marks where
 // 0 degrees is (CEO, 1 Jan 2027: "on the widget's temperature line for the week ahead forecast, please mark
-// where 0 degrees is").
+// where 0 degrees is"). Each day's cm is written in its own column, inside the bar where the bar is tall
+// enough and above it where it is not, and under the bar is the day with its date, "Sat 2" (CEO, 1 Jan 2027:
+// "the snow depths underneath the chart at the bottom, the bar chart, the snow depths should actually be
+// written in the actual column that the snow depth goes up, sometimes inside the actual bar itself and
+// sometimes above the top of it. And then next to the day of the week it should be the actual date of the
+// month." Until then the row under the bars read "Sat 12": the day, then the cm.)
 //
 // The village now (CEO, 1 Jan 2027: "Add a live temperature from the village weather station to the widget,
 // please. Just small." and then "and add 24-hour fresh snow fallen in the village, please."): on the top line
@@ -458,12 +463,17 @@ function wideWidth() {
 
 // The chart of the week after, as a picture W by H points. On the left, what it shows. Then a slot for each day:
 // a bar for the new snow at mid-mountain (blue from 10 cm, pale when it rests on fewer than five models, as the
-// page's pale cards do), and under it the day and the cm ("rain" for 2 mm or more of rain and no snow, a dash
-// under 1 cm). The line across the bars joins each day's high. Its scale runs from the coldest high of the week
+// page's pale cards do), with its cm in the column ("rain" for 2 mm or more of rain and no snow, a dash under
+// 1 cm), and under it the day and its date. The cm is inside the bar, at its top, in dark letters, when the bar
+// is 11 points high or more, and otherwise just above it in the bar's colour. If the line of highs or the 0
+// degrees line would run through it there, it moves: above the bar, to the foot of a tall bar, or just over the
+// line, whichever is clear; if none is, it is written on a small patch the colour of what is behind it. The
+// line across the bars joins each day's high. Its scale runs from the coldest high of the week
 // to the warmest, both named on the left, and always takes in 0 degrees: a dashed line across the chart marks
 // 0, with "0°" at its right-hand end, in the gap after the last day's bar. So in a week that stays below
 // freezing the dashed line is at the top and the highs run under it.
 let chartProblem = null;  // why the chart could not be drawn, for the test page
+const weekFigures = [];   // where each day's cm was written on the chart, for the test page
 function drawWeek(week, W, H) {
   const c = new DrawContext();
   c.size = new Size(W, H); c.opaque = false; c.respectScreenScale = true;
@@ -481,25 +491,23 @@ function drawWeek(week, W, H) {
   // the ground line
   c.setFillColor(new Color("#ffffff", 0.25));
   c.fillRect(new Rect(LEFT, bot - 0.5, W - LEFT, 0.5));
-  // the bars, and under each its day and cm
-  const scale = Math.max(20, ...week.map(x => x.med || 0));
-  week.forEach((x, i) => {
+  // the bars, and under each its day and date
+  const scale = Math.max(20, ...week.map(x => x.med || 0)), BAR = 16, FIG = 10, INSIDE = new Color("#0a1c33");
+  const cols = week.map((x, i) => {
     const x0 = LEFT + i * slot, thin = x.n < 5, snow = x.med >= 1, rain = !snow && x.rain >= 2;
     const colour = rain ? ORANGE : !snow ? DIM : new Color(x.med >= 10 ? "#8fd8ff" : "#ffffff", thin ? 0.55 : 1);
     const h = snow ? Math.max(1.5, x.med / scale * (P - 1)) : rain ? 1.5 : 0;
-    if (h) { c.setFillColor(colour); c.fillRect(new Rect(x0 + slot / 2 - 7, bot - h, 14, h)); }
-    const half = slot / 2 + (rain ? -3 : 1);  // "Mon" ends and the cm begins just right of the slot's middle
-    c.setTextAlignedRight(); c.setFont(Font.systemFont(8)); c.setTextColor(SOFT);
-    c.drawTextInRect(dayLabel(x.d).slice(0, 3), new Rect(x0, bot + 0.5, half, ROW));
-    c.setTextAlignedLeft(); c.setFont(Font.semiboldRoundedSystemFont(8.5)); c.setTextColor(colour);
-    c.drawTextInRect(snow ? String(Math.round(x.med)) : rain ? "rain" : "–", new Rect(x0 + half + 2.5, bot, slot - half - 2.5, ROW));
+    if (h) { c.setFillColor(colour); c.fillRect(new Rect(x0 + slot / 2 - BAR / 2, bot - h, BAR, h)); }
+    c.setTextAlignedCenter(); c.setFont(Font.systemFont(8)); c.setTextColor(SOFT);
+    c.drawTextInRect(dayLabel(x.d), new Rect(x0, bot + 0.5, slot, ROW));
+    return { x0, h, snow, colour, word: snow ? String(Math.round(x.med)) : rain ? "rain" : "–" };
   });
   // the highs: where 0 degrees is, then the line and a dot for each day
   const lo0 = temps.length ? Math.min(tLo, 0) : 0, hi0 = temps.length ? Math.max(tHi, 0) : 0;
   const span = Math.max(3, hi0 - lo0), mid = (hi0 + lo0) / 2;
   const ty = t => top + 2 + (mid + span / 2 - t) / span * (P - 4);
+  const y0 = temps.length ? ty(0) : null, LAB = 11;  // "0°" takes the last 11 points
   if (temps.length) {
-    const y0 = ty(0), LAB = 11;  // "0°" takes the last 11 points; the last bar ends 11 or more short of the edge
     c.setFillColor(new Color("#ffffff", 0.6));
     for (let x = LEFT; x < W - LAB - 2; x += 5) c.fillRect(new Rect(x, y0 - 0.4, 2.5, 0.8));
     c.setTextAlignedRight(); c.setFont(Font.mediumSystemFont(8)); c.setTextColor(WHITE);
@@ -513,6 +521,41 @@ function drawWeek(week, W, H) {
   }
   c.setFillColor(TEMP_LINE);
   pts.forEach(q => c.fillEllipse(new Rect(q.x - 1.5, q.y - 1.5, 3, 3)));
+  // each day's cm, in its column. A figure's box is FIG high and its letters fill the box from 1.5 to 9 down.
+  const lineAt = x => {  // how far down the line of highs is at x, or null where there is none
+    for (let k = 0; k + 1 < pts.length; k++) {
+      const a = pts[k], b = pts[k + 1];
+      if (x >= a.x && x <= b.x) return a.y + (b.y - a.y) * (x - a.x) / (b.x - a.x);
+    }
+    const near = pts.find(q => Math.abs(q.x - x) <= 3);
+    return near ? near.y : null;
+  };
+  c.setTextAlignedCenter(); c.setFont(Font.semiboldRoundedSystemFont(8.5));
+  cols.forEach((col, i) => {
+    const cx = col.x0 + slot / 2, half = col.word.length * 2.75 + 1;
+    const ys = [cx - half, cx, cx + half].map(lineAt).filter(v => v != null);
+    const zero = i === cols.length - 1 ? 6 : 1.5;  // the last column's figure also keeps clear of "0°" itself
+    const inWay = y => (ys.length && y + 1.5 < Math.max(...ys) + 2.5 && y + 9 > Math.min(...ys) - 2.5 ? 2 : 0) +
+      (y0 != null && y + 1.5 < y0 + zero && y + 9 > y0 - zero ? 1 : 0);
+    const spots = [];  // [how far down the box starts, is it inside the bar], the first choice first
+    if (col.snow && col.h >= 11) spots.push([bot - col.h + 0.5, true]);
+    if (bot - col.h - FIG >= 0) spots.push([bot - col.h - FIG, false]);
+    if (col.snow && col.h >= 22) spots.push([bot - FIG - 0.5, true]);
+    if (ys.length) {  // just over the line, if that is still close above the bar
+      const y = Math.min(...ys) - 2.5 - 9.5;
+      if (y >= 0 && y + FIG <= bot - col.h && y + FIG >= bot - col.h - 14) spots.push([y, false]);
+    }
+    if (!spots.length) spots.push([Math.max(0, bot - col.h - FIG), false]);
+    const best = spots.reduce((a, b) => inWay(b[0]) < inWay(a[0]) ? b : a);
+    if (inWay(best[0])) {  // nowhere clear: the figure is written on a patch, so no line runs through its letters
+      const wide = Math.min(col.word.length * 5.5 + 3, best[1] ? BAR : slot), patch = new Rect(cx - wide / 2, best[0] + 1.5, wide, 8);
+      c.setFillColor(new Color("#0c2240", best[1] ? 1 : 0.9)); c.fillRect(patch);
+      if (best[1]) { c.setFillColor(col.colour); c.fillRect(patch); }
+    }
+    c.setTextColor(best[1] ? INSIDE : col.colour);
+    c.drawTextInRect(col.word, new Rect(col.x0, best[0], slot, FIG));
+    weekFigures.push({ word: col.word, inside: best[1], y: Math.round(best[0] * 10) / 10, bar: Math.round(col.h * 10) / 10, inWay: inWay(best[0]) });
+  });
   return c.getImage();
 }
 
