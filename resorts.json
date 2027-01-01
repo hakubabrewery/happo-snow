@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-01 12:03",
+ "collected": "2027-01-01 12:15",
  "resorts": [
   {
    "key": "happo",
@@ -1821,14 +1821,14 @@
    "site": "http://www.jiigatake.com/",
    "source": "https://www.hakubavalley.com/weather/detail_jiigatake/",
    "ok": true,
-   "weather_time": "2027-01-01 11:08",
-   "lift_time": "2027-01-01 11:08",
+   "weather_time": "2027-01-01 12:08",
+   "lift_time": "2027-01-01 12:08",
    "today": true,
    "areas": [
     {
      "area": "Base",
      "weather": "Snow",
-     "temp_c": -2,
+     "temp_c": -3,
      "depth_cm": 60,
      "new_cm": null,
      "season_cm": 30,
