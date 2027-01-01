@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-01 14:00",
+ "collected": "2027-01-01 14:15",
  "resorts": [
   {
    "key": "happo",
@@ -1286,9 +1286,9 @@
     {
      "name": "Tsugaike Central Triple",
      "name_ja": "栂池中央トリプルチェアリフト",
-     "state": "standby",
+     "state": "open",
      "note": "",
-     "own": "standby",
+     "own": "open",
      "hv": "open",
      "lead": "own"
     },
@@ -1321,15 +1321,15 @@
     }
    ],
    "counts": {
-    "open": 9,
-    "standby": 2,
+    "open": 10,
+    "standby": 1,
     "hold": 0,
     "hours": 0,
     "closed": 6
    },
    "runs": {
     "link": "https://www.tsugaike.gr.jp/",
-    "stamp": "2027-01-01 13:17",
+    "stamp": "2027-01-01 14:02",
     "stamp_kind": "last changed",
     "items": [
      {
@@ -1420,7 +1420,7 @@
     ]
    },
    "lifts_from": "https://www.tsugaike.gr.jp/",
-   "own_lift_time": "2027-01-01 13:17",
+   "own_lift_time": "2027-01-01 14:02",
    "lifts_hv_only": [
     "Tsuga No.1 Pair"
    ],
