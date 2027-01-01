@@ -59,6 +59,11 @@ up too much space on the page, please make a way to make them smaller.") They ar
 of figures, a row for each station and a column for each period, with the snow lying on the ground
 ("Depth") as a last column and Hakuba's temperature on one line above. The bars added nothing the figures do not say.
 
+The chart of snow each hour also carries Hakuba's temperature (CEO, 2027-01-01: "Add a line of the
+Hakuba temperature on the hour by hour snowfall graph."). It is a line in a strip of its own under the
+two rows of columns, on the same hours, and not drawn through the columns: degrees and centimetres on
+one scale would make the line's height against the columns look like it meant something.
+
 Little text (CEO, 2027-01-01, with a picture of an open card full of paragraphs: "there is way too
 much text all over this page. Please reduce it by a lot."). A card says what was measured and where
 each thing is from in a few words; how the page is made, and what its figures do and do not mean, is
@@ -1277,6 +1282,8 @@ tr.closed td:first-child{color:var(--ink-2)}
 .sthours .hb{stroke:var(--axis);stroke-width:1}
 .sthours .hbar{fill:var(--s1)}
 .sthours .hsel{fill:rgba(255,255,255,.08)}
+.sthours .htl{fill:none;stroke:#ff8a70;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.sthours .hz{stroke:rgba(255,255,255,.4);stroke-width:1;stroke-dasharray:3 3}
 .sthours .hh{cursor:pointer}
 .sthours .hread{font-size:12.5px;color:#c3d0e6;font-variant-numeric:tabular-nums;min-height:19px}
 .sthours .hread b{color:#fff;font-weight:700}
@@ -1543,6 +1550,16 @@ STATION_PAGE = "https://www.jma.go.jp/bosai/amedas/#amdno=%s&format=table1h&elem
 # the page: the hour under a column is the hour its snow fell up to. Only two columns in a row carry
 # their figure, the newest hour and the heaviest hour; the line under the chart gives the newest hour
 # in words, and the hour of any column that is tapped or pointed at.
+#
+# Hakuba's temperature (CEO, 2027-01-01: "Add a line of the Hakuba temperature on the hour by hour
+# snowfall graph."): the station's reading every ten minutes, from the same nine files, as a line in a
+# strip under the two rows. A reading sits where its time falls under the columns' hours, so the reading
+# on the hour is over the middle of that hour's column: the line starts over the middle of the first
+# column, clear of the station's name, and runs on to the newest reading, up to half an hour after the
+# last column. Its scale is its own: the highest and lowest readings are at the
+# top and bottom of the strip (at least two degrees apart, so a steady night is not drawn as a storm) and
+# each carries its figure; 0 degrees is a dashed line when the readings cross it. A break of more than
+# twenty minutes in the readings is left as a gap.
 STATION_SCRIPT = r"""
 (function () {
   var BASE = 'https://www.jma.go.jp/bosai/amedas/data/';
@@ -1603,14 +1620,32 @@ STATION_SCRIPT = r"""
     });
   }
   // The snow in each of the 24 hours to `end`, oldest first: whole cm, or null where there is no good reading.
-  function hourly(code, end) {
+  function dayfiles(code, end) {  // every reading in the nine three-hour files that cover the 24 hours to `end`
     var jobs = [], k;
     for (k = 0; k < 9; k++) {
       jobs.push(block(code, new Date(end.getTime() - k * 3 * 3600e3)).then(null, function () { return null; }));
     }
     return Promise.all(jobs).then(function (files) {
-      var all = {}, out = [], h, name, x;
+      var all = {}, name;
       files.forEach(function (f) { if (f) { for (name in f) { all[name] = f[name]; } } });
+      return all;
+    });
+  }
+  // The temperature every ten minutes from 24 hours before `end` to half an hour after it, oldest first:
+  // [minutes after the start of the 24 hours, degrees]. Only good readings.
+  function temps(code, end) {
+    return dayfiles(code, end).then(function (all) {
+      var out = [], m, x;
+      for (m = 0; m <= 147; m++) {
+        x = read(all[key(new Date(end.getTime() - (144 - m) * 600e3))], 'temp');
+        if (x && !x.short) { out.push([m * 10, x.n]); }
+      }
+      return out;
+    });
+  }
+  function hourly(code, end) {
+    return dayfiles(code, end).then(function (all) {
+      var out = [], h, x;
       for (h = 23; h >= 0; h--) {
         x = read(all[key(new Date(end.getTime() - h * 3600e3))], 'snow1h');
         out.push(x && !x.short ? x.n : null);
@@ -1627,6 +1662,7 @@ STATION_SCRIPT = r"""
       ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getUTCMonth()];
   }
   function cm(x) { return x ? (x.short ? 'at least ' : '') + x.n + ' cm' : '\u2013'; }
+  function deg(v) { return v.toFixed(1).replace('-', '\u2212') + '\u00b0'; }
   var temp = document.getElementById('sttemp');
   function failed(el) {  // its figures stay as dashes
     el.className = 'stn off';
@@ -1638,8 +1674,9 @@ STATION_SCRIPT = r"""
   function say(j) {  // under the chart: the hour of column j, in words
     var to = new Date(shown.end.getTime() - (N - 1 - j) * 3600e3), from = new Date(to.getTime() - 3600e3);
     hours.querySelector('.hread').innerHTML = hhmm(from) + ' to ' + clock(to) + ': ' + shown.rows.map(function (r) {
-      var n = r.hours ? r.hours[j] : null;
-      return r.name + ' ' + (n === null ? 'no reading' : '<b>' + n + ' cm</b>');
+      var n = r.hours ? r.hours[j] : null, c = r.at ? r.at[(j + 1) * 60] : undefined;  // c: the reading on the hour
+      return r.name + ' ' + (n === null ? 'no reading' : '<b>' + n + ' cm</b>') +
+        (c === undefined ? '' : ', <b>' + deg(c) + '</b>');
     }).join(' \u00b7 ');
   }
   function drawHours() {
@@ -1647,7 +1684,9 @@ STATION_SCRIPT = r"""
     var W = Math.max(220, Math.floor(plot.clientWidth || 300)), L = 48, R = 30, RH = 38, PAD = 13, AX = 14;
     var slot = (W - L - R) / N, bw = Math.max(2, Math.min(24, slot - 2)), ph = RH - PAD;
     var cap = shown.top <= 2 ? 2 : shown.top < 10 ? Math.ceil(shown.top / 2) * 2 : Math.ceil(shown.top / 5) * 5;
-    var H = shown.rows.length * RH + AX, every = slot * 3 >= 20 ? 3 : 6, s = [], said = [], j, t;
+    var SH = shown.rows.length * RH, TP = 14, TH = 20, TB = 12, trow = null;  // the temperature strip
+    shown.rows.forEach(function (r) { if (r.temps && r.temps.length > 5) { trow = r; } });
+    var H = SH + (trow ? TP + TH + TB : 0) + AX, every = slot * 3 >= 20 ? 3 : 6, s = [], said = [], j, t;
     function f(v) { return (Math.round(v * 10) / 10).toString(); }
     s.push('<rect class="hsel" x="0" y="0" width="' + f(slot) + '" height="' + (H - AX) + '" visibility="hidden"></rect>');
     shown.rows.forEach(function (r, i) {
@@ -1676,6 +1715,38 @@ STATION_SCRIPT = r"""
       said.push(r.name + ': ' + (peak === null ? 'none' : sum + ' cm in all, most ' + r.hours[peak] + ' cm in the hour to ' +
         hhmm(new Date(shown.end.getTime() - (N - 1 - peak) * 3600e3))));
     });
+    if (trow) {
+      var ty0 = SH + TP, hi = null, lo = null, d = '', was = null;
+      var pts = trow.temps.map(function (q) { return [L + (q[0] / 60 - 0.5) * slot, q[1], q[0]]; })
+        .filter(function (q) { return q[2] >= 60; });  // from the first column's hour, clear of the name
+      pts.forEach(function (q) {
+        if (hi === null || q[1] >= hi[1]) { hi = q; }
+        if (lo === null || q[1] <= lo[1]) { lo = q; }
+      });
+      var tmax = hi[1], tmin = lo[1];
+      if (tmax - tmin < 2) { tmax = (hi[1] + lo[1]) / 2 + 1; tmin = tmax - 2; }
+      var ty = function (v) { return ty0 + (tmax - v) / (tmax - tmin) * TH; };
+      var at = function (q) { return hhmm(new Date(shown.end.getTime() - (N * 60 - q[2]) * 60e3)); };
+      pts.forEach(function (q) {
+        d += (was === null || q[2] - was > 20 ? 'M' : 'L') + f(q[0]) + ' ' + f(ty(q[1]));
+        was = q[2];
+      });
+      s.push('<text class="hn" x="0" y="' + f(ty0 + TH / 2 - 1) + '">' + trow.name + '</text>');
+      s.push('<text class="ht" x="0" y="' + f(ty0 + TH / 2 + 11) + '">\u00b0C</text>');
+      if (lo[1] <= 0 && hi[1] >= 0) {  // 0 degrees, when the readings cross it
+        s.push('<line class="hz" x1="' + L + '" x2="' + (W - R) + '" y1="' + f(ty(0)) + '" y2="' + f(ty(0)) + '"></line>');
+        s.push('<text class="ht" x="' + (W - R + 5) + '" y="' + f(ty(0) + 3.5) + '">0\u00b0</text>');
+      }
+      s.push('<path class="htl" d="' + d + '"></path>');
+      // the figure on the highest and the lowest reading: above the one, below the other, so never on the line
+      [hi, lo].forEach(function (q, k) {
+        if (k === 1 && lo[1] === hi[1]) { return; }
+        s.push('<text class="hv htv" x="' + f(Math.max(L + 18, Math.min(W - R - 16, q[0]))) + '" y="' +
+          f(ty(q[1]) + (k ? 11 : -4)) + '" text-anchor="middle">' + deg(q[1]) + '</text>');
+      });
+      said.push(trow.name + ' temperature: highest ' + deg(hi[1]) + 'C at ' + at(hi) + ', lowest ' + deg(lo[1]) +
+        'C at ' + at(lo));
+    }
     for (j = 0; j < N; j++) {
       t = new Date(shown.end.getTime() - (N - 1 - j) * 3600e3);
       if (t.getUTCHours() % every === 0) {
@@ -1690,7 +1761,8 @@ STATION_SCRIPT = r"""
         '" fill="transparent"></rect>');
     }
     plot.innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' +
-      'Snow each hour over the 24 hours to ' + clock(shown.end) + ', in centimetres. ' + said.join('. ') + '.">' +
+      'Snow each hour over the 24 hours to ' + clock(shown.end) + ', in centimetres' +
+      (trow ? ', and ' + trow.name + '\u2019s temperature as a line' : '') + '. ' + said.join('. ') + '.">' +
       s.join('') + '</svg>';
   }
   function pick(e) {
@@ -1705,9 +1777,16 @@ STATION_SCRIPT = r"""
     var top = 0;
     rows.forEach(function (r) { (r.hours || []).forEach(function (n) { if (n > top) { top = n; } }); });
     if (!hours || top <= 0) { return; }  // no snow in the 24 hours: no chart
+    var line = false;
+    rows.forEach(function (r) {
+      if (!r.temps || r.temps.length <= 5) { return; }
+      line = true;
+      r.at = {};  // the reading at each minute after the start, for the line under the chart
+      r.temps.forEach(function (q) { r.at[q[0]] = q[1]; });
+    });
     shown = { rows: rows, end: end, top: top };
     hours.hidden = false;
-    hours.querySelector('.hcap').textContent = 'Snow each hour, last 24 hours';
+    hours.querySelector('.hcap').textContent = (line ? 'Snow and temperature' : 'Snow each hour') + ', last 24 hours';
     drawHours();
     say(N - 1);
   }
@@ -1755,9 +1834,15 @@ STATION_SCRIPT = r"""
       if (end) { box.querySelector('.sto').textContent = 'cm to ' + clock(end); }
       if (end && hours) {
         Promise.all(cards.map(function (el) {
-          return hourly(el.getAttribute('data-code'), end).then(null, function () { return null; });
+          var code = el.getAttribute('data-code');
+          return Promise.all([
+            hourly(code, end).then(null, function () { return null; }),
+            el.getAttribute('data-temp') ? temps(code, end).then(null, function () { return null; }) : null
+          ]);
         })).then(function (rows) {
-          showHours(rows.map(function (h, i) { return { name: cards[i].getAttribute('data-name'), hours: h }; }), end);
+          showHours(rows.map(function (got, i) {
+            return { name: cards[i].getAttribute('data-name'), hours: got[0], temps: got[1] };
+          }), end);
         }).then(null, function () {});
       }
     });
@@ -2190,7 +2275,8 @@ def page(data, maps=None, days=None):
                'differ. 48 h is the agency\'s 24-hour figure added to its 24-hour figure of the day before; a '
                'figure with a plus sign had hours missing, so at least that much fell. "Depth" is the snow '
                'lying at the station, in cm. The chart of snow each hour is shown when either station has measured snow '
-               'in the last 24 hours; tap a column for its hour. Otari has no thermometer.</span>'
+               'in the last 24 hours; tap a column for its hour. The line under it is Hakuba\'s temperature every '
+               'ten minutes, on a scale of its own. Otari has no thermometer.</span>'
                '<span>The avalanche rating under the title is the Japan Avalanche Network\'s most recent one for '
                'Hakuba, with the day and time it was issued.</span>'
                '<span>The resorts\' morning posts on Facebook and Instagram are not included: those cannot be '
