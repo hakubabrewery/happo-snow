@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-01 10:15",
+ "collected": "2027-01-01 10:30",
  "resorts": [
   {
    "key": "happo",
@@ -66,8 +66,8 @@
     {
      "name": "Alpen Quad",
      "name_ja": "アルペンクワッド",
-     "state": "open",
-     "note": ""
+     "state": "closed",
+     "note": "強風の為"
     },
     {
      "name": "Kurobishi Quad",
@@ -78,8 +78,8 @@
     {
      "name": "Kurobishi 3",
      "name_ja": "黒菱第3ペア",
-     "state": "open",
-     "note": ""
+     "state": "closed",
+     "note": "Strong wind"
     },
     {
      "name": "Skyline 2",
@@ -167,10 +167,10 @@
     }
    ],
    "counts": {
-    "open": 14,
+    "open": 12,
     "standby": 0,
     "hours": 0,
-    "closed": 6
+    "closed": 8
    },
    "hv_weather_time": "2027-01-01 07:25",
    "figures_from": "https://www.happo-one.jp/",
@@ -547,8 +547,8 @@
    "site": "https://www.hakubaescal.com/",
    "source": "https://www.hakubavalley.com/weather/detail_goryu/",
    "ok": true,
-   "weather_time": "2027-01-01 09:46",
-   "lift_time": "2027-01-01 09:46",
+   "weather_time": "2027-01-01 09:51",
+   "lift_time": "2027-01-01 09:51",
    "today": true,
    "areas": [
     {
@@ -592,11 +592,11 @@
     {
      "name": "Alps 2nd・4th Chair Lift",
      "name_ja": "アルプス第2・第4ペアリフト",
-     "state": "closed",
-     "note": "強風のため運休中",
+     "state": "open",
+     "note": "アルプス第2の営業",
      "own": "closed",
-     "hv": "closed",
-     "lead": "own"
+     "hv": "open",
+     "lead": "hv"
     },
     {
      "name": "Toomi Sky Four Lift",
@@ -690,14 +690,14 @@
     }
    ],
    "counts": {
-    "open": 9,
+    "open": 10,
     "standby": 0,
     "hours": 3,
-    "closed": 2
+    "closed": 1
    },
    "runs": {
     "link": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
-    "stamp": "2027-01-01 09:51",
+    "stamp": "2027-01-01 10:07",
     "stamp_kind": "updated",
     "items": [
      {
@@ -833,9 +833,11 @@
     ]
    },
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
-   "own_lift_time": "2027-01-01 09:51",
+   "own_lift_time": "2027-01-01 10:07",
    "lifts_hv_only": [],
-   "lifts_hv_newer": []
+   "lifts_hv_newer": [
+    "Alps 2nd・4th Chair Lift"
+   ]
   },
   {
    "key": "iwatake",
@@ -1021,14 +1023,14 @@
    "site": "https://sanosaka.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_sanosaka/",
    "ok": true,
-   "weather_time": "2027-01-01 09:08",
-   "lift_time": "2027-01-01 09:08",
+   "weather_time": "2027-01-01 10:08",
+   "lift_time": "2027-01-01 10:08",
    "today": true,
    "areas": [
     {
      "area": "",
      "weather": "Snow",
-     "temp_c": -4,
+     "temp_c": -3,
      "depth_cm": 60,
      "new_cm": null,
      "season_cm": 68,
@@ -1149,14 +1151,14 @@
    "site": "https://www.tsugaike.gr.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_tsugaike/",
    "ok": true,
-   "weather_time": "2027-01-01 09:08",
-   "lift_time": "2027-01-01 09:08",
+   "weather_time": "2027-01-01 10:08",
+   "lift_time": "2027-01-01 10:08",
    "today": true,
    "areas": [
     {
      "area": "Tsuga-no-mori",
      "weather": "Snow",
-     "temp_c": -2,
+     "temp_c": -1,
      "depth_cm": 120,
      "new_cm": 5,
      "season_cm": 355,
@@ -1431,8 +1433,8 @@
    "site": "https://www.hakunori.com/",
    "source": "https://www.hakubavalley.com/weather/detail_norikura/",
    "ok": true,
-   "weather_time": "2027-01-01 09:08",
-   "lift_time": "2027-01-01 09:08",
+   "weather_time": "2027-01-01 10:08",
+   "lift_time": "2027-01-01 10:08",
    "today": true,
    "areas": [
     {
@@ -1598,8 +1600,8 @@
    "site": "https://www.hgp.co.jp/cortina/ski/",
    "source": "https://www.hakubavalley.com/weather/detail_cortina/",
    "ok": true,
-   "weather_time": "2027-01-01 09:09",
-   "lift_time": "2027-01-01 09:09",
+   "weather_time": "2027-01-01 10:09",
+   "lift_time": "2027-01-01 10:09",
    "today": true,
    "areas": [
     {
@@ -1813,8 +1815,8 @@
    "site": "http://www.jiigatake.com/",
    "source": "https://www.hakubavalley.com/weather/detail_jiigatake/",
    "ok": true,
-   "weather_time": "2027-01-01 09:08",
-   "lift_time": "2027-01-01 09:08",
+   "weather_time": "2027-01-01 10:08",
+   "lift_time": "2027-01-01 10:08",
    "today": true,
    "areas": [
     {
