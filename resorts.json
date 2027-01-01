@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-01 21:45",
+ "collected": "2027-01-01 22:00",
  "resorts": [
   {
    "key": "happo",
@@ -623,9 +623,9 @@
      "name_ja": "とおみスカイフォーリフト（ナイター営業時）",
      "state": "hours",
      "note": "Night Ski has ended for the 2026 season.",
-     "own": "open",
+     "own": "standby",
      "hv": "hours",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Toomi 1st Chair Lift",
@@ -838,9 +838,7 @@
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
    "own_lift_time": "2027-01-01 21:07",
    "lifts_hv_only": [],
-   "lifts_hv_newer": [
-    "Toomi Sky Four Lift（Night Ski）"
-   ]
+   "lifts_hv_newer": []
   },
   {
    "key": "iwatake",
