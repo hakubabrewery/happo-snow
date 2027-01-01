@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-01 21:15",
+ "collected": "2027-01-01 21:30",
  "resorts": [
   {
    "key": "happo",
@@ -621,10 +621,10 @@
     {
      "name": "Toomi Sky Four Lift（Night Ski）",
      "name_ja": "とおみスカイフォーリフト（ナイター営業時）",
-     "state": "open",
-     "note": "Night Ski has ended for the 2026 season.",
+     "state": "hours",
+     "note": "",
      "own": "open",
-     "hv": "open",
+     "hv": "hours",
      "lead": "hv"
     },
     {
@@ -692,10 +692,10 @@
     }
    ],
    "counts": {
-    "open": 1,
+    "open": 0,
     "standby": 0,
     "hold": 0,
-    "hours": 10,
+    "hours": 11,
     "closed": 0
    },
    "runs": {
@@ -838,7 +838,9 @@
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
    "own_lift_time": "2027-01-01 21:07",
    "lifts_hv_only": [],
-   "lifts_hv_newer": []
+   "lifts_hv_newer": [
+    "Toomi Sky Four Lift（Night Ski）"
+   ]
   },
   {
    "key": "iwatake",
@@ -1025,8 +1027,8 @@
    "site": "https://sanosaka.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_sanosaka/",
    "ok": true,
-   "weather_time": "2027-01-01 20:08",
-   "lift_time": "2027-01-01 20:08",
+   "weather_time": "2027-01-01 21:08",
+   "lift_time": "2027-01-01 21:08",
    "today": true,
    "areas": [
     {
@@ -1154,8 +1156,8 @@
    "site": "https://www.tsugaike.gr.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_tsugaike/",
    "ok": true,
-   "weather_time": "2027-01-01 20:08",
-   "lift_time": "2027-01-01 20:08",
+   "weather_time": "2027-01-01 21:08",
+   "lift_time": "2027-01-01 21:08",
    "today": true,
    "areas": [
     {
@@ -1434,8 +1436,8 @@
    "site": "https://www.hakunori.com/",
    "source": "https://www.hakubavalley.com/weather/detail_norikura/",
    "ok": true,
-   "weather_time": "2027-01-01 20:08",
-   "lift_time": "2027-01-01 20:08",
+   "weather_time": "2027-01-01 21:08",
+   "lift_time": "2027-01-01 21:08",
    "today": true,
    "areas": [
     {
@@ -1602,8 +1604,8 @@
    "site": "https://www.hgp.co.jp/cortina/ski/",
    "source": "https://www.hakubavalley.com/weather/detail_cortina/",
    "ok": true,
-   "weather_time": "2027-01-01 20:09",
-   "lift_time": "2027-01-01 20:09",
+   "weather_time": "2027-01-01 21:09",
+   "lift_time": "2027-01-01 21:09",
    "today": true,
    "areas": [
     {
@@ -1824,8 +1826,8 @@
    "site": "http://www.jiigatake.com/",
    "source": "https://www.hakubavalley.com/weather/detail_jiigatake/",
    "ok": true,
-   "weather_time": "2027-01-01 20:08",
-   "lift_time": "2027-01-01 20:08",
+   "weather_time": "2027-01-01 21:08",
+   "lift_time": "2027-01-01 21:08",
    "today": true,
    "areas": [
     {
