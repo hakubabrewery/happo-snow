@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-01 11:23",
+ "collected": "2027-01-01 11:35",
  "resorts": [
   {
    "key": "happo",
@@ -49,43 +49,43 @@
      "name": "Adam Gondola",
      "name_ja": "八方尾根ゴンドラリフト「アダム」",
      "state": "closed",
-     "note": "強風の為"
+     "note": "On hold: strong wind"
     },
     {
      "name": "Panorama",
      "name_ja": "パノラマペア",
      "state": "closed",
-     "note": "強風の為"
+     "note": "On hold: strong wind"
     },
     {
      "name": "Kokusai 3",
      "name_ja": "国際第3ペア",
-     "state": "open",
-     "note": ""
+     "state": "closed",
+     "note": "On hold: strong wind"
     },
     {
      "name": "Alpen Quad",
      "name_ja": "アルペンクワッド",
      "state": "closed",
-     "note": "強風の為"
+     "note": "On hold: strong wind"
     },
     {
      "name": "Kurobishi Quad",
      "name_ja": "黒菱第2クワッド",
      "state": "closed",
-     "note": "Strong wind"
+     "note": "On hold: strong wind"
     },
     {
      "name": "Kurobishi 3",
      "name_ja": "黒菱第3ペア",
      "state": "closed",
-     "note": "Strong wind"
+     "note": "On hold: strong wind"
     },
     {
      "name": "Skyline 2",
      "name_ja": "スカイライン第2ペア",
      "state": "closed",
-     "note": "Strong wind"
+     "note": "On hold: strong wind"
     },
     {
      "name": "Happo Riesen Quad",
@@ -97,19 +97,19 @@
      "name": "Grat Quad",
      "name_ja": "グラートクワッド",
      "state": "closed",
-     "note": "悪天候のため終日運休"
+     "note": "Bad weather: closed all day"
     },
     {
      "name": "Usagidaira",
      "name_ja": "兎平ペア",
      "state": "closed",
-     "note": "除雪の為"
+     "note": "On hold: snow clearing"
     },
     {
      "name": "Kokusai 1",
      "name_ja": "国際第1ペア",
-     "state": "open",
-     "note": ""
+     "state": "closed",
+     "note": "On hold: strong wind"
     },
     {
      "name": "Nakiyama 3",
@@ -138,8 +138,8 @@
     {
      "name": "Sakka Kitaone Quad",
      "name_ja": "咲花北尾根クワッド",
-     "state": "open",
-     "note": ""
+     "state": "closed",
+     "note": "On hold: strong wind"
     },
     {
      "name": "Kitaone 3",
@@ -163,14 +163,14 @@
      "name": "Bunny Area Magic Carpet",
      "name_ja": "バニーエリア マジックカーペット",
      "state": "closed",
-     "note": "強風の為"
+     "note": "On hold: strong wind"
     }
    ],
    "counts": {
-    "open": 7,
+    "open": 4,
     "standby": 0,
     "hours": 0,
-    "closed": 13
+    "closed": 16
    },
    "hv_weather_time": "2027-01-01 07:25",
    "figures_from": "https://www.happo-one.jp/",
@@ -1007,7 +1007,7 @@
     ]
    },
    "lifts_from": "https://iwatake-mountain-resort.com/winter/course_lift",
-   "own_lift_time": "2027-01-01 08:55",
+   "own_lift_time": "2027-01-01 11:26",
    "lifts_hv_only": [
     "Paradise Triple"
    ],
@@ -1484,8 +1484,8 @@
     {
      "name": "Alps No.9 Pair",
      "name_ja": "アルプス第9ペアリフト",
-     "state": "open",
-     "note": ""
+     "state": "standby",
+     "note": "強風のため見合わせ中"
     },
     {
      "name": "Alps No.10 Pair",
@@ -1501,8 +1501,8 @@
     }
    ],
    "counts": {
-    "open": 6,
-    "standby": 0,
+    "open": 5,
+    "standby": 1,
     "hours": 0,
     "closed": 3
    },

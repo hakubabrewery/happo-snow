@@ -97,8 +97,14 @@ RESORTS = [
     ("jiigatake", "Jiigatake", "爺ガ岳", "Omachi", "http://www.jiigatake.com/"),
 ]
 
-STATE = {"運行中": "open", "準備中": "standby", "営業時間外": "hours", "運休中": "closed", "運休": "closed"}
-STATE_CLASS = {"status_open": "open", "status_standby": "standby", "status_closed": "closed"}
+STATE = {"運行中": "open", "準備中": "standby", "営業時間外": "hours", "運休中": "closed", "運休": "closed",
+         "待機調査中": "closed"}
+STATE_CLASS = {"status_open": "open", "status_standby": "standby", "status_closed": "closed",
+               "status_hold": "closed"}
+# "待機調査中" (row class status_hold) is a lift stopped for now and being watched, usually for wind: the
+# orange mark on Happo's own lift map. It is not running, so it counts as closed here, and its note says
+# it is on hold so that it can be told from a lift closed for the day (seen at Happo on 2027-01-01).
+HOLD_WORD, HOLD_CLASS = "待機調査中", "status_hold"
 STATE_WORD = {"open": "Running", "standby": "Preparing", "hours": "Outside hours", "closed": "Closed"}
 
 WEATHER = {
@@ -132,11 +138,13 @@ NOTE = [
     (r"^営業期間外$", "Not in its operating season"),
     (r"^営業準備中$", "Getting ready to open"),
     (r"^準備でき次第運行予定$", "Runs as soon as it is ready"),
-    (r"^除雪作業のため$", "Snow clearing"),
-    (r"^強風のため$", "Strong wind"),
-    (r"^悪天候のため$", "Bad weather"),
-    (r"^積雪不足のため$", "Not enough snow"),
-    (r"^点検のため$", "Inspection"),
+    (r"^除雪(?:作業)?の(?:ため|為)$", "Snow clearing"),
+    (r"^強風の(?:ため|為)$", "Strong wind"),
+    (r"^悪天候の(?:ため|為)$", "Bad weather"),
+    (r"^強風の(?:ため|為)終日運休$", "Strong wind: closed all day"),
+    (r"^悪天候の(?:ため|為)終日運休$", "Bad weather: closed all day"),
+    (r"^積雪不足の(?:ため|為)$", "Not enough snow"),
+    (r"^点検の(?:ため|為)$", "Inspection"),
     (r"^観光営業のみ$", "Sightseeing only"),
     (r"^輸送用リフト$", "Transport lift"),
     (r"^初級者向けコース$", "Beginner course"),
@@ -237,11 +245,15 @@ def build(key, name, name_ja, town, site, ja_page, en_page, today):
     for n, (cls, lname, status, note) in enumerate(ja["lifts"]):
         e = en["lifts"][n] if same else ("", "", "", "")
         en_name = re.sub(r"\s+", " ", e[1]).strip()
+        said = note_text(note, e[3] if e[0] == cls else "")
+        if status == HOLD_WORD or cls == HOLD_CLASS:
+            why = said if JAPANESE.search(said) else said[:1].lower() + said[1:]
+            said = "On hold: " + why if why else "On hold"
         r["lifts"].append({
             "name": en_name if en_name and not JAPANESE.search(en_name) else LIFT.get(lname, lname),
             "name_ja": lname,
             "state": STATE.get(status, STATE_CLASS.get(cls, "closed")),
-            "note": note_text(note, e[3] if e[0] == cls else ""),
+            "note": said,
         })
     r["counts"] = {s: sum(1 for x in r["lifts"] if x["state"] == s) for s in STATE_WORD}
     return r
@@ -527,9 +539,15 @@ RUN_SOURCES = {
 # (the lift's name as the resort writes it, the resort's word or mark for its state, the resort's note).
 # The Hakuba Valley list stays the frame, because its lifts, names and order are what the maps, the
 # marks and the key lifts are tied to: use_own_lifts() gives each lift on it the own site's state.
-# Not read: Happo (the data behind its own map marks every lift "closed today" and was last touched on
-# 17 December), Norikura and Cortina (no lift status found on their sites). Those stay on the Hakuba
-# Valley list. Snow, temperature and weather are not touched here.
+# Not read: Happo, Norikura and Cortina (no lift status found on the last two's sites). Those stay on
+# the Hakuba Valley list. Snow, temperature and weather are not touched here.
+# Happo, found 2027-01-01: the map on its own lift page (gelandemap.com) keeps a fixed record that marks
+# every lift "closed today", last touched on 17 December, and draws the live states over it from a
+# feed of the Yukiyama service (gelandemap.com/api/public/external/yukiyama?skiarea=229). The Hakuba
+# Valley site's lift table is that same feed: compared lift by lift at 11:30 that day, all 20 lifts had
+# the same state and the same note. So nothing is gained by reading Happo's own map, and it is not read.
+# The time the Hakuba Valley site prints above its lift table is the morning report's, not the time a
+# lift last changed (07:25 that day, with lifts changed at 11:24), so the page does not show it.
 
 # The resorts' words and marks. "shut" is a lift the site only says is not running, without saying
 # whether it is preparing or closed for the day (Tsugaike's map).
@@ -857,6 +875,7 @@ def collect(saved=None, previous=None):
             if key in previous:  # keep the last report read; its own time shows how old it is
                 kept = dict(previous[key])
                 kept["today"] = (kept.get("weather_time") or kept.get("lift_time") or "")[:10] == today
+                kept["kept"] = True  # the card says its lift status is from an earlier check
                 resorts.append(kept)
                 print("  kept the last report for %s (%s: %s)" % (key, type(e).__name__, e))
                 continue
@@ -1148,7 +1167,7 @@ summary:focus-visible{outline:2px solid var(--s1);outline-offset:-3px;border-rad
 .name small{font-weight:400;font-size:11.5px;color:var(--ink-2);margin-left:8px;letter-spacing:0}
 .name{grid-column:1/-1}
 .when{grid-column:1/-1;font-size:12.5px;color:var(--ink-2);margin-top:-3px}
-.when.stale,.tm.late{color:var(--s2);font-weight:650}
+.when.stale,.tm.late,.chk.late{color:var(--s2);font-weight:650}
 details.old .fig b{opacity:.5}
 header p.late{margin-top:6px;padding:10px 12px;border-radius:var(--r-small);background:rgba(255,145,80,.12);
   color:#ffb489;font-size:14px}
@@ -1323,6 +1342,18 @@ JAN_SCRIPT = r"""
 #     lift-days.json, changed report or not, so the newest check is read from there; if that fails the
 #     time of the last change (data-collected) is used. If there has been no check today the line says so;
 #   - the run lists' times, and the day "Not seen running" is about.
+#
+# CEO, 2027-01-01, with a screenshot of the Happo card (12 lifts running) beside Happo's own lift map
+# (most upper lifts stopped for wind): "Look at the difference between what our weather widget is
+# showing and Hapo's actual open lifts. Completely different." The published page had shown 7 running
+# since the 10:59 check, so the copy on the phone was an older one: a page left open, or brought back
+# by the phone, went on showing what it was loaded with. So the page now looks for a newer check
+# itself: when it is opened, when it comes back into view, and every three minutes while it is in
+# view (never more than once a minute). lift-days.json gives the time of the newest check, for the
+# line under the title and each card's "when this page last checked"; resorts.json gives the time the
+# reports last changed, and if that is later than this copy's the page reloads itself and opens again
+# the cards that were open. It reloads once for any one change, so a copy that cannot be renewed does
+# not go round in a loop.
 TIME_SCRIPT = r"""
 (function () {
   var DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -1378,6 +1409,11 @@ TIME_SCRIPT = r"""
       p = parse(days[i].getAttribute('data-day'));
       if (p) { days[i].textContent = t - p.n === 1 ? 'yesterday' : 'on ' + shortDay(p); }
     }
+    var chk = document.querySelectorAll('.chk');
+    for (i = 0; seen && i < chk.length; i++) {
+      chk[i].className = checked ? 'chk' : 'chk late';
+      chk[i].textContent = words(seen, t);
+    }
     if (head && seen) {
       var d = new Date(t * 864e5);
       var date = DAY[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MONTH[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
@@ -1393,25 +1429,61 @@ TIME_SCRIPT = r"""
       }
     }
   }
-  draw();
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) { draw(); } });
-  window.addEventListener('pageshow', draw);
-  if (!window.fetch) { return; }
-  fetch('lift-days.json', { cache: 'no-store' }).then(function (r) {
-    if (!r.ok) { throw new Error('days'); }
-    return r.json();
-  }).then(function (j) {
-    var best = '', day, key, rows, at;
-    for (day in j.days) {
-      for (key in j.days[day]) {
-        rows = j.days[day][key];
-        at = rows.length ? day + ' ' + rows[rows.length - 1][0] : '';
-        if (at > best) { best = at; }
+  // The page looks for a newer check itself and reloads when the reports have changed.
+  var built = document.getElementById('asof') ? document.getElementById('asof').getAttribute('data-collected') : '';
+  var looked = 0;
+  function store(key, value) {
+    try {
+      if (value === undefined) { return window.sessionStorage.getItem(key); }
+      window.sessionStorage.setItem(key, value);
+      return true;
+    } catch (e) { return null; }
+  }
+  function openCards() {
+    var all = document.querySelectorAll('details'), list = [], i;
+    for (i = 0; i < all.length; i++) { if (all[i].open) { list.push(i); } }
+    return list.join(',');
+  }
+  function look() {
+    if (!window.fetch || document.hidden || Date.now() - looked < 60e3) { return; }
+    looked = Date.now();
+    fetch('lift-days.json', { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) { throw new Error('days'); }
+      return r.json();
+    }).then(function (j) {
+      var best = '', day, key, rows, at;
+      for (day in j.days) {
+        for (key in j.days[day]) {
+          rows = j.days[day][key];
+          at = rows.length ? day + ' ' + rows[rows.length - 1][0] : '';
+          if (at > best) { best = at; }
+        }
       }
-    }
-    lastCheck = parse(best);
-    draw();
-  }).then(null, function () {});
+      lastCheck = parse(best);
+      draw();
+    }).then(null, function () {});
+    fetch('resorts.json', { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) { throw new Error('reports'); }
+      return r.json();
+    }).then(function (j) {
+      if (!built || !j.collected || j.collected <= built || store('reloaded-for') === j.collected) { return; }
+      if (!store('reloaded-for', j.collected)) { return; }
+      store('open-cards', openCards());
+      window.location.reload();
+    }).then(null, function () {});
+  }
+  (function () {  // after a reload: open the cards that were open before it
+    var was = store('open-cards'), all = document.querySelectorAll('details'), i, list;
+    if (!was) { return; }
+    store('open-cards', '');
+    list = was.split(',');
+    for (i = 0; i < list.length; i++) { if (all[+list[i]]) { all[+list[i]].open = true; } }
+  })();
+  draw();
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { draw(); look(); } });
+  window.addEventListener('pageshow', function () { draw(); look(); });
+  window.setInterval(look, 180e3);
+  look();
 })();
 """
 
@@ -1870,7 +1942,8 @@ def page(data, maps=None, days=None):
         if r.get("figures_from"):  # Happo: see use_happo_own
             out.append('<div class="areas">Snow, temperature and weather are from <a href="%s">the resort\'s own '
                        'website</a>; the figures at the top of this card are the first point listed. Its report '
-                       'on the Hakuba Valley site is from %s. Lifts are from the Hakuba Valley site.</div>'
+                       'on the Hakuba Valley site is from %s. Lifts are from the Hakuba Valley site, which '
+                       'carries the same live lift feed as the map on the resort\'s own lift page.</div>'
                        % (esc(r["figures_from"]), tm(r.get("hv_weather_time"))))
         if r.get("lifts_from"):  # see use_own_lifts
             rest, newer = r.get("lifts_hv_only") or [], r.get("lifts_hv_newer") or []
@@ -1881,8 +1954,19 @@ def page(data, maps=None, days=None):
                           % esc(", ".join(newer)) if newer else "",
                           " Not listed there, so from the Hakuba Valley site: %s." % esc(", ".join(rest))
                           if rest else ""))
-        elif r["lift_time"] and r["lift_time"] != r["weather_time"]:
-            out.append('<div class="areas">Lift report updated %s.</div>' % tm(r["lift_time"]))
+        elif r.get("kept"):  # its page could not be read on the last run: see collect()
+            out.append('<div class="areas">This resort\'s page on the Hakuba Valley site could not be read at the '
+                       'last check, so its lift status is from an earlier one.</div>')
+        elif r["lifts"]:
+            # CEO, 2027-01-01, with a screenshot of this card beside Happo's own lift map: "Look at the
+            # difference between what our weather widget is showing and Hapo's actual open lifts.
+            # Completely different." The card then said "Lift report updated today 07:25", the time the
+            # Hakuba Valley site prints above its lift table. That is the morning report's time: the
+            # table itself changes through the day. What a reader needs is when this page last read it,
+            # so that is what is said; TIME_SCRIPT writes the time of the newest check into .chk.
+            out.append('<div class="areas">Lift status is as the Hakuba Valley site showed it when this page last '
+                       'checked: <span class="chk">%s</span>. A lift can change between checks.</div>'
+                       % esc(full_time(data["collected"])))
         if yest_inside:
             out.append('<div class="areas">%s</div>' % yest_inside)
         has_map = r["key"] in maps and r["lifts"]
@@ -1965,7 +2049,9 @@ def page(data, maps=None, days=None):
                'read by a program. Lift notes the program has no English for are shown in Japanese.</span>'
                '<span>The reports are checked every 15 minutes from 06:30 to 10:30 Japan time and then every '
                'hour until 16:00, 1 December to '
-               '7 May, and this page is rebuilt whenever one has changed.</span>'
+               '7 May, and this page is rebuilt whenever one has changed. A page left open looks for a newer '
+               'check every three minutes and reloads itself when the reports have changed. A lift that is '
+               '"on hold" (stopped for now, usually for wind) is counted as closed and its note says so.</span>'
                '<span>Map lines: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> '
                'contributors.</span></footer>' % MIDDAY)
     out += ['</main>', '<script>%s</script>' % TIME_SCRIPT, '<script>%s</script>' % STATION_SCRIPT,
