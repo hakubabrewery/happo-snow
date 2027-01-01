@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-01 09:00",
+ "collected": "2027-01-01 09:15",
  "resorts": [
   {
    "key": "happo",
@@ -454,7 +454,7 @@
    },
    "runs": {
     "link": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
-    "stamp": "2027-01-01 06:58",
+    "stamp": "2027-01-01 08:54",
     "stamp_kind": "updated",
     "items": [
      {
@@ -535,7 +535,7 @@
     ]
    },
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
-   "own_lift_time": "2027-01-01 06:58",
+   "own_lift_time": "2027-01-01 08:54",
    "lifts_hv_only": [],
    "lifts_hv_newer": []
   },
@@ -882,10 +882,10 @@
      "name": "3sen North",
      "name_ja": "３線ノース",
      "state": "open",
-     "note": "",
+     "note": "Beginner course",
      "own": "open",
-     "hv": "standby",
-     "lead": "own"
+     "hv": "open",
+     "lead": "hv"
     },
     {
      "name": "4sen East",
@@ -902,8 +902,8 @@
      "state": "open",
      "note": "",
      "own": "open",
-     "hv": "standby",
-     "lead": "own"
+     "hv": "open",
+     "lead": "hv"
     },
     {
      "name": "Sawa",
@@ -1159,7 +1159,7 @@
      "temp_c": -1,
      "depth_cm": 120,
      "new_cm": 5,
-     "season_cm": 350,
+     "season_cm": 355,
      "snow": ""
     }
    ],
@@ -1194,10 +1194,10 @@
     {
      "name": "Tsuga No.2 Pair",
      "name_ja": "つが第2ペアリフト",
-     "state": "standby",
+     "state": "open",
      "note": "",
-     "own": "standby",
-     "hv": "standby",
+     "own": "open",
+     "hv": "open",
      "lead": "hv"
     },
     {
@@ -1209,9 +1209,9 @@
     {
      "name": "Han-no-ki High Speed Pair",
      "name_ja": "ハンの木高速ペアリフト",
-     "state": "standby",
+     "state": "open",
      "note": "",
-     "own": "standby",
+     "own": "open",
      "hv": "closed",
      "lead": "own"
     },
@@ -1247,9 +1247,9 @@
      "name_ja": "丸山第1クワッドリフト",
      "state": "open",
      "note": "",
-     "own": "standby",
+     "own": "open",
      "hv": "open",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Karamatsu High Speed Pair",
@@ -1308,22 +1308,22 @@
     {
      "name": "Kane-no-naru-oka Romance",
      "name_ja": "鐘の鳴る丘ロマンスリフト",
-     "state": "standby",
+     "state": "open",
      "note": "",
      "own": "standby",
-     "hv": "standby",
+     "hv": "open",
      "lead": "hv"
     }
    ],
    "counts": {
-    "open": 8,
-    "standby": 3,
+    "open": 11,
+    "standby": 0,
     "hours": 0,
     "closed": 6
    },
    "runs": {
     "link": "https://www.tsugaike.gr.jp/",
-    "stamp": "2027-01-01 08:45",
+    "stamp": "2027-01-01 09:04",
     "stamp_kind": "last changed",
     "items": [
      {
@@ -1414,13 +1414,13 @@
     ]
    },
    "lifts_from": "https://www.tsugaike.gr.jp/",
-   "own_lift_time": "2027-01-01 08:45",
+   "own_lift_time": "2027-01-01 09:04",
    "lifts_hv_only": [
     "Tsuga No.1 Pair"
    ],
    "lifts_hv_newer": [
-    "Maruyama No.1 Quad",
-    "Kane-no-naru-oka Skyliner Ⅱ"
+    "Kane-no-naru-oka Skyliner Ⅱ",
+    "Kane-no-naru-oka Romance"
    ]
   },
   {
@@ -1431,8 +1431,8 @@
    "site": "https://www.hakunori.com/",
    "source": "https://www.hakubavalley.com/weather/detail_norikura/",
    "ok": true,
-   "weather_time": "2027-01-01 08:08",
-   "lift_time": "2027-01-01 08:08",
+   "weather_time": "2027-01-01 09:08",
+   "lift_time": "2027-01-01 09:08",
    "today": true,
    "areas": [
     {
@@ -1441,7 +1441,7 @@
      "temp_c": -5,
      "depth_cm": 60,
      "new_cm": 10,
-     "season_cm": 145,
+     "season_cm": 155,
      "snow": "Wet snow"
     }
    ],
@@ -1628,13 +1628,13 @@
     {
      "name": "Cortina 3rd Quad Lift",
      "name_ja": "コルチナ第3クワッドリフト",
-     "state": "standby",
+     "state": "open",
      "note": ""
     },
     {
      "name": "Cortina 4th Pair Lift",
      "name_ja": "コルチナ第4ペアリフト",
-     "state": "standby",
+     "state": "open",
      "note": ""
     },
     {
@@ -1651,8 +1651,8 @@
     }
    ],
    "counts": {
-    "open": 3,
-    "standby": 3,
+    "open": 5,
+    "standby": 1,
     "hours": 0,
     "closed": 0
    },
