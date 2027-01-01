@@ -1061,7 +1061,7 @@ def yesterday_lines(days, today, key):
 # ----------------------------------------------------------------------------------------- the page
 
 # The switch at the top of every page of the site; the snow forecast page (index.html) carries the same.
-PAGES = [("./", "Snow forecast"), ("resorts.html", "Resorts this morning"), ("webcams.html", "Webcams")]
+PAGES = [("./", "Snow forecast"), ("resorts.html", "Resorts Live"), ("webcams.html", "Webcams")]
 
 
 def nav(current):
