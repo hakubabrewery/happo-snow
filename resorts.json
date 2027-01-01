@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-02 07:00",
+ "collected": "2027-01-02 07:15",
  "resorts": [
   {
    "key": "happo",
@@ -48,7 +48,7 @@
     {
      "name": "Adam Gondola",
      "name_ja": "八方尾根ゴンドラリフト「アダム」",
-     "state": "standby",
+     "state": "hold",
      "note": ""
     },
     {
@@ -84,8 +84,8 @@
     {
      "name": "Skyline 2",
      "name_ja": "スカイライン第2ペア",
-     "state": "standby",
-     "note": ""
+     "state": "hold",
+     "note": "Snow clearing"
     },
     {
      "name": "Happo Riesen Quad",
@@ -108,8 +108,8 @@
     {
      "name": "Kokusai 1",
      "name_ja": "国際第1ペア",
-     "state": "standby",
-     "note": ""
+     "state": "hold",
+     "note": "Snow clearing"
     },
     {
      "name": "Nakiyama 3",
@@ -138,8 +138,8 @@
     {
      "name": "Sakka Kitaone Quad",
      "name_ja": "咲花北尾根クワッド",
-     "state": "standby",
-     "note": ""
+     "state": "hold",
+     "note": "除雪作業のため ７：３０営業開始予定"
     },
     {
      "name": "Kitaone 3",
@@ -156,8 +156,8 @@
     {
      "name": "Sakka 2",
      "name_ja": "咲花第2ペア",
-     "state": "standby",
-     "note": ""
+     "state": "hold",
+     "note": "Snow clearing"
     },
     {
      "name": "Bunny Area Magic Carpet",
@@ -168,8 +168,8 @@
    ],
    "counts": {
     "open": 1,
-    "standby": 13,
-    "hold": 1,
+    "standby": 8,
+    "hold": 6,
     "hours": 0,
     "closed": 5
    },
@@ -612,10 +612,10 @@
     {
      "name": "Toomi Sky Four Lift（Sunrise Ski）",
      "name_ja": "とおみスカイフォーリフト（早朝営業時）",
-     "state": "standby",
-     "note": "",
-     "own": "standby",
-     "hv": "standby",
+     "state": "open",
+     "note": "Sunrise Ski has ended for the 2026 season.",
+     "own": "open",
+     "hv": "open",
      "lead": "hv"
     },
     {
@@ -692,8 +692,8 @@
     }
    ],
    "counts": {
-    "open": 0,
-    "standby": 11,
+    "open": 1,
+    "standby": 10,
     "hold": 0,
     "hours": 0,
     "closed": 0
@@ -1199,11 +1199,11 @@
     {
      "name": "Tsuga No.2 Pair",
      "name_ja": "つが第2ペアリフト",
-     "state": "hours",
+     "state": "standby",
      "note": "",
      "own": "standby",
-     "hv": "hours",
-     "lead": "own"
+     "hv": "standby",
+     "lead": "hv"
     },
     {
      "name": "Tsuga No.1 Pair",
@@ -1313,18 +1313,18 @@
     {
      "name": "Kane-no-naru-oka Romance",
      "name_ja": "鐘の鳴る丘ロマンスリフト",
-     "state": "hours",
+     "state": "standby",
      "note": "",
      "own": "standby",
-     "hv": "hours",
-     "lead": "own"
+     "hv": "standby",
+     "lead": "hv"
     }
    ],
    "counts": {
     "open": 0,
-    "standby": 9,
+    "standby": 11,
     "hold": 0,
-    "hours": 2,
+    "hours": 0,
     "closed": 6
    },
    "runs": {
