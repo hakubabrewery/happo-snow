@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-01 10:58",
+ "collected": "2027-01-01 11:23",
  "resorts": [
   {
    "key": "happo",
@@ -697,7 +697,7 @@
    },
    "runs": {
     "link": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
-    "stamp": "2027-01-01 10:07",
+    "stamp": "2027-01-01 11:07",
     "stamp_kind": "updated",
     "items": [
      {
@@ -833,7 +833,7 @@
     ]
    },
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
-   "own_lift_time": "2027-01-01 10:07",
+   "own_lift_time": "2027-01-01 11:07",
    "lifts_hv_only": [],
    "lifts_hv_newer": []
   },
@@ -1021,8 +1021,8 @@
    "site": "https://sanosaka.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_sanosaka/",
    "ok": true,
-   "weather_time": "2027-01-01 10:08",
-   "lift_time": "2027-01-01 10:08",
+   "weather_time": "2027-01-01 11:08",
+   "lift_time": "2027-01-01 11:08",
    "today": true,
    "areas": [
     {
@@ -1149,14 +1149,14 @@
    "site": "https://www.tsugaike.gr.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_tsugaike/",
    "ok": true,
-   "weather_time": "2027-01-01 10:08",
-   "lift_time": "2027-01-01 10:08",
+   "weather_time": "2027-01-01 11:08",
+   "lift_time": "2027-01-01 11:08",
    "today": true,
    "areas": [
     {
      "area": "Tsuga-no-mori",
      "weather": "Snow",
-     "temp_c": -1,
+     "temp_c": -2,
      "depth_cm": 120,
      "new_cm": 5,
      "season_cm": 355,
@@ -1310,9 +1310,9 @@
      "name_ja": "鐘の鳴る丘ロマンスリフト",
      "state": "open",
      "note": "",
-     "own": "standby",
+     "own": "open",
      "hv": "open",
-     "lead": "hv"
+     "lead": "own"
     }
    ],
    "counts": {
@@ -1323,7 +1323,7 @@
    },
    "runs": {
     "link": "https://www.tsugaike.gr.jp/",
-    "stamp": "2027-01-01 10:50",
+    "stamp": "2027-01-01 11:19",
     "stamp_kind": "last changed",
     "items": [
      {
@@ -1414,13 +1414,12 @@
     ]
    },
    "lifts_from": "https://www.tsugaike.gr.jp/",
-   "own_lift_time": "2027-01-01 10:50",
+   "own_lift_time": "2027-01-01 11:19",
    "lifts_hv_only": [
     "Tsuga No.1 Pair"
    ],
    "lifts_hv_newer": [
-    "Kane-no-naru-oka Skyliner Ⅱ",
-    "Kane-no-naru-oka Romance"
+    "Kane-no-naru-oka Skyliner Ⅱ"
    ]
   },
   {
@@ -1431,8 +1430,8 @@
    "site": "https://www.hakunori.com/",
    "source": "https://www.hakubavalley.com/weather/detail_norikura/",
    "ok": true,
-   "weather_time": "2027-01-01 10:08",
-   "lift_time": "2027-01-01 10:08",
+   "weather_time": "2027-01-01 11:08",
+   "lift_time": "2027-01-01 11:08",
    "today": true,
    "areas": [
     {
@@ -1598,8 +1597,8 @@
    "site": "https://www.hgp.co.jp/cortina/ski/",
    "source": "https://www.hakubavalley.com/weather/detail_cortina/",
    "ok": true,
-   "weather_time": "2027-01-01 10:09",
-   "lift_time": "2027-01-01 10:09",
+   "weather_time": "2027-01-01 11:09",
+   "lift_time": "2027-01-01 11:09",
    "today": true,
    "areas": [
     {
@@ -1813,8 +1812,8 @@
    "site": "http://www.jiigatake.com/",
    "source": "https://www.hakubavalley.com/weather/detail_jiigatake/",
    "ok": true,
-   "weather_time": "2027-01-01 10:08",
-   "lift_time": "2027-01-01 10:08",
+   "weather_time": "2027-01-01 11:08",
+   "lift_time": "2027-01-01 11:08",
    "today": true,
    "areas": [
     {
