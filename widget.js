@@ -24,11 +24,15 @@
 // where 0 degrees is").
 //
 // The village now (CEO, 1 Jan 2027: "Add a live temperature from the village weather station to the widget,
-// please. Just small."): at the top right of the wide widget, in small letters, the newest temperature the
-// weather agency's Hakuba village station (701 m) has measured, to a tenth of a degree as on the page, and the
-// Japan time it was measured (the station reports every 10 minutes). It stands where "updated" and the time
-// stood, which come back whenever there is no reading under an hour old to show. When the forecast cannot be
-// read the widget says "saved" and the time as before, and shows no village temperature.
+// please. Just small." and then "and add 24-hour fresh snow fallen in the village, please."): a line of small
+// letters under the title of the wide widget, "Village −2.7° at 13:40 · 14 cm of new snow in 24 h". The
+// temperature is the newest the weather agency's Hakuba village station (701 m) has measured, to a tenth of a
+// degree as on the page, with the Japan time it was measured (the station reports every 10 minutes). The snow is
+// the station's own count of snow fallen in the 24 hours to its last full hour (it counts snow once an hour).
+// The line is left out when there is no temperature under an hour old, or the forecast could not be read; the
+// snow is left out of it when the station gives none, or none under two hours old. The line takes 13 points
+// of height from the chart of the week after. (For two hours on 1 Jan 2027 the temperature stood at the top
+// right in place of "updated" and the time; with the snow added it no longer fitted there.)
 // So that the figure is worth calling live, the widget asks the iPhone to redraw it every 15 minutes (it was
 // every hour), and reads the station each time. The forecast, a far bigger answer, is still read once an hour
 // at most: between times the one kept on the phone is used. The iPhone has the last word on how often.
@@ -210,7 +214,8 @@ function theDay(A, e) {
 // temperature brought up to 800 m; an hour to come is shifted by the model's average gap over the last three
 // measured hours, fading to about a third every 8 hours, and a gap is never taken as more than 4 degrees.
 // Only the base temperatures SHOWN are corrected. Readings over three hours old are not used.
-// last: the newest temperature measured, at any ten minutes, and its Japan time, for the wide widget's top line.
+// last: the newest temperature measured, at any ten minutes, and its Japan time; snow24: the newest count of
+// snow fallen in 24 hours (cm, given on the hour) and its time. Both are for the wide widget's village line.
 const STN = { id: "48141", alt: 701 };
 const STN_LAPSE = 0.0065 * (800 - STN.alt), STN_TAU = 8, STN_CAP = 4;
 async function loadStation() {
@@ -223,15 +228,16 @@ async function loadStation() {
     for (let k = 0; k < 9; k++) { const x = jst(t0 - k * 3 * 3600e3); blocks.add(x.slice(0, 10).replace(/-/g, "") + "_" + String(Math.floor(+x.slice(11, 13) / 3) * 3).padStart(2, "0")); }
     const files = await Promise.all([...blocks].map(b => ask("https://www.jma.go.jp/bosai/amedas/data/point/" + STN.id + "/" + b + ".json").loadJSON().catch(() => null)));
     const obs = {}, val = a => a && a[0] != null && a[1] === 0 ? a[0] : null;  // [value, quality flag]; 0 is a normal reading
-    let last = null;
+    let last = null, snow24 = null;
     for (const f of files) if (f && typeof f === "object") for (const k in f) {
       const t = val(f[k] && f[k].temp); if (t == null) continue;
       const key = k.slice(0, 4) + "-" + k.slice(4, 6) + "-" + k.slice(6, 8) + "T" + k.slice(8, 10) + ":" + k.slice(10, 12);
       if (k.slice(10, 12) === "00") obs[key] = t;  // the correction uses the readings on the hour
       if (!last || key > last.key) last = { key, temp: t };
+      const s24 = val(f[k].snow24h); if (s24 != null && (!snow24 || key > snow24.key)) snow24 = { key, cm: s24 };
     }
     const hrs = Object.keys(obs).sort(); if (hrs.length < 2) throw new Error("too few readings");
-    return { t0: hrs[hrs.length - 1], recent: hrs.slice(-3), obs, last };
+    return { t0: hrs[hrs.length - 1], recent: hrs.slice(-3), obs, last, snow24 };
   } catch (e) { return null; }
 }
 // One model's base temperatures corrected by its gap to the station. T: the model's hourly temperatures at 800 m.
@@ -358,12 +364,15 @@ function amount(x) {
 const clock = ms => { const d = new Date(ms); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); };
 const stamp = f => f.stale ? "saved " + clock(f.at) + ", no signal" : "updated " + clock(f.at);
 // The village station's newest reading, if it is worth calling live: measured under an hour ago, and not shown
-// beside a forecast that could not be read. Otherwise null, and the top line says "updated" or "saved" and when.
+// beside a forecast that could not be read. Otherwise null, and the widget has no village line.
+// snow: the snow fallen in 24 hours, in cm, if the station gave a count under two hours old; otherwise null.
 function village(f) {
   const L = !f.stale && f.stn && f.stn.last;
   if (!L || typeof L.temp !== "number") return null;
-  const age = Date.now() - Date.parse(L.key + ":00+09:00");
-  return age >= -10 * 60e3 && age < 60 * 60e3 ? L : null;
+  const ago = key => Date.now() - Date.parse(key + ":00+09:00");
+  if (!(ago(L.key) >= -10 * 60e3 && ago(L.key) < 60 * 60e3)) return null;
+  const S = f.stn.snow24, snow = S && typeof S.cm === "number" && ago(S.key) >= -10 * 60e3 && ago(S.key) < 120 * 60e3 ? S.cm : null;
+  return { key: L.key, temp: L.temp, snow };
 }
 // A measured temperature to a tenth of a degree: −1.0°, 0.3°.
 const deg1 = v => { const r = Math.round(v * 10) / 10; return (r < 0 ? "−" : "") + Math.abs(r).toFixed(1) + "°"; };
@@ -504,7 +513,7 @@ function drawWeek(week, W, H) {
 
 // Wide widget: two heights down, three days across, each day's new snow and then the high and low at that
 // height. The weather symbol and The Day are mid-mountain's. Under The Day, the chart of the week after.
-// The top line: what the widget shows, and at its right the village station's newest temperature (village()).
+// Under the title, the village line: the station's newest temperature and its snow in 24 hours (village()).
 //
 // Across: each row is the name, then for each day the snow (ending at a fixed place) and the temperatures
 // (starting 3 points after it). The name and the first snow share one box, each day's temperatures share a box
@@ -516,6 +525,7 @@ function drawWeek(week, W, H) {
 // Down: without the chart the rows are as they were. With it they are set closer, and the chart is 46 points
 // high above the "3 days" line on the tallest iPhones; the other iPhones are 12 or more points shorter, with no
 // room for both, so there the chart (44 high, 39 on a narrow iPhone) takes the place of the "3 days" line.
+// When the village line is shown the chart is 13 points lower: 33, 31 and 26.
 // (With three heights the chart was 28, 26 and 22 high: the row the top had, 18 or 19 points, went to the chart.)
 // If the chart cannot be drawn, or the kept answer has no week after, the widget is as it was without it.
 function drawMedium(D, f) {
@@ -526,21 +536,28 @@ function drawMedium(D, f) {
   const more = Math.max(0, Math.floor((inner - fixed) / 3));  // width to spare, shared between the three gaps
   const W0 = NAME + FLEX + SNOW + more, W1 = TEMP + FLEX + SNOW + more;
   const MID = [W0 - 2, W0 - 2 + GAP + W1, W0 - 2 + 2 * (GAP + W1)];  // the middle of each day's column: just left of where its snow ends
+  const now = village(f), VILLAGE = 13;  // the village line and the point above it: 10-point letters are 12 high
   let chart = null;
-  try { if (D.week && D.week.length >= 3) chart = drawWeek(D.week, inner, size === 2 ? 46 : size === 1 ? 44 : 39); } catch (e) { chart = null; chartProblem = String(e); }
+  try { if (D.week && D.week.length >= 3) chart = drawWeek(D.week, inner, (size === 2 ? 46 : size === 1 ? 44 : 39) - (now ? VILLAGE : 0)); } catch (e) { chart = null; chartProblem = String(e); }
   const close = !big || !!chart;  // rows set closer: always on a narrow iPhone, and wherever the chart is shown
   w.setPadding(chart ? 8 : close ? 9 : 11, PAD, chart ? 7 : close ? 8 : 9, PAD);
   const head = w.addStack(); head.layoutHorizontally(); head.centerAlignContent();
   text(head, "HAPPO ONE · SNOW · HIGH/LOW °C", Font.semiboldSystemFont(11), SOFT);
   head.addSpacer();
-  const now = village(f);
-  if (now) {  // "Village −1.0° at 13:40": the figure in white, the words dim
-    text(head, "Village", Font.systemFont(10), DIM);
-    head.addSpacer(3);
-    text(head, deg1(now.temp), Font.mediumSystemFont(10), WHITE);
-    head.addSpacer(3);
-    text(head, "at " + now.key.slice(11, 16), Font.systemFont(10), DIM);
-  } else text(head, stamp(f), Font.systemFont(10), DIM);
+  text(head, stamp(f), Font.systemFont(10), DIM);
+  if (now) {  // "Village −2.7° at 13:40 · 14 cm of new snow in 24 h": the figures in white (snow blue from 10 cm), the words dim
+    w.addSpacer(1);
+    const v = w.addStack(); v.layoutHorizontally(); v.centerAlignContent();
+    const say = (s, bright) => text(v, s, bright ? Font.mediumSystemFont(10) : Font.systemFont(10), bright || DIM);
+    say("Village"); v.addSpacer(3);
+    say(deg1(now.temp), WHITE); v.addSpacer(3);
+    say("at " + now.key.slice(11, 16));
+    if (now.snow != null) {
+      v.addSpacer(3); say("·"); v.addSpacer(3);
+      if (now.snow >= 1) { say(Math.round(now.snow) + " cm", now.snow >= 10 ? BRIGHT : WHITE); v.addSpacer(3); say("of new snow in 24 h"); }
+      else say("no new snow in 24 h");
+    }
+  }
   w.addSpacer(chart ? 2 : close ? 3 : 4);
 
   // a row of three boxes, each BOX wide with its middle at a column's middle
