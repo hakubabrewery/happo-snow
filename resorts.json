@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-02 21:30",
+ "collected": "2027-01-02 21:35",
  "resorts": [
   {
    "key": "happo",
@@ -621,10 +621,10 @@
     {
      "name": "Toomi Sky Four Lift（Night Ski）",
      "name_ja": "とおみスカイフォーリフト（ナイター営業時）",
-     "state": "open",
-     "note": "",
+     "state": "hours",
+     "note": "Night Ski has ended for the 2026 season.",
      "own": "open",
-     "hv": "open",
+     "hv": "hours",
      "lead": "hv"
     },
     {
@@ -650,9 +650,9 @@
      "name_ja": "とおみ第2ペアリフト（ナイター営業時）",
      "state": "hours",
      "note": "Night Ski has ended for the 2026 season.",
-     "own": "open",
+     "own": "standby",
      "hv": "hours",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Milky Four Lift",
@@ -692,10 +692,10 @@
     }
    ],
    "counts": {
-    "open": 1,
+    "open": 0,
     "standby": 0,
     "hold": 0,
-    "hours": 10,
+    "hours": 11,
     "closed": 0
    },
    "runs": {
@@ -839,7 +839,7 @@
    "own_lift_time": "2027-01-02 21:07",
    "lifts_hv_only": [],
    "lifts_hv_newer": [
-    "Tomi 2nd Chair Lift（Night Ski）"
+    "Toomi Sky Four Lift（Night Ski）"
    ]
   },
   {
