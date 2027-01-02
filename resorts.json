@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-02 14:27",
+ "collected": "2027-01-02 14:45",
  "resorts": [
   {
    "key": "happo",
@@ -440,16 +440,16 @@
     {
      "name": "Pair Lift LineE (High-speed)",
      "name_ja": "高速ペアリフトLine-E",
-     "state": "standby",
+     "state": "open",
      "note": "(8:50am On time) Begin operation when the necessary checks have been completed.",
      "own": "standby",
-     "hv": "standby",
+     "hv": "open",
      "lead": "hv"
     }
    ],
    "counts": {
-    "open": 4,
-    "standby": 1,
+    "open": 5,
+    "standby": 0,
     "hold": 0,
     "hours": 0,
     "closed": 0
@@ -539,7 +539,9 @@
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
    "own_lift_time": "2027-01-02 06:50",
    "lifts_hv_only": [],
-   "lifts_hv_newer": []
+   "lifts_hv_newer": [
+    "Pair Lift LineE (High-speed)"
+   ]
   },
   {
    "key": "goryu",
