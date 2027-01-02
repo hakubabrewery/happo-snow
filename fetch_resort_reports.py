@@ -239,6 +239,23 @@ def number(text):
     return int(text) if re.fullmatch(r"-?\d+", text) else None
 
 
+# "Wet snow" that the resort's own temperature contradicts is not shown. CEO, 2027-01-02, with Norikura's
+# card reading "-9 °C  Snow, wet snow" (the resort's 11:08 report did say 湿雪): "It's too cold to be wet
+# snow", and, asked whether to leave it out when the resort's own temperature is well below freezing:
+# "yes, leave out wet snow when it's below -3". Only the card leaves it out: resorts.json keeps the
+# resort's word. With no temperature in the report, or at -3 and above, the word is shown as before.
+WET_SNOW_BELOW_C = -3
+
+
+def snow_shown(area):
+    """The resort's word for its snow as a card shows it: "Wet snow" is left out below -3°C."""
+    snow = area.get("snow") or ""
+    temp = area.get("temp_c")
+    if snow.strip().lower() in ("wet snow", "湿雪") and temp is not None and temp < WET_SNOW_BELOW_C:
+        return ""
+    return snow
+
+
 # A lift that the report gives several rows: Goryu lists its Toomi Sky Four lift three times (the day, the
 # early morning, the night) and its Toomi 2nd twice. CEO, 2027-01-01, asked "Should Goryu's count be of
 # lifts (11) instead of report rows (14)?": "yes". A row whose name is another row's name with a bracketed
@@ -2228,7 +2245,7 @@ def page(data, maps=None, days=None):
                        '<span class="fig"><b>%s</b><span>°C</span></span>'
                        '<span class="wx">%s%s</span></span>'
                        % (show(a.get("new_cm")), show(a.get("depth_cm")), show(a.get("temp_c")),
-                          esc(a.get("weather") or ""), esc(", " + a["snow"].lower() if a.get("snow") else "")))
+                          esc(a.get("weather") or ""), esc(", " + snow_shown(a).lower() if snow_shown(a) else "")))
         out.append('<span class="bar">%s</span>' % "".join(
             '<i class="%s" style="width:%.1f%%"></i>' % (s, 100.0 * c[s] / total) for s in STATE_WORD if c[s]))
         out.append('<span class="tally">%s</span>' % "".join(
@@ -2320,7 +2337,8 @@ def page(data, maps=None, days=None):
                '<details class="about"><summary>About these figures ›</summary><div class="ab">'
                '<span>Every figure in a resort\'s card is the resort\'s own report on the Hakuba Valley site, read '
                'by a program. Snow figures are in centimetres at the point each resort measures. A dash means the '
-               'resort gave no figure. Happo-One\'s snow, temperature and weather are read from its own website '
+               'resort gave no figure. "Wet snow" is left out when the resort\'s own temperature is below '
+               '-3°C. Happo-One\'s snow, temperature and weather are read from its own website '
                '(happo-one.jp) when it has updated them today, and otherwise from whichever report is newer; the '
                'figures at the top of its card are the first point listed inside it.</span>'
                '<span>Whether a lift is running is read from the resort\'s own website first, for the seven '
