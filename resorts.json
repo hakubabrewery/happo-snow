@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-02 12:15",
+ "collected": "2027-01-02 12:30",
  "resorts": [
   {
    "key": "happo",
@@ -440,17 +440,17 @@
     {
      "name": "Pair Lift LineE (High-speed)",
      "name_ja": "高速ペアリフトLine-E",
-     "state": "open",
+     "state": "hold",
      "note": "(8:50am On time) Begin operation when the necessary checks have been completed.",
      "own": "open",
-     "hv": "open",
-     "lead": "own"
+     "hv": "hold",
+     "lead": "hv"
     }
    ],
    "counts": {
-    "open": 5,
+    "open": 4,
     "standby": 0,
-    "hold": 0,
+    "hold": 1,
     "hours": 0,
     "closed": 0
    },
@@ -539,7 +539,9 @@
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
    "own_lift_time": "2027-01-02 06:50",
    "lifts_hv_only": [],
-   "lifts_hv_newer": []
+   "lifts_hv_newer": [
+    "Pair Lift LineE (High-speed)"
+   ]
   },
   {
    "key": "goryu",
@@ -700,7 +702,7 @@
    },
    "runs": {
     "link": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
-    "stamp": "2027-01-02 11:33",
+    "stamp": "2027-01-02 12:07",
     "stamp_kind": "updated",
     "items": [
      {
@@ -836,7 +838,7 @@
     ]
    },
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
-   "own_lift_time": "2027-01-02 11:33",
+   "own_lift_time": "2027-01-02 12:07",
    "lifts_hv_only": [],
    "lifts_hv_newer": []
   },
@@ -1027,14 +1029,14 @@
    "site": "https://sanosaka.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_sanosaka/",
    "ok": true,
-   "weather_time": "2027-01-02 11:08",
-   "lift_time": "2027-01-02 11:08",
+   "weather_time": "2027-01-02 12:08",
+   "lift_time": "2027-01-02 12:08",
    "today": true,
    "areas": [
     {
      "area": "",
      "weather": "Snow",
-     "temp_c": -8,
+     "temp_c": -7,
      "depth_cm": 60,
      "new_cm": null,
      "season_cm": 68,
@@ -1156,8 +1158,8 @@
    "site": "https://www.tsugaike.gr.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_tsugaike/",
    "ok": true,
-   "weather_time": "2027-01-02 11:08",
-   "lift_time": "2027-01-02 11:08",
+   "weather_time": "2027-01-02 12:08",
+   "lift_time": "2027-01-02 12:08",
    "today": true,
    "areas": [
     {
@@ -1438,8 +1440,8 @@
    "site": "https://www.hakunori.com/",
    "source": "https://www.hakubavalley.com/weather/detail_norikura/",
    "ok": true,
-   "weather_time": "2027-01-02 11:08",
-   "lift_time": "2027-01-02 11:08",
+   "weather_time": "2027-01-02 12:08",
+   "lift_time": "2027-01-02 12:08",
    "today": true,
    "areas": [
     {
@@ -1593,7 +1595,7 @@
      {
       "name": "Sky View",
       "name_ja": "スカイビューコース",
-      "state": "open"
+      "state": "closed"
      }
     ]
    }
@@ -1606,8 +1608,8 @@
    "site": "https://www.hgp.co.jp/cortina/ski/",
    "source": "https://www.hakubavalley.com/weather/detail_cortina/",
    "ok": true,
-   "weather_time": "2027-01-02 11:09",
-   "lift_time": "2027-01-02 11:09",
+   "weather_time": "2027-01-02 12:09",
+   "lift_time": "2027-01-02 12:09",
    "today": true,
    "areas": [
     {
@@ -1811,7 +1813,7 @@
     ]
    },
    "lifts_from": "https://www.kashimayari.net/snow/fields/#lift",
-   "own_lift_time": "2027-01-02 10:00",
+   "own_lift_time": "2027-01-02 12:10",
    "lifts_hv_only": [],
    "lifts_hv_newer": []
   },
