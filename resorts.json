@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-02 15:30",
+ "collected": "2027-01-02 15:45",
  "resorts": [
   {
    "key": "happo",
@@ -60,7 +60,7 @@
     {
      "name": "Kokusai 3",
      "name_ja": "国際第3ペア",
-     "state": "open",
+     "state": "hours",
      "note": ""
     },
     {
@@ -108,7 +108,7 @@
     {
      "name": "Kokusai 1",
      "name_ja": "国際第1ペア",
-     "state": "open",
+     "state": "hours",
      "note": ""
     },
     {
@@ -138,7 +138,7 @@
     {
      "name": "Sakka Kitaone Quad",
      "name_ja": "咲花北尾根クワッド",
-     "state": "open",
+     "state": "hours",
      "note": ""
     },
     {
@@ -167,10 +167,10 @@
     }
    ],
    "counts": {
-    "open": 7,
+    "open": 4,
     "standby": 0,
     "hold": 2,
-    "hours": 6,
+    "hours": 9,
     "closed": 5
    },
    "hv_weather_time": "2027-01-01 07:25",
@@ -585,19 +585,19 @@
     {
      "name": "Alps 3rd Chair Lift",
      "name_ja": "アルプス第3ペアリフト",
-     "state": "open",
+     "state": "hours",
      "note": "",
-     "own": "open",
-     "hv": "open",
+     "own": "standby",
+     "hv": "hours",
      "lead": "hv"
     },
     {
      "name": "Alps 2nd・4th Chair Lift",
      "name_ja": "アルプス第2・第4ペアリフト",
-     "state": "open",
+     "state": "hours",
      "note": "アルプス第4の営業",
-     "own": "open",
-     "hv": "open",
+     "own": "standby",
+     "hv": "hours",
      "lead": "hv"
     },
     {
@@ -692,10 +692,10 @@
     }
    ],
    "counts": {
-    "open": 11,
+    "open": 9,
     "standby": 0,
     "hold": 0,
-    "hours": 0,
+    "hours": 2,
     "closed": 0
    },
    "runs": {
@@ -884,11 +884,11 @@
     {
      "name": "3sen North",
      "name_ja": "３線ノース",
-     "state": "open",
-     "note": "Beginner course",
-     "own": "open",
+     "state": "standby",
+     "note": "",
+     "own": "standby",
      "hv": "open",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "4sen East",
@@ -902,11 +902,11 @@
     {
      "name": "View2",
      "name_ja": "ビュー2",
-     "state": "open",
+     "state": "standby",
      "note": "",
-     "own": "open",
+     "own": "standby",
      "hv": "open",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Sawa",
@@ -952,8 +952,8 @@
     }
    ],
    "counts": {
-    "open": 5,
-    "standby": 0,
+    "open": 3,
+    "standby": 2,
     "hold": 0,
     "hours": 0,
     "closed": 5
@@ -1011,7 +1011,7 @@
     ]
    },
    "lifts_from": "https://iwatake-mountain-resort.com/winter/course_lift",
-   "own_lift_time": "2027-01-02 13:53",
+   "own_lift_time": "2027-01-02 15:00",
    "lifts_hv_only": [
     "Paradise Triple"
    ],
