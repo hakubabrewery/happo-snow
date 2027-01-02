@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-02 18:00",
+ "collected": "2027-01-02 18:15",
  "resorts": [
   {
    "key": "happo",
@@ -621,10 +621,10 @@
     {
      "name": "Toomi Sky Four Lift（Night Ski）",
      "name_ja": "とおみスカイフォーリフト（ナイター営業時）",
-     "state": "standby",
+     "state": "open",
      "note": "Night Ski has ended for the 2026 season.",
-     "own": "standby",
-     "hv": "standby",
+     "own": "open",
+     "hv": "open",
      "lead": "hv"
     },
     {
@@ -648,10 +648,10 @@
     {
      "name": "Tomi 2nd Chair Lift（Night Ski）",
      "name_ja": "とおみ第2ペアリフト（ナイター営業時）",
-     "state": "standby",
+     "state": "open",
      "note": "Night Ski has ended for the 2026 season.",
-     "own": "standby",
-     "hv": "standby",
+     "own": "open",
+     "hv": "open",
      "lead": "hv"
     },
     {
@@ -692,8 +692,8 @@
     }
    ],
    "counts": {
-    "open": 0,
-    "standby": 2,
+    "open": 2,
+    "standby": 0,
     "hold": 0,
     "hours": 9,
     "closed": 0
@@ -1027,8 +1027,8 @@
    "site": "https://sanosaka.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_sanosaka/",
    "ok": true,
-   "weather_time": "2027-01-02 17:08",
-   "lift_time": "2027-01-02 17:08",
+   "weather_time": "2027-01-02 18:08",
+   "lift_time": "2027-01-02 18:08",
    "today": true,
    "areas": [
     {
@@ -1439,8 +1439,8 @@
    "site": "https://www.hakunori.com/",
    "source": "https://www.hakubavalley.com/weather/detail_norikura/",
    "ok": true,
-   "weather_time": "2027-01-02 17:39",
-   "lift_time": "2027-01-02 17:39",
+   "weather_time": "2027-01-02 18:08",
+   "lift_time": "2027-01-02 18:08",
    "today": true,
    "areas": [
     {
