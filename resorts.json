@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-02 20:30",
+ "collected": "2027-01-02 21:15",
  "resorts": [
   {
    "key": "happo",
@@ -1156,8 +1156,8 @@
    "site": "https://www.tsugaike.gr.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_tsugaike/",
    "ok": true,
-   "weather_time": "2027-01-02 20:08",
-   "lift_time": "2027-01-02 20:08",
+   "weather_time": "2027-01-02 21:08",
+   "lift_time": "2027-01-02 21:08",
    "today": true,
    "areas": [
     {
@@ -1439,8 +1439,8 @@
    "site": "https://www.hakunori.com/",
    "source": "https://www.hakubavalley.com/weather/detail_norikura/",
    "ok": true,
-   "weather_time": "2027-01-02 20:08",
-   "lift_time": "2027-01-02 20:08",
+   "weather_time": "2027-01-02 21:08",
+   "lift_time": "2027-01-02 21:08",
    "today": true,
    "areas": [
     {
@@ -1631,7 +1631,7 @@
     {
      "name": "Cortina 2nd Quad Lift",
      "name_ja": "コルチナ第2クワッドリフト",
-     "state": "open",
+     "state": "hours",
      "note": ""
     },
     {
@@ -1660,10 +1660,10 @@
     }
    ],
    "counts": {
-    "open": 1,
+    "open": 0,
     "standby": 0,
     "hold": 0,
-    "hours": 5,
+    "hours": 6,
     "closed": 0
    },
    "runs": null
@@ -1829,8 +1829,8 @@
    "site": "http://www.jiigatake.com/",
    "source": "https://www.hakubavalley.com/weather/detail_jiigatake/",
    "ok": true,
-   "weather_time": "2027-01-02 20:08",
-   "lift_time": "2027-01-02 20:08",
+   "weather_time": "2027-01-02 21:08",
+   "lift_time": "2027-01-02 21:08",
    "today": true,
    "areas": [
     {
