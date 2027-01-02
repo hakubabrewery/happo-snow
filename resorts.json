@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-02 14:45",
+ "collected": "2027-01-02 15:00",
  "resorts": [
   {
    "key": "happo",
@@ -442,9 +442,9 @@
      "name_ja": "高速ペアリフトLine-E",
      "state": "open",
      "note": "(8:50am On time) Begin operation when the necessary checks have been completed.",
-     "own": "standby",
+     "own": "open",
      "hv": "open",
-     "lead": "hv"
+     "lead": "own"
     }
    ],
    "counts": {
@@ -539,9 +539,7 @@
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
    "own_lift_time": "2027-01-02 06:50",
    "lifts_hv_only": [],
-   "lifts_hv_newer": [
-    "Pair Lift LineE (High-speed)"
-   ]
+   "lifts_hv_newer": []
   },
   {
    "key": "goryu",
@@ -1203,9 +1201,9 @@
      "name_ja": "つが第2ペアリフト",
      "state": "hold",
      "note": "",
-     "own": "standby",
+     "own": "shut",
      "hv": "hold",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Tsuga No.1 Pair",
@@ -1331,7 +1329,7 @@
    },
    "runs": {
     "link": "https://www.tsugaike.gr.jp/",
-    "stamp": "2027-01-02 14:03",
+    "stamp": "2027-01-02 14:50",
     "stamp_kind": "last changed",
     "items": [
      {
@@ -1422,13 +1420,11 @@
     ]
    },
    "lifts_from": "https://www.tsugaike.gr.jp/",
-   "own_lift_time": "2027-01-02 14:03",
+   "own_lift_time": "2027-01-02 14:50",
    "lifts_hv_only": [
     "Tsuga No.1 Pair"
    ],
-   "lifts_hv_newer": [
-    "Tsuga No.2 Pair"
-   ]
+   "lifts_hv_newer": []
   },
   {
    "key": "norikura",
@@ -1438,8 +1434,8 @@
    "site": "https://www.hakunori.com/",
    "source": "https://www.hakubavalley.com/weather/detail_norikura/",
    "ok": true,
-   "weather_time": "2027-01-02 13:08",
-   "lift_time": "2027-01-02 13:08",
+   "weather_time": "2027-01-02 14:08",
+   "lift_time": "2027-01-02 14:08",
    "today": true,
    "areas": [
     {
