@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-02 10:00",
+ "collected": "2027-01-02 10:15",
  "resorts": [
   {
    "key": "happo",
@@ -806,7 +806,7 @@
      {
       "name": "Adventure",
       "name_ja": "アドベンチャーコース",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "The Beginners: debut area",
@@ -904,9 +904,9 @@
     {
      "name": "View2",
      "name_ja": "ビュー2",
-     "state": "open",
-     "note": "",
-     "own": "open",
+     "state": "closed",
+     "note": "機械点検のため運行を見合わせ",
+     "own": "closed",
      "hv": "standby",
      "lead": "own"
     },
@@ -954,11 +954,11 @@
     }
    ],
    "counts": {
-    "open": 5,
+    "open": 4,
     "standby": 0,
     "hold": 0,
     "hours": 0,
-    "closed": 5
+    "closed": 6
    },
    "runs": {
     "link": "https://iwatake-mountain-resort.com/winter/course_lift",
@@ -1027,14 +1027,14 @@
    "site": "https://sanosaka.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_sanosaka/",
    "ok": true,
-   "weather_time": "2027-01-02 09:08",
-   "lift_time": "2027-01-02 09:08",
+   "weather_time": "2027-01-02 10:08",
+   "lift_time": "2027-01-02 10:08",
    "today": true,
    "areas": [
     {
      "area": "",
      "weather": "Snow",
-     "temp_c": -10,
+     "temp_c": -9,
      "depth_cm": 60,
      "new_cm": null,
      "season_cm": 68,
@@ -1317,9 +1317,9 @@
      "name_ja": "鐘の鳴る丘ロマンスリフト",
      "state": "open",
      "note": "",
-     "own": "standby",
+     "own": "open",
      "hv": "open",
-     "lead": "hv"
+     "lead": "own"
     }
    ],
    "counts": {
@@ -1331,7 +1331,7 @@
    },
    "runs": {
     "link": "https://www.tsugaike.gr.jp/",
-    "stamp": "2027-01-02 09:50",
+    "stamp": "2027-01-02 10:13",
     "stamp_kind": "last changed",
     "items": [
      {
@@ -1422,14 +1422,13 @@
     ]
    },
    "lifts_from": "https://www.tsugaike.gr.jp/",
-   "own_lift_time": "2027-01-02 09:50",
+   "own_lift_time": "2027-01-02 10:13",
    "lifts_hv_only": [
     "Tsuga No.1 Pair"
    ],
    "lifts_hv_newer": [
     "Tsuga No.2 Pair",
-    "Shirakaba Quad",
-    "Kane-no-naru-oka Romance"
+    "Shirakaba Quad"
    ]
   },
   {
@@ -1747,7 +1746,7 @@
    },
    "runs": {
     "link": "https://www.kashimayari.net/snow/fields/#course",
-    "stamp": "2026-01-02 07:25",
+    "stamp": "2026-01-02 10:00",
     "stamp_kind": "updated",
     "items": [
      {
@@ -1758,7 +1757,7 @@
      {
       "name": "1B, 1C Toomi Grand View B and C",
       "name_ja": "コース1：遠見グランドビューB・C",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "2 Kurosawa slope",
@@ -1813,7 +1812,7 @@
     ]
    },
    "lifts_from": "https://www.kashimayari.net/snow/fields/#lift",
-   "own_lift_time": "2027-01-02 07:25",
+   "own_lift_time": "2027-01-02 10:00",
    "lifts_hv_only": [],
    "lifts_hv_newer": []
   },
@@ -1825,14 +1824,14 @@
    "site": "http://www.jiigatake.com/",
    "source": "https://www.hakubavalley.com/weather/detail_jiigatake/",
    "ok": true,
-   "weather_time": "2027-01-02 09:30",
-   "lift_time": "2027-01-02 09:30",
+   "weather_time": "2027-01-02 10:08",
+   "lift_time": "2027-01-02 10:08",
    "today": true,
    "areas": [
     {
      "area": "Base",
      "weather": "Snow",
-     "temp_c": -8,
+     "temp_c": -7,
      "depth_cm": 80,
      "new_cm": 20,
      "season_cm": 50,
