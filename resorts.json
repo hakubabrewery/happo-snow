@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-02 11:45",
+ "collected": "2027-01-02 12:00",
  "resorts": [
   {
    "key": "happo",
@@ -54,8 +54,8 @@
     {
      "name": "Panorama",
      "name_ja": "パノラマペア",
-     "state": "open",
-     "note": ""
+     "state": "hold",
+     "note": "Strong wind"
     },
     {
      "name": "Kokusai 3",
@@ -84,8 +84,8 @@
     {
      "name": "Skyline 2",
      "name_ja": "スカイライン第2ペア",
-     "state": "open",
-     "note": ""
+     "state": "hold",
+     "note": "Strong wind"
     },
     {
      "name": "Happo Riesen Quad",
@@ -167,9 +167,9 @@
     }
    ],
    "counts": {
-    "open": 11,
+    "open": 9,
     "standby": 0,
-    "hold": 1,
+    "hold": 3,
     "hours": 3,
     "closed": 5
    },
@@ -549,8 +549,8 @@
    "site": "https://www.hakubaescal.com/",
    "source": "https://www.hakubavalley.com/weather/detail_goryu/",
    "ok": true,
-   "weather_time": "2027-01-02 07:22",
-   "lift_time": "2027-01-02 07:22",
+   "weather_time": "2027-01-02 11:33",
+   "lift_time": "2027-01-02 11:33",
    "today": true,
    "areas": [
     {
@@ -700,7 +700,7 @@
    },
    "runs": {
     "link": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
-    "stamp": "2027-01-02 11:07",
+    "stamp": "2027-01-02 11:33",
     "stamp_kind": "updated",
     "items": [
      {
@@ -836,7 +836,7 @@
     ]
    },
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
-   "own_lift_time": "2027-01-02 11:07",
+   "own_lift_time": "2027-01-02 11:33",
    "lifts_hv_only": [],
    "lifts_hv_newer": []
   },
@@ -866,11 +866,11 @@
     {
      "name": "Gondla Lift",
      "name_ja": "ゴンドラリフト",
-     "state": "closed",
-     "note": "Strong wind",
+     "state": "standby",
+     "note": "For sightseeing only",
      "own": "closed",
-     "hv": "open",
-     "lead": "own"
+     "hv": "standby",
+     "lead": "hv"
     },
     {
      "name": "5sen South",
@@ -885,10 +885,10 @@
      "name": "3sen North",
      "name_ja": "３線ノース",
      "state": "open",
-     "note": "",
+     "note": "Beginner course",
      "own": "open",
-     "hv": "standby",
-     "lead": "own"
+     "hv": "open",
+     "lead": "hv"
     },
     {
      "name": "4sen East",
@@ -953,10 +953,10 @@
    ],
    "counts": {
     "open": 3,
-    "standby": 0,
+    "standby": 1,
     "hold": 0,
     "hours": 0,
-    "closed": 7
+    "closed": 6
    },
    "runs": {
     "link": "https://iwatake-mountain-resort.com/winter/course_lift",
@@ -1015,7 +1015,9 @@
    "lifts_hv_only": [
     "Paradise Triple"
    ],
-   "lifts_hv_newer": []
+   "lifts_hv_newer": [
+    "Gondla Lift"
+   ]
   },
   {
    "key": "sanosaka",
@@ -1241,20 +1243,20 @@
     {
      "name": "Shirakaba Quad",
      "name_ja": "白樺クワッドリフト",
-     "state": "open",
+     "state": "standby",
      "note": "",
-     "own": "open",
+     "own": "standby",
      "hv": "closed",
      "lead": "own"
     },
     {
      "name": "Maruyama No.1 Quad",
      "name_ja": "丸山第1クワッドリフト",
-     "state": "open",
+     "state": "hold",
      "note": "",
      "own": "open",
-     "hv": "open",
-     "lead": "own"
+     "hv": "hold",
+     "lead": "hv"
     },
     {
      "name": "Karamatsu High Speed Pair",
@@ -1286,10 +1288,10 @@
     {
      "name": "Tsugaike Central Triple",
      "name_ja": "栂池中央トリプルチェアリフト",
-     "state": "open",
+     "state": "standby",
      "note": "",
-     "own": "open",
-     "hv": "open",
+     "own": "standby",
+     "hv": "hold",
      "lead": "own"
     },
     {
@@ -1321,15 +1323,15 @@
     }
    ],
    "counts": {
-    "open": 7,
-    "standby": 0,
-    "hold": 3,
+    "open": 4,
+    "standby": 2,
+    "hold": 4,
     "hours": 0,
     "closed": 7
    },
    "runs": {
     "link": "https://www.tsugaike.gr.jp/",
-    "stamp": "2027-01-02 11:39",
+    "stamp": "2027-01-02 11:59",
     "stamp_kind": "last changed",
     "items": [
      {
@@ -1420,12 +1422,13 @@
     ]
    },
    "lifts_from": "https://www.tsugaike.gr.jp/",
-   "own_lift_time": "2027-01-02 11:39",
+   "own_lift_time": "2027-01-02 11:59",
    "lifts_hv_only": [
     "Tsuga No.1 Pair"
    ],
    "lifts_hv_newer": [
-    "Tsuga No.2 Pair"
+    "Tsuga No.2 Pair",
+    "Maruyama No.1 Quad"
    ]
   },
   {
