@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-02 08:45",
+ "collected": "2027-01-02 09:00",
  "resorts": [
   {
    "key": "happo",
@@ -54,8 +54,8 @@
     {
      "name": "Panorama",
      "name_ja": "パノラマペア",
-     "state": "hold",
-     "note": "Snow clearing"
+     "state": "open",
+     "note": ""
     },
     {
      "name": "Kokusai 3",
@@ -167,9 +167,9 @@
     }
    ],
    "counts": {
-    "open": 10,
+    "open": 11,
     "standby": 0,
-    "hold": 5,
+    "hold": 4,
     "hours": 0,
     "closed": 5
    },
@@ -440,16 +440,16 @@
     {
      "name": "Pair Lift LineE (High-speed)",
      "name_ja": "高速ペアリフトLine-E",
-     "state": "standby",
+     "state": "open",
      "note": "(8:50am On time) Begin operation when the necessary checks have been completed.",
-     "own": "standby",
-     "hv": "standby",
+     "own": "open",
+     "hv": "open",
      "lead": "own"
     }
    ],
    "counts": {
-    "open": 4,
-    "standby": 1,
+    "open": 5,
+    "standby": 0,
     "hold": 0,
     "hours": 0,
     "closed": 0
@@ -861,7 +861,7 @@
      "temp_c": -9,
      "depth_cm": 100,
      "new_cm": 30,
-     "season_cm": 63,
+     "season_cm": 93,
      "snow": "New snow"
     }
    ],
@@ -1255,9 +1255,9 @@
      "name_ja": "丸山第1クワッドリフト",
      "state": "open",
      "note": "",
-     "own": "standby",
+     "own": "open",
      "hv": "open",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Karamatsu High Speed Pair",
@@ -1332,7 +1332,7 @@
    },
    "runs": {
     "link": "https://www.tsugaike.gr.jp/",
-    "stamp": "2027-01-02 08:36",
+    "stamp": "2027-01-02 08:52",
     "stamp_kind": "last changed",
     "items": [
      {
@@ -1423,13 +1423,12 @@
     ]
    },
    "lifts_from": "https://www.tsugaike.gr.jp/",
-   "own_lift_time": "2027-01-02 08:36",
+   "own_lift_time": "2027-01-02 08:52",
    "lifts_hv_only": [
     "Tsuga No.1 Pair"
    ],
    "lifts_hv_newer": [
     "Shirakaba Quad",
-    "Maruyama No.1 Quad",
     "Tsugaike Central Triple",
     "Kane-no-naru-oka Skyliner Ⅱ"
    ]
@@ -1881,11 +1880,11 @@
     {
      "name": "TOROIKA",
      "name_ja": "ちびっこトロイカ",
-     "state": "closed",
+     "state": "standby",
      "note": "No service on weekdays",
      "own": "closed",
-     "hv": "closed",
-     "lead": "own"
+     "hv": "standby",
+     "lead": "hv"
     },
     {
      "name": "Snow escalator",
@@ -1899,10 +1898,10 @@
    ],
    "counts": {
     "open": 4,
-    "standby": 0,
+    "standby": 1,
     "hold": 0,
     "hours": 0,
-    "closed": 2
+    "closed": 1
    },
    "runs": {
     "link": "https://jiigatake.com/gelande/",
@@ -1949,7 +1948,9 @@
    "lifts_from": "https://jiigatake.com/gelande/",
    "own_lift_time": "2027-01-02 07:33",
    "lifts_hv_only": [],
-   "lifts_hv_newer": []
+   "lifts_hv_newer": [
+    "TOROIKA"
+   ]
   }
  ]
 }
