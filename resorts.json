@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-02 18:30",
+ "collected": "2027-01-02 19:30",
  "resorts": [
   {
    "key": "happo",
@@ -700,7 +700,7 @@
    },
    "runs": {
     "link": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
-    "stamp": "2027-01-02 18:07",
+    "stamp": "2027-01-02 19:07",
     "stamp_kind": "updated",
     "items": [
      {
@@ -836,7 +836,7 @@
     ]
    },
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
-   "own_lift_time": "2027-01-02 18:07",
+   "own_lift_time": "2027-01-02 19:07",
    "lifts_hv_only": [],
    "lifts_hv_newer": []
   },
@@ -1027,8 +1027,8 @@
    "site": "https://sanosaka.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_sanosaka/",
    "ok": true,
-   "weather_time": "2027-01-02 18:08",
-   "lift_time": "2027-01-02 18:08",
+   "weather_time": "2027-01-02 19:08",
+   "lift_time": "2027-01-02 19:08",
    "today": true,
    "areas": [
     {
@@ -1156,8 +1156,8 @@
    "site": "https://www.tsugaike.gr.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_tsugaike/",
    "ok": true,
-   "weather_time": "2027-01-02 18:08",
-   "lift_time": "2027-01-02 18:08",
+   "weather_time": "2027-01-02 19:08",
+   "lift_time": "2027-01-02 19:08",
    "today": true,
    "areas": [
     {
@@ -1331,7 +1331,7 @@
    },
    "runs": {
     "link": "https://www.tsugaike.gr.jp/",
-    "stamp": "2027-01-02 16:24",
+    "stamp": "2027-01-02 19:26",
     "stamp_kind": "last changed",
     "items": [
      {
@@ -1422,7 +1422,7 @@
     ]
    },
    "lifts_from": "https://www.tsugaike.gr.jp/",
-   "own_lift_time": "2027-01-02 16:24",
+   "own_lift_time": "2027-01-02 19:26",
    "lifts_hv_only": [
     "Tsuga No.1 Pair"
    ],
@@ -1439,14 +1439,14 @@
    "site": "https://www.hakunori.com/",
    "source": "https://www.hakubavalley.com/weather/detail_norikura/",
    "ok": true,
-   "weather_time": "2027-01-02 18:08",
-   "lift_time": "2027-01-02 18:08",
+   "weather_time": "2027-01-02 19:08",
+   "lift_time": "2027-01-02 19:08",
    "today": true,
    "areas": [
     {
      "area": "",
      "weather": "Snow",
-     "temp_c": -8,
+     "temp_c": -9,
      "depth_cm": 90,
      "new_cm": 20,
      "season_cm": 165,
@@ -1607,14 +1607,14 @@
    "site": "https://www.hgp.co.jp/cortina/ski/",
    "source": "https://www.hakubavalley.com/weather/detail_cortina/",
    "ok": true,
-   "weather_time": "2027-01-02 18:09",
-   "lift_time": "2027-01-02 18:09",
+   "weather_time": "2027-01-02 19:09",
+   "lift_time": "2027-01-02 19:09",
    "today": true,
    "areas": [
     {
      "area": "",
      "weather": "Snow",
-     "temp_c": -4,
+     "temp_c": -5,
      "depth_cm": 180,
      "new_cm": 40,
      "season_cm": 150,
@@ -1829,8 +1829,8 @@
    "site": "http://www.jiigatake.com/",
    "source": "https://www.hakubavalley.com/weather/detail_jiigatake/",
    "ok": true,
-   "weather_time": "2027-01-02 18:08",
-   "lift_time": "2027-01-02 18:08",
+   "weather_time": "2027-01-02 19:08",
+   "lift_time": "2027-01-02 19:08",
    "today": true,
    "areas": [
     {
