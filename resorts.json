@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-02 09:45",
+ "collected": "2027-01-02 10:00",
  "resorts": [
   {
    "key": "happo",
@@ -1013,7 +1013,7 @@
     ]
    },
    "lifts_from": "https://iwatake-mountain-resort.com/winter/course_lift",
-   "own_lift_time": "2027-01-02 09:00",
+   "own_lift_time": "2027-01-02 10:00",
    "lifts_hv_only": [
     "Paradise Triple"
    ],
@@ -1201,10 +1201,10 @@
     {
      "name": "Tsuga No.2 Pair",
      "name_ja": "つが第2ペアリフト",
-     "state": "open",
+     "state": "hold",
      "note": "",
-     "own": "open",
-     "hv": "open",
+     "own": "standby",
+     "hv": "hold",
      "lead": "hv"
     },
     {
@@ -1243,10 +1243,10 @@
     {
      "name": "Shirakaba Quad",
      "name_ja": "白樺クワッドリフト",
-     "state": "open",
+     "state": "closed",
      "note": "",
      "own": "standby",
-     "hv": "open",
+     "hv": "closed",
      "lead": "hv"
     },
     {
@@ -1297,10 +1297,10 @@
     {
      "name": "Kane-no-naru-oka Skyliner Ⅱ",
      "name_ja": "鐘の鳴る丘スカイライナーⅡ",
-     "state": "open",
+     "state": "closed",
      "note": "",
      "own": "shut",
-     "hv": "open",
+     "hv": "closed",
      "lead": "hv"
     },
     {
@@ -1323,15 +1323,15 @@
     }
    ],
    "counts": {
-    "open": 11,
+    "open": 8,
     "standby": 0,
-    "hold": 0,
+    "hold": 1,
     "hours": 0,
-    "closed": 6
+    "closed": 8
    },
    "runs": {
     "link": "https://www.tsugaike.gr.jp/",
-    "stamp": "2027-01-02 09:16",
+    "stamp": "2027-01-02 09:50",
     "stamp_kind": "last changed",
     "items": [
      {
@@ -1422,13 +1422,13 @@
     ]
    },
    "lifts_from": "https://www.tsugaike.gr.jp/",
-   "own_lift_time": "2027-01-02 09:16",
+   "own_lift_time": "2027-01-02 09:50",
    "lifts_hv_only": [
     "Tsuga No.1 Pair"
    ],
    "lifts_hv_newer": [
+    "Tsuga No.2 Pair",
     "Shirakaba Quad",
-    "Kane-no-naru-oka Skyliner Ⅱ",
     "Kane-no-naru-oka Romance"
    ]
   },
@@ -1825,8 +1825,8 @@
    "site": "http://www.jiigatake.com/",
    "source": "https://www.hakubavalley.com/weather/detail_jiigatake/",
    "ok": true,
-   "weather_time": "2027-01-02 09:08",
-   "lift_time": "2027-01-02 09:08",
+   "weather_time": "2027-01-02 09:30",
+   "lift_time": "2027-01-02 09:30",
    "today": true,
    "areas": [
     {
