@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-02 09:15",
+ "collected": "2027-01-02 09:30",
  "resorts": [
   {
    "key": "happo",
@@ -1028,8 +1028,8 @@
    "site": "https://sanosaka.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_sanosaka/",
    "ok": true,
-   "weather_time": "2027-01-02 08:08",
-   "lift_time": "2027-01-02 08:08",
+   "weather_time": "2027-01-02 09:08",
+   "lift_time": "2027-01-02 09:08",
    "today": true,
    "areas": [
     {
@@ -1157,8 +1157,8 @@
    "site": "https://www.tsugaike.gr.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_tsugaike/",
    "ok": true,
-   "weather_time": "2027-01-02 08:08",
-   "lift_time": "2027-01-02 08:08",
+   "weather_time": "2027-01-02 09:08",
+   "lift_time": "2027-01-02 09:08",
    "today": true,
    "areas": [
     {
@@ -1291,9 +1291,9 @@
      "name_ja": "栂池中央トリプルチェアリフト",
      "state": "open",
      "note": "",
-     "own": "standby",
+     "own": "open",
      "hv": "open",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Kane-no-naru-oka Skyliner Ⅱ",
@@ -1332,7 +1332,7 @@
    },
    "runs": {
     "link": "https://www.tsugaike.gr.jp/",
-    "stamp": "2027-01-02 09:04",
+    "stamp": "2027-01-02 09:16",
     "stamp_kind": "last changed",
     "items": [
      {
@@ -1423,13 +1423,12 @@
     ]
    },
    "lifts_from": "https://www.tsugaike.gr.jp/",
-   "own_lift_time": "2027-01-02 09:04",
+   "own_lift_time": "2027-01-02 09:16",
    "lifts_hv_only": [
     "Tsuga No.1 Pair"
    ],
    "lifts_hv_newer": [
     "Shirakaba Quad",
-    "Tsugaike Central Triple",
     "Kane-no-naru-oka Skyliner Ⅱ",
     "Kane-no-naru-oka Romance"
    ]
@@ -1442,8 +1441,8 @@
    "site": "https://www.hakunori.com/",
    "source": "https://www.hakubavalley.com/weather/detail_norikura/",
    "ok": true,
-   "weather_time": "2027-01-02 08:08",
-   "lift_time": "2027-01-02 08:08",
+   "weather_time": "2027-01-02 09:08",
+   "lift_time": "2027-01-02 09:08",
    "today": true,
    "areas": [
     {
@@ -1610,8 +1609,8 @@
    "site": "https://www.hgp.co.jp/cortina/ski/",
    "source": "https://www.hakubavalley.com/weather/detail_cortina/",
    "ok": true,
-   "weather_time": "2027-01-02 08:09",
-   "lift_time": "2027-01-02 08:09",
+   "weather_time": "2027-01-02 09:09",
+   "lift_time": "2027-01-02 09:09",
    "today": true,
    "areas": [
     {
@@ -1640,7 +1639,7 @@
     {
      "name": "Cortina 3rd Quad Lift",
      "name_ja": "コルチナ第3クワッドリフト",
-     "state": "open",
+     "state": "hold",
      "note": ""
     },
     {
@@ -1652,7 +1651,7 @@
     {
      "name": "Cortina 5th Pair Lift",
      "name_ja": "コルチナ第5ペアリフト",
-     "state": "standby",
+     "state": "open",
      "note": ""
     },
     {
@@ -1664,8 +1663,8 @@
    ],
    "counts": {
     "open": 5,
-    "standby": 1,
-    "hold": 0,
+    "standby": 0,
+    "hold": 1,
     "hours": 0,
     "closed": 0
    },
@@ -1827,8 +1826,8 @@
    "site": "http://www.jiigatake.com/",
    "source": "https://www.hakubavalley.com/weather/detail_jiigatake/",
    "ok": true,
-   "weather_time": "2027-01-02 08:08",
-   "lift_time": "2027-01-02 08:08",
+   "weather_time": "2027-01-02 09:08",
+   "lift_time": "2027-01-02 09:08",
    "today": true,
    "areas": [
     {
