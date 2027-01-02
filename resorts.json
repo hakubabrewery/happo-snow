@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-02 09:30",
+ "collected": "2027-01-02 09:45",
  "resorts": [
   {
    "key": "happo",
@@ -666,10 +666,10 @@
     {
      "name": "Iimori 1st High-speed Pair",
      "name_ja": "いいもり第1高速ペアリフト",
-     "state": "hold",
+     "state": "open",
      "note": "",
-     "own": "standby",
-     "hv": "hold",
+     "own": "open",
+     "hv": "open",
      "lead": "hv"
     },
     {
@@ -692,15 +692,15 @@
     }
    ],
    "counts": {
-    "open": 9,
+    "open": 10,
     "standby": 0,
-    "hold": 2,
+    "hold": 1,
     "hours": 0,
     "closed": 0
    },
    "runs": {
     "link": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
-    "stamp": "2027-01-02 08:07",
+    "stamp": "2027-01-02 09:07",
     "stamp_kind": "updated",
     "items": [
      {
@@ -836,11 +836,10 @@
     ]
    },
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
-   "own_lift_time": "2027-01-02 08:07",
+   "own_lift_time": "2027-01-02 09:07",
    "lifts_hv_only": [],
    "lifts_hv_newer": [
-    "Alps 2nd・4th Chair Lift",
-    "Iimori 1st High-speed Pair"
+    "Alps 2nd・4th Chair Lift"
    ]
   },
   {
