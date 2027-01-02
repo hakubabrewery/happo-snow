@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-02 11:24",
+ "collected": "2027-01-02 11:45",
  "resorts": [
   {
    "key": "happo",
@@ -594,10 +594,10 @@
     {
      "name": "Alps 2nd・4th Chair Lift",
      "name_ja": "アルプス第2・第4ペアリフト",
-     "state": "hold",
+     "state": "open",
      "note": "アルプス第4の営業",
-     "own": "standby",
-     "hv": "hold",
+     "own": "open",
+     "hv": "open",
      "lead": "hv"
     },
     {
@@ -692,9 +692,9 @@
     }
    ],
    "counts": {
-    "open": 10,
+    "open": 11,
     "standby": 0,
-    "hold": 1,
+    "hold": 0,
     "hours": 0,
     "closed": 0
    },
@@ -838,9 +838,7 @@
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
    "own_lift_time": "2027-01-02 11:07",
    "lifts_hv_only": [],
-   "lifts_hv_newer": [
-    "Alps 2nd・4th Chair Lift"
-   ]
+   "lifts_hv_newer": []
   },
   {
    "key": "iwatake",
@@ -1183,19 +1181,19 @@
     {
      "name": "EVE Gondola",
      "name_ja": "ゴンドラリフト２区",
-     "state": "open",
+     "state": "hold",
      "note": "Last ride up 15:00",
-     "own": "open",
-     "hv": "open",
+     "own": "shut",
+     "hv": "hold",
      "lead": "own"
     },
     {
      "name": "EVE Gondola（Sta.Shirakaba-Sta.Tsuga-no-mori）",
      "name_ja": "ゴンドラリフト１区",
-     "state": "open",
+     "state": "hold",
      "note": "Last ride up 15:00",
-     "own": "open",
-     "hv": "open",
+     "own": "shut",
+     "hv": "hold",
      "lead": "own"
     },
     {
@@ -1323,15 +1321,15 @@
     }
    ],
    "counts": {
-    "open": 9,
+    "open": 7,
     "standby": 0,
-    "hold": 1,
+    "hold": 3,
     "hours": 0,
     "closed": 7
    },
    "runs": {
     "link": "https://www.tsugaike.gr.jp/",
-    "stamp": "2027-01-02 10:40",
+    "stamp": "2027-01-02 11:39",
     "stamp_kind": "last changed",
     "items": [
      {
@@ -1422,7 +1420,7 @@
     ]
    },
    "lifts_from": "https://www.tsugaike.gr.jp/",
-   "own_lift_time": "2027-01-02 10:40",
+   "own_lift_time": "2027-01-02 11:39",
    "lifts_hv_only": [
     "Tsuga No.1 Pair"
    ],
