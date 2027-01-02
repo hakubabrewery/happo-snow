@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-02 09:00",
+ "collected": "2027-01-02 09:15",
  "resorts": [
   {
    "key": "happo",
@@ -887,11 +887,11 @@
     {
      "name": "3sen North",
      "name_ja": "３線ノース",
-     "state": "standby",
-     "note": "Beginner course",
-     "own": "standby",
+     "state": "open",
+     "note": "",
+     "own": "open",
      "hv": "standby",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "4sen East",
@@ -905,11 +905,11 @@
     {
      "name": "View2",
      "name_ja": "ビュー2",
-     "state": "standby",
+     "state": "open",
      "note": "",
-     "own": "standby",
+     "own": "open",
      "hv": "standby",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Sawa",
@@ -955,8 +955,8 @@
     }
    ],
    "counts": {
-    "open": 3,
-    "standby": 2,
+    "open": 5,
+    "standby": 0,
     "hold": 0,
     "hours": 0,
     "closed": 5
@@ -1014,7 +1014,7 @@
     ]
    },
    "lifts_from": "https://iwatake-mountain-resort.com/winter/course_lift",
-   "own_lift_time": "2027-01-02 08:15",
+   "own_lift_time": "2027-01-02 09:00",
    "lifts_hv_only": [
     "Paradise Triple"
    ],
@@ -1167,7 +1167,7 @@
      "temp_c": -8,
      "depth_cm": 120,
      "new_cm": 5,
-     "season_cm": 355,
+     "season_cm": 360,
      "snow": ""
     }
    ],
@@ -1202,10 +1202,10 @@
     {
      "name": "Tsuga No.2 Pair",
      "name_ja": "つが第2ペアリフト",
-     "state": "standby",
+     "state": "open",
      "note": "",
-     "own": "standby",
-     "hv": "standby",
+     "own": "open",
+     "hv": "open",
      "lead": "hv"
     },
     {
@@ -1316,23 +1316,23 @@
     {
      "name": "Kane-no-naru-oka Romance",
      "name_ja": "鐘の鳴る丘ロマンスリフト",
-     "state": "standby",
+     "state": "open",
      "note": "",
      "own": "standby",
-     "hv": "standby",
+     "hv": "open",
      "lead": "hv"
     }
    ],
    "counts": {
-    "open": 9,
-    "standby": 2,
+    "open": 11,
+    "standby": 0,
     "hold": 0,
     "hours": 0,
     "closed": 6
    },
    "runs": {
     "link": "https://www.tsugaike.gr.jp/",
-    "stamp": "2027-01-02 08:52",
+    "stamp": "2027-01-02 09:04",
     "stamp_kind": "last changed",
     "items": [
      {
@@ -1423,14 +1423,15 @@
     ]
    },
    "lifts_from": "https://www.tsugaike.gr.jp/",
-   "own_lift_time": "2027-01-02 08:52",
+   "own_lift_time": "2027-01-02 09:04",
    "lifts_hv_only": [
     "Tsuga No.1 Pair"
    ],
    "lifts_hv_newer": [
     "Shirakaba Quad",
     "Tsugaike Central Triple",
-    "Kane-no-naru-oka Skyliner Ⅱ"
+    "Kane-no-naru-oka Skyliner Ⅱ",
+    "Kane-no-naru-oka Romance"
    ]
   },
   {
@@ -1451,7 +1452,7 @@
      "temp_c": -11,
      "depth_cm": 60,
      "new_cm": 10,
-     "season_cm": 155,
+     "season_cm": 165,
      "snow": "Wet snow"
     }
    ],
@@ -1619,7 +1620,7 @@
      "temp_c": -7,
      "depth_cm": 180,
      "new_cm": 40,
-     "season_cm": 110,
+     "season_cm": 150,
      "snow": "New snow"
     }
    ],
@@ -1639,13 +1640,13 @@
     {
      "name": "Cortina 3rd Quad Lift",
      "name_ja": "コルチナ第3クワッドリフト",
-     "state": "standby",
+     "state": "open",
      "note": ""
     },
     {
      "name": "Cortina 4th Pair Lift",
      "name_ja": "コルチナ第4ペアリフト",
-     "state": "standby",
+     "state": "open",
      "note": ""
     },
     {
@@ -1662,8 +1663,8 @@
     }
    ],
    "counts": {
-    "open": 3,
-    "standby": 3,
+    "open": 5,
+    "standby": 1,
     "hold": 0,
     "hours": 0,
     "closed": 0
@@ -1688,7 +1689,7 @@
      "temp_c": -2,
      "depth_cm": 86,
      "new_cm": 50,
-     "season_cm": 35,
+     "season_cm": 85,
      "snow": "Powder"
     }
    ],
@@ -1836,7 +1837,7 @@
      "temp_c": -8,
      "depth_cm": 80,
      "new_cm": 20,
-     "season_cm": 30,
+     "season_cm": 50,
      "snow": "Powder"
     }
    ],
