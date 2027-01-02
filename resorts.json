@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-02 12:30",
+ "collected": "2027-01-02 12:45",
  "resorts": [
   {
    "key": "happo",
@@ -440,17 +440,17 @@
     {
      "name": "Pair Lift LineE (High-speed)",
      "name_ja": "高速ペアリフトLine-E",
-     "state": "hold",
-     "note": "(8:50am On time) Begin operation when the necessary checks have been completed.",
-     "own": "open",
+     "state": "standby",
+     "note": "強風のため運行を見合わせております。風が収まり次第運行を再開します。",
+     "own": "standby",
      "hv": "hold",
-     "lead": "hv"
+     "lead": "own"
     }
    ],
    "counts": {
     "open": 4,
-    "standby": 0,
-    "hold": 1,
+    "standby": 1,
+    "hold": 0,
     "hours": 0,
     "closed": 0
    },
@@ -539,9 +539,7 @@
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
    "own_lift_time": "2027-01-02 06:50",
    "lifts_hv_only": [],
-   "lifts_hv_newer": [
-    "Pair Lift LineE (High-speed)"
-   ]
+   "lifts_hv_newer": []
   },
   {
    "key": "goryu",
@@ -1185,18 +1183,18 @@
     {
      "name": "EVE Gondola",
      "name_ja": "ゴンドラリフト２区",
-     "state": "hold",
-     "note": "Last ride up 15:00",
-     "own": "shut",
+     "state": "standby",
+     "note": "",
+     "own": "standby",
      "hv": "hold",
      "lead": "own"
     },
     {
      "name": "EVE Gondola（Sta.Shirakaba-Sta.Tsuga-no-mori）",
      "name_ja": "ゴンドラリフト１区",
-     "state": "hold",
-     "note": "Last ride up 15:00",
-     "own": "shut",
+     "state": "open",
+     "note": "",
+     "own": "open",
      "hv": "hold",
      "lead": "own"
     },
@@ -1218,9 +1216,9 @@
     {
      "name": "Han-no-ki High Speed Pair",
      "name_ja": "ハンの木高速ペアリフト",
-     "state": "closed",
+     "state": "standby",
      "note": "",
-     "own": "shut",
+     "own": "standby",
      "hv": "closed",
      "lead": "own"
     },
@@ -1325,15 +1323,15 @@
     }
    ],
    "counts": {
-    "open": 3,
-    "standby": 3,
-    "hold": 3,
+    "open": 4,
+    "standby": 5,
+    "hold": 1,
     "hours": 0,
-    "closed": 8
+    "closed": 7
    },
    "runs": {
     "link": "https://www.tsugaike.gr.jp/",
-    "stamp": "2027-01-02 12:02",
+    "stamp": "2027-01-02 12:34",
     "stamp_kind": "last changed",
     "items": [
      {
@@ -1424,7 +1422,7 @@
     ]
    },
    "lifts_from": "https://www.tsugaike.gr.jp/",
-   "own_lift_time": "2027-01-02 12:02",
+   "own_lift_time": "2027-01-02 12:34",
    "lifts_hv_only": [
     "Tsuga No.1 Pair"
    ],
