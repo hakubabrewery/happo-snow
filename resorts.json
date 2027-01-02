@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-02 10:30",
+ "collected": "2027-01-02 10:45",
  "resorts": [
   {
    "key": "happo",
@@ -72,14 +72,14 @@
     {
      "name": "Kurobishi Quad",
      "name_ja": "黒菱第2クワッド",
-     "state": "hold",
-     "note": ""
+     "state": "hours",
+     "note": "天候不良により終日運休"
     },
     {
      "name": "Kurobishi 3",
      "name_ja": "黒菱第3ペア",
-     "state": "hold",
-     "note": ""
+     "state": "hours",
+     "note": "天候不良により終日運休"
     },
     {
      "name": "Skyline 2",
@@ -102,8 +102,8 @@
     {
      "name": "Usagidaira",
      "name_ja": "兎平ペア",
-     "state": "hold",
-     "note": ""
+     "state": "hours",
+     "note": "天候不良により終日運休"
     },
     {
      "name": "Kokusai 1",
@@ -169,8 +169,8 @@
    "counts": {
     "open": 11,
     "standby": 0,
-    "hold": 4,
-    "hours": 0,
+    "hold": 1,
+    "hours": 3,
     "closed": 5
    },
    "hv_weather_time": "2027-01-01 07:25",
@@ -1243,11 +1243,11 @@
     {
      "name": "Shirakaba Quad",
      "name_ja": "白樺クワッドリフト",
-     "state": "closed",
+     "state": "open",
      "note": "",
-     "own": "standby",
+     "own": "open",
      "hv": "closed",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Maruyama No.1 Quad",
@@ -1323,15 +1323,15 @@
     }
    ],
    "counts": {
-    "open": 8,
+    "open": 9,
     "standby": 0,
     "hold": 1,
     "hours": 0,
-    "closed": 8
+    "closed": 7
    },
    "runs": {
     "link": "https://www.tsugaike.gr.jp/",
-    "stamp": "2027-01-02 10:23",
+    "stamp": "2027-01-02 10:40",
     "stamp_kind": "last changed",
     "items": [
      {
@@ -1372,7 +1372,7 @@
      {
       "name": "Course Through The Forest",
       "name_ja": "林道コース",
-      "state": "part"
+      "state": "open"
      },
      {
       "name": "Kane-no-naru-oka No.2 Slope",
@@ -1422,13 +1422,12 @@
     ]
    },
    "lifts_from": "https://www.tsugaike.gr.jp/",
-   "own_lift_time": "2027-01-02 10:23",
+   "own_lift_time": "2027-01-02 10:40",
    "lifts_hv_only": [
     "Tsuga No.1 Pair"
    ],
    "lifts_hv_newer": [
-    "Tsuga No.2 Pair",
-    "Shirakaba Quad"
+    "Tsuga No.2 Pair"
    ]
   },
   {
@@ -1637,7 +1636,7 @@
     {
      "name": "Cortina 3rd Quad Lift",
      "name_ja": "コルチナ第3クワッドリフト",
-     "state": "hold",
+     "state": "open",
      "note": ""
     },
     {
@@ -1660,9 +1659,9 @@
     }
    ],
    "counts": {
-    "open": 5,
+    "open": 6,
     "standby": 0,
-    "hold": 1,
+    "hold": 0,
     "hours": 0,
     "closed": 0
    },
