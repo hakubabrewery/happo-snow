@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-02 16:15",
+ "collected": "2027-01-02 16:30",
  "resorts": [
   {
    "key": "happo",
@@ -114,7 +114,7 @@
     {
      "name": "Nakiyama 3",
      "name_ja": "名木山第3トリプル",
-     "state": "open",
+     "state": "hours",
      "note": ""
     },
     {
@@ -126,7 +126,7 @@
     {
      "name": "Shirakaba 1",
      "name_ja": "白樺第1ペア",
-     "state": "open",
+     "state": "hours",
      "note": ""
     },
     {
@@ -150,13 +150,13 @@
     {
      "name": "Sakka 3",
      "name_ja": "咲花第3トリプル",
-     "state": "open",
+     "state": "hours",
      "note": ""
     },
     {
      "name": "Sakka 2",
      "name_ja": "咲花第2ペア",
-     "state": "open",
+     "state": "hours",
      "note": ""
     },
     {
@@ -167,10 +167,10 @@
     }
    ],
    "counts": {
-    "open": 4,
+    "open": 0,
     "standby": 0,
     "hold": 2,
-    "hours": 9,
+    "hours": 13,
     "closed": 5
    },
    "hv_weather_time": "2027-01-01 07:25",
@@ -639,10 +639,10 @@
     {
      "name": "Tomi 2nd Chair Lift",
      "name_ja": "とおみ第2ペアリフト",
-     "state": "open",
+     "state": "hours",
      "note": "",
      "own": "open",
-     "hv": "open",
+     "hv": "hours",
      "lead": "hv"
     },
     {
@@ -659,18 +659,18 @@
      "name_ja": "ミルキーフォーリフト",
      "state": "hours",
      "note": "",
-     "own": "open",
+     "own": "standby",
      "hv": "hours",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Iimori 1st High-speed Pair",
      "name_ja": "いいもり第1高速ペアリフト",
      "state": "hours",
      "note": "",
-     "own": "open",
+     "own": "standby",
      "hv": "hours",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Iimori 6th Pair",
@@ -686,21 +686,21 @@
      "name_ja": "LAND ROVER コスモフォーリフト",
      "state": "hours",
      "note": "",
-     "own": "open",
+     "own": "standby",
      "hv": "hours",
-     "lead": "hv"
+     "lead": "own"
     }
    ],
    "counts": {
-    "open": 3,
-    "standby": 0,
+    "open": 2,
+    "standby": 1,
     "hold": 0,
     "hours": 8,
     "closed": 0
    },
    "runs": {
     "link": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
-    "stamp": "2027-01-02 15:07",
+    "stamp": "2027-01-02 16:07",
     "stamp_kind": "updated",
     "items": [
      {
@@ -836,12 +836,10 @@
     ]
    },
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
-   "own_lift_time": "2027-01-02 15:07",
+   "own_lift_time": "2027-01-02 16:07",
    "lifts_hv_only": [],
    "lifts_hv_newer": [
-    "Milky Four Lift",
-    "Iimori 1st High-speed Pair",
-    "Land Rover Cosmo Four Lift"
+    "Tomi 2nd Chair Lift"
    ]
   },
   {
@@ -1031,14 +1029,14 @@
    "site": "https://sanosaka.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_sanosaka/",
    "ok": true,
-   "weather_time": "2027-01-02 15:08",
-   "lift_time": "2027-01-02 15:08",
+   "weather_time": "2027-01-02 16:08",
+   "lift_time": "2027-01-02 16:08",
    "today": true,
    "areas": [
     {
      "area": "",
      "weather": "Snow",
-     "temp_c": -6,
+     "temp_c": -7,
      "depth_cm": 60,
      "new_cm": null,
      "season_cm": 68,
@@ -1160,14 +1158,14 @@
    "site": "https://www.tsugaike.gr.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_tsugaike/",
    "ok": true,
-   "weather_time": "2027-01-02 15:08",
-   "lift_time": "2027-01-02 15:08",
+   "weather_time": "2027-01-02 16:08",
+   "lift_time": "2027-01-02 16:08",
    "today": true,
    "areas": [
     {
      "area": "Tsuga-no-mori",
      "weather": "Snow",
-     "temp_c": -4,
+     "temp_c": -5,
      "depth_cm": 120,
      "new_cm": 5,
      "season_cm": 360,
@@ -1292,9 +1290,9 @@
     {
      "name": "Tsugaike Central Triple",
      "name_ja": "栂池中央トリプルチェアリフト",
-     "state": "open",
+     "state": "hold",
      "note": "",
-     "own": "open",
+     "own": "shut",
      "hv": "hold",
      "lead": "own"
     },
@@ -1319,23 +1317,23 @@
     {
      "name": "Kane-no-naru-oka Romance",
      "name_ja": "鐘の鳴る丘ロマンスリフト",
-     "state": "open",
+     "state": "hours",
      "note": "",
      "own": "open",
-     "hv": "open",
-     "lead": "own"
+     "hv": "hours",
+     "lead": "hv"
     }
    ],
    "counts": {
-    "open": 3,
+    "open": 1,
     "standby": 0,
-    "hold": 4,
-    "hours": 0,
+    "hold": 5,
+    "hours": 1,
     "closed": 10
    },
    "runs": {
     "link": "https://www.tsugaike.gr.jp/",
-    "stamp": "2027-01-02 16:10",
+    "stamp": "2027-01-02 16:24",
     "stamp_kind": "last changed",
     "items": [
      {
@@ -1426,11 +1424,13 @@
     ]
    },
    "lifts_from": "https://www.tsugaike.gr.jp/",
-   "own_lift_time": "2027-01-02 16:10",
+   "own_lift_time": "2027-01-02 16:24",
    "lifts_hv_only": [
     "Tsuga No.1 Pair"
    ],
-   "lifts_hv_newer": []
+   "lifts_hv_newer": [
+    "Kane-no-naru-oka Romance"
+   ]
   },
   {
    "key": "norikura",
@@ -1440,14 +1440,14 @@
    "site": "https://www.hakunori.com/",
    "source": "https://www.hakubavalley.com/weather/detail_norikura/",
    "ok": true,
-   "weather_time": "2027-01-02 15:08",
-   "lift_time": "2027-01-02 15:08",
+   "weather_time": "2027-01-02 16:08",
+   "lift_time": "2027-01-02 16:08",
    "today": true,
    "areas": [
     {
      "area": "",
      "weather": "Snow",
-     "temp_c": -7,
+     "temp_c": -8,
      "depth_cm": 60,
      "new_cm": 10,
      "season_cm": 165,
@@ -1608,14 +1608,14 @@
    "site": "https://www.hgp.co.jp/cortina/ski/",
    "source": "https://www.hakubavalley.com/weather/detail_cortina/",
    "ok": true,
-   "weather_time": "2027-01-02 15:09",
-   "lift_time": "2027-01-02 15:09",
+   "weather_time": "2027-01-02 16:09",
+   "lift_time": "2027-01-02 16:09",
    "today": true,
    "areas": [
     {
      "area": "",
      "weather": "Snow",
-     "temp_c": -3,
+     "temp_c": -4,
      "depth_cm": 180,
      "new_cm": 40,
      "season_cm": 150,
@@ -1830,14 +1830,14 @@
    "site": "http://www.jiigatake.com/",
    "source": "https://www.hakubavalley.com/weather/detail_jiigatake/",
    "ok": true,
-   "weather_time": "2027-01-02 15:08",
-   "lift_time": "2027-01-02 15:08",
+   "weather_time": "2027-01-02 16:08",
+   "lift_time": "2027-01-02 16:08",
    "today": true,
    "areas": [
     {
      "area": "Base",
      "weather": "Snow",
-     "temp_c": -5,
+     "temp_c": -6,
      "depth_cm": 80,
      "new_cm": 20,
      "season_cm": 50,
