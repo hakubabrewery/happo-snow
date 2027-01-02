@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-02 17:00",
+ "collected": "2027-01-02 17:30",
  "resorts": [
   {
    "key": "happo",
@@ -700,7 +700,7 @@
    },
    "runs": {
     "link": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
-    "stamp": "2027-01-02 16:07",
+    "stamp": "2027-01-02 17:07",
     "stamp_kind": "updated",
     "items": [
      {
@@ -836,7 +836,7 @@
     ]
    },
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
-   "own_lift_time": "2027-01-02 16:07",
+   "own_lift_time": "2027-01-02 17:07",
    "lifts_hv_only": [],
    "lifts_hv_newer": []
   },
@@ -1027,8 +1027,8 @@
    "site": "https://sanosaka.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_sanosaka/",
    "ok": true,
-   "weather_time": "2027-01-02 16:08",
-   "lift_time": "2027-01-02 16:08",
+   "weather_time": "2027-01-02 17:08",
+   "lift_time": "2027-01-02 17:08",
    "today": true,
    "areas": [
     {
@@ -1156,8 +1156,8 @@
    "site": "https://www.tsugaike.gr.jp/",
    "source": "https://www.hakubavalley.com/weather/detail_tsugaike/",
    "ok": true,
-   "weather_time": "2027-01-02 16:08",
-   "lift_time": "2027-01-02 16:08",
+   "weather_time": "2027-01-02 17:08",
+   "lift_time": "2027-01-02 17:08",
    "today": true,
    "areas": [
     {
@@ -1439,8 +1439,8 @@
    "site": "https://www.hakunori.com/",
    "source": "https://www.hakubavalley.com/weather/detail_norikura/",
    "ok": true,
-   "weather_time": "2027-01-02 16:08",
-   "lift_time": "2027-01-02 16:08",
+   "weather_time": "2027-01-02 17:08",
+   "lift_time": "2027-01-02 17:08",
    "today": true,
    "areas": [
     {
@@ -1607,8 +1607,8 @@
    "site": "https://www.hgp.co.jp/cortina/ski/",
    "source": "https://www.hakubavalley.com/weather/detail_cortina/",
    "ok": true,
-   "weather_time": "2027-01-02 16:09",
-   "lift_time": "2027-01-02 16:09",
+   "weather_time": "2027-01-02 17:09",
+   "lift_time": "2027-01-02 17:09",
    "today": true,
    "areas": [
     {
@@ -1829,8 +1829,8 @@
    "site": "http://www.jiigatake.com/",
    "source": "https://www.hakubavalley.com/weather/detail_jiigatake/",
    "ok": true,
-   "weather_time": "2027-01-02 16:08",
-   "lift_time": "2027-01-02 16:08",
+   "weather_time": "2027-01-02 17:08",
+   "lift_time": "2027-01-02 17:08",
    "today": true,
    "areas": [
     {
