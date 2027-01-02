@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-02 15:00",
+ "collected": "2027-01-02 15:15",
  "resorts": [
   {
    "key": "happo",
@@ -48,7 +48,7 @@
     {
      "name": "Adam Gondola",
      "name_ja": "八方尾根ゴンドラリフト「アダム」",
-     "state": "open",
+     "state": "hours",
      "note": ""
     },
     {
@@ -84,7 +84,7 @@
     {
      "name": "Skyline 2",
      "name_ja": "スカイライン第2ペア",
-     "state": "open",
+     "state": "hours",
      "note": ""
     },
     {
@@ -167,10 +167,10 @@
     }
    ],
    "counts": {
-    "open": 9,
+    "open": 7,
     "standby": 0,
     "hold": 2,
-    "hours": 4,
+    "hours": 6,
     "closed": 5
    },
    "hv_weather_time": "2027-01-01 07:25",
@@ -700,7 +700,7 @@
    },
    "runs": {
     "link": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
-    "stamp": "2027-01-02 14:07",
+    "stamp": "2027-01-02 15:07",
     "stamp_kind": "updated",
     "items": [
      {
@@ -836,7 +836,7 @@
     ]
    },
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
-   "own_lift_time": "2027-01-02 14:07",
+   "own_lift_time": "2027-01-02 15:07",
    "lifts_hv_only": [],
    "lifts_hv_newer": []
   },
@@ -905,8 +905,8 @@
      "state": "open",
      "note": "",
      "own": "open",
-     "hv": "standby",
-     "lead": "own"
+     "hv": "open",
+     "lead": "hv"
     },
     {
      "name": "Sawa",
