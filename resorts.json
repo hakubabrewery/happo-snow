@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-02 16:45",
+ "collected": "2027-01-02 17:00",
  "resorts": [
   {
    "key": "happo",
@@ -603,10 +603,10 @@
     {
      "name": "Toomi Sky Four Lift",
      "name_ja": "とおみスカイフォーリフト",
-     "state": "open",
+     "state": "hours",
      "note": "",
-     "own": "open",
-     "hv": "open",
+     "own": "standby",
+     "hv": "hours",
      "lead": "own"
     },
     {
@@ -692,8 +692,8 @@
     }
    ],
    "counts": {
-    "open": 1,
-    "standby": 1,
+    "open": 0,
+    "standby": 2,
     "hold": 0,
     "hours": 9,
     "closed": 0
@@ -1574,7 +1574,7 @@
      {
       "name": "Satomi Ridge",
       "name_ja": "里見尾根コース",
-      "state": "open"
+      "state": "closed"
      },
      {
       "name": "Hakunori Cross course",
