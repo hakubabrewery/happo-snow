@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-02 17:30",
+ "collected": "2027-01-02 17:45",
  "resorts": [
   {
    "key": "happo",
@@ -1475,7 +1475,7 @@
     {
      "name": "Alps No.5 High speed Pair",
      "name_ja": "アルプス第5高速ペアリフト",
-     "state": "closed",
+     "state": "hold",
      "note": "Getting ready to open"
     },
     {
@@ -1512,9 +1512,9 @@
    "counts": {
     "open": 0,
     "standby": 0,
-    "hold": 0,
+    "hold": 1,
     "hours": 6,
-    "closed": 3
+    "closed": 2
    },
    "runs": {
     "link": "https://www.hakunori.com/guide/?id=gelande_info",
@@ -1554,7 +1554,7 @@
      {
       "name": "Rabbit",
       "name_ja": "ラビットコース",
-      "state": "closed"
+      "state": "wait"
      },
      {
       "name": "Wakaguri Forest",
