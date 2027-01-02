@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-02 13:30",
+ "collected": "2027-01-02 14:00",
  "resorts": [
   {
    "key": "happo",
@@ -84,8 +84,8 @@
     {
      "name": "Skyline 2",
      "name_ja": "スカイライン第2ペア",
-     "state": "hold",
-     "note": "Strong wind"
+     "state": "open",
+     "note": ""
     },
     {
      "name": "Happo Riesen Quad",
@@ -167,9 +167,9 @@
     }
    ],
    "counts": {
-    "open": 8,
+    "open": 9,
     "standby": 0,
-    "hold": 3,
+    "hold": 2,
     "hours": 4,
     "closed": 5
    },
@@ -902,9 +902,9 @@
     {
      "name": "View2",
      "name_ja": "ビュー2",
-     "state": "closed",
-     "note": "機械点検のため運行を見合わせ",
-     "own": "closed",
+     "state": "open",
+     "note": "",
+     "own": "open",
      "hv": "standby",
      "lead": "own"
     },
@@ -952,11 +952,11 @@
     }
    ],
    "counts": {
-    "open": 4,
+    "open": 5,
     "standby": 0,
     "hold": 0,
     "hours": 0,
-    "closed": 6
+    "closed": 5
    },
    "runs": {
     "link": "https://iwatake-mountain-resort.com/winter/course_lift",
@@ -1011,7 +1011,7 @@
     ]
    },
    "lifts_from": "https://iwatake-mountain-resort.com/winter/course_lift",
-   "own_lift_time": "2027-01-02 13:00",
+   "own_lift_time": "2027-01-02 13:53",
    "lifts_hv_only": [
     "Paradise Triple"
    ],
@@ -1250,9 +1250,9 @@
     {
      "name": "Maruyama No.1 Quad",
      "name_ja": "丸山第1クワッドリフト",
-     "state": "standby",
+     "state": "open",
      "note": "",
-     "own": "standby",
+     "own": "open",
      "hv": "hold",
      "lead": "own"
     },
@@ -1321,15 +1321,15 @@
     }
    ],
    "counts": {
-    "open": 5,
-    "standby": 4,
+    "open": 6,
+    "standby": 3,
     "hold": 1,
     "hours": 0,
     "closed": 7
    },
    "runs": {
     "link": "https://www.tsugaike.gr.jp/",
-    "stamp": "2027-01-02 13:07",
+    "stamp": "2027-01-02 13:55",
     "stamp_kind": "last changed",
     "items": [
      {
@@ -1420,7 +1420,7 @@
     ]
    },
    "lifts_from": "https://www.tsugaike.gr.jp/",
-   "own_lift_time": "2027-01-02 13:07",
+   "own_lift_time": "2027-01-02 13:55",
    "lifts_hv_only": [
     "Tsuga No.1 Pair"
    ],
