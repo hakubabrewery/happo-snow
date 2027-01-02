@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-02 16:00",
+ "collected": "2027-01-02 16:15",
  "resorts": [
   {
    "key": "happo",
@@ -406,45 +406,45 @@
      "name_ja": "ゴンドラLine-8",
      "state": "hours",
      "note": "",
-     "own": "open",
+     "own": "standby",
      "hv": "hours",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Pair Line-A・B",
      "name_ja": "ペアリフトLine-A.B",
      "state": "hours",
      "note": "(8:10am On time) Begin operation when the necessary checks have been completed.",
-     "own": "open",
+     "own": "standby",
      "hv": "hours",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Quad Lift Line-C",
      "name_ja": "クワットリフトLine-C",
      "state": "hours",
      "note": "(8:40am On time) Begin operation when the necessary checks have been completed.",
-     "own": "open",
+     "own": "standby",
      "hv": "hours",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Pair Lift LineD",
      "name_ja": "ペアリフトLine-D",
      "state": "hours",
      "note": "",
-     "own": "open",
+     "own": "standby",
      "hv": "hours",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Pair Lift LineE (High-speed)",
      "name_ja": "高速ペアリフトLine-E",
      "state": "hours",
      "note": "(8:50am On time) Begin operation when the necessary checks have been completed.",
-     "own": "open",
+     "own": "standby",
      "hv": "hours",
-     "lead": "hv"
+     "lead": "own"
     }
    ],
    "counts": {
@@ -539,13 +539,7 @@
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
    "own_lift_time": "2027-01-02 06:50",
    "lifts_hv_only": [],
-   "lifts_hv_newer": [
-    "Gondola Line-8",
-    "Pair Line-A・B",
-    "Quad Lift Line-C",
-    "Pair Lift LineD",
-    "Pair Lift LineE (High-speed)"
-   ]
+   "lifts_hv_newer": []
   },
   {
    "key": "goryu",
@@ -573,10 +567,10 @@
     {
      "name": "Goryu Express",
      "name_ja": "五竜テレキャビン",
-     "state": "open",
+     "state": "hours",
      "note": "",
-     "own": "open",
-     "hv": "open",
+     "own": "standby",
+     "hv": "hours",
      "lead": "hv"
     },
     {
@@ -627,11 +621,11 @@
     {
      "name": "Toomi Sky Four Lift（Night Ski）",
      "name_ja": "とおみスカイフォーリフト（ナイター営業時）",
-     "state": "hours",
+     "state": "standby",
      "note": "Night Ski has ended for the 2026 season.",
      "own": "standby",
-     "hv": "hours",
-     "lead": "own"
+     "hv": "standby",
+     "lead": "hv"
     },
     {
      "name": "Toomi 1st Chair Lift",
@@ -654,28 +648,28 @@
     {
      "name": "Tomi 2nd Chair Lift（Night Ski）",
      "name_ja": "とおみ第2ペアリフト（ナイター営業時）",
-     "state": "hours",
+     "state": "standby",
      "note": "Night Ski has ended for the 2026 season.",
      "own": "standby",
-     "hv": "hours",
-     "lead": "own"
+     "hv": "standby",
+     "lead": "hv"
     },
     {
      "name": "Milky Four Lift",
      "name_ja": "ミルキーフォーリフト",
-     "state": "open",
+     "state": "hours",
      "note": "",
      "own": "open",
-     "hv": "open",
+     "hv": "hours",
      "lead": "hv"
     },
     {
      "name": "Iimori 1st High-speed Pair",
      "name_ja": "いいもり第1高速ペアリフト",
-     "state": "open",
+     "state": "hours",
      "note": "",
      "own": "open",
-     "hv": "open",
+     "hv": "hours",
      "lead": "hv"
     },
     {
@@ -690,18 +684,18 @@
     {
      "name": "Land Rover Cosmo Four Lift",
      "name_ja": "LAND ROVER コスモフォーリフト",
-     "state": "open",
+     "state": "hours",
      "note": "",
      "own": "open",
-     "hv": "open",
+     "hv": "hours",
      "lead": "hv"
     }
    ],
    "counts": {
-    "open": 7,
+    "open": 3,
     "standby": 0,
     "hold": 0,
-    "hours": 4,
+    "hours": 8,
     "closed": 0
    },
    "runs": {
@@ -844,7 +838,11 @@
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
    "own_lift_time": "2027-01-02 15:07",
    "lifts_hv_only": [],
-   "lifts_hv_newer": []
+   "lifts_hv_newer": [
+    "Milky Four Lift",
+    "Iimori 1st High-speed Pair",
+    "Land Rover Cosmo Four Lift"
+   ]
   },
   {
    "key": "iwatake",
@@ -1054,8 +1052,8 @@
      "state": "hours",
      "note": "サンライズ営業",
      "own": "hours",
-     "hv": "open",
-     "lead": "own"
+     "hv": "hours",
+     "lead": "hv"
     },
     {
      "name": "3rd Quad Lift",
@@ -1081,8 +1079,8 @@
      "state": "hours",
      "note": "",
      "own": "hours",
-     "hv": "open",
-     "lead": "own"
+     "hv": "hours",
+     "lead": "hv"
     }
    ],
    "counts": {
@@ -1189,18 +1187,18 @@
     {
      "name": "EVE Gondola",
      "name_ja": "ゴンドラリフト２区",
-     "state": "standby",
-     "note": "",
-     "own": "standby",
+     "state": "hold",
+     "note": "Last ride up 15:00",
+     "own": "shut",
      "hv": "hold",
      "lead": "own"
     },
     {
      "name": "EVE Gondola（Sta.Shirakaba-Sta.Tsuga-no-mori）",
      "name_ja": "ゴンドラリフト１区",
-     "state": "open",
-     "note": "",
-     "own": "open",
+     "state": "hold",
+     "note": "Last ride up 15:00",
+     "own": "shut",
      "hv": "hold",
      "lead": "own"
     },
@@ -1222,9 +1220,9 @@
     {
      "name": "Han-no-ki High Speed Pair",
      "name_ja": "ハンの木高速ペアリフト",
-     "state": "standby",
+     "state": "closed",
      "note": "",
-     "own": "standby",
+     "own": "shut",
      "hv": "closed",
      "lead": "own"
     },
@@ -1249,27 +1247,27 @@
     {
      "name": "Shirakaba Quad",
      "name_ja": "白樺クワッドリフト",
-     "state": "open",
+     "state": "closed",
      "note": "",
-     "own": "open",
+     "own": "shut",
      "hv": "closed",
      "lead": "own"
     },
     {
      "name": "Maruyama No.1 Quad",
      "name_ja": "丸山第1クワッドリフト",
-     "state": "open",
+     "state": "hold",
      "note": "",
-     "own": "open",
+     "own": "shut",
      "hv": "hold",
      "lead": "own"
     },
     {
      "name": "Karamatsu High Speed Pair",
      "name_ja": "からまつ高速ペアリフト",
-     "state": "open",
+     "state": "closed",
      "note": "",
-     "own": "open",
+     "own": "shut",
      "hv": "open",
      "lead": "own"
     },
@@ -1329,15 +1327,15 @@
     }
    ],
    "counts": {
-    "open": 7,
-    "standby": 2,
-    "hold": 1,
+    "open": 3,
+    "standby": 0,
+    "hold": 4,
     "hours": 0,
-    "closed": 7
+    "closed": 10
    },
    "runs": {
     "link": "https://www.tsugaike.gr.jp/",
-    "stamp": "2027-01-02 14:50",
+    "stamp": "2027-01-02 16:10",
     "stamp_kind": "last changed",
     "items": [
      {
@@ -1428,7 +1426,7 @@
     ]
    },
    "lifts_from": "https://www.tsugaike.gr.jp/",
-   "own_lift_time": "2027-01-02 14:50",
+   "own_lift_time": "2027-01-02 16:10",
    "lifts_hv_only": [
     "Tsuga No.1 Pair"
    ],
@@ -1460,19 +1458,19 @@
     {
      "name": "Alps No.1 Pair",
      "name_ja": "アルプス第1ペアリフト",
-     "state": "open",
+     "state": "hours",
      "note": ""
     },
     {
      "name": "Alps No.3 High speed Pair",
      "name_ja": "アルプス第3高速ペアリフト",
-     "state": "open",
+     "state": "hours",
      "note": ""
     },
     {
      "name": "Alps No.4 Pair",
      "name_ja": "アルプス第4ペアリフト",
-     "state": "open",
+     "state": "hours",
      "note": ""
     },
     {
@@ -1484,19 +1482,19 @@
     {
      "name": "Alps No.6 Pair",
      "name_ja": "アルプス第6高速ペアリフト",
-     "state": "open",
+     "state": "hours",
      "note": ""
     },
     {
      "name": "Alps No.8 Pair",
      "name_ja": "アルプス第8ペアリフト",
-     "state": "open",
+     "state": "hours",
      "note": ""
     },
     {
      "name": "Alps No.9 Pair",
      "name_ja": "アルプス第9ペアリフト",
-     "state": "open",
+     "state": "hours",
      "note": ""
     },
     {
@@ -1513,10 +1511,10 @@
     }
    ],
    "counts": {
-    "open": 6,
+    "open": 0,
     "standby": 0,
     "hold": 0,
-    "hours": 0,
+    "hours": 6,
     "closed": 3
    },
    "runs": {
@@ -1640,13 +1638,13 @@
     {
      "name": "Cortina 3rd Quad Lift",
      "name_ja": "コルチナ第3クワッドリフト",
-     "state": "open",
+     "state": "hours",
      "note": ""
     },
     {
      "name": "Cortina 4th Pair Lift",
      "name_ja": "コルチナ第4ペアリフト",
-     "state": "open",
+     "state": "hours",
      "note": ""
     },
     {
@@ -1663,10 +1661,10 @@
     }
    ],
    "counts": {
-    "open": 5,
+    "open": 3,
     "standby": 0,
     "hold": 0,
-    "hours": 1,
+    "hours": 3,
     "closed": 0
    },
    "runs": null
