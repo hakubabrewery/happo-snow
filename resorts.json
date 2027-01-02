@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-02 16:30",
+ "collected": "2027-01-02 16:45",
  "resorts": [
   {
    "key": "happo",
@@ -641,9 +641,9 @@
      "name_ja": "とおみ第2ペアリフト",
      "state": "hours",
      "note": "",
-     "own": "open",
+     "own": "standby",
      "hv": "hours",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "Tomi 2nd Chair Lift（Night Ski）",
@@ -675,10 +675,10 @@
     {
      "name": "Iimori 6th Pair",
      "name_ja": "いいもり第6ペアリフト",
-     "state": "open",
+     "state": "hours",
      "note": "",
-     "own": "open",
-     "hv": "open",
+     "own": "standby",
+     "hv": "hours",
      "lead": "own"
     },
     {
@@ -692,10 +692,10 @@
     }
    ],
    "counts": {
-    "open": 2,
+    "open": 1,
     "standby": 1,
     "hold": 0,
-    "hours": 8,
+    "hours": 9,
     "closed": 0
    },
    "runs": {
@@ -838,9 +838,7 @@
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
    "own_lift_time": "2027-01-02 16:07",
    "lifts_hv_only": [],
-   "lifts_hv_newer": [
-    "Tomi 2nd Chair Lift"
-   ]
+   "lifts_hv_newer": []
   },
   {
    "key": "iwatake",
@@ -1308,11 +1306,11 @@
     {
      "name": "Kane-no-naru-oka Skyliner Ⅲ",
      "name_ja": "鐘の鳴る丘スカイライナーⅢ",
-     "state": "open",
+     "state": "hours",
      "note": "",
      "own": "open",
-     "hv": "open",
-     "lead": "own"
+     "hv": "hours",
+     "lead": "hv"
     },
     {
      "name": "Kane-no-naru-oka Romance",
@@ -1325,10 +1323,10 @@
     }
    ],
    "counts": {
-    "open": 1,
+    "open": 0,
     "standby": 0,
     "hold": 5,
-    "hours": 1,
+    "hours": 2,
     "closed": 10
    },
    "runs": {
@@ -1429,6 +1427,7 @@
     "Tsuga No.1 Pair"
    ],
    "lifts_hv_newer": [
+    "Kane-no-naru-oka Skyliner Ⅲ",
     "Kane-no-naru-oka Romance"
    ]
   },
@@ -1626,7 +1625,7 @@
     {
      "name": "Cortina 1st Pair Lift",
      "name_ja": "コルチナ第1ペアリフト",
-     "state": "open",
+     "state": "hours",
      "note": ""
     },
     {
@@ -1656,15 +1655,15 @@
     {
      "name": "Cortina 6th Pair Lift",
      "name_ja": "コルチナ第6ペアリフト",
-     "state": "open",
+     "state": "hours",
      "note": ""
     }
    ],
    "counts": {
-    "open": 3,
+    "open": 1,
     "standby": 0,
     "hold": 0,
-    "hours": 3,
+    "hours": 5,
     "closed": 0
    },
    "runs": null
