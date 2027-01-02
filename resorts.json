@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-02 17:45",
+ "collected": "2027-01-02 18:00",
  "resorts": [
   {
    "key": "happo",
@@ -177,7 +177,7 @@
    "figures_from": "https://www.happo-one.jp/",
    "runs": {
     "link": "https://www.happo-one.jp/gelande/lift/",
-    "stamp": "2026-12-31 14:32",
+    "stamp": "2027-01-02 17:56",
     "stamp_kind": "last changed",
     "items": [
      {
@@ -288,7 +288,7 @@
      {
       "name": "Kokusai steep",
       "name_ja": "国際急斜面",
-      "state": "closed"
+      "state": "open"
      },
      {
       "name": "Kokusai traverse",
@@ -1439,18 +1439,18 @@
    "site": "https://www.hakunori.com/",
    "source": "https://www.hakubavalley.com/weather/detail_norikura/",
    "ok": true,
-   "weather_time": "2027-01-02 17:08",
-   "lift_time": "2027-01-02 17:08",
+   "weather_time": "2027-01-02 17:39",
+   "lift_time": "2027-01-02 17:39",
    "today": true,
    "areas": [
     {
      "area": "",
      "weather": "Snow",
      "temp_c": -8,
-     "depth_cm": 60,
-     "new_cm": 10,
+     "depth_cm": 90,
+     "new_cm": 20,
      "season_cm": 165,
-     "snow": "Wet snow"
+     "snow": "New snow"
     }
    ],
    "lifts": [
