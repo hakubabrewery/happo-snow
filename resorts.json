@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-02 12:45",
+ "collected": "2027-01-02 13:00",
  "resorts": [
   {
    "key": "happo",
@@ -36,12 +36,12 @@
     {
      "area": "Gondola base station (770 m)",
      "weather": "Snow",
-     "temp_c": -6,
-     "depth_cm": 90,
+     "temp_c": -3,
+     "depth_cm": 95,
      "new_cm": 20,
      "season_cm": null,
      "snow": "",
-     "time": "2027-01-02 07:36"
+     "time": "2027-01-02 12:54"
     }
    ],
    "lifts": [
