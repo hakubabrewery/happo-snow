@@ -1,5 +1,5 @@
 {
- "collected": "2027-01-02 15:45",
+ "collected": "2027-01-02 16:00",
  "resorts": [
   {
    "key": "happo",
@@ -386,72 +386,72 @@
    "site": "https://www.hakuba47.co.jp/winter/",
    "source": "https://www.hakubavalley.com/weather/detail_hakuba47/",
    "ok": true,
-   "weather_time": "2027-01-01 08:54",
-   "lift_time": "2027-01-01 08:54",
-   "today": false,
+   "weather_time": "2027-01-02 06:50",
+   "lift_time": "2027-01-02 06:50",
+   "today": true,
    "areas": [
     {
      "area": "Top(1450)",
-     "weather": "Sleet",
-     "temp_c": null,
-     "depth_cm": 140,
-     "new_cm": 5,
+     "weather": "Snow",
+     "temp_c": -8,
+     "depth_cm": 185,
+     "new_cm": 20,
      "season_cm": 143,
-     "snow": "Wet snow"
+     "snow": "New snow"
     }
    ],
    "lifts": [
     {
      "name": "Gondola Line-8",
      "name_ja": "ゴンドラLine-8",
-     "state": "open",
+     "state": "hours",
      "note": "",
      "own": "open",
-     "hv": "open",
-     "lead": "own"
+     "hv": "hours",
+     "lead": "hv"
     },
     {
      "name": "Pair Line-A・B",
      "name_ja": "ペアリフトLine-A.B",
-     "state": "open",
+     "state": "hours",
      "note": "(8:10am On time) Begin operation when the necessary checks have been completed.",
      "own": "open",
-     "hv": "open",
-     "lead": "own"
+     "hv": "hours",
+     "lead": "hv"
     },
     {
      "name": "Quad Lift Line-C",
      "name_ja": "クワットリフトLine-C",
-     "state": "open",
+     "state": "hours",
      "note": "(8:40am On time) Begin operation when the necessary checks have been completed.",
      "own": "open",
-     "hv": "open",
-     "lead": "own"
+     "hv": "hours",
+     "lead": "hv"
     },
     {
      "name": "Pair Lift LineD",
      "name_ja": "ペアリフトLine-D",
-     "state": "open",
+     "state": "hours",
      "note": "",
      "own": "open",
-     "hv": "open",
-     "lead": "own"
+     "hv": "hours",
+     "lead": "hv"
     },
     {
      "name": "Pair Lift LineE (High-speed)",
      "name_ja": "高速ペアリフトLine-E",
-     "state": "open",
+     "state": "hours",
      "note": "(8:50am On time) Begin operation when the necessary checks have been completed.",
      "own": "open",
-     "hv": "open",
-     "lead": "own"
+     "hv": "hours",
+     "lead": "hv"
     }
    ],
    "counts": {
-    "open": 5,
+    "open": 0,
     "standby": 0,
     "hold": 0,
-    "hours": 0,
+    "hours": 5,
     "closed": 0
    },
    "runs": {
@@ -539,7 +539,13 @@
    "lifts_from": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
    "own_lift_time": "2027-01-02 06:50",
    "lifts_hv_only": [],
-   "lifts_hv_newer": []
+   "lifts_hv_newer": [
+    "Gondola Line-8",
+    "Pair Line-A・B",
+    "Quad Lift Line-C",
+    "Pair Lift LineD",
+    "Pair Lift LineE (High-speed)"
+   ]
   },
   {
    "key": "goryu",
@@ -576,10 +582,10 @@
     {
      "name": "Alps 1st Chair Lift",
      "name_ja": "アルプス第1ペアリフト",
-     "state": "open",
+     "state": "hours",
      "note": "",
-     "own": "open",
-     "hv": "open",
+     "own": "standby",
+     "hv": "hours",
      "lead": "hv"
     },
     {
@@ -630,10 +636,10 @@
     {
      "name": "Toomi 1st Chair Lift",
      "name_ja": "とおみ第1ペアリフト",
-     "state": "open",
+     "state": "hours",
      "note": "",
-     "own": "open",
-     "hv": "open",
+     "own": "standby",
+     "hv": "hours",
      "lead": "hv"
     },
     {
@@ -692,10 +698,10 @@
     }
    ],
    "counts": {
-    "open": 9,
+    "open": 7,
     "standby": 0,
     "hold": 0,
-    "hours": 2,
+    "hours": 4,
     "closed": 0
    },
    "runs": {
@@ -866,47 +872,47 @@
     {
      "name": "Gondla Lift",
      "name_ja": "ゴンドラリフト",
-     "state": "open",
+     "state": "hours",
      "note": "For sightseeing only",
      "own": "open",
-     "hv": "open",
+     "hv": "hours",
      "lead": "hv"
     },
     {
      "name": "5sen South",
      "name_ja": "５線サウス",
-     "state": "open",
+     "state": "hours",
      "note": "For sightseeing only",
-     "own": "open",
-     "hv": "open",
+     "own": "standby",
+     "hv": "hours",
      "lead": "hv"
     },
     {
      "name": "3sen North",
      "name_ja": "３線ノース",
-     "state": "standby",
-     "note": "",
+     "state": "hours",
+     "note": "Beginner course",
      "own": "standby",
-     "hv": "open",
-     "lead": "own"
+     "hv": "hours",
+     "lead": "hv"
     },
     {
      "name": "4sen East",
      "name_ja": "４線イースト",
-     "state": "open",
+     "state": "hours",
      "note": "Beginner course",
-     "own": "open",
-     "hv": "open",
+     "own": "standby",
+     "hv": "hours",
      "lead": "hv"
     },
     {
      "name": "View2",
      "name_ja": "ビュー2",
-     "state": "standby",
+     "state": "hours",
      "note": "",
      "own": "standby",
-     "hv": "open",
-     "lead": "own"
+     "hv": "hours",
+     "lead": "hv"
     },
     {
      "name": "Sawa",
@@ -952,10 +958,10 @@
     }
    ],
    "counts": {
-    "open": 3,
-    "standby": 2,
+    "open": 0,
+    "standby": 0,
     "hold": 0,
-    "hours": 0,
+    "hours": 5,
     "closed": 5
    },
    "runs": {
@@ -1011,11 +1017,13 @@
     ]
    },
    "lifts_from": "https://iwatake-mountain-resort.com/winter/course_lift",
-   "own_lift_time": "2027-01-02 15:00",
+   "own_lift_time": "2027-01-02 15:50",
    "lifts_hv_only": [
     "Paradise Triple"
    ],
-   "lifts_hv_newer": []
+   "lifts_hv_newer": [
+    "Gondla Lift"
+   ]
   },
   {
    "key": "sanosaka",
@@ -1043,45 +1051,45 @@
     {
      "name": "2nd Quad Lift",
      "name_ja": "第2クワッドリフト",
-     "state": "open",
+     "state": "hours",
      "note": "サンライズ営業",
-     "own": "open",
+     "own": "hours",
      "hv": "open",
-     "lead": "hv"
+     "lead": "own"
     },
     {
      "name": "3rd Quad Lift",
      "name_ja": "第3クワッドリフト",
-     "state": "open",
+     "state": "hours",
      "note": "サンライズ営業",
-     "own": "open",
-     "hv": "open",
+     "own": "hours",
+     "hv": "hours",
      "lead": "hv"
     },
     {
      "name": "5th Pair Lift",
      "name_ja": "第5ペアリフト",
-     "state": "open",
+     "state": "hours",
      "note": "",
-     "own": "open",
-     "hv": "open",
+     "own": "hours",
+     "hv": "hours",
      "lead": "hv"
     },
     {
      "name": "6th Pair Lift",
      "name_ja": "第6ペアリフト",
-     "state": "open",
+     "state": "hours",
      "note": "",
-     "own": "open",
+     "own": "hours",
      "hv": "open",
-     "lead": "hv"
+     "lead": "own"
     }
    ],
    "counts": {
-    "open": 4,
+    "open": 0,
     "standby": 0,
     "hold": 0,
-    "hours": 0,
+    "hours": 4,
     "closed": 0
    },
    "runs": {
@@ -1519,17 +1527,17 @@
      {
       "name": "Hakunori Family",
       "name_ja": "はくのりファミリーコース",
-      "state": "open"
+      "state": "closed"
      },
      {
       "name": "Kamoshika",
       "name_ja": "カモシカコース",
-      "state": "open"
+      "state": "closed"
      },
      {
       "name": "Highway",
       "name_ja": "ハイウェイコース",
-      "state": "open"
+      "state": "closed"
      },
      {
       "name": "Snake",
@@ -1544,7 +1552,7 @@
      {
       "name": "Wakaguri Central",
       "name_ja": "若栗中央ゲレンデ",
-      "state": "open"
+      "state": "closed"
      },
      {
       "name": "Rabbit",
@@ -1554,17 +1562,17 @@
      {
       "name": "Wakaguri Forest",
       "name_ja": "若栗林間コース",
-      "state": "open"
+      "state": "closed"
      },
      {
       "name": "Satomi to Wakaguri access line",
       "name_ja": "里見若栗アクセスライン",
-      "state": "open"
+      "state": "closed"
      },
      {
       "name": "Satomi Central",
       "name_ja": "里見中央ゲレンデ",
-      "state": "open"
+      "state": "closed"
      },
      {
       "name": "Satomi Ridge",
@@ -1584,7 +1592,7 @@
      {
       "name": "Children's area",
       "name_ja": "ちびっこ広場",
-      "state": "open"
+      "state": "closed"
      },
      {
       "name": "Sky View",
@@ -1689,54 +1697,59 @@
     {
      "name": "1st Quad Lift",
      "name_ja": "第1クワッドリフト",
-     "state": "open",
-     "note": "[Weekdays] 9:00~16:00",
+     "state": "hours",
+     "note": "Hours ended 16:00 (its sites still say running)",
      "own": "open",
      "hv": "open",
-     "lead": "own"
+     "lead": "own",
+     "past": "16:00"
     },
     {
      "name": "2nd Pair Lift",
      "name_ja": "第2ペアリフト",
-     "state": "open",
-     "note": "[Weekdays] 8:30~16:00",
+     "state": "hours",
+     "note": "Hours ended 16:00 (its sites still say running)",
      "own": "open",
      "hv": "open",
-     "lead": "own"
+     "lead": "own",
+     "past": "16:00"
     },
     {
      "name": "5th Pair Lift",
      "name_ja": "第5ペアリフト",
-     "state": "open",
-     "note": "[Weekdays]9:00~16:00",
+     "state": "hours",
+     "note": "Hours ended 16:00 (its sites still say running)",
      "own": "open",
      "hv": "open",
-     "lead": "own"
+     "lead": "own",
+     "past": "16:00"
     },
     {
      "name": "6th Quad Lift",
      "name_ja": "第6クワッドリフト",
-     "state": "open",
-     "note": "[Weekday] 8:30~16:00",
+     "state": "hours",
+     "note": "Hours ended 16:00 (its sites still say running)",
      "own": "open",
      "hv": "open",
-     "lead": "own"
+     "lead": "own",
+     "past": "16:00"
     },
     {
      "name": "7th Pair Lift",
      "name_ja": "第7ペアリフト",
-     "state": "open",
-     "note": "[Weekdays] 9:00~15:30",
+     "state": "hours",
+     "note": "Hours ended 16:00 (its sites still say running)",
      "own": "open",
      "hv": "open",
-     "lead": "own"
+     "lead": "own",
+     "past": "16:00"
     }
    ],
    "counts": {
-    "open": 5,
+    "open": 0,
     "standby": 0,
     "hold": 0,
-    "hours": 0,
+    "hours": 5,
     "closed": 0
    },
    "runs": {
@@ -1837,29 +1850,32 @@
     {
      "name": "1st Pair Lift",
      "name_ja": "第1ペアリフト",
-     "state": "open",
-     "note": "",
+     "state": "hours",
+     "note": "Hours ended 16:00 (its sites still say running)",
      "own": "open",
      "hv": "open",
-     "lead": "own"
+     "lead": "own",
+     "past": "16:00"
     },
     {
      "name": "2nd Pair Lift",
      "name_ja": "第2ペアリフト",
-     "state": "open",
-     "note": "",
+     "state": "hours",
+     "note": "Hours ended 16:00 (its sites still say running)",
      "own": "open",
      "hv": "open",
-     "lead": "own"
+     "lead": "own",
+     "past": "16:00"
     },
     {
      "name": "3rd Pair Lift",
      "name_ja": "第3ペアリフト",
-     "state": "open",
-     "note": "",
+     "state": "hours",
+     "note": "Hours ended 15:50 (its sites still say running)",
      "own": "open",
      "hv": "open",
-     "lead": "own"
+     "lead": "own",
+     "past": "15:50"
     },
     {
      "name": "4th Pair Lift",
@@ -1882,18 +1898,19 @@
     {
      "name": "Snow escalator",
      "name_ja": "スノーエスカレーター",
-     "state": "open",
-     "note": "",
+     "state": "hours",
+     "note": "Hours ended 16:00 (its sites still say running)",
      "own": "open",
      "hv": "open",
-     "lead": "own"
+     "lead": "own",
+     "past": "16:00"
     }
    ],
    "counts": {
-    "open": 4,
+    "open": 0,
     "standby": 1,
     "hold": 0,
-    "hours": 0,
+    "hours": 4,
     "closed": 1
    },
    "runs": {
